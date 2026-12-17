@@ -8,3 +8,6 @@
 6. [A list that becomes a power tower](06-families.md) proves ten positive-input invariants and extracts an exact growth law.
 7. [Collisions under powers](07-collisions.md) finishes the 25-bit census with six mixed and three nowhere-defined programs.
 8. [A gap that repeats forever](08-gaps.md) gives a 31-bit recovery and a 33-bit internal gap with an adjustable first failure.
+9. [Two programs, one exponential law](09-orbits.md) derives an exact size recurrence and proves fourteen totality cases.
+10. [Two forks and a knot](10-forks.md) completes all domains through 26 bits.
+11. [Three successes before the first failure](11-delayed-input.md) proves a new lower bound and opens the 27-bit frontier.

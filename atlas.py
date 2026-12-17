@@ -125,7 +125,7 @@ def census(bits, upto, folder):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--bits", type=int, default=25)
+    cli.add_argument("--bits", type=int, default=26)
     cli.add_argument("--upto", type=int, default=4)
     cli.add_argument("--output", type=Path, default=Path("results"))
     cli.add_argument("--program", help="inspect one closed BLC program")

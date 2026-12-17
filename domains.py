@@ -121,3 +121,13 @@ def cutoff(f):
         except (normal_size.Limit, RecursionError):
             return None
         return 1, "collision"
+    import orbits
+    proof = orbits.cutoff(f)
+    if proof:
+        return proof
+    u = orbits.reduct(f)
+    if u is not None:
+        # Only recurse on a lambda, which cannot itself be a root redex.
+        p = cutoff(u) if len(u) == 1 else orbits.cutoff(u)
+        if p:
+            return p[0], "root-" + p[1]

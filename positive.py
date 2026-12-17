@@ -49,6 +49,9 @@ EXTRA = ("orbit", "wrapped", "numeric", "neutral", "arrows", "wide", "linear")
 
 
 def attempt(t, policy, limit):
+    if policy == "orbits":
+        from orbits import prove
+        return prove(t, limit)
     if policy == "families":
         from families import prove
         return prove(t, limit)
@@ -265,7 +268,7 @@ def attempt(t, policy, limit):
     }
 
 
-ALL = POLICIES + EXTRA + ("families",)
+ALL = POLICIES + EXTRA + ("families", "orbits")
 
 
 def search(t, limit=3000, policies=ALL):
