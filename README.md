@@ -8,6 +8,10 @@ where Cₙ = λf x.fⁿ x, starting at zero. Only F counts toward the program bu
 
 [First results](reports/README.md) · [Census](results/summary.csv) · [All profiles](results/atlas.csv) · [Sample leaders](results/observed.csv) · [Example programs](results/examples.csv)
 
+## Growth atlas
+
+[Download the interactive atlas](https://raw.githubusercontent.com/rain-1/church-growth/main/results/growth/index.html) and open the saved HTML file locally. [Read the report](reports/24-strata.md) or browse [all 2,247 laws](results/growth/laws.csv). The [membership index](results/growth/members.csv) lists 348,111 programs with exact eventual comparisons. The [remaining 4,694 total programs](results/growth/unplaced.csv) have open growth classifications. The order is complete through 22 bits.
+
 ## Three questions
 
 1. What is the domain? Keep partial functions. A single diverging input refutes totality. Proving mixed behaviour takes a converging input as well.
@@ -37,6 +41,8 @@ Python 3.13 standard library. Run from a checkout on goblin.
 
     python3 atlas.py --bits 29 --upto 4 --jobs 6
     python3 study.py
+    python3 strata.py
+    python3 verify_growth.py
     python3 first_failure.py
     python3 gaps.py
     python3 replay27.py results/exploratory/scan29.csv

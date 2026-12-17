@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Church Growth · Eventual order</title>
+<style>
+*{box-sizing:border-box}body{background:#f7f6f2;color:#122f30;margin:0;font:15px/1.5 system-ui,sans-serif}
+main{margin:auto;max-width:1240px;padding:24px}header{background:#103c3b;color:white}
+h1,h2,p{margin:0 0 12px}h1{font:clamp(32px,5vw,55px) Georgia,serif;letter-spacing:-1px}
+h2{font:26px Georgia,serif}label,small,.label{display:block;font-size:12px;letter-spacing:.05em;font-weight:650}
+header p{color:#d4e6df;max-width:830px}header .label{color:#bfe2ac;margin-bottom:15px}
+button,input,select{background:white;padding:9px;border:1px solid #abc0bb;font:inherit;color:inherit;border-radius:6px}
+button,select,summary{cursor:pointer}button:hover,button:focus-visible{background:#e3eee7}
+input,select{width:100%;margin-top:4px;font-weight:400;font-size:14px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}nav button{font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1.12fr;gap:24px;align-items:start}
+section,details{background:white;border:1px solid #d3dfda;padding:18px;border-radius:10px}
+details{margin-top:16px}summary{font-weight:bold}.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#aList{max-height:560px;overflow:auto;margin-top:14px}
+#aList button{display:block;width:100%;border:0;border-bottom:1px solid #edf0e9;text-align:left;padding:12px}
+#aList .sel{background:#ddefdf;border-left:4px solid #1b7366}
+code,.mono{font:14px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+small{color:#486562}aside{padding:13px;background:#f3f5ed;margin:10px 0 16px;border-radius:6px}
+#formula{font-size:17px}.strip{display:flex;margin:8px 0 12px;gap:3px}
+.strip span{flex:1;text-align:center;font-weight:650;border-radius:4px;background:#eeeae0;padding:6px 0}
+.strip .up{background:#b9e1cd}.strip .down{background:#ffd7b6}
+#codes{display:grid;grid-template-columns:repeat(auto-fill,minmax(242px,1fr));max-height:170px;overflow:auto}
+#codes button{border:none;padding:4px;text-align:left;font:13px monospace}
+#expr{background:#f3f5ed;padding:8px}a{color:#11675d}#msg{color:#9a4417}
+#comp{margin:13px 0}#verdict{font-weight:650}
+@media(max-width:840px){main{padding:12px}.grid{grid-template-columns:1fr;gap:12px}#aList{max-height:215px}section{padding:12px}}
+</style>
+<header><main><div class="label">CHURCH GROWTH &nbsp; / &nbsp; RESEARCH ATLAS &nbsp; · &nbsp; 29 BITS</div>
+<h1>The eventual order</h1>
+<p id="coverage"></p>
+<p>Compare the bit lengths of full β-normal forms on Church inputs. A wins if it is strictly larger at every sufficiently large input. Formulas apply from n = 8. The last crossing can occur later.</p></main></header>
+<main>
+<nav><button data-i="154" data-j="155">A tower versus a line</button><button data-i="145" data-j="155">The six-way split</button><button data-i="10" data-j="2">Alternating outputs</button><button data-i="2247" data-j="2245">Beyond fixed towers</button></nav>
+<div class="grid">
+<section><h2>Browse laws</h2>
+<div class="filters"><label>Family<select id="family"><option value="">All families</option></select></label>
+<label>Block<select id="block"><option value="">All blocks</option></select></label>
+<label>Formula or #law<input id="search" placeholder="e.g. n^n or #145"></label>
+<label>Layer<input id="layer" type="number" min="1" placeholder="Any"></label></div>
+<label>Find a program by its BLC bits<input id="bits" placeholder="0010" spellcheck="false"></label>
+<div id="msg"></div><small id="counter"></small><div id="aList"></div></section>
+<section><h2 id="heading"></h2><small id="meta"></small><aside><div id="formula" class="mono"></div></aside>
+<label>Compare with law B<select id="comp"></select></label>
+<div id="other" class="mono"></div><p id="verdict"></p>
+<small>EVENTUAL RESULT BY n MOD 12</small><div id="strip" class="strip"></div>
+<p>Green means A is larger. Orange means B is larger. A tie on even one residue rules out strict dominance.</p>
+<button id="swap">Swap A and B</button><hr style="border:0;border-top:1px solid #dce6df;margin:18px 0">
+<h2 id="members"></h2><small>Choose a BLC program to decode it</small><div class="mono" id="expr"></div>
+<div id="codes"></div><nav><button id="prev">Previous</button><button id="next">Next</button><span id="range"></span></nav></section></div>
+<details open><summary>How to read the hierarchy</summary>
+<p>A law groups identical output sizes from input 8 onward. Members can have different earlier values and different normal forms. Each periodic branch gives a formula for one residue. All comparisons use exact branch orders.</p>
+<p>Every program in a higher <b>block</b> eventually beats every one in a lower block. Block 1 contains a long chain of overlapping comparisons. A <b>layer</b> is the length of the longest strict chain ending at a law. Members of a layer never strictly dominate one another. Different layers can still cross.</p>
+<p>Only total programs with proved formulas participate. The census also includes 818 finite or empty domains. The remaining total programs are listed separately in <a href="unplaced.csv">unplaced.csv</a>.</p></details>
+<details><summary>Fast functions and notation</summary>
+<p>^ means exponentiation. Start at n and write F(x)=x^x. towerN and towerNext are towers of n of height n and n+1. prevG, g1, nextG, squareSteps and powerSteps apply F respectively n−1, n, n+1, n² and n^n times. g2 applies g1 n times. right3 and left3 iterate x^(x²) and x^(x^x) n times.</p>
+<p>For listBits start m at n and replace m by a tower of m of height m²+m−1, repeating floor(n/2) times. Return 5m+6 for even n and 4+m(5m+8) for odd n.</p></details>
+<p style="margin-top:16px"><a href="https://github.com/rain-1/church-growth/tree/main/reports">Proofs and research notebook</a> · Offline viewer · All comparison data is embedded.</p>
+</main><script>
+const [forms,rows,openCodes]=/*ATLAS*/;
+const el=id=>document.getElementById(id), fmt=n=>n.toLocaleString("en-US"), code=n=>n.toString(2).slice(1);
+const law=i=>rows[i-1], rs=i=>law(i)[3], full=i=>rs(i).map((r,j)=>(rs(i).length===1?'':'n ≡ '+j+' mod '+rs(i).length+'  →  ')+forms[r-1]).join('<br>');
+let a=154,b=155,page=0;
+el('coverage').textContent=fmt(rows.reduce((s,r)=>s+r[4].length,0))+' total programs placed · '+fmt(rows.length)+' exact tail laws · '+fmt(openCodes.length)+' total programs still unplaced';
+for(const key of new Set(rows.map(r=>r[2])))el('family').add(new Option(key,key));
+for(const key of new Set(rows.map(r=>r[0])))el('block').add(new Option('Block '+key,key));
+rows.forEach((r,i)=>el('comp').add(new Option('#'+(i+1)+'  '+r[3].map(v=>forms[v-1]).join(' / ').slice(0,66),i+1)));
+function decode(n){
+ const s=code(n);let at=0;
+ function read(level){
+  if(s[at++]=='1'){let k=1;while(s[at++]=='1')k++;return 'nxyzabcdefghi'[level-k]}
+  if(s[at++]=='0')return 'λ'+'nxyzabcdefghi'[level]+'.'+read(level+1);
+  return '('+read(level)+' '+read(level)+')'
+ }
+ el('expr').textContent=s+'   '+read(0)
+}
+function compare(){
+ el('comp').value=b;el('other').innerHTML=full(b);
+ const tags=[];el('strip').innerHTML='';
+ for(let i=0;i<12;i++){
+  const d=Math.sign(rs(a)[i%rs(a).length]-rs(b)[i%rs(b).length]);
+  const box=document.createElement('span');box.className=d>0?'up':d<0?'down':'';
+  box.innerHTML=i+'<br>'+['B','=','A'][d+1];el('strip').append(box);tags.push(d)
+ }
+ const x=new Set(tags);
+ el('verdict').textContent=x.size==1?['B eventually wins','Eventually identical scores','A eventually wins'][tags[0]+1]:
+ x.has(1)&&x.has(-1)?'They cross infinitely often':(x.has(1)?'A':'B')+' wins on some residues and ties on the rest'
+}
+function members(){
+ const l=law(a)[4],start=page*60;
+ el('codes').innerHTML=l.slice(start,start+60).map(n=>'<button data-code="'+n+'">'+code(n)+'</button>').join('');
+ el('prev').disabled=!page;el('next').disabled=start+60>=l.length;el('range').textContent=(start+1)+'–'+Math.min(start+60,l.length)+' of '+fmt(l.length);
+ el('codes').scrollTop=0;decode(l[start])
+}
+function show(i,n){
+ a=i;const [u,h,k,r,l]=law(i);page=n?Math.floor(l.indexOf(n)/60):0;
+ el('heading').textContent='Law A  ·  #'+i;
+ el('meta').textContent='Block '+u+'   /   Layer '+h+'   /   '+k;
+ el('formula').innerHTML=full(i);el('members').textContent=fmt(l.length)+' program'+(l.length==1?'':'s');
+ members();if(n)decode(n);compare();
+ document.querySelectorAll('#aList .sel').forEach(e=>e.className='');
+ const item=el('item'+i);if(item){item.className='sel';el('aList').scrollTop=item.offsetTop-el('aList').offsetTop}
+}
+function list(){
+ const k=el('family').value,block=+el('block').value,q=el('search').value.trim().toLowerCase(),h=+el('layer').value;
+ let out=[],count=0;
+ rows.forEach(([u,z,t,r,c],j)=>{
+  if(k&&k!==t||block&&u!==block||h&&h!==z)return;
+  const label=r.map(v=>forms[v-1]).join(' / ');
+  if(q.startsWith('#')?q!=='#'+(j+1):!label.toLowerCase().includes(q))return;
+  count+=c.length;out.push('<button id="item'+(j+1)+'" data-law="'+(j+1)+'"><small>#'+(j+1)+' · Layer '+z+' · '+fmt(c.length)+' programs</small><code>'+label+'</code></button>')
+ });
+ el('counter').textContent=fmt(out.length)+' laws · '+fmt(count)+' programs';el('aList').innerHTML=out.join('');el('aList').scrollTop=0
+}
+function reset(){for(const id of ['family','block','layer','search'])el(id).value='';list()}
+for(const id of ['family','block','layer','search'])el(id).oninput=list;
+el('bits').oninput=()=>{
+ const v=el('bits').value.trim(),n=parseInt('1'+v,2);el('msg').textContent='';
+ if(!v)return;if(!/^[01]{4,29}$/.test(v)){el('msg').textContent='Enter 4–29 bits';return}
+ const i=rows.findIndex(r=>r[4].includes(n));
+ if(i<0){el('msg').textContent=openCodes.includes(n)?'Total, law still unproved':'Outside the total census or invalid BLC';return}
+ reset();show(i+1,n)
+};
+document.onclick=e=>{
+ const t=e.target.closest('button');if(!t)return;
+ const d=t.dataset;
+ if(d.law)show(+d.law);
+ if(d.code)decode(+d.code);
+ if(d.i){reset();b=+d.j;show(+d.i)}
+};
+el('comp').onchange=e=>{b=+e.target.value;compare()};
+el('swap').onclick=()=>{let i=b;b=a;reset();show(i)};
+el('prev').onclick=()=>{page--;members()};el('next').onclick=()=>{page++;members()};
+list();show(a);
+</script></html>

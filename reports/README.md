@@ -23,3 +23,6 @@
 21. [A counter made of unused binders](21-layers.md) derives two cubic size laws and a periodic correction.
 22. [When the argument returns to the head](22-returns.md) explains the residual cycles and numeral-dependent self-applications.
 23. [All domains through 29 bits](23-census.md) gives the census and 122 proofs transferred to size 30.
+24. [The eventual order](24-strata.md) gives the interactive atlas, 286 blocks, 2,155 layers and two examples of infinite crossings.
+25. [Counting without expansion](25-size-algebra.md) derives the symbolic size engine and comparison rules.
+26. [Between Ackermann rows](26-ackermann.md) orders the fastest placed laws and locates three external reference levels.
