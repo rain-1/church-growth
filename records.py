@@ -39,12 +39,12 @@ def inputs():
                 yield b,int(j)
 
 
-def index(f,n):
+def index(f,n,limit=5000):
     """Count the unary spine using two distinct rigid variables."""
     t,env = f,()
     args = [(NUMS[n],())]
     depth = k = 0
-    for _ in range(5000):
+    for _ in range(limit):
         if type(t)==int:
             if t < 0:
                 assert depth==2

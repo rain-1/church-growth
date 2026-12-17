@@ -23,14 +23,14 @@ a{color:#10655e}footer{margin:16px 0}#compare{max-width:100%}
 </style>
 <header><main><div class="label">CHURCH GROWTH &nbsp; / &nbsp; RECORD ATLAS &nbsp; · &nbsp; 35 + 36 BITS</div>
 <h1>How high has it reached?</h1>
-<p>At budget n, keep the largest normal form on inputs 0 through n. Browse 2,225 record laws across 2,219 strata. All numerical programs through 35 bits are included, plus 1,319,365 at 36 bits. Another 2,562 await placement.</p>
+<p>At budget n, keep the largest normal form on inputs 0 through n. Browse {{laws}} record laws across {{strata}} strata. All numerical programs through 35 bits are included, plus {{placed}} at 36 bits. Another {{open}} await placement.</p>
 </main></header>
 <main id="loading">Reading the offline atlas…</main>
 <main id="app" hidden>
 <section id="tools"><label>Look up a closed binary lambda program<input id="lookup" autocomplete="off" spellcheck="false" placeholder="Paste up to 36 bits"></label>
 <div id="status" aria-live="polite"></div></section>
-<nav><button data-pair="2056 2052">Law 23 and its last crossing</button>
-<button data-pair="10 11">Even vs odd records</button><button data-pair="500 478">The most crossings left</button>
+<nav>{{staircase}}<button data-pair="2056 2052">Law 23 and its last crossing</button>
+<button data-pair="10 11">Even vs odd records</button><button data-pair="500 478">A tower that still crosses</button>
 <button data-pair="2225 2224">The two leaders</button><button id="example">An early peak</button>
 <button id="clear">Clear filters</button></nav>
 <div class="grid">
@@ -52,7 +52,7 @@ a{color:#10655e}footer{margin:16px 0}#compare{max-width:100%}
 <div id="verdict"></div><div id="comparison"></div>
 <p id="explain"></p><div id="rivals"></div>
 <hr><small id="range"></small><div id="codes"></div>
-<nav><button id="prev">Previous</button><button id="next">Next</button></nav>
+<nav>{{staircase}}<button id="prev">Previous</button><button id="next">Next</button></nav>
 </div><p id="empty" hidden>Try another filter to see a comparison.</p></section>
 </div>
 <details><summary>What the strata and formulas mean</summary>
@@ -60,7 +60,7 @@ a{color:#10655e}footer{margin:16px 0}#compare{max-width:100%}
 <p>The exact winner strip compares record sizes at the same budget on each residue modulo six. Some records still cross. A strict win requires winning every residue. The layer counts the longest chain of strict wins. The linear browsing order sorts each law's six branch positions from highest to lowest and compares those lists lexicographically. Tied profiles share a stratum. Record IDs within a stratum are labels.</p>
 <p>F(x)=x^x, P=n^n, p=floor(n/2), r=floor(P/2). U(b,k,s) applies y → b^y to s exactly k times. T(k)=E(k)=U(n,k,n). H(x)=U(x,x²+x−2,x), u=H iterated p−1 times on n, v=H(u), q=E iterated p−1 times on P. g1 is F iterated n times on n. Powers of functions denote iteration.</p>
 <p>For level recurrences and remaining symbols see the <a href="https://github.com/rain-1/church-growth/blob/main/reports/26-ackermann.md">formula glossary</a>, <a href="https://github.com/rain-1/church-growth/blob/main/reports/39-diagonals.md">diagonals</a> and <a href="https://github.com/rain-1/church-growth/blob/main/reports/45-reset.md">additional families</a>.</p></details>
-<footer><a href="https://github.com/rain-1/church-growth/blob/main/reports/54-records.md">Record ordering proof</a> · All program data embedded</footer>
+<footer><a href="https://github.com/rain-1/church-growth/blob/main/reports/{{report}}">Record ordering proof</a> · All program data embedded</footer>
 </main>
 <script>
 const el=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US'),bits=n=>n.toString(2).slice(1)
@@ -89,8 +89,8 @@ async function start(){
     el('comparison').innerHTML=signs.map((t,i)=>'<div class="'+t.toLowerCase()+'"><small>mod 6 · '+i+'</small><b>'+t+'</b></div>').join('')
     el('verdict').textContent=tags.size===1?(signs[0]==='='?'Eventually equal':signs[0]+' eventually wins at every budget'):
         tags.has('A')&&tags.has('B')?'The records cross infinitely often':(tags.has('A')?'A':'B')+' wins on some residues and ties on the rest'
-    el('explain').textContent=a.id===2056&&b.id===2052?'Old law 23 now beats 2,054 record laws. Only #2052 still crosses it. On even budgets A keeps the previous odd tower.':
-        a.id===500&&b.id===478?'This record still crosses 37 laws. It beats B at even budgets. On odd budgets its previous record falls below this ordinary tower.':
+    el('explain').textContent={{staircase_text}}a.id===2056&&b.id===2052?'Old law 23 now beats '+fmt(a.wins)+' record laws. Only #2052 still crosses it. On even budgets A keeps the previous odd tower.':
+        a.id===500&&b.id===478?'This record still crosses '+fmt(a.crosses)+' laws. It beats B at even budgets. On odd budgets its previous record falls below this ordinary tower.':
         a.s===b.s&&a.id!==b.id?'Same stratum. These records reach the same set of branch positions with the same frequencies, at different times.':
         'Each cell gives the eventual winner for budgets with that remainder modulo six. Larger stratum numbers favor the highest recurring peaks.'
  }
@@ -103,7 +103,7 @@ async function start(){
  function select(id){
     a=rows[id];page=0
     el('title').textContent='Record A · #'+id
-    el('meta').textContent='Stratum '+fmt(a.s)+' / Layer '+fmt(a.layer)+' / Source laws '+a.orig.split(' ').join(', ')
+    el('meta').textContent='Stratum '+fmt(a.s)+' / Layer '+fmt(a.layer)+' / {{source}} '+a.orig.split(' ').join(', ')
     el('formula').innerHTML=formula(a)
     el('stats').innerHTML=['wins','losses','crosses','ties'].map((k,i)=>'<small><strong>'+fmt(a[k])+'</strong>'+['Laws beaten','Laws above','Crossings','Partial ties'][i]+'</small>').join('')
     const rivals=a.crosses?all.filter(r=>{const y=result(a,r);return y.includes('A')&&y.includes('B')}):[]

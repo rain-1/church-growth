@@ -7,20 +7,30 @@ from pathlib import Path
 from records import OUT, BASE, read, order_key
 
 
-def build():
+def build(extended=False):
+    if extended:
+        import records36
+        out=records36.OUT
+        order=records36.position
+        labels={int(j):v for j,v in read(out/'branches.csv')}
+    else:
+        out=OUT
+        order=order_key
+        labels={int(j):v for j,_,v in read(BASE/'branches.csv')}
+    placed=0
     rows = [None]
-    labels = {int(j):formula for j,_,formula in read(BASE/'branches.csv')}
-    for j,s,l,old,new,b,orig,v,w,f,c,t in read(OUT/'laws.csv'):
+    for j,s,l,old,new,b,orig,v,w,f,c,t in read(out/'laws.csv'):
+        placed+=int(new)
         assert int(j)==len(rows)
         tokens = [tuple(map(int,x.split('@-'))) if '@' in x else (int(x),0) for x in v.split()]
         forms = [[labels[r],d] for r,d in tokens]
         keys = []
         for n in range(6):
-            a,r,d = order_key(tokens[n%len(tokens)],n)
-            keys.append(a*10000+r*3+d)
+            a,r,d = order(tokens[n%len(tokens)],n)
+            keys.append(a*100000+r*10+d)
         rows.append(dict(id=int(j),s=int(s),layer=int(l),orig=orig,forms=forms,keys=keys,
                          wins=int(w),losses=int(f),crosses=int(c),ties=int(t),codes=[]))
-    for b,j in read(OUT/'members.csv.gz'):
+    for b,j in read(out/'members.csv.gz'):
         rows[int(j)]['codes'].append(int('1'+b,2))
     # Delta encoding in each row, so nearby programs compress together.
     for row in rows[1:]:
@@ -28,14 +38,32 @@ def build():
         values.sort()
         for i in range(len(values)-1,0,-1):
             values[i]-=values[i-1]
-    open_bits = [b for b,*_ in read(Path('results/36/frontier.csv'))]
-    peaks = {b:[ks,k,p] for b,j,ks,k,p in read(OUT/'exceptions.csv')}
+    open_bits = [b for b,*_ in read(out/'frontier.csv' if extended else Path('results/36/frontier.csv'))]
+    peaks = {b:[ks,k,p] for b,j,ks,k,p in read(out/'exceptions.csv')}
     data = json.dumps([rows,open_bits,peaks],separators=(',',':')).encode()
     blob = base64.b64encode(gzip.compress(data,compresslevel=6,mtime=0)).decode()
     common = Path('viewer.html').read_text().split('<style>')[1].split('</style>')[0]
-    html = Path('viewer_records.html').read_text().replace('/*COMMON*/',common)
-    (OUT/'index.html').write_text(html.replace('/*DATA*/',blob))
+    html = Path('viewer_records.html').read_text()
+    if extended:
+        import re
+        ids=dict(read(out/'remap.csv'))
+        html=re.sub(r'(?<![0-9])(2056|2052|500|478|2225|2224)(?![0-9])',
+                    lambda m: ids[m[0]],html)
+        html=html.replace('data-pair="10 11"',f'data-pair="{ids["10"]} {ids["11"]}"')
+    fields=dict(laws=f'{len(rows)-1:,}',strata=f'{rows[-1]["s"]:,}',placed=f'{placed:,}',
+                open=f'{len(open_bits):,}',source='Previous record' if extended else 'Source laws',
+                report='56-stairs.md' if extended else '54-records.md',staircase='',staircase_text='')
+    if extended:
+        by_code={v:j for j,*_,v,w,f,c,t in read(out/'laws.csv')}
+        x=by_code['680000 '+' '.join(f'680000@-{i}' for i in range(1,6))]
+        y=by_code['660000']
+        fields.update(staircase=f'<button data-pair="{x} {y}">Five budgets on one peak</button>',
+                      staircase_text=f"a.id==={x}&&b.id==={y}?'A sets its record at multiples of six. B passes that record just one input later and stays ahead for the next four.':")
+    for name,value in fields.items():
+        html=html.replace('{{'+name+'}}',value)
+    (out/'index.html').write_text(html.replace('/*COMMON*/',common).replace('/*DATA*/',blob))
 
 
 if __name__=='__main__':
-    build()
+    import sys
+    build("--36" in sys.argv)

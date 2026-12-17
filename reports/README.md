@@ -55,3 +55,6 @@
 53. [A constant map and a tower that beats primitive recursion](53-ceiling.md) bounds every new numerical program and proves that the 33-bit champion survives.
 54. [One crossing left](54-records.md) orders programs by their largest output so far and separates exact dominance from a linear order of strata.
 55. [Yesterday's tower against today's](55-shifts.md) proves the shifted comparisons needed to place every record through 35 bits.
+56. [Five budgets on one peak](56-stairs.md) places 2,431 more programs by running maximum and proves why a six-input staircase crosses six other records.
+57. [Reading a whole hierarchy through one argument](57-probes.md) extracts scalar recurrences from function orbits and identifies two clocks that count the same tower differently.
+58. [The seed that wins once](58-clocks.md) proves a first-round reversal and orders longer feedback clocks.
