@@ -28,3 +28,7 @@
 26. [Between Ackermann rows](26-ackermann.md) orders the fastest placed laws and locates three external reference levels.
 27. [Three programs with the same size](27-numerals.md) separates strict and eventual numeral output and admits cofinite domains.
 28. [The third input and the missing binder](28-exchange.md) proves two symbolic counterexamples and explains the abstract shape interpreter.
+29. [Reading arithmetic out of a lambda term](29-indices.md) derives the 2,284 extra numerical recurrences.
+30. [Six inputs suffice through 32 bits](30-six-inputs.md) proves a sharp finite cutoff and extends flow analysis to infinitely many inputs.
+31. [The ten fastest numerical programs](31-leaders.md) compares the leaders and proves an exhaustive upper bound for every other numerical program.
+32. [Every numerical program through 32 bits](32-census.md) gives the census, offline viewer, verification and open questions.

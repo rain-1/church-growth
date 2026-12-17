@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Church Growth · Through 32 bits</title>
+<style>
+/*COMMON*/
+main{max-width:1300px}header p{max-width:1040px}
+h2{font:27px Georgia,serif}h3{margin:10px 0 5px}table{border-collapse:collapse;width:100%}
+tr{border-top:1px solid #d7ded8}td,th{padding:6px;text-align:left}th{font-size:12px;color:#52605c}
+tr:nth-child(2){background:#edf4e1}td code{font-size:13px}td button{padding:3px 6px}
+#best{overflow-x:auto}#read{background:#e4f0ed;padding:14px;border-radius:10px;margin:14px 0}
+#read p{margin:3px}#read code{display:block;margin-bottom:6px}
+#query{font-family:monospace}.dim{color:#47605c}#codes button:hover{background:#eef6ec}
+#results{display:none}#aList button.selected{background:#dcefdc}
+#comp,#other{margin:6px 0 12px}.tools{display:flex;gap:14px;flex-wrap:wrap}.tools>*{flex:1;min-width:215px}
+</style>
+<header><main><div class="label">CHURCH GROWTH &nbsp; / &nbsp; RESEARCH ATLAS &nbsp; · &nbsp; 32 BITS</div>
+<h1>The first 283,278 numerical programs</h1>
+<p>Every closed program through 32 bits was tested for exact Church numeral output on every input. The ten leaders below eventually beat all other programs in that class. The size explorer also includes programs with other output shapes.</p>
+</main></header>
+<main><p id="loading">Reading the offline census…</p>
+<div id="results">
+<section>
+<h2>Fastest numerical programs</h2>
+<p>Start at n. Write F(x) = x^x and G(x) = F repeated x times on x. Also R(x) = x^(x²) and L(x) = x^(x^x). In rows 3–10, each inner repetition starts at x. Select any program to inspect its exact recurrence.</p>
+<div id="best"></div>
+</section>
+<section style="margin:18px 0">
+<div class="tools"><label>Find any program by BLC<input id="query" spellcheck="false" placeholder="0010"></label>
+<label>Numerical recurrences outside the ordered set<select id="extra"></select></label></div>
+<div id="read"></div>
+<small>iter(k, s, x → B) starts at s and applies x → B exactly k times. tower(b, h) stacks h copies of b. H(x) = tower(x, x²+x−1). Numeral k costs 5k+6 bits.</small>
+</section>
+<h2>Compare 5,975 size laws</h2>
+<p>These 2,103,515 programs have a shared ordering by eventual size. Law numbers and layers belong to this subset. The numerical leaderboard above also includes 2,284 programs with separate recurrence proofs.</p>
+<div class="grid">
+<section>
+<div class="filters">
+<label>Output<select id="shape"><option value="">All shapes</option><option value="A">Always a numeral</option><option value="E">Numeral after exceptions</option><option value="N">Infinitely many failures</option><option value="U">Tail unresolved</option></select></label>
+<label>Size in bits<select id="size"><option value="">Through 32</option></select></label>
+<label>Block<input type="number" id="block" placeholder="Any"></label>
+<label>Layer<input type="number" id="layer" placeholder="Any"></label>
+</div>
+<label>Formula or #law<input id="search" type="search" placeholder="n^n or #364"></label>
+<nav><button id="pair">Tower versus line</button><button id="period">Period six</button><button id="reset">Clear filters</button></nav>
+<small id="counter"></small><div id="aList"></div>
+</section>
+<section id="panel"><h2 id="heading"></h2><small id="meta"></small><aside class="mono" id="formula"></aside>
+<label>Compare with law B<select id="comp"></select></label><div class="mono" id="other"></div>
+<p id="verdict"></p><small>EVENTUAL COMPARISON BY n MOD 12</small><div id="strip" class="strip"></div>
+<p>Green means A wins. Orange means B wins. A tie on any residue prevents strict dominance.</p>
+<h3 id="members"></h3><div id="codes"></div><nav><button id="prev">Previous</button><button id="next">Next</button><span id="range"></span></nav>
+</section></div>
+<details><summary>How to read the results</summary>
+<p>We count unshared BLC bits of the full β-normal form, without η. Strict dominance means A is larger at every sufficiently large input. The size formulas hold from eight. A comparison threshold may be much later. Finite exceptions are allowed for this ordering.</p>
+<p>Every member of a higher block eventually beats every member of a lower block. A layer is the longest length of a chain ending at a law. Members on the same layer are incomparable. Members of different layers can still cross. Filtering preserves the original ranks.</p>
+<p>Always a numeral requires a normal form λf x.fᵏ x on every input, starting at zero. A domain can still be open when one counterexample has already ruled out always returning a numeral.</p></details>
+<p style="margin-top:18px"><a href="https://github.com/rain-1/church-growth/tree/main/reports">Research notebook and proofs</a> · All data embedded · No network needed</p>
+</div></main>
+<script>
+const el=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US'), bits=n=>n.toString(2).slice(1)
+async function start(){
+ const raw=Uint8Array.from(atob('/*DATA*/'),c=>c.charCodeAt(0))
+ const stream=new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))
+ const [forms,rows,exception,extra,top]=await new Response(stream).json()
+ const more=new Map(extra), exceptions=new Map(exception)
+ const descriptions={A:'Always a Church numeral',E:'Numeral tail with early exceptions',N:'Infinitely many numeral failures',U:'Strict test failed, numeral tail open'}
+ const shape=v=>'AENU'[v%4], code=v=>Math.floor(v/4), law=i=>rows[i-1]
+ const expr=i=>law(i)[3].map((r,j,rs)=>(rs.length==1?'':'n ≡ '+j+' mod '+rs.length+' → ')+forms[r-1]).join('<br>')
+ const label=i=>law(i)[3].map(r=>forms[r-1]).join(' / ')
+ let a=364,page=0, members=[],visible=new Map()
+ function decode(n){
+   let pos=0,s=bits(n)
+   function read(d){
+     if(s[pos++]=='1'){let k=1;while(s[pos++]=='1')k++;return 'abcdefghijklmnop'[d-k]}
+     if(s[pos++]=='0')return 'λ'+'abcdefghijklmnop'[d]+'.'+read(d+1)
+     return '('+read(d)+' '+read(d)+')'
+   }
+   return read(0)
+ }
+ function inspect(n,scroll=true){
+   const b=bits(n), info=exceptions.get(n)
+   let id,tag,domain='total'
+   if(info)[domain,tag]=info
+   if(!info || info[2]){
+     const x=n*4
+     for(let j=0;j<rows.length;j++){
+       let v=rows[j][4].find(v=>v>=x&&v<x+4)
+       if(v!==undefined){id=j+1;tag=shape(v);break}
+     }
+   }
+   if(!tag){el('read').textContent='No closed program with this encoding through 32 bits.';return}
+   el('query').value=b
+   const form=more.get(n)
+   el('read').innerHTML='<code>'+b+' &nbsp; '+decode(n)+'</code><p>'+b.length+' bits · Domain '+domain+' · '+descriptions[tag]+'</p>'+
+      (form?'<p>Numeral index from input two</p><code>'+form.replaceAll('->','→')+'</code>':'')+
+      (id?'<p>Size from input eight · <button id="jump">Show law #'+id+'</button></p><code>'+expr(id)+'</code>':'')
+   if(id)el('jump').onclick=()=>{clear();list(id);el('panel').scrollIntoView()}
+   if(scroll)el('read').scrollIntoView({block:'center'})
+ }
+ el('best').innerHTML='<table><tr><th>Rank</th><th>Outer repetitions</th><th>Operation on x</th><th>Program</th></tr>'+top.map(([n,op],j)=>'<tr><td>'+(j+1)+'</td><td>'+(['n^n','n²'][j]||'n')+'</td><td>'+op+'</td><td><button data-code="'+n+'"><code>'+bits(n)+'</code></button></td></tr>').join('')+'</table>'
+ for(let j=4;j<=32;j++)el('size').add(new Option(j+' bits',j))
+ el('extra').add(new Option('Choose a program',''))
+ for(const [n,value] of extra)el('extra').add(new Option(bits(n)+' · '+value.slice(0,50),n))
+ for(let i=1;i<=rows.length;i++)el('comp').add(new Option('#'+i+' · '+label(i).slice(0,62),i))
+ el('extra').onchange=()=>{if(el('extra').value)inspect(+el('extra').value)}
+ el('query').oninput=()=>{const v=el('query').value.trim();if(/^[01]{4,32}$/.test(v))inspect(parseInt('1'+v,2),false);else el('read').textContent='Enter 4–32 bits.'}
+ function compare(){
+   const b=+el('comp').value, x=law(a)[3],y=law(b)[3], tags=new Set()
+   el('other').innerHTML=expr(b);el('strip').innerHTML=''
+   for(let i=0;i<12;i++){
+      let d=Math.sign(x[i%x.length]-y[i%y.length]);tags.add(d)
+      el('strip').innerHTML+='<span class="'+(d>0?'up':d<0?'down':'')+'">'+i+'<br>'+['B','=','A'][d+1]+'</span>'
+   }
+   el('verdict').textContent=tags.size===1?['B eventually wins','Eventually identical','A eventually wins'][[...tags][0]+1]:
+      tags.has(-1)&&tags.has(1)?'They cross infinitely often':(tags.has(1)?'A':'B')+' sometimes wins and otherwise ties'
+ }
+ function codes(){
+   const k=page*60
+   el('codes').innerHTML=members.slice(k,k+60).map(v=>'<button data-code="'+code(v)+'">'+bits(code(v))+'</button>').join('')
+   el('prev').disabled=!page;el('next').disabled=k+60>=members.length
+   el('range').textContent=(k+1)+'–'+Math.min(k+60,members.length)+' of '+fmt(members.length);el('codes').scrollTop=0
+ }
+ function show(i){
+   a=i;page=0;members=visible.get(a)
+   el('heading').textContent='Law A · #'+a
+   const [u,h,k]=law(a)
+   el('meta').textContent='Block '+u+' / Layer '+h+' / '+k
+   el('formula').innerHTML=expr(a);el('members').textContent=fmt(members.length)+' matching programs'
+   document.querySelectorAll('.selected').forEach(e=>e.className='')
+   el('item'+a).className='selected'
+   compare();codes()
+ }
+ function list(wanted){
+   const q=el('search').value.toLowerCase().trim(), t=el('shape').value, n=+el('size').value
+   const u=+el('block').value,h=+el('layer').value
+   let html=[],count=0;visible.clear()
+   rows.forEach(([block,height,k,r,l],j)=>{
+     const i=j+1
+     if(u&&u!=block||h&&h!=height)return
+     let text=label(i)
+     if(q.startsWith('#')?q!='#'+i:!text.toLowerCase().includes(q))return
+     let m=!t&&!n?l:l.filter(v=>(!t||shape(v)==t)&&(!n||Math.floor(Math.log2(code(v)))===n))
+     if(!m.length)return
+     visible.set(i,m);count+=m.length
+     html.push('<button id="item'+i+'" data-law="'+i+'"><small>#'+i+' · Layer '+height+' · '+fmt(m.length)+' programs</small><code>'+text+'</code></button>')
+   })
+   el('counter').textContent=fmt(visible.size)+' laws · '+fmt(count)+' programs'
+   el('aList').innerHTML=html.join('');el('panel').hidden=!count
+   if(count){show(visible.has(wanted)?wanted:visible.keys().next().value);el('aList').scrollTop=el('item'+a).offsetTop-el('aList').offsetTop}
+ }
+ const filters=['shape','size','block','layer','search']
+ function clear(){for(const id of filters)el(id).value=''}
+ for(const id of filters)el(id).oninput=()=>list(a)
+ el('comp').onchange=compare
+ el('prev').onclick=()=>{page--;codes()};el('next').onclick=()=>{page++;codes()}
+ el('reset').onclick=()=>{clear();list(1)}
+ el('pair').onclick=()=>{clear();el('comp').value=366;list(364)}
+ el('period').onclick=()=>{clear();el('comp').value=366;list(332)}
+ document.onclick=e=>{const d=e.target.closest('button')?.dataset;if(d?.code)inspect(+d.code);if(d?.law)show(+d.law)}
+ el('loading').hidden=true;el('results').style.display='block'
+ el('pair').click();inspect(top[0][0],false)
+}
+start().catch(e=>{el('loading').textContent='Could not open atlas. Use a current desktop browser. '+e})
+</script></html>
