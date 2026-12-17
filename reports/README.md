@@ -49,3 +49,7 @@
 47. [One fewer iteration can win the race](47-feedback.md) extends automatic loop comparisons to shortened clocks and proves a reversal at the second step.
 48. [How much does a restart buy?](48-restarts.md) compares changing operations and finds coordinates for frozen exponents.
 49. [All 146 placements and the program that crosses 2,052 laws](49-complete35.md) completes the numerical ordering through 35 bits with 2,239 laws.
+50. [A loop can forget most of its stack](50-stack.md) proves eight weak head divergences by replaying only the operands read.
+51. [The first failure at eight](51-depth.md) develops two depth calculi and proves success on all odd inputs for the record holder.
+52. [Nine inputs suffice through 36 bits](52-census36.md) accounts for every remaining program, including a three-probe obstruction to a near-copy of the champion.
+53. [A constant map and a tower that beats primitive recursion](53-ceiling.md) bounds every new numerical program and proves that the 33-bit champion survives.

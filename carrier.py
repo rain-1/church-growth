@@ -9,7 +9,7 @@ from positive import free
 P,H,Z,I = ('P',),('H',),('Z',),('I',)
 
 
-def infer(f,first=2,modulus=1,residue=0,compress=True):
+def infer(f,first=2,modulus=1,residue=0,compress=True,first_order=False):
     fuel = 8000
     many = ('count',first,residue)
     def power(b,a):
@@ -35,7 +35,7 @@ def infer(f,first=2,modulus=1,residue=0,compress=True):
         if len(t)==1:
             if compress and 0 not in free(t[0]):
                 return wrap(run(t[0],(None,)+env))
-            if compress and isinstance(t[0],tuple) and len(t[0])==2 and t[0][0]==0 and 0 not in free(t[0][1]):
+            if compress and not first_order and isinstance(t[0],tuple) and len(t[0])==2 and t[0][0]==0 and 0 not in free(t[0][1]):
                 a = run(t[0][1],(None,)+env)
                 if num(a):
                     return ('list',1)
@@ -59,7 +59,7 @@ def infer(f,first=2,modulus=1,residue=0,compress=True):
         x = seed
         for i in range(13):
             if i<=lower:
-                for target in [P,H]:
+                for target in ([P] if first_order else [P,H]):
                     try:
                         if fits(x,target) and fits(apply(op,target),target):
                             return target

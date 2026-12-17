@@ -8,6 +8,14 @@ where Cₙ = λf x.fⁿ x, starting at zero. Only F counts toward the program bu
 
 [First results](reports/README.md) · [Census](results/summary.csv) · [All profiles](results/atlas.csv) · [Sample leaders](results/observed.csv) · [Example programs](results/examples.csv)
 
+## Numerical programs through 36 bits
+
+[Strict census](reports/52-census36.md) · [Every 36-bit verdict, gzip CSV](results/36/strict.csv.gz) · [The 385 follow-up cases](results/36/resolutions.csv) · [Growth matches, gzip CSV](results/36/growth.csv.gz) · [Open growth placements](results/36/frontier.csv)
+
+Of **24,325,850** closed programs, **2,947,058** return a Church numeral on every Church input. At exactly 36 bits there are 1,321,927 such programs among 11,148,652. Testing inputs 0 through 8 is sufficient through this size. One program [first fails at eight](reports/51-depth.md), yet succeeds on every odd input. Eight other cases admit [short proofs of weak head divergence](reports/50-stack.md).
+
+The [33-bit champion survives](reports/53-ceiling.md). C47 builds a hierarchy that eventually beats every primitive recursive function. We matched 1,319,365 of the new programs to laws in the 35-bit atlas, including 1,492 [by common β-reduct](results/36/equal.csv). **2,562 exact placements remain open**. The 35-bit atlas below is the latest complete ordering.
+
 ## Numerical programs through 35 bits
 
 [Download the complete offline atlas](https://raw.githubusercontent.com/rain-1/church-growth/main/results/order35/index.html) and open the saved file. [Strict census](reports/44-observations.md) · [Complete growth order](reports/49-complete35.md) · [All numerical programs, gzip CSV](results/order35/members.csv.gz) · [All 146 resolutions](results/order35/resolutions.csv)
