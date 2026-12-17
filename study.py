@@ -1,0 +1,46 @@
+"""Produce observed champions, exact small envelopes and symbolic examples."""
+import csv
+from pathlib import Path
+import blc
+from atlas import grow, numeral, except_at
+
+
+def envelope12(n):
+    if n < 0:
+        raise ValueError("negative input")
+    if n < 2:
+        return 5*n + 12
+    return 5*pow(n, pow(n, n)) + 6  # materialize only at small n
+
+
+def examples():
+    for i in range(4):
+        yield f"G{i}", grow(i)
+    yield "one-hole", except_at((grow(1), numeral(3)))
+
+
+def summarize(folder):
+    with (folder / "atlas.csv").open() as src:
+        rows = list(csv.DictReader(src))
+    totals = [r for r in rows if r["status"] == "total"]
+    with (folder / "observed.csv").open("w") as out:
+        write = csv.writer(out, lineterminator="\n").writerow
+        write(["input", "scored_total_programs", "unscored_total_programs",
+               "largest_measured_bits", "programs_tying"])
+        for n in list(rows[0])[4:]:
+            known = [r for r in totals if r[n].isdigit()]
+            if not known:
+                continue
+            best = max(int(r[n]) for r in known)
+            write([n, len(known), len(totals)-len(known), best,
+                   " ".join(r["program"] for r in known if int(r[n]) == best)])
+    with (folder / "examples.csv").open("w") as out:
+        write = csv.writer(out, lineterminator="\n").writerow
+        write(["name", "bits", "program"])
+        for name, f in examples():
+            bits = blc.encode(f)
+            write([name, len(bits), bits])
+
+
+if __name__ == "__main__":
+    summarize(Path("results"))
