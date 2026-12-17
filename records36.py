@@ -101,7 +101,7 @@ def census(p):
     write('resolutions','program kind case record extraction comparison keys expression',resolutions())
 
 
-def publish(out,old,extra,order,base,base_dir=r.OUT):
+def publish(out,old,extra,order,base,base_dir=r.OUT,*,bits=36,mod=6,matched=()):
     """Shared census writer. Keep each edition and its source IDs separate."""
     def emit(name,header,rows):
         with (out/(name+'.csv')).open('w') as f:
@@ -116,6 +116,7 @@ def publish(out,old,extra,order,base,base_dir=r.OUT):
     def members():
         for b,j in r.read(base_dir/'members.csv.gz'):
             yield b,old[int(j)]
+        yield from matched
         yield from extra.items()
     counts=Counter()
     shortest={}
@@ -125,7 +126,7 @@ def publish(out,old,extra,order,base,base_dir=r.OUT):
           io.TextIOWrapper(buf) as f):
         w=csvfile(f,'program record')
         for b,v in members():
-            counts[v,len(b)<=35]+=1
+            counts[v,len(b)<bits]+=1
             if v not in shortest or len(b)<len(shortest[v]):
                 shortest[v]=b
             w.writerow((b,ids[v]))
@@ -133,7 +134,7 @@ def publish(out,old,extra,order,base,base_dir=r.OUT):
     wins,losses,flips,ties=(Counter() for _ in range(4))
     layers={}
     with (out/'incomparable.csv').open('w') as f:
-        w=csvfile(f,'A B winners_mod_6')
+        w=csvfile(f,f'A B winners_mod_{mod}')
         for j,v in enumerate(laws):
             layers[v]=1
             for u in laws[:j]:
@@ -149,7 +150,7 @@ def publish(out,old,extra,order,base,base_dir=r.OUT):
                 count[v]+=1
                 count[u]+=1
                 w.writerow((ids[u],ids[v],mask))
-    emit('laws','record stratum layer through35 at36 shortest previous_record branches wins losses crosses ties',
+    emit('laws',f'record stratum layer through{bits-1} at{bits} shortest previous_record branches wins losses crosses ties',
           ((ids[v],strata[scores[v]],layers[v],counts[v,True],counts[v,False],shortest[v],
             origins.get(v,'new'),' '.join(map(r.code,r.period(v))),wins[v],losses[v],flips[v],ties[v])
            for v in laws))

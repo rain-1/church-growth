@@ -66,3 +66,9 @@
 64. [Four phases hiding behind a numeral](64-phases.md) solves a period-four law and proves numerical closure by pairing whole lists.
 65. [All 20,414,058 programs at 37 bits](65-census37.md) completes the strict numerical census and introduces three automatic tests.
 66. [When the answer chooses the next hierarchy](66-feedback.md) proves the new top three and gives a comparison procedure for an infinite family.
+67. [Counting letters in a word applied to itself](67-words.md) separates two self-applications by the first few weighted counts.
+68. [Count the next loop before building the first answer](68-clocks37.md) lifts orbit proofs to second clocks and handles switches.
+69. [A missing level in the comparison at 36 bits](69-correction.md) corrects two strict pairs in the previous order.
+70. [Twelve residues for the 37-bit record atlas](70-atlas37.md) places 3,204 of 3,394 holdouts and gives the remaining frontier.
+71. [Four more programs beat the old champion](71-seeds.md) compares hierarchy seeds, spare calls and final powers.
+72. [Reading the value through the wrapper](72-wrappers.md) extracts numerical indices from periodic states.

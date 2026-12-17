@@ -164,7 +164,7 @@ def score(v):
 
 
 def period(v):
-    return next(v[:k] for k in (1,2,3,6) if v[:k]*(6//k)==v)
+    return next(v[:k] for k in range(1,len(v)+1) if v[:k]*(len(v)//k)==v)
 
 
 def code(t):

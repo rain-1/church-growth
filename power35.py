@@ -6,24 +6,41 @@ from scale import Unknown
 from symbolic import app,free
 
 
-def abstract(f,n,cap=12,mod=12,*,recognize_one=False):
+def abstract(f,n,cap=12,mod=12,*,recognize_one=False, trace=False):
     """Beta semantics over powers. Only use moduli whose powers stabilize by cap."""
     assert cap>=4 and mod in (2,6,12)
+    # Optional refinement. k is the ordinary congruence representative.
+    # Keep a short exact index expression alongside it until it overflows.
+    def tag(k,expr=None):
+        return (k,expr) if trace else k
+
+    def value(x):
+        return x[0] if trace else x
+
+    def binary(op,x,y):
+        a,b=value(x),value(y)
+        z=pack(pow(a,b) if op=='^' else a*b)
+        if not trace:return z
+        u,v=x[1],y[1]
+        if u is not None and v is not None and len(u)+len(v)<=48:
+            return tag(z,'('+u+op+v+')')
+        return tag(z)
+
     def pack(k):
         return k if k<cap else cap+(k-cap)%mod
 
     def number(k):
-        return 'N',pack(k)
+        return 'N',tag(pack(k),str(k))
 
     def compose(g,k):
         if g[0]=="const":
             return g
-        if k==1 or g==identity:
+        if value(k)==1 or g==identity:
             return g
         if g[0]=='N':
-            return number(pow(g[1],k))
+            return 'N',binary('^',g[1],k)
         if g[0]=='power':
-            return compose(g[1],pack(g[2]*k))
+            return compose(g[1],binary('*',g[2],k))
         return 'power',g,k
 
     identity=('id',)
@@ -69,14 +86,15 @@ def abstract(f,n,cap=12,mod=12,*,recognize_one=False):
         if g==identity:
             return x
         if g[0]=='N':
-            if g[1]==0:
+            if value(g[1])==0:
                 return identity
-            if g[1]==1:
+            if value(g[1])==1:
                 raise Unknown
             return compose(x,g[1])
         if g[0]=='lam':
             return run(g[1],(x,)+g[2])
         _,base,k=g
+        k=value(k)
         seen={}
         for i in range(min(k,cap) + mod + 1):
             if i==k and k<cap:
@@ -93,7 +111,7 @@ def abstract(f,n,cap=12,mod=12,*,recognize_one=False):
         raise Unknown
 
     try:
-        g=act(run(f,()),number(n))
+        g=act(run(f,()),('N',tag(pack(n),'n')))
         if g[0]=='N':
             return g
         h=act(g,neutral)

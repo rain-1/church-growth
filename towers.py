@@ -67,13 +67,23 @@ def power(a,b):
 # z dominates every fixed-height term in n. Only nonnegative powers occur.
 @cache
 def variable(e):
-    return e == -1 or any(variable(i) for i,c in nodes[e])
+    return e < 0 or any(variable(i) for i,c in nodes[e])
+
+
+@cache
+def outer_variable(e):
+    # A second formal logarithm, above all expressions in the first.
+    return e==-2 or (e>=0 and any(outer_variable(i) for i,c in nodes[e]))
 
 
 @cache
 def compare(a,b):
     if a == b:
         return 0
+    if a == -2:
+        return -1 if outer_variable(b) else 1
+    if b == -2:
+        return -compare(b,a)
     if a == -1:
         return -1 if variable(b) else 1
     if b == -1:
