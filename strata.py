@@ -201,9 +201,13 @@ def order(profiles):
     ids = {v:i for i,v in enumerate(forms)}
     assert all(compare(a,b)<0 for a,b in zip(forms,forms[1:]))
     vectors = {p:tuple(ids[v] for v in p)*(12//len(p)) for p in profiles}
-    items = sorted(profiles,key=vectors.get)
+    return forms, vectors, blocks(vectors,len(forms))
+
+
+def blocks(vectors,limit):
+    items = sorted(vectors,key=vectors.get)
     # Incomparability components are delimited by all-coordinate cuts.
-    suffix = [[len(forms)]*12]
+    suffix = [[limit]*12]
     for p in items[::-1]:
         suffix.append(list(map(min,suffix[-1],vectors[p])))
     block = 1
@@ -215,7 +219,7 @@ def order(profiles):
         index[p] = block
         if all(a<b for a,b in zip(high,suffix[-2-i])):
             block += 1
-    return forms, vectors, index
+    return index
 
 
 def layers(vectors):

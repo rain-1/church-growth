@@ -32,3 +32,5 @@
 30. [Six inputs suffice through 32 bits](30-six-inputs.md) proves a sharp finite cutoff and extends flow analysis to infinitely many inputs.
 31. [The ten fastest numerical programs](31-leaders.md) compares the leaders and proves an exhaustive upper bound for every other numerical program.
 32. [Every numerical program through 32 bits](32-census.md) gives the census, offline viewer, verification and open questions.
+33. [When two exponential loops are the same computation](33-towers.md) gives three automatic tests for comparing variable-height towers.
+34. [Two towers exchange places forever](34-order.md) integrates the 2,284 recurrences and classifies every pair of numerical laws through 32 bits.

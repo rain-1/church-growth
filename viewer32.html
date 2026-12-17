@@ -26,12 +26,12 @@ tr:nth-child(2){background:#edf4e1}td code{font-size:13px}td button{padding:3px 
 </section>
 <section style="margin:18px 0">
 <div class="tools"><label>Find any program by BLC<input id="query" spellcheck="false" placeholder="0010"></label>
-<label>Numerical recurrences outside the ordered set<select id="extra"></select></label></div>
+<label>Explore the 2,284 numerical recurrences<select id="extra"></select></label></div>
 <div id="read"></div>
 <small>iter(k, s, x → B) starts at s and applies x → B exactly k times. tower(b, h) stacks h copies of b. H(x) = tower(x, x²+x−1). Numeral k costs 5k+6 bits.</small>
 </section>
-<h2>Compare 5,975 size laws</h2>
-<p>These 2,103,515 programs have a shared ordering by eventual size. Law numbers and layers belong to this subset. The numerical leaderboard above also includes 2,284 programs with separate recurrence proofs.</p>
+<h2 id="compareTitle">Compare 5,975 size laws</h2>
+<p id="coverage">These 2,103,515 programs have a shared ordering by eventual size. Law numbers and layers belong to this subset. The numerical leaderboard above also includes 2,284 programs with separate recurrence proofs.</p>
 <div class="grid">
 <section>
 <div class="filters">
@@ -41,17 +41,18 @@ tr:nth-child(2){background:#edf4e1}td code{font-size:13px}td button{padding:3px 
 <label>Layer<input type="number" id="layer" placeholder="Any"></label>
 </div>
 <label>Formula or #law<input id="search" type="search" placeholder="n^n or #364"></label>
-<nav><button id="pair">Tower versus line</button><button id="period">Period six</button><button id="reset">Clear filters</button></nav>
+<nav><button hidden id="giants">Crossing towers</button><button id="pair">Tower versus line</button><button id="period">Period six</button><button id="reset">Clear filters</button></nav>
 <small id="counter"></small><div id="aList"></div>
 </section>
 <section id="panel"><h2 id="heading"></h2><small id="meta"></small><aside class="mono" id="formula"></aside>
 <label>Compare with law B<select id="comp"></select></label><div class="mono" id="other"></div>
 <p id="verdict"></p><small>EVENTUAL COMPARISON BY n MOD 12</small><div id="strip" class="strip"></div>
-<p>Green means A wins. Orange means B wins. A tie on any residue prevents strict dominance.</p>
+<p>Green means A wins. Orange means B wins. A tie on any residue prevents strict dominance. <span id="listKey" hidden>Here p = floor(n/2), q = iter(p, 1, x → tower(n,x+1)), u = iter(p−1, n, H) and v = H(u).</span></p>
 <h3 id="members"></h3><div id="codes"></div><nav><button id="prev">Previous</button><button id="next">Next</button><span id="range"></span></nav>
 </section></div>
 <details><summary>How to read the results</summary>
 <p>We count unshared BLC bits of the full β-normal form, without η. Strict dominance means A is larger at every sufficiently large input. The size formulas hold from eight. A comparison threshold may be much later. Finite exceptions are allowed for this ordering.</p>
+<p hidden id="dictionary">For the list programs let p = floor(n/2), q = iter(p, 1, x → tower(n,x+1)), u = iter(p−1, n, H) and v = H(u). On even inputs listBits is 5v+6. On odd inputs it is 4+v(5v+8). For the other abbreviations see <a href="https://github.com/rain-1/church-growth/blob/main/reports/26-ackermann.md">the formula dictionary</a>.</p>
 <p>Every member of a higher block eventually beats every member of a lower block. A layer is the longest length of a chain ending at a law. Members on the same layer are incomparable. Members of different layers can still cross. Filtering preserves the original ranks.</p>
 <p>Always a numeral requires a normal form λf x.fᵏ x on every input, starting at zero. A domain can still be open when one counterexample has already ruled out always returning a numeral.</p></details>
 <p style="margin-top:18px"><a href="https://github.com/rain-1/church-growth/tree/main/reports">Research notebook and proofs</a> · All data embedded · No network needed</p>
@@ -61,7 +62,13 @@ const el=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US'), bits
 async function start(){
  const raw=Uint8Array.from(atob('/*DATA*/'),c=>c.charCodeAt(0))
  const stream=new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))
- const [forms,rows,exception,extra,top]=await new Response(stream).json()
+ const [forms,rows,exception,extra,top,numerals]=await new Response(stream).json()
+ const numeric=new Map(numerals.map(([i,b,h])=>[i,[b,h]]))
+ if(numeric.size){
+   el('compareTitle').textContent='Compare 6,439 size laws'
+   el('coverage').textContent='The order covers 2,105,799 programs, including every numerical recurrence. Filter to always-numerical programs to see 633 laws. The block and layer filters use the full order.'
+   el('giants').hidden=el('dictionary').hidden=false
+ }
  const more=new Map(extra), exceptions=new Map(exception)
  const descriptions={A:'Always a Church numeral',E:'Numeral tail with early exceptions',N:'Infinitely many numeral failures',U:'Strict test failed, numeral tail open'}
  const shape=v=>'AENU'[v%4], code=v=>Math.floor(v/4), law=i=>rows[i-1]
@@ -93,8 +100,9 @@ async function start(){
    const form=more.get(n)
    el('read').innerHTML='<code>'+b+' &nbsp; '+decode(n)+'</code><p>'+b.length+' bits · Domain '+domain+' · '+descriptions[tag]+'</p>'+
       (form?'<p>Numeral index from input two</p><code>'+form.replaceAll('->','→')+'</code>':'')+
-      (id?'<p>Size from input eight · <button id="jump">Show law #'+id+'</button></p><code>'+expr(id)+'</code>':'')
+      (id?'<p>Size from input eight · <button id="jump">Show law #'+id+'</button> <button id="useB">Set as B</button></p><code>'+expr(id)+'</code>':'')
    if(id)el('jump').onclick=()=>{clear();list(id);el('panel').scrollIntoView()}
+   if(id)el('useB').onclick=()=>{el('comp').value=id;if(el('panel').hidden){clear();list(a)}compare();el('panel').scrollIntoView()}
    if(scroll)el('read').scrollIntoView({block:'center'})
  }
  el('best').innerHTML='<table><tr><th>Rank</th><th>Outer repetitions</th><th>Operation on x</th><th>Program</th></tr>'+top.map(([n,op],j)=>'<tr><td>'+(j+1)+'</td><td>'+(['n^n','n²'][j]||'n')+'</td><td>'+op+'</td><td><button data-code="'+n+'"><code>'+bits(n)+'</code></button></td></tr>').join('')+'</table>'
@@ -106,6 +114,7 @@ async function start(){
  el('query').oninput=()=>{const v=el('query').value.trim();if(/^[01]{4,32}$/.test(v))inspect(parseInt('1'+v,2),false);else el('read').textContent='Enter 4–32 bits.'}
  function compare(){
    const b=+el('comp').value, x=law(a)[3],y=law(b)[3], tags=new Set()
+   el('listKey').hidden=!numeric.size || ![a,b].some(i=>i===6416||i===6417)
    el('other').innerHTML=expr(b);el('strip').innerHTML=''
    for(let i=0;i<12;i++){
       let d=Math.sign(x[i%x.length]-y[i%y.length]);tags.add(d)
@@ -125,6 +134,10 @@ async function start(){
    el('heading').textContent='Law A · #'+a
    const [u,h,k]=law(a)
    el('meta').textContent='Block '+u+' / Layer '+h+' / '+k
+   if(numeric.has(i)){
+      const [b,h]=numeric.get(i)
+      el('meta').textContent+=' · Numerical block '+b+' / layer '+h
+   }
    el('formula').innerHTML=expr(a);el('members').textContent=fmt(members.length)+' matching programs'
    document.querySelectorAll('.selected').forEach(e=>e.className='')
    el('item'+a).className='selected'
@@ -158,7 +171,8 @@ async function start(){
  el('period').onclick=()=>{clear();el('comp').value=366;list(332)}
  document.onclick=e=>{const d=e.target.closest('button')?.dataset;if(d?.code)inspect(+d.code);if(d?.law)show(+d.law)}
  el('loading').hidden=true;el('results').style.display='block'
- el('pair').click();inspect(top[0][0],false)
+ el('giants').onclick=()=>{clear();el('comp').value=6417;list(6416)}
+ el(numeric.size?'giants':'pair').click();inspect(top[0][0],false)
 }
 start().catch(e=>{el('loading').textContent='Could not open atlas. Use a current desktop browser. '+e})
 </script></html>

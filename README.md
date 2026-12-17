@@ -10,11 +10,13 @@ where Cₙ = λf x.fⁿ x, starting at zero. Only F counts toward the program bu
 
 ## Through 32 bits
 
-[Download the offline atlas](https://raw.githubusercontent.com/rain-1/church-growth/main/results/32/index.html) and open the saved HTML file. [Read the census](reports/32-census.md) · [Top ten](reports/31-leaders.md) · [Six-input theorem](reports/30-six-inputs.md) · [Arithmetic interpreter](reports/29-indices.md) · [All programs, gzip CSV](results/32/programs.csv.gz)
+[Download the offline atlas](https://raw.githubusercontent.com/rain-1/church-growth/main/results/order32/index.html) and open the saved HTML file. [Read the census](reports/32-census.md) · [Top ten](reports/31-leaders.md) · [Six-input theorem](reports/30-six-inputs.md) · [Arithmetic interpreter](reports/29-indices.md) · [All programs, gzip CSV](results/order32/programs.csv.gz)
 
 Of **2,148,823** closed programs, **283,278** always produce Church numerals. All have eventual formulas. The fastest in this class is `00010101101000010110000110101010`. With F(x) = x^x and G(x) = F repeated x times on x, it returns the numeral for G repeated n^n times on n at positive inputs. Nine new 32-bit programs outrun the previous leader.
 
-The wider size ordering includes 2,103,515 programs and allows finitely many undefined inputs. There are [685 open domains](results/32/frontier.csv) and 3,540 open eventual numeral tests. The all-input numeral test is complete. See [replay instructions](reports/32-census.md#replay-and-checks) for this edition.
+[The complete numerical order](reports/34-order.md) places all 283,278 programs in **[633 eventual laws](results/order32/numerical.csv)** across 623 numerical layers. Of 200,028 distinct pairs of laws, 178 cross infinitely often and 31 tie infinitely often with only one side winning on the remaining tail residues. The viewer opens on two 32-bit towers that trade places with parity. See [automatic loop comparisons](reports/33-towers.md), [all incomparable numerical pairs](results/order32/incomparable.csv) and [the 2,284 integrated recurrences](results/order32/recurrences.csv).
+
+The wider size ordering includes 2,105,799 programs and allows finitely many undefined inputs. There are [685 open domains](results/32/frontier.csv) and 3,540 open eventual numeral tests. The all-input numeral test is complete. See the [order replay](reports/34-order.md#reproduction-and-limits) and [underlying census](reports/32-census.md#replay-and-checks).
 
 ## Growth atlas through 29 bits
 
