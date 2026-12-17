@@ -8,6 +8,12 @@ where Cₙ = λf x.fⁿ x, starting at zero. Only F counts toward the program bu
 
 [First results](reports/README.md) · [Census](results/summary.csv) · [All profiles](results/atlas.csv) · [Sample leaders](results/observed.csv) · [Example programs](results/examples.csv)
 
+## The new champion through 37 bits
+
+**[Three programs overtake the 33-bit champion](reports/66-feedback.md)**. The winner is `0100011001101000000101011011001101010`, or (λb.b (b b)) (λt a.a t (a a) a). Each round uses its answer as the depth of the next hierarchy.
+
+The [37-bit census](reports/65-census37.md) adds 2,358,137 always-numerical programs among 20,414,058. [Every verdict](results/37/strict.csv.gz) · [Proofs of divergence](reports/63-forced.md) · [Four-phase recurrence](reports/64-phases.md) · [Matches to the 36-bit atlas](results/37/growth.csv.gz) · [3,394 programs awaiting record IDs](results/37/frontier.csv)
+
 ## How high has each program reached?
 
 [Download the running-record atlas](https://raw.githubusercontent.com/rain-1/church-growth/main/results/final36/index.html) and open the saved file. [New results](reports/62-complete36.md) · [Record laws](results/final36/laws.csv) · [Programs by record, gzip CSV](results/final36/members.csv.gz) · [Previous edition](reports/56-stairs.md)

@@ -9,15 +9,16 @@ from positive import free
 P,H,Z,I = ('P',),('H',),('Z',),('I',)
 
 
-def infer(f,first=2,modulus=1,residue=0,compress=True,first_order=False):
+def infer(f,first=2,modulus=1,residue=0,compress=True,first_order=False,limited=False):
     fuel = 8000
-    many = ('count',first,residue)
+    many = ('count',first,residue,'n' if limited else None)
     def power(b,a):
         if b==P or a==P:
             return P
         # For the moduli used here b^a depends only on both residues
         # once a >= 2.
-        return ('count',min(12,b[1]**min(a[1],4)),pow(b[2],a[2]+modulus*2,modulus))
+        size = 1 if b[3]==a[3]=='n' else None
+        return ('count',min(12,b[1]**min(a[1],4)),pow(b[2],a[2]+modulus*2,modulus),size)
 
     def num(x):
         return x==P or x[0]=='count'
@@ -53,19 +54,25 @@ def infer(f,first=2,modulus=1,residue=0,compress=True,first_order=False):
             return num(x) or num(apply(x,P))
         return False
 
+    def has_map(x):
+        return x==H or (isinstance(x,tuple) and any(map(has_map,x)))
+
     def repeat(k,op,seed):
+        large = limited and (k==P or not k[3])
         lower = 2 if k==P else k[1]
         trail = []
         x = seed
         for i in range(13):
             if i<=lower:
-                for target in ([P] if first_order else [P,H]):
+                for target in ([P] if first_order or large else [P,H]):
                     try:
                         if fits(x,target) and fits(apply(op,target),target):
                             return target
                     except Unknown:
                         pass
             if x in trail:
+                if large and has_map(x):
+                    raise Unknown
                 j = trail.index(x)
                 period = i-j
                 if lower>=j and (period==1 or k!=P and modulus%period==0):
@@ -111,7 +118,14 @@ def infer(f,first=2,modulus=1,residue=0,compress=True,first_order=False):
                 return x
             if x[0]=='it':
                 a = x[1]
-                k = P if P in (g,a) else ('count',min(12,a[1]*g[1]),a[2]*g[2]%modulus)
+                k = P
+                if P not in (g,a):
+                    size = None
+                    if a[3] and g[3]:
+                        degree = sum(1 if v=='n' else v for v in (a[3],g[3]))
+                        if degree<=12:
+                            size = degree
+                    k = ('count',min(12,a[1]*g[1]),a[2]*g[2]%modulus,size)
                 return ('it',k,x[2])
             return ('it',g,x)
         if g[0]=='lam':

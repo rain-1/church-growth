@@ -62,3 +62,7 @@
 60. [Four steps back to a numeral](60-returns.md) bounds a pair of reversal programs by counting short excursions from numerical states.
 61. [When a numeral becomes a list](61-list-clocks.md) derives a general two-step recurrence, its consumers and the shifted record comparisons.
 62. [Closing the 36-bit record atlas](62-complete36.md) accounts for all 131 remaining placements and separates 422 pairs that trade wins forever.
+63. [A computation that has to finish before itself](63-forced.md) proves a nonlinear family of weak head loops and a first failure at four.
+64. [Four phases hiding behind a numeral](64-phases.md) solves a period-four law and proves numerical closure by pairing whole lists.
+65. [All 20,414,058 programs at 37 bits](65-census37.md) completes the strict numerical census and introduces three automatic tests.
+66. [When the answer chooses the next hierarchy](66-feedback.md) proves the new top three and gives a comparison procedure for an infinite family.

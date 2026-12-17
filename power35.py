@@ -44,8 +44,20 @@ def abstract(f,n,cap=12,mod=12,*,recognize_one=False):
         return 'lam',t[0],env
 
     budget=12000
-    @lru_cache(3000)
     def act(g,x):
+        # Tuple hashing follows every edge, even when the environment DAG
+        # is tiny. Refuse an expanded key before the cache tries to hash it.
+        todo=[g,x]
+        for _ in range(4096):
+            if not todo:
+                return cached(g,x)
+            t=todo.pop()
+            if type(t)==tuple:
+                todo.extend(t)
+        raise Unknown
+
+    @lru_cache(3000)
+    def cached(g,x):
         nonlocal budget
         budget-=1
         if budget<0:
@@ -95,4 +107,4 @@ def abstract(f,n,cap=12,mod=12,*,recognize_one=False):
     except (Unknown, RecursionError):
         pass
     finally:
-        act.cache_clear()
+        cached.cache_clear()
