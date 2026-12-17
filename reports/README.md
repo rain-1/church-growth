@@ -53,3 +53,5 @@
 51. [The first failure at eight](51-depth.md) develops two depth calculi and proves success on all odd inputs for the record holder.
 52. [Nine inputs suffice through 36 bits](52-census36.md) accounts for every remaining program, including a three-probe obstruction to a near-copy of the champion.
 53. [A constant map and a tower that beats primitive recursion](53-ceiling.md) bounds every new numerical program and proves that the 33-bit champion survives.
+54. [One crossing left](54-records.md) orders programs by their largest output so far and separates exact dominance from a linear order of strata.
+55. [Yesterday's tower against today's](55-shifts.md) proves the shifted comparisons needed to place every record through 35 bits.

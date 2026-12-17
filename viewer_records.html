@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Church Growth · Running records</title>
+<style>
+/*COMMON*/
+.grid>*{min-width:0}.grid{grid-template-columns:1fr 1.18fr}
+header p{max-width:900px}header main{padding-block:30px}
+#lookup,#aList code,#codes button{font-family:monospace}
+#status{overflow-wrap:anywhere;margin-top:9px}#status button{padding:3px 9px;margin-left:7px}
+#aList{max-height:635px}#aList code{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#codes{max-height:170px;overflow:auto}#codes button{font-size:12px}#lookup{margin-bottom:5px}
+#comparison{display:flex;gap:4px;margin:12px 0}#comparison div{flex:1;text-align:center;border-radius:5px;
+padding:6px 0;background:#eeeae0}#comparison .a{background:#cdf0dc}#comparison .b{background:#fae0c5}
+#comparison b{display:block;font-size:18px}#comparison small{font-size:11px}
+.stats{display:flex;flex-wrap:wrap;gap:15px;margin:14px 0}
+.stats strong{display:block;font:24px Georgia,serif}aside.mono{overflow-wrap:anywhere;max-height:160px;overflow:auto}
+#explain{font-size:14px;color:#385b54}#meta{margin-bottom:12px}#opp{margin-top:10px}
+#rivals{font-size:13px}#rivals button{padding:3px 8px;margin:3px}
+#verdict{font-weight:600;margin-top:12px}#found{overflow-wrap:anywhere}
+#tools{padding:12px 18px}#app{padding-top:16px}
+a{color:#10655e}footer{margin:16px 0}#compare{max-width:100%}
+@media(max-width:800px){.grid{grid-template-columns:1fr}#aList{max-height:220px}main{padding:14px}}
+</style>
+<header><main><div class="label">CHURCH GROWTH &nbsp; / &nbsp; RECORD ATLAS &nbsp; · &nbsp; 35 + 36 BITS</div>
+<h1>How high has it reached?</h1>
+<p>At budget n, keep the largest normal form on inputs 0 through n. Browse 2,225 record laws across 2,219 strata. All numerical programs through 35 bits are included, plus 1,319,365 at 36 bits. Another 2,562 await placement.</p>
+</main></header>
+<main id="loading">Reading the offline atlas…</main>
+<main id="app" hidden>
+<section id="tools"><label>Look up a closed binary lambda program<input id="lookup" autocomplete="off" spellcheck="false" placeholder="Paste up to 36 bits"></label>
+<div id="status" aria-live="polite"></div></section>
+<nav><button data-pair="2056 2052">Law 23 and its last crossing</button>
+<button data-pair="10 11">Even vs odd records</button><button data-pair="500 478">The most crossings left</button>
+<button data-pair="2225 2224">The two leaders</button><button id="example">An early peak</button>
+<button id="clear">Clear filters</button></nav>
+<div class="grid">
+<section><h2>Highest peaks first</h2>
+<div class="filters">
+<label>Formula or record ID<input id="search" placeholder="g1 or #2056"></label>
+<label>Program length<select id="size"><option value="">All placed</option><option value="35-">Through 35 bits</option></select></label>
+<label>Stratum<input type="number" min="1" max="2219" id="stratum" placeholder="Any"></label>
+<label>View<select id="view"><option value="">All laws</option><option value="delayed">Carries a past value</option><option value="cross">Still crosses another</option><option value="periodic">Multiple phases</option></select></label>
+</div>
+<small id="count"></small><div id="aList"></div>
+</section>
+<section><div id="panel">
+<h2 id="title"></h2><small id="meta"></small>
+<div class="stats" id="stats"></div>
+<small>A · EVENTUAL RECORD SIZE IN BITS</small><aside class="mono" id="formula"></aside>
+<label>Compare with record B<select id="compare"></select></label>
+<aside class="mono" id="opp"></aside>
+<div id="verdict"></div><div id="comparison"></div>
+<p id="explain"></p><div id="rivals"></div>
+<hr><small id="range"></small><div id="codes"></div>
+<nav><button id="prev">Previous</button><button id="next">Next</button></nav>
+</div><p id="empty" hidden>Try another filter to see a comparison.</p></section>
+</div>
+<details><summary>What the strata and formulas mean</summary>
+<p>A numeral of index k takes 5k+6 bits in full β-normal form without η. Each formula applies eventually. For a delayed record replace <b>every</b> n, including those in abbreviations, by the indicated input. An early peak can persist forever for a bounded program.</p>
+<p>The exact winner strip compares record sizes at the same budget on each residue modulo six. Some records still cross. A strict win requires winning every residue. The layer counts the longest chain of strict wins. The linear browsing order sorts each law's six branch positions from highest to lowest and compares those lists lexicographically. Tied profiles share a stratum. Record IDs within a stratum are labels.</p>
+<p>F(x)=x^x, P=n^n, p=floor(n/2), r=floor(P/2). U(b,k,s) applies y → b^y to s exactly k times. T(k)=E(k)=U(n,k,n). H(x)=U(x,x²+x−2,x), u=H iterated p−1 times on n, v=H(u), q=E iterated p−1 times on P. g1 is F iterated n times on n. Powers of functions denote iteration.</p>
+<p>For level recurrences and remaining symbols see the <a href="https://github.com/rain-1/church-growth/blob/main/reports/26-ackermann.md">formula glossary</a>, <a href="https://github.com/rain-1/church-growth/blob/main/reports/39-diagonals.md">diagonals</a> and <a href="https://github.com/rain-1/church-growth/blob/main/reports/45-reset.md">additional families</a>.</p></details>
+<footer><a href="https://github.com/rain-1/church-growth/blob/main/reports/54-records.md">Record ordering proof</a> · All program data embedded</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US'),bits=n=>n.toString(2).slice(1)
+async function start(){
+ const data=Uint8Array.from(atob('/*DATA*/'),c=>c.charCodeAt(0))
+ const [rows,front,exceptions]=await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+ const all=rows.slice(1).reverse()
+ for(const r of all){
+    let v=0
+    for(let i=0;i<r.codes.length;i++)r.codes[i]=v+=r.codes[i]
+    r.label=r.forms.map(([f,d])=>(d?'at n−'+d+' · ':'')+f).join(' / ')
+    el('compare').add(new Option('#'+r.id+' · '+r.label.slice(0,55),r.id))
+ }
+ for(let i=4;i<=36;i++)el('size').add(new Option(i+' bits',i))
+ let a,visible=new Map(),page=0
+ function formula(r){
+    return r.forms.map(([f,d],i)=>{
+      const cond=r.forms.length===1?'':r.forms.length===2?(i?'Odd':'Even'):'n ≡ '+i+' mod '+r.forms.length
+      return (cond?'<small>'+cond+(d?' · evaluate at n−'+d:' · current input')+'</small>':'')+f.replaceAll('->','→')
+    }).join('<br>')
+ }
+ const result=(x,y)=>x.keys.map((v,i)=>v>y.keys[i]?'A':v<y.keys[i]?'B':'=')
+ function compare(){
+    const b=rows[+el('compare').value],signs=result(a,b),tags=new Set(signs)
+    el('opp').innerHTML=formula(b)
+    el('comparison').innerHTML=signs.map((t,i)=>'<div class="'+t.toLowerCase()+'"><small>mod 6 · '+i+'</small><b>'+t+'</b></div>').join('')
+    el('verdict').textContent=tags.size===1?(signs[0]==='='?'Eventually equal':signs[0]+' eventually wins at every budget'):
+        tags.has('A')&&tags.has('B')?'The records cross infinitely often':(tags.has('A')?'A':'B')+' wins on some residues and ties on the rest'
+    el('explain').textContent=a.id===2056&&b.id===2052?'Old law 23 now beats 2,054 record laws. Only #2052 still crosses it. On even budgets A keeps the previous odd tower.':
+        a.id===500&&b.id===478?'This record still crosses 37 laws. It beats B at even budgets. On odd budgets its previous record falls below this ordinary tower.':
+        a.s===b.s&&a.id!==b.id?'Same stratum. These records reach the same set of branch positions with the same frequencies, at different times.':
+        'Each cell gives the eventual winner for budgets with that remainder modulo six. Larger stratum numbers favor the highest recurring peaks.'
+ }
+ function codes(){
+    const v=visible.get(a.id),k=page*50
+    el('codes').innerHTML=v.slice(k,k+50).map(c=>'<button data-bits="'+bits(c)+'">'+bits(c)+'</button>').join('')
+    el('range').textContent='Programs '+fmt(k+1)+'–'+fmt(Math.min(k+50,v.length))+' of '+fmt(v.length)
+    el('codes').scrollTop=0;el('prev').disabled=!page;el('next').disabled=k+50>=v.length
+ }
+ function select(id){
+    a=rows[id];page=0
+    el('title').textContent='Record A · #'+id
+    el('meta').textContent='Stratum '+fmt(a.s)+' / Layer '+fmt(a.layer)+' / Source laws '+a.orig.split(' ').join(', ')
+    el('formula').innerHTML=formula(a)
+    el('stats').innerHTML=['wins','losses','crosses','ties'].map((k,i)=>'<small><strong>'+fmt(a[k])+'</strong>'+['Laws beaten','Laws above','Crossings','Partial ties'][i]+'</small>').join('')
+    const rivals=a.crosses?all.filter(r=>{const y=result(a,r);return y.includes('A')&&y.includes('B')}):[]
+    el('rivals').innerHTML=rivals.length?'Compare crossings '+rivals.map(r=>'<button data-other="'+r.id+'">#'+r.id+'</button>').join(''):''
+    document.querySelector('.sel')?.classList.remove('sel');el('l'+id).classList.add('sel')
+    compare();codes()
+ }
+ const filters=['size','view','stratum','search']
+ function clear(){for(const k of filters)el(k).value=''}
+ function list(id){
+    const [s,v,k,q]=filters.map(f=>el(f).value.trim().toLowerCase())
+    let html=[],count=0
+    visible.clear()
+    for(const r of all){
+       if(k&&r.s!==+k||v==='delayed'&&!r.forms.some(t=>t[1])||v==='cross'&&!r.crosses||v==='periodic'&&r.forms.length===1)continue
+       if(q.startsWith('#')?q!=='#'+r.id:!r.label.toLowerCase().includes(q))continue
+       const m=s?r.codes.filter(c=>s==='35-'?c<2**36:Math.floor(Math.log2(c))===+s):r.codes
+       if(!m.length)continue
+       visible.set(r.id,m);count+=m.length
+       html.push('<button id="l'+r.id+'" data-id="'+r.id+'"><small>Stratum '+fmt(r.s)+' · #'+r.id+' · '+fmt(m.length)+(m.length===1?' program':' programs')+'</small><code>'+r.label.slice(0,140)+'</code></button>')
+    }
+    el('aList').innerHTML=html.join('');el('count').textContent=fmt(visible.size)+(visible.size===1?' law · ':' laws · ')+fmt(count)+(count===1?' program':' programs')
+    el('empty').hidden=!!count;el('panel').hidden=!count
+    if(count){select(visible.has(id)?id:visible.keys().next().value);el('aList').scrollTop=el('l'+a.id).offsetTop-el('aList').offsetTop}
+ }
+ function inspect(s){
+    el('lookup').value=s
+    const box=el('status')
+    if(!s){box.textContent='';return}
+    let i=0
+    function parse(d){
+       if(i>=s.length)throw 0
+       if(s[i++]==='1'){
+          let k=1;while(s[i++]==='1')k++
+          if(k>d||i>s.length)throw 0
+          return 'abcdefghijklmnopqr'[d-k]
+       }
+       return s[i++]==='0'?'λ'+'abcdefghijklmnopqr'[d]+'.'+parse(d+1):'('+parse(d)+' '+parse(d)+')'
+    }
+    let term
+    try{if(!/^[01]{4,36}$/.test(s))throw 0;term=parse(0);if(i!==s.length)throw 0}
+    catch{box.textContent='Enter one closed program through 36 bits.';return}
+    const c=parseInt('1'+s,2),r=all.find(t=>t.codes.includes(c)),e=exceptions[s]
+    box.innerHTML='<code>'+term+'</code> · '+s.length+' bits · '+(r?'Record #'+r.id+'<button data-jump="'+r.id+'">Use as A</button><button data-other="'+r.id+'">Use as B</button>':front.includes(s)?'Numerical, placement open':'Fails the numeral test on some input from 0 through 8')
+    if(e)box.innerHTML+='<br>Indices on inputs 0–7 &nbsp; '+e[0]+' · eventual index '+e[1]+' · permanent record '+e[2]
+ }
+ document.onclick=e=>{
+    const d=e.target.closest('button')?.dataset
+    if(d?.pair){const [x,y]=d.pair.split(' ');clear();el('compare').value=y;list(+x);inspect(bits(rows[x].codes[0]))}
+    if(d?.id)select(+d.id)
+    if(d?.jump){clear();list(+d.jump)}
+    if(d?.other){if(!visible.size){clear();list(a.id)}el('compare').value=d.other;compare()}
+    if(d?.bits){inspect(d.bits);el('lookup').scrollIntoView({block:'center'})}
+ }
+ el('example').onclick=()=>{clear();list(2);el('compare').value='1';compare();inspect(Object.keys(exceptions)[0])}
+ el('lookup').oninput=()=>inspect(el('lookup').value.trim())
+ el('compare').onchange=compare
+ for(const f of filters)el(f).oninput=()=>list(a.id)
+ el('clear').onclick=()=>{clear();list(a.id)}
+ el('prev').onclick=()=>{page--;codes()};el('next').onclick=()=>{page++;codes()}
+ el('loading').hidden=true;el('app').hidden=false;document.querySelector('[data-pair]').click()
+}
+start().catch(e=>el('loading').textContent='Open with a current browser. '+e)
+</script></html>

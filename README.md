@@ -8,6 +8,14 @@ where Cₙ = λf x.fⁿ x, starting at zero. Only F counts toward the program bu
 
 [First results](reports/README.md) · [Census](results/summary.csv) · [All profiles](results/atlas.csv) · [Sample leaders](results/observed.csv) · [Example programs](results/examples.csv)
 
+## How high has each program reached?
+
+[Download the running-record atlas](https://raw.githubusercontent.com/rain-1/church-growth/main/results/records/index.html) and open the saved file. [Results and definition](reports/54-records.md) · [Shifted comparisons](reports/55-shifts.md) · [Record laws](results/records/laws.csv) · [Programs by record, gzip CSV](results/records/members.csv.gz)
+
+At each input budget N, keep the largest output size on inputs 0 through N. This is the main browsing order. It covers **2,944,496** numerical programs, including every one through 35 bits and all the matched 36-bit programs. There are **2,225 record laws** in **2,219 strata**. The strata prioritize the highest recurring peaks. The atlas also shows the exact winner by budget residue, so a higher stratum need not win at every sufficiently large budget.
+
+The old law that traded wins with 2,052 others now has [just one crossing](reports/54-records.md#why-there-is-still-a-crossing). Across the catalogue, 106 pairs still trade wins forever. At the other extreme, [422 early peaks](results/records/exceptions.csv) permanently change the records of programs with constant tails. The original pointwise atlases remain available below.
+
 ## Numerical programs through 36 bits
 
 [Strict census](reports/52-census36.md) · [Every 36-bit verdict, gzip CSV](results/36/strict.csv.gz) · [The 385 follow-up cases](results/36/resolutions.csv) · [Growth matches, gzip CSV](results/36/growth.csv.gz) · [Open growth placements](results/36/frontier.csv)

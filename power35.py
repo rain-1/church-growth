@@ -6,7 +6,7 @@ from scale import Unknown
 from symbolic import app,free
 
 
-def abstract(f,n,cap=12,mod=12):
+def abstract(f,n,cap=12,mod=12,*,recognize_one=False):
     """Beta semantics over powers. Only use moduli whose powers stabilize by cap."""
     assert cap>=4 and mod in (2,6,12)
     def pack(k):
@@ -35,6 +35,8 @@ def abstract(f,n,cap=12,mod=12):
             return act(run(t[0],env),run(t[1],env))
         if t==I:
             return identity
+        if recognize_one and t==(((1,0),),):
+            return number(1)
         if t==Z:
             return number(0)
         if not free(t[0]):
