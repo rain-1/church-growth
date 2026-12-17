@@ -4,11 +4,11 @@
 
 Download the HTML file and open it locally. It includes the formulas, membership lists, decoder and comparator. No server or internet connection is needed for comparisons.
 
-For a total program F, let f(n) count the unshared BLC bits of the full β-normal form of F Cₙ, without η. Only F counts towards the 29-bit program budget. The order is
+For a program F that normalizes on every sufficiently large input, let f(n) count the unshared BLC bits of the full β-normal form of F Cₙ, without η. Only F counts towards the 29-bit program budget. The order is
 
     f ≻ g   iff   there exists N such that for every n ≥ N, f(n) > g(n).
 
-We merge eventual equality of **sizes**. Different normal forms can have identical sizes. The 818 programs with finite or empty domain are listed in the [failure ledger](../results/failures.csv) and have no infinite tail to compare.
+We merge eventual equality of **sizes**. Different normal forms can have identical sizes. The 818 programs with finite or empty domain are listed in the [failure ledger](../results/failures.csv) and have no infinite tail to compare. [Note 27](27-numerals.md) explains why finite exceptions are allowed and how to filter the atlas by output shape.
 
 ## What is settled
 

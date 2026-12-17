@@ -6,6 +6,8 @@ from fractions import Fraction
 from pathlib import Path
 
 import blc
+import gaps
+import recoveries
 import scale
 from scale import X, ONE, Unknown, add, sub, mul, power, times, const, fast, fmt
 from symbolic import numeric, normalize, size, free, replace, lam, Split, I, D
@@ -167,15 +169,26 @@ def evaluate(v,n):
     return Fraction(x,y)+Fraction(p,q)*(n+1)**n
 
 
+def tail_representative(f, status):
+    """Transport a certified cofinite domain to a positive-input reduct."""
+    if status == 'total':
+        return f
+    # 'cofinite' carries an independent domain certificate. Also recognize
+    # the recovery family in legacy 'mixed' rows (note 8).
+    if status == 'cofinite' or (status == 'mixed' and gaps.recovery(f)):
+        return (recoveries.nonzero(f[0]),) if lam(f) else f
+
+
 def group(rows):
     profiles = defaultdict(list)
     open_rows = []
     for row in rows:
-        if row[1] != 'total':
-            continue
         b = row[0]
+        f = tail_representative(blc.parse(b), row[1])
+        if f is None:
+            continue
         try:
-            vals = profile(blc.parse(b))
+            vals = profile(f)
         except (Unknown,RecursionError):
             open_rows.append(row)
             continue
@@ -277,6 +290,16 @@ def generate(folder=Path('results/growth')):
     print('block one members',sum(row[5] for row in listing if row[1]==1))
     print('settled',sum(map(len,ps.values())))
     data = [list(map(render,forms)),payload,[int("1"+r[0],2) for r in op]]
+    with Path('results/numerals.csv').open() as src:
+        tags = [[], [], []]
+        for row in csv.DictReader(src):
+            always, later = row['always'], row['eventually']
+            if always == 'open':
+                raise ValueError("refresh viewer for unresolved strict cases")
+            if later != 'no':
+                index = 0 if always == 'yes' else 1 if later == 'yes' else 2
+                tags[index].append(int('1'+row['program'], 2))
+        data.extend(tags)
     template = Path('viewer.html').read_text()
     (folder/'index.html').write_text(template.replace('/*ATLAS*/',json.dumps(data,separators=(',',':'))))
     return ps

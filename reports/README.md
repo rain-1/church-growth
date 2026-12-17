@@ -26,3 +26,5 @@
 24. [The eventual order](24-strata.md) gives the interactive atlas, 286 blocks, 2,155 layers and two examples of infinite crossings.
 25. [Counting without expansion](25-size-algebra.md) derives the symbolic size engine and comparison rules.
 26. [Between Ackermann rows](26-ackermann.md) orders the fastest placed laws and locates three external reference levels.
+27. [Three programs with the same size](27-numerals.md) separates strict and eventual numeral output and admits cofinite domains.
+28. [The third input and the missing binder](28-exchange.md) proves two symbolic counterexamples and explains the abstract shape interpreter.

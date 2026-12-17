@@ -12,6 +12,10 @@ where Cₙ = λf x.fⁿ x, starting at zero. Only F counts toward the program bu
 
 [Download the interactive atlas](https://raw.githubusercontent.com/rain-1/church-growth/main/results/growth/index.html) and open the saved HTML file locally. [Read the report](reports/24-strata.md) or browse [all 2,247 laws](results/growth/laws.csv). The [membership index](results/growth/members.csv) lists 348,111 programs with exact eventual comparisons. The [remaining 4,694 total programs](results/growth/unplaced.csv) have open growth classifications. The order is complete through 22 bits.
 
+## Does the answer represent a number?
+
+Growth comparisons allow finitely many undefined inputs. Through 29 bits this admits exactly the total programs. The [shape census](reports/27-numerals.md) decides the stricter question for every program. **49,459 always return a Church numeral.** Another 21,178 eventually do so after early exceptions. Just 315 eventual verdicts remain open. The [ledger](results/numerals.csv) and interactive atlas distinguish these cases. [The missing binder](reports/28-exchange.md) explains two counterexamples too large for the ordinary evaluation budget.
+
 ## Three questions
 
 1. What is the domain? Keep partial functions. A single diverging input refutes totality. Proving mixed behaviour takes a converging input as well.
@@ -41,6 +45,7 @@ Python 3.13 standard library. Run from a checkout on goblin.
 
     python3 atlas.py --bits 29 --upto 4 --jobs 6
     python3 study.py
+    python3 numerals.py
     python3 strata.py
     python3 verify_growth.py
     python3 first_failure.py

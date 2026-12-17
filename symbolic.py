@@ -69,21 +69,23 @@ def small(t, fuel=140):
     return True
 
 
-def choose(e, first, period, residue):
+def choose(e, first, period, residue, minimum=8):
     # Only applied to positive iteration counts.
     k = scalar(e)
     if k is not None:
         return int(k)
     if first <= 1 and period == 1:
         return first
-    if e != X or first > 8 or 12 % period:
+    if e != X or first > minimum or 12 % period:
         raise Unknown
     if period > 1 and residue is None:
         raise Split
     return first + ((residue or 0) - first) % period
 
 
-def normalize(t, residue=None):
+def normalize(t, residue=None, minimum=8, power_cycles=False):
+    if minimum < 2:
+        raise ValueError("n - 1 must be positive")
     fuel = 450
 
     @lru_cache(None)
@@ -166,7 +168,11 @@ def normalize(t, residue=None):
             y = norm((f, seq[-1]))
             if y in seq:
                 j = seq.index(y)
-                index = choose(e, j, i-j, residue)
+                if power_cycles and e == power(X, X) and (i-j) in (1, 2):
+                    # n^n has the parity of n. Its minimum may be much larger.
+                    index = choose(X, j, i-j, residue, minimum**minimum)
+                else:
+                    index = choose(e, j, i-j, residue, minimum)
                 return seq[j + (index-j) % (i-j)]
             seq.append(y)
         return ('r', e, f, x)
