@@ -1,0 +1,126 @@
+left,relation,right,proof
+H43,<,2003,"('first', 'separate')"
+2003,<,2004,second reserve
+2004,<,2005,second reserve
+2005,<,2006,second reserve
+2006,<,H34,"('first', ('forward', 0, 'x'))"
+H34,<,2007,"('first', 'separate')"
+2007,<,2008,second reserve
+2008,<,H33,"('first', ('forward', 0, 'x'))"
+H33,<,H54,"('first', 'separate')"
+H54,<,H51,"('first', 'separate')"
+H51,<,2009,"('first', 'separate')"
+2009,<,2010,second reserve
+2010,<,2011,second reserve
+2011,<,2012,second reserve
+2012,=,H44,normalized identity
+H44,<,H35,"('first', ('forward', 0, 'x'))"
+H35,<,H38,second reserve
+H38,<,2013,final power
+2013,<,H39,second reserve
+H39,<,2014,final power
+2014,<,2015,second reserve
+2015,<,2016,final power
+2016,<,H108,"('first', 'separate')"
+H108,<,2017,"('first', ('forward', 0, 'x'))"
+2017,<,2018,second reserve
+2018,=,H42,normalized identity
+H42,<,2019,"('first', ('forward', 0, 'x'))"
+2019,<,2020,final power
+2020,<,2021,second reserve
+2021,<,2022,final power
+2022,<,H85,"('first', 'separate')"
+H85,=,H87,normalized identity
+H87,<,H59,second reserve
+H59,=,H61,normalized identity
+H61,<,H84,second reserve
+H84,=,H86,normalized identity
+H86,<,2023,second reserve
+2023,<,H60,"('first', 'separate')"
+H60,=,H62,normalized identity
+H62,<,2024,second reserve
+2024,<,2025,second reserve
+2025,<,2026,second reserve
+2026,<,H58,"('first', 'separate')"
+H58,<,2027,second reserve
+2027,<,2028,second reserve
+2028,<,2029,second reserve
+2029,<,2030,"('first', 'separate')"
+2030,<,2031,second reserve
+2031,<,H109,"('first', 'separate')"
+H109,<,H45,second reserve
+H45,<,H47,second reserve
+H47,<,H80,second reserve
+H80,<,2032,final power
+2032,<,H46,second reserve
+H46,=,H81,final power
+H81,<,2033,final power
+2033,<,2034,second reserve
+2034,<,2035,second reserve
+2035,<,2036,second reserve
+2036,<,2037,final power
+2037,<,H91,"('first', 'separate')"
+H91,<,H65,second reserve
+H65,<,H89,second reserve
+H89,<,2038,second reserve
+2038,<,2039,"('first', 'separate')"
+2039,<,2040,final power
+2040,<,2041,second reserve
+2041,<,2042,final power
+2042,<,H67,"('first', ('reverse', 1, ('^', 'x', 'n')))"
+H67,<,2043,second reserve
+2043,<,2044,second reserve
+2044,<,2045,second reserve
+2045,<,2046,"('first', ('forward', 0, ('^', 'x', 'n')))"
+2046,<,2047,second reserve
+2047,<,2048,second reserve
+2048,<,2049,second reserve
+2049,<,H55,"('first', 'speed')"
+H55,<,H41,"('first', 'separate')"
+H41,<,H64,"('first', 'separate')"
+H64,<,H90,second reserve
+H90,<,H88,second reserve
+H88,<,2050,second reserve
+2050,<,H66,"('first', 'separate')"
+H66,<,2051,second reserve
+2051,<,2052,second reserve
+2052,<,2053,second reserve
+2053,<,H63,"('first', 'separate')"
+H63,<,2054,second reserve
+2054,<,2055,second reserve
+2055,<,2056,second reserve
+2056,<,2057,"('first', 'separate')"
+2057,<,2058,second reserve
+2058,<,H56,"('band', 0, 1)"
+H56,<,H52,"('first', 'separate')"
+H52,<,H69,"('first', 'separate')"
+H69,=,H76,normalized identity
+H76,<,H92,second reserve
+H92,=,H103,normalized identity
+H103,<,2059,second reserve
+2059,<,H68,second clock
+H68,<,2060,second reserve
+2060,<,2061,second reserve
+2061,<,2062,second reserve
+2062,<,2063,"('first', 'separate')"
+2063,<,2064,second reserve
+2064,<,2065,second clock
+2065,<,2066,second reserve
+2066,<,H79,"('band', 1, 2)"
+H79,<,H106,second reserve
+H106,<,2067,second reserve
+2067,<,H57,"('band', 2, 3)"
+H57,<,H53,"('first', 'separate')"
+H53,<,2068,"('band', 3, 4)"
+2068,<,2069,second reserve
+2069,<,H78,"('band', 4, 5)"
+H78,<,H105,second reserve
+H105,<,2070,second reserve
+2070,<,H77,second clock
+H77,<,2071,second reserve
+2071,<,2072,second reserve
+2072,<,2073,second reserve
+2073,<,2074,"('first', 'separate')"
+2074,<,2075,second reserve
+2075,<,2076,second clock
+2076,<,2077,second reserve

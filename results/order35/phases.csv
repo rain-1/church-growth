@@ -1,0 +1,52 @@
+smaller,larger,proof
+H2,878,"('prefix', 7, -7)"
+840,H22,"('prefix', 7, -7)"
+H22,H24,"('prefix', 7, 0)"
+H24,H23,"('prefix', 7, 1)"
+H23,841,"('prefix', 7, 5)"
+888,H14,"('prefix', 7, -6)"
+H14,889,"('prefix', 7, 6)"
+955,H16,"('prefix', 7, -6)"
+H16,956,"('prefix', 7, 6)"
+1025,H131,"('prefix', 7, -1)"
+H131,1026,"('prefix', 7, -6)"
+1243,H18,"('prefix', 7, -6)"
+H18,1244,"('prefix', 7, 7)"
+1303,H116,"('prefix', 7, 0)"
+H116,1304,"('prefix', 7, -15)"
+1304,H115,height polynomial
+H115,H114,"('prefix', 7, 0)"
+H114,H113,"('prefix', 7, 0)"
+H113,H111,"('prefix', 7, 0)"
+H111,H83,"('prefix', 7, 0)"
+H83,1305,"('prefix', 7, 0)"
+H36,H70,"('prefix', 7, 0)"
+H70,1312,height polynomial
+1329,H27,"('prefix', 7, 1)"
+H27,H117,"('prefix', 7, -1)"
+H117,H26,"('prefix', 7, 1)"
+H26,1330,"('prefix', 7, 0)"
+1337,H71,"('prefix', 7, -1)"
+H94,1336,"('prefix', 7, 1)"
+1359,1360,"('prefix', 7, 0)"
+1408,H100,"('prefix', 7, 0)"
+H100,1409,"('prefix', 7, -1)"
+1415,H73,height polynomial
+H73,H74,height polynomial
+H74,1416,height polynomial
+H99,1421,"('prefix', 7, 0)"
+1508,H122,height polynomial
+H122,1509,height polynomial
+1745,H134,height polynomial
+H134,1746,height polynomial
+H37,H40,"('restart', 7, 0)"
+H112,H48,"('restart', 7, 1)"
+H48,H50,"('restart', 7, 0)"
+H50,H82,"('restart', 7, -1)"
+H130,1359,"('restart', 7, 0)"
+H5,1340,"('restart', 7, 0)"
+H4,1343,"('restart', 7, 0)"
+H7,1424,"('restart', 7, 0)"
+H8,1422,"('restart', 7, 0)"
+1335,H94,"('restart', 7, 0)"
+H71,1338,"('restart', 7, 0)"

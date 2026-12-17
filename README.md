@@ -10,11 +10,13 @@ where Cₙ = λf x.fⁿ x, starting at zero. Only F counts toward the program bu
 
 ## Numerical programs through 35 bits
 
-[Download the offline atlas](https://raw.githubusercontent.com/rain-1/church-growth/main/results/35/index.html) and open the saved file. [Strict census](reports/44-observations.md) · [Growth order](reports/46-order35.md) · [All numerical programs, gzip CSV](results/35/members.csv.gz) · [146 open placements](results/35/frontier.csv)
+[Download the complete offline atlas](https://raw.githubusercontent.com/rain-1/church-growth/main/results/order35/index.html) and open the saved file. [Strict census](reports/44-observations.md) · [Complete growth order](reports/49-complete35.md) · [All numerical programs, gzip CSV](results/order35/members.csv.gz) · [All 146 resolutions](results/order35/resolutions.csv)
 
-Of **13,177,198** closed programs, **1,625,131** return a Church numeral on every Church input. The 35-bit increment contributes 713,337. Exactly one new program passes inputs zero through five and fails at six. It normalizes everywhere and returns an extra binder on [positive multiples of six](reports/43-six.md).
+Of **13,177,198** closed programs, **1,625,131** return a Church numeral on every Church input. All have a position in the [2,239 eventual laws](results/order35/laws.csv) spanning 2,195 layers. The 35-bit increment contributes 713,337 programs. Exactly one new program passes inputs zero through five and fails at six. It normalizes everywhere and returns an extra binder on [positive multiples of six](reports/43-six.md).
 
-[Seven new diagonals](reports/45-reset.md) join the fastest part of the order. The strongest new program comes fourth. The 33-bit champion remains unique. The top 23 laws are settled, including two spellings of one law. The [partial hierarchy](results/35/laws.csv) places 1,624,985 programs in 2,131 laws across 2,088 layers. All 146 unplaced programs have primitive recursive index formulas.
+The 33-bit champion remains unique. The fastest of [seven new diagonals](reports/45-reset.md) comes fourth. The [first 35-bit edition](reports/46-order35.md) left 146 growth placements open. [Comparing feedback loops](reports/47-feedback.md) and [measuring the effect of a restart](reports/48-restarts.md) helped close the frontier.
+
+The atlas opens on a 35-bit program that returns the input on even arguments and builds towers on odd ones. That one program changes places with **2,052 other laws** infinitely often. See [all incomparable pairs](results/order35/incomparable.csv) for their winners by input residue.
 
 ## Numerical programs through 34 bits
 

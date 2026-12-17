@@ -46,3 +46,6 @@
 44. [Proving only what a function will be asked](44-observations.md) learns finite inductive tables and completes the 35-bit strict census.
 45. [Fourth place by forgetting the argument](45-reset.md) orders seven new diagonals and proves the champion survives.
 46. [The numerical order through 35 bits](46-order35.md) derives the residual recurrences and places 1,624,985 programs.
+47. [One fewer iteration can win the race](47-feedback.md) extends automatic loop comparisons to shortened clocks and proves a reversal at the second step.
+48. [How much does a restart buy?](48-restarts.md) compares changing operations and finds coordinates for frozen exponents.
+49. [All 146 placements and the program that crosses 2,052 laws](49-complete35.md) completes the numerical ordering through 35 bits with 2,239 laws.
