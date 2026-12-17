@@ -1,0 +1,48 @@
+row,rule,result
+112,full layers hBh below hhB,113
+113,full layers hhB below Fhh,111
+81,schema,"('n', 'j*T_n(2*j-1)', 'T_n(j-1)')"
+82,schema,"('n', 'j*F^j(n)', 'F^(j-1)(n)')"
+83,schema,"('n', 'j*T_n(j)', 'T_n(j-1)')"
+102,schema,g[2*n-4](n)
+79,two-step list,"m=n^1-1, H(x)=U(x,(x+1)*x^1-2,x), x=H^floor(m/2)(n), even m: 0, odd m: U(x,x^1-2,x)"
+80,two-step list,"m=n^1-1, H(x)=U(x,(x+1)*x^1-2,x), x=H^floor(m/2)(n), even m: P^x, odd m: U(x,x^1,P)"
+87,two-step list,"m=n^1-1, H(x)=U(x,(x+1)*x^1-2,x), x=H^floor(m/2)(n), even m: n^(x^n), odd m: U(x,n*x^1,n)"
+89,two-step list,"m=n^1-0, H(x)=T(1*x^1), x=H^floor(m/2)(1), even m: n^(x^n), odd m: U(n,n*x^1,n)"
+94,two-step list,"m=n^1-1, H(x)=U(x,(x+1)*x^1-2,x), x=H^floor(m/2)(n), even m: n^x, odd m: U(x,x^1,n)"
+95,two-step list,"m=n^1-0, H(x)=T(1*x^1), x=H^floor(m/2)(1), even m: n^x, odd m: U(n,x^1,n)"
+103,two-step list,"m=n^1-1, H(x)=U(x,(x+2)*x^2-2,x), x=H^floor(m/2)(n), even m: n^x, odd m: U(x,x^2,n)"
+107,two-step list,"m=n^2-1, H(x)=U(x,(x+1)*x^1-2,x), x=H^floor(m/2)(n), even m: n^x, odd m: U(x,x^1,n)"
+108,two-step list,"m=n^1-0, H(x)=U(x,(x+1)*x^1-2,x), x=H^floor(m/2)(n), even m: n, odd m: n^U(x,x^1-1,n)"
+116,two-step list,"m=n^1-0, H(x)=T(2*x^2), x=H^floor(m/2)(1), even m: n^x, odd m: U(n,x^2,n)"
+121,two-step list,"m=n^2-0, H(x)=T(1*x^1), x=H^floor(m/2)(1), even m: n^x, odd m: U(n,x^1,n)"
+125,two-step list,"m=n^1-0, H(x)=T(1*x^1), x=H^floor(m/2)(n), even m: n, odd m: n^U(n,x^1-1,n)"
+5,same as,4
+30,same as,29
+33,same as,32
+42,same as,41
+48,same as,46
+49,same as,47
+58,same as,57
+47,restart below,41
+41,restart below,46
+52,restart below,50
+9,above,985000000
+10,above,1169000000
+10,below,1169000100
+14,below,900000000
+15,below,968000000
+16,above,1299000000
+16,below,1299000100
+18,below,892000000
+20,above,1198000100
+23,below,1712500000
+24,above,845000000
+28,above,1555500000
+28,below,1556000000
+29,above,1797500000
+29,below,1798000000
+32,below,844000000
+35,below,1331250000
+36,below,1331000000
+53,below,1397000000

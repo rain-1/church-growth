@@ -88,13 +88,7 @@ def census(p):
     extra=extend(p)
     old={int(j):decode(v) for j,s,l,a,b,c,o,v,*_ in r.read(r.OUT/'laws.csv')}
     assert len(old)==len(set(old.values()))==2225
-    keys={v:vector(v) for v in [*old.values(),*extra.values()]}
-    scores={v:tuple(sorted(key,reverse=True)) for v,key in keys.items()}
-    laws=sorted(keys,key=lambda v:(scores[v],keys[v]))
-    ids={v:j for j,v in enumerate(laws,1)}
-    assert list(map(ids.get,old.values()))==sorted(map(ids.get,old.values()))
-    strata={k:j for j,k in enumerate(sorted(set(scores.values())),1)}
-    write('remap','previous_record record',((j,ids[v]) for j,v in old.items()))
+    ids=publish(OUT,old,extra,vector,2944496)
     write('branches','key size_formula',sorted(p.labels.items()))
     write('edges','left relation right proof',p.edges)
     def resolutions():
@@ -105,14 +99,28 @@ def census(p):
                 yield (b,d,j,ids[extra[b]],p.proof.get(b,d),methods,
                        ' '.join(str(p.rank[x]) for x in ks),p.expr.get(b,k))
     write('resolutions','program kind case record extraction comparison keys expression',resolutions())
+
+
+def publish(out,old,extra,order,base,base_dir=r.OUT):
+    """Shared census writer. Keep each edition and its source IDs separate."""
+    def emit(name,header,rows):
+        with (out/(name+'.csv')).open('w') as f:
+            csvfile(f,header).writerows(rows)
+    keys={v:order(v) for v in [*old.values(),*extra.values()]}
+    scores={v:tuple(sorted(key,reverse=True)) for v,key in keys.items()}
+    laws=sorted(keys,key=lambda v:(scores[v],keys[v]))
+    ids={v:j for j,v in enumerate(laws,1)}
+    assert list(map(ids.get,old.values()))==sorted(map(ids.get,old.values()))
+    strata={k:j for j,k in enumerate(sorted(set(scores.values())),1)}
+    emit('remap','previous_record record',((j,ids[v]) for j,v in old.items()))
     def members():
-        for b,j in r.read(r.OUT/'members.csv.gz'):
+        for b,j in r.read(base_dir/'members.csv.gz'):
             yield b,old[int(j)]
         yield from extra.items()
     counts=Counter()
     shortest={}
     origins={v:str(j) for j,v in old.items()}
-    with ((OUT/'members.csv.gz').open('wb') as raw,
+    with ((out/'members.csv.gz').open('wb') as raw,
           gzip.GzipFile(fileobj=raw,mode='wb',mtime=0,compresslevel=5) as buf,
           io.TextIOWrapper(buf) as f):
         w=csvfile(f,'program record')
@@ -121,10 +129,10 @@ def census(p):
             if v not in shortest or len(b)<len(shortest[v]):
                 shortest[v]=b
             w.writerow((b,ids[v]))
-    assert counts.total()==2944496+len(extra)
+    assert counts.total()==base+len(extra)
     wins,losses,flips,ties=(Counter() for _ in range(4))
     layers={}
-    with (OUT/'incomparable.csv').open('w') as f:
+    with (out/'incomparable.csv').open('w') as f:
         w=csvfile(f,'A B winners_mod_6')
         for j,v in enumerate(laws):
             layers[v]=1
@@ -141,14 +149,12 @@ def census(p):
                 count[v]+=1
                 count[u]+=1
                 w.writerow((ids[u],ids[v],mask))
-    write('laws','record stratum layer through35 at36 shortest previous_record branches wins losses crosses ties',
+    emit('laws','record stratum layer through35 at36 shortest previous_record branches wins losses crosses ties',
           ((ids[v],strata[scores[v]],layers[v],counts[v,True],counts[v,False],shortest[v],
             origins.get(v,'new'),' '.join(map(r.code,r.period(v))),wins[v],losses[v],flips[v],ties[v])
            for v in laws))
     print(len(laws),len(strata),max(layers.values()),wins.total(),flips.total()//2,ties.total()//2)
-    for j in [2056,2052,500,478,2225,2224,10,11]:
-        v=old[j]
-        print(j,ids[v],wins[v],flips[v],ties[v])
+    return ids
 
 
 if __name__=='__main__':

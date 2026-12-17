@@ -58,3 +58,7 @@
 56. [Five budgets on one peak](56-stairs.md) places 2,431 more programs by running maximum and proves why a six-input staircase crosses six other records.
 57. [Reading a whole hierarchy through one argument](57-probes.md) extracts scalar recurrences from function orbits and identifies two clocks that count the same tower differently.
 58. [The seed that wins once](58-clocks.md) proves a first-round reversal and orders longer feedback clocks.
+59. [A second hierarchy hiding in the repetition count](59-multiplicity.md) puts the fastest new 36-bit program in fifth place.
+60. [Four steps back to a numeral](60-returns.md) bounds a pair of reversal programs by counting short excursions from numerical states.
+61. [When a numeral becomes a list](61-list-clocks.md) derives a general two-step recurrence, its consumers and the shifted record comparisons.
+62. [Closing the 36-bit record atlas](62-complete36.md) accounts for all 131 remaining placements and separates 422 pairs that trade wins forever.

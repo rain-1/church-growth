@@ -7,11 +7,15 @@ from pathlib import Path
 from records import OUT, BASE, read, order_key
 
 
-def build(extended=False):
+def build(extended=False, final=False):
+    extended = extended or final
     if extended:
         import records36
         out=records36.OUT
         order=records36.position
+        if final:
+            import final36
+            out,order=final36.OUT,final36.position
         labels={int(j):v for j,v in read(out/'branches.csv')}
     else:
         out=OUT
@@ -47,16 +51,24 @@ def build(extended=False):
     if extended:
         import re
         ids=dict(read(out/'remap.csv'))
+        if final:
+            ids={j:ids[k] for j,k in read(records36.OUT/'remap.csv')}
+            html=html.replace(' Another {{open}} await placement.', '')
+            html=html.replace('max="2219"',f'max="{rows[-1]["s"]}"')
+            html=html.replace('Law 23 and its last crossing', 'Law 23 and a surviving crossing')
+            html=html.replace('Only #2052 still crosses it.', 'It still crosses #2052.')
         html=re.sub(r'(?<![0-9])(2056|2052|500|478|2225|2224)(?![0-9])',
                     lambda m: ids[m[0]],html)
         html=html.replace('data-pair="10 11"',f'data-pair="{ids["10"]} {ids["11"]}"')
     fields=dict(laws=f'{len(rows)-1:,}',strata=f'{rows[-1]["s"]:,}',placed=f'{placed:,}',
                 open=f'{len(open_bits):,}',source='Previous record' if extended else 'Source laws',
-                report='56-stairs.md' if extended else '54-records.md',staircase='',staircase_text='')
+                report='62-complete36.md' if final else '56-stairs.md' if extended else '54-records.md',staircase='',staircase_text='')
     if extended:
         by_code={v:j for j,*_,v,w,f,c,t in read(out/'laws.csv')}
-        x=by_code['680000 '+' '.join(f'680000@-{i}' for i in range(1,6))]
-        y=by_code['660000']
+        scale=100 if final else 1
+        top=str(680000*scale)
+        x=by_code[top+' '+' '.join(f'{top}@-{i}' for i in range(1,6))]
+        y=by_code[str(660000*scale)]
         fields.update(staircase=f'<button data-pair="{x} {y}">Five budgets on one peak</button>',
                       staircase_text=f"a.id==={x}&&b.id==={y}?'A sets its record at multiples of six. B passes that record just one input later and stays ahead for the next four.':")
     for name,value in fields.items():
@@ -66,4 +78,4 @@ def build(extended=False):
 
 if __name__=='__main__':
     import sys
-    build("--36" in sys.argv)
+    build("--36" in sys.argv, "--final" in sys.argv)

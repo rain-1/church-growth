@@ -10,19 +10,20 @@ where Cₙ = λf x.fⁿ x, starting at zero. Only F counts toward the program bu
 
 ## How high has each program reached?
 
-[Download the running-record atlas](https://raw.githubusercontent.com/rain-1/church-growth/main/results/records36/index.html) and open the saved file. [New results](reports/56-stairs.md) · [Record laws](results/records36/laws.csv) · [Programs by record, gzip CSV](results/records36/members.csv.gz) · [Previous edition](reports/54-records.md)
+[Download the running-record atlas](https://raw.githubusercontent.com/rain-1/church-growth/main/results/final36/index.html) and open the saved file. [New results](reports/62-complete36.md) · [Record laws](results/final36/laws.csv) · [Programs by record, gzip CSV](results/final36/members.csv.gz) · [Previous edition](reports/56-stairs.md)
 
-At each input budget N, keep the largest output size on inputs 0 through N. The atlas covers **2,946,927** numerical programs, including every one through 35 bits and 1,321,796 at 36 bits. There are **3,205 record laws** in **3,194 strata**. Strata prioritize the highest recurring peaks. The atlas shows the exact winner on each budget residue. Even among nondecreasing records, 310 pairs trade wins forever.
+At each input budget N, keep the largest output size on inputs 0 through N. The atlas covers all **2,947,058** always-numerical programs through 36 bits. There are **3,301 record laws** in **3,290 strata**. Strata prioritize the highest recurring peaks. The atlas shows the exact winner on each budget residue. Even among nondecreasing records, 422 pairs trade wins forever.
 
-The opening example [sets records every six inputs](reports/56-stairs.md). It wins on multiples of six and loses everywhere else against a program with index 2 raised to n^n, on the tail. The [old law with 2,052 crossings](reports/54-records.md#why-there-is-still-a-crossing) has just one left. For [426 programs](results/records36/exceptions.csv), an early peak permanently changes the record.
+The opening example [sets records every six inputs](reports/56-stairs.md). It wins on multiples of six and loses everywhere else against a program with index 2 raised to n^n, on the tail. The [old law with 2,052 crossings](reports/54-records.md#why-there-is-still-a-crossing) now has six. For [426 programs](results/records36/exceptions.csv), an early peak permanently changes the record.
 
 ## Numerical programs through 36 bits
 
-[Strict census](reports/52-census36.md) · [Every 36-bit verdict, gzip CSV](results/36/strict.csv.gz) · [The 385 follow-up cases](results/36/resolutions.csv) · [Growth matches, gzip CSV](results/36/growth.csv.gz) · [2,431 new placements](results/records36/resolutions.csv) · [131 open placements](results/records36/frontier.csv)
+[Strict census](reports/52-census36.md) · [Every 36-bit verdict, gzip CSV](results/36/strict.csv.gz) · [The 385 follow-up cases](results/36/resolutions.csv) · [Growth matches, gzip CSV](results/36/growth.csv.gz) · [2,431 new placements](results/records36/resolutions.csv) · [Last 131 placements](results/final36/resolutions.csv)
 
 Of **24,325,850** closed programs, **2,947,058** return a Church numeral on every Church input. At exactly 36 bits there are 1,321,927 such programs among 11,148,652. Testing inputs 0 through 8 is sufficient through this size. One program [first fails at eight](reports/51-depth.md), yet succeeds on every odd input. Eight other cases admit [short proofs of weak head divergence](reports/50-stack.md).
 
-The [33-bit champion survives](reports/53-ceiling.md). C47 builds a hierarchy that eventually beats every primitive recursive function. We matched 1,319,365 of the new programs to laws in the 35-bit atlas, including 1,492 [by common β-reduct](results/36/equal.csv). Of the [2,562 remaining cases](results/36/frontier.csv), 2,431 now have record placements. The new proofs [observe functions at one argument](reports/57-probes.md) and [compare nested iteration counts](reports/58-clocks.md). **131 placements remain open**. The 35-bit atlas below is the latest complete ordering.
+The [33-bit champion survives](reports/53-ceiling.md). C47 builds a hierarchy that eventually beats every primitive recursive function. We matched 1,319,365 of the new programs to laws in the 35-bit atlas, including 1,492 [by common β-reduct](results/36/equal.csv). All [2,562 remaining cases](results/36/frontier.csv) now have record placements. The [fastest new program](reports/59-multiplicity.md) ranks fifth. The last proofs count [returns to a numeral](reports/60-returns.md) and [alternating lists](reports/61-list-clocks.md). The [closing report](reports/62-complete36.md) separates automatic checks from handwritten arguments.
+
 
 ## Numerical programs through 35 bits
 
