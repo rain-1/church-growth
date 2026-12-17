@@ -6,6 +6,7 @@ from pathlib import Path
 
 import blc
 import domains
+import gaps
 import normal_size
 import positive
 
@@ -77,6 +78,11 @@ def point(f, n, limit=3000):
 
 
 def classify(f, upto=4):
+    b = gaps.recognize(f)
+    if b is not None:
+        return [blc.encode(f), "mixed", "", "", *[gaps.size(b, n) for n in range(upto + 1)]]
+    if gaps.recovery(f):
+        return [blc.encode(f), "mixed", "", "", "D", *[5*n+6 for n in range(1, upto + 1)]]
     proof = positive.search(f)
     values = [point(f, n) for n in range(upto + 1)]
     assert not (proof and "D" in values[1:])
@@ -119,7 +125,7 @@ def census(bits, upto, folder):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--bits", type=int, default=24)
+    cli.add_argument("--bits", type=int, default=25)
     cli.add_argument("--upto", type=int, default=4)
     cli.add_argument("--output", type=Path, default=Path("results"))
     cli.add_argument("--program", help="inspect one closed BLC program")

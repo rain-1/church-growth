@@ -66,10 +66,10 @@ class Tests(unittest.TestCase):
     def test_archive(self):
         with Path("results/atlas.csv").open() as src:
             rows = list(csv.DictReader(src))
-        self.assertEqual(len(rows), 19048)
+        self.assertEqual(len(rows), 33382)
         self.assertEqual(len({r["program"] for r in rows}), len(rows))
         self.assertEqual(Counter(r["status"] for r in rows),
-                         dict(total=19011, nowhere=33, mixed=4))
+                         dict(total=33318, nowhere=54, mixed=10))
         for row in rows:
             f = blc.parse(row["program"])
             if row["positive_policy"]:
@@ -84,7 +84,7 @@ class Tests(unittest.TestCase):
 
     def test_first_failure(self):
         rows = first_failure.verify()
-        self.assertEqual(Counter(k for _, k, _ in rows), {0: 33, 1: 3, 2: 1})
+        self.assertEqual(Counter(k for _, k, _ in rows), {0: 54, 1: 9, 2: 1})
         self.assertEqual(min(len(b) for b, k, _ in rows if k), 24)
         self.assertEqual(min(len(b) for b, _, _ in rows), 18)
         self.assertEqual([b for b, k, _ in rows if k == 2], ["000101100001100001101010"])

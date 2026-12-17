@@ -44,3 +44,13 @@ def summarize(folder):
 
 if __name__ == "__main__":
     summarize(Path("results"))
+
+
+def list_score(n):
+    """Exact symbolic BLC score of diagonal(families.PUSH), see note 6."""
+    if n < 0:
+        raise ValueError("negative input")
+    if n < 2:
+        return str((6, 17)[n])
+    m = f"tower({n}, {n*n+n-1})" if n < 4 else f"H^{n // 2}({n})"
+    return f"4+{m}*(5*{m}+8)" if n % 2 else f"5*{m}+6"

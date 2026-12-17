@@ -106,4 +106,18 @@ def cutoff(f):
                 seed = seed[0]
             if k and seed == k-1:
                 return k+1, "projection"
-    return None
+    # Independent proofs for the 25-bit frontier.
+    import families
+    special = families.endless(f)
+    if special:
+        return 0, special
+    reduced = families.erase(f)
+    if reduced != f and nowhere(reduced):
+        return 0, "erase-head"
+    if families.positive_diverges(f):
+        import normal_size
+        try:
+            normal_size.stack((f, ((0,),)), 3000)
+        except (normal_size.Limit, RecursionError):
+            return None
+        return 1, "collision"

@@ -49,6 +49,9 @@ EXTRA = ("orbit", "wrapped", "numeric", "neutral", "arrows", "wide", "linear")
 
 
 def attempt(t, policy, limit):
+    if policy == "families":
+        from families import prove
+        return prove(t, limit)
     nodes = [("number",), ("rigid",), ("affine",), ("normal",), ("safe",), ("wrapped",)]
     ids = {}
     table = {}
@@ -262,7 +265,10 @@ def attempt(t, policy, limit):
     }
 
 
-def search(t, limit=3000, policies=POLICIES + EXTRA):
+ALL = POLICIES + EXTRA + ("families",)
+
+
+def search(t, limit=3000, policies=ALL):
     for policy in policies:
         p = attempt(t, policy, limit)
         if p:
@@ -271,4 +277,4 @@ def search(t, limit=3000, policies=POLICIES + EXTRA):
 
 def validate(t, proof):
     policy = proof.get("policy")
-    return policy in POLICIES + EXTRA and attempt(t, policy, 3000) == proof
+    return policy in ALL and attempt(t, policy, 3000) == proof
