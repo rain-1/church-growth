@@ -14,19 +14,19 @@ where Cₙ = λf x.fⁿ x, starting at zero. Only F counts toward the program bu
 2. Among total programs of at most b bits, what is the largest output at input n? The [12-bit envelope](reports/02-growth.md) is exact for all n. The larger leaderboard uses only measured scores of proved-total programs and reports missing scores.
 3. Which functions eventually dominate others? A sample maximum cannot answer this. The [iteration hierarchy](reports/02-growth.md) gives an infinite strict chain. The [one-hole construction](reports/03-domains.md) shows how far out a failure of totality can hide.
 
-## First census
+## Exact domains through 24 bits
+
+[All nine 21-bit holdouts](reports/04-invariants.md) are total. The [first-failure maximum](reports/05-first-failure.md) jumps from zero at 23 bits to two at 24 bits. The [37 non-total programs](results/failures.csv) include one unique maximizer. See the [original pilot](results/pilot/summary.csv) for the earlier 88 open cases.
 
 All 19,048 closed terms of at most 24 bits, counted as syntax trees, including programs that ignore their input and distinct programs with the same behaviour.
 
 | Verdict | Count | Meaning |
 |---|---:|---|
-| total | 18,933 | Proof for arbitrary positive inputs and separate check at zero |
-| nowhere | 2 | Constant divergence proved on every input |
-| mixed | 3 | Both outcomes witnessed |
-| non-total | 22 | Divergence witnessed, domain not settled by the classifier |
-| open | 88 | Totality undecided |
+| total | 19,011 | Proof for arbitrary positive inputs and separate check at zero |
+| nowhere | 33 | Divergence proved on every input |
+| mixed | 4 | Three domains {0} and one {0,1} |
 
-Columns 0–4 give exact sizes, D for proved weak-head divergence, or ? for missing size. A total row can contain ? even when a proof guarantees a finite answer. The positive policy and judgment count describe one proof search, with zero checked separately. They do not measure shortest proofs.
+Columns 0–4 give exact sizes, D for proved absence of a full normal form, or ? for missing size. A total row can contain ? even when a proof guarantees a finite answer. The positive policy and judgment count describe one proof search, with zero checked separately. They do not measure shortest proofs.
 
 ## Reproduce on goblin
 
@@ -34,6 +34,7 @@ Python 3.13 standard library. Run from a checkout on goblin.
 
     python3 atlas.py --bits 24 --upto 4
     python3 study.py
+    python3 first_failure.py
     python3 -m unittest -v
     python3 atlas.py --program 000101100001101010 --upto 5
 

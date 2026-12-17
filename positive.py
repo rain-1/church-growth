@@ -41,12 +41,15 @@ class Unknown(Exception):
     pass
 
 
-N, RIGID, AFFINE, NORMAL, SAFE = range(5)
+N, RIGID, AFFINE, NORMAL, SAFE, WRAPPED = range(6)
 POLICIES = ("lazy", "constant", "early", "affine", "safe")
 
 
+EXTRA = ("orbit", "wrapped", "numeric", "neutral", "arrows", "wide", "linear")
+
+
 def attempt(t, policy, limit):
-    nodes = [("number",), ("rigid",), ("affine",), ("normal",), ("safe",)]
+    nodes = [("number",), ("rigid",), ("affine",), ("normal",), ("safe",), ("wrapped",)]
     ids = {}
     table = {}
     pending = set()
@@ -82,8 +85,10 @@ def attempt(t, policy, limit):
         if key in pending or len(pending) + len(table) >= limit or len(pending) >= 160:
             raise Unknown
         pending.add(key)
-        result = fn(*args)
-        pending.remove(key)
+        try:
+            result = fn(*args)
+        finally:
+            pending.remove(key)
         table[key] = result
         return result
 
@@ -91,7 +96,9 @@ def attempt(t, policy, limit):
         if type(v) == int:
             return env[v]
         if len(v) == 1:
-            if policy == "affine" and not free(v) and affine(v):
+            abstract = policy == "affine" or (
+                policy == "linear" and type(v[0]) == tuple and len(v[0]) == 1)
+            if abstract and not free(v) and affine(v):
                 return AFFINE
             if literal(v):
                 return N
@@ -105,7 +112,7 @@ def attempt(t, policy, limit):
         return apply(read(v[0], env), read(v[1], env))
 
     def normal(x):
-        if x not in (N, RIGID, AFFINE, NORMAL, SAFE):
+        if x > WRAPPED and nodes[x][0] != "arrow":
             prove(("normal", x), body, x)
 
     def body(x):
@@ -117,7 +124,60 @@ def attempt(t, policy, limit):
     def apply(f, x):
         return prove((f, x), action, f, x)
 
+    def check(x, target):
+        if x == target:
+            return
+        if target == NORMAL:
+            normal(x)
+        elif target == SAFE:
+            normal(apply(x, NORMAL))
+        elif target == WRAPPED:
+            while nodes[x][0] == "constant":
+                x = nodes[x][1]
+            if x not in (RIGID, WRAPPED):
+                raise Unknown
+        elif nodes[target][0] == "arrow":
+            normal(x)
+            _, domain, codomain = nodes[target]
+            check(apply(x, domain), codomain)
+        else:
+            raise Unknown
+
+    def widen(g, x, first):
+        # Check the first image and then a fresh arbitrary member.
+        j = intern(("arrow", RIGID, RIGID))
+        jj = intern(("arrow", j, j))
+        targets = {
+            "neutral": [j, NORMAL],
+            "arrows": [jj, j, SAFE, NORMAL],
+            "numeric": [intern(("arrow", N, j)), j, NORMAL],
+            "wrapped": [intern(("arrow", WRAPPED, WRAPPED)), WRAPPED, NORMAL],
+            "wide": [NORMAL, SAFE, j],
+            "linear": [AFFINE, NORMAL],
+        }
+        for target in targets[policy]:
+            try:
+                check(first, target)
+                check(apply(g, target), target)
+            except Unknown:
+                continue
+            invariant.append((g, x, target))
+            return target
+        raise Unknown
+
     def action(f, x):
+        if policy in EXTRA:
+            if f == WRAPPED:
+                normal(x)
+                return WRAPPED
+            if f == NORMAL and x == RIGID:
+                return NORMAL
+            if nodes[f][0] == "arrow":
+                _, domain, codomain = nodes[f]
+                check(x, domain)
+                return codomain
+            if f == N and nodes[x][0] == "arrow" and nodes[x][1] == nodes[x][2]:
+                return x
         if f in (N, AFFINE) and x == AFFINE:
             return AFFINE
         if f == N and x == SAFE:
@@ -145,6 +205,21 @@ def attempt(t, policy, limit):
         # g(x) ⊆ y and g(y) ⊆ y by earlier completed applications.
         _, g = nodes[f]
         y = apply(g, x)
+        if policy == "orbit":
+            # A finite transient followed by an abstract cycle. Forget
+            # the phase only after proving all positive phases normalize.
+            seen = set()
+            phase = y
+            while phase not in seen:
+                if len(seen) >= 64:
+                    raise Unknown
+                seen.add(phase)
+                normal(phase)
+                phase = apply(g, phase)
+            invariant.append((g, x, len(seen)))
+            return NORMAL
+        if policy in EXTRA and y != x:
+            return widen(g, x, y)
         if policy == "safe" and nodes[y][0] in ("constant", "safe"):
             normal(y)
             z = apply(g, SAFE)
@@ -172,7 +247,7 @@ def attempt(t, policy, limit):
     try:
         if free(t):
             raise ValueError("expected a closed function")
-        if policy == "affine" and len(t) == 1:
+        if policy in ("affine", "linear") and len(t) == 1:
             normal(read(t[0], (N,)))
         else:
             normal(apply(read(t, ()), N))
@@ -187,8 +262,8 @@ def attempt(t, policy, limit):
     }
 
 
-def search(t, limit=3000):
-    for policy in POLICIES:
+def search(t, limit=3000, policies=POLICIES + EXTRA):
+    for policy in policies:
         p = attempt(t, policy, limit)
         if p:
             return p
@@ -196,4 +271,4 @@ def search(t, limit=3000):
 
 def validate(t, proof):
     policy = proof.get("policy")
-    return policy in POLICIES and attempt(t, policy, 3000) == proof
+    return policy in POLICIES + EXTRA and attempt(t, policy, 3000) == proof

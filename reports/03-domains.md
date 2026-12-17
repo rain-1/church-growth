@@ -4,7 +4,7 @@ Study the domain of F on Cₙ = λf x.fⁿ x, n ≥ 0, under full beta-normaliza
 
 ## Three mixed programs in the census
 
-The [atlas](../results/atlas.csv) found these three witnesses at 24 bits. Each formula below settles its entire domain.
+The [atlas](../results/pilot/atlas.csv) found these three witnesses at 24 bits. Each formula below settles its entire domain.
 
 | BLC | Function | Defined inputs and scores |
 |---|---|---|

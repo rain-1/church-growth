@@ -4,7 +4,7 @@ For every closed BLC term F of at most 20 bits, ask whether F Cₙ has a full be
 
 ## Computer-assisted proof
 
-[Enumeration](../blc.py) at size b under k lambdas partitions the grammar by first constructor. There is one index if 2 ≤ b ≤ k+1. A lambda spends two bits and increases k by one. An application spends two bits and partitions the remainder between its children in every ordered way. This disjoint recursion starts with k = 0. See the [counts](../results/summary.csv).
+[Enumeration](../blc.py) at size b under k lambdas partitions the grammar by first constructor. There is one index if 2 ≤ b ≤ k+1. A lambda spends two bits and increases k by one. An application spends two bits and partitions the remainder between its children in every ordered way. This disjoint recursion starts with k = 0. See the [counts](../results/pilot/summary.csv).
 
 For zero we check an actual normal form with a [closure machine](../normal_size.py). Expose a variable head under fresh binders, then recursively normalize every operand. A de Bruijn index i contributes i+2 bits. Each lambda or application adds two bits. Memoized subtree counts are added once per occurrence. Completed positive results thus witness finite normalization. A resource cut is inconclusive.
 

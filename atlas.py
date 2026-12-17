@@ -5,6 +5,7 @@ from collections import Counter
 from pathlib import Path
 
 import blc
+import domains
 import normal_size
 import positive
 
@@ -79,8 +80,14 @@ def classify(f, upto=4):
     proof = positive.search(f)
     values = [point(f, n) for n in range(upto + 1)]
     assert not (proof and "D" in values[1:])
-    if f in (OMEGA, (OMEGA,)):
-        status = "nowhere"
+    domain = None if proof else domains.cutoff(f)
+    if domain:
+        k, _ = domain
+        for i in range(k, len(values)):
+            if isinstance(values[i], int):
+                raise AssertionError("conflicting domain proofs")
+            values[i] = "D"
+        status = "mixed" if k else "nowhere"
     elif proof and isinstance(values[0], int):
         status = "total"
     elif "D" in values:
