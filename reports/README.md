@@ -42,3 +42,7 @@
 40. [Two outer steps can settle a race between loop nests](40-races.md) compares nested loops, changing clocks and frozen parameters.
 41. [Closing the 231 growth cases through 34 bits](41-finish.md) gives the complete numerical order, derivations and replay.
 42. [Four more bits buy a faster diagonal](42-tree-clocks.md) gives a 37-bit lower bound and a decision procedure for an infinite family.
+43. [Six is the first failure](43-six.md) proves the sharp new cutoff and a failure on precisely the positive multiples of six.
+44. [Proving only what a function will be asked](44-observations.md) learns finite inductive tables and completes the 35-bit strict census.
+45. [Fourth place by forgetting the argument](45-reset.md) orders seven new diagonals and proves the champion survives.
+46. [The numerical order through 35 bits](46-order35.md) derives the residual recurrences and places 1,624,985 programs.

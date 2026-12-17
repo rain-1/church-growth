@@ -8,6 +8,14 @@ where Cₙ = λf x.fⁿ x, starting at zero. Only F counts toward the program bu
 
 [First results](reports/README.md) · [Census](results/summary.csv) · [All profiles](results/atlas.csv) · [Sample leaders](results/observed.csv) · [Example programs](results/examples.csv)
 
+## Numerical programs through 35 bits
+
+[Download the offline atlas](https://raw.githubusercontent.com/rain-1/church-growth/main/results/35/index.html) and open the saved file. [Strict census](reports/44-observations.md) · [Growth order](reports/46-order35.md) · [All numerical programs, gzip CSV](results/35/members.csv.gz) · [146 open placements](results/35/frontier.csv)
+
+Of **13,177,198** closed programs, **1,625,131** return a Church numeral on every Church input. The 35-bit increment contributes 713,337. Exactly one new program passes inputs zero through five and fails at six. It normalizes everywhere and returns an extra binder on [positive multiples of six](reports/43-six.md).
+
+[Seven new diagonals](reports/45-reset.md) join the fastest part of the order. The strongest new program comes fourth. The 33-bit champion remains unique. The top 23 laws are settled, including two spellings of one law. The [partial hierarchy](results/35/laws.csv) places 1,624,985 programs in 2,131 laws across 2,088 layers. All 146 unplaced programs have primitive recursive index formulas.
+
 ## Numerical programs through 34 bits
 
 [Download the offline numerical atlas](https://raw.githubusercontent.com/rain-1/church-growth/main/results/order34/index.html) and open the saved file. [Strict census](reports/35-carriers.md) · [Complete growth hierarchy](reports/41-finish.md) · [All 231 resolutions](results/order34/resolutions.csv) · [Every numerical program, gzip CSV](results/order34/members.csv.gz)
