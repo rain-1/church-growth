@@ -119,8 +119,9 @@ def cutoff(f):
         try:
             normal_size.stack((f, ((0,),)), 3000)
         except (normal_size.Limit, RecursionError):
-            return None
-        return 1, "collision"
+            pass
+        else:
+            return 1, "collision"
     import orbits
     proof = orbits.cutoff(f)
     if proof:
@@ -132,4 +133,5 @@ def cutoff(f):
         if p:
             return p[0], "root-" + p[1]
     import closure
-    return closure.cutoff(f)
+    import traps
+    return closure.cutoff(f) or traps.cutoff(f)

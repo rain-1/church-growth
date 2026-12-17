@@ -14,20 +14,20 @@ where Cₙ = λf x.fⁿ x, starting at zero. Only F counts toward the program bu
 2. Among total programs of at most b bits, what is the largest output at input n? The [12-bit envelope](reports/02-growth.md) is exact for all n. The larger leaderboard uses only measured scores of proved-total programs and reports missing scores.
 3. Which functions eventually dominate others? A sample maximum cannot answer this. The [iteration hierarchy](reports/02-growth.md) gives an infinite strict chain. The [one-hole construction](reports/03-domains.md) shows how far out a failure of totality can hide.
 
-## Exact domains through 27 bits
+## Exact domains through 28 bits
 
-Every one of the 107,993 closed programs through 27 bits has a domain proof. Counts include distinct syntax trees with the same behaviour and programs that ignore their input.
+All 197,263 closed programs through 28 bits have domain proofs. Counts include distinct syntax trees with the same behaviour and programs that ignore their input.
 
-| Verdict | Exactly 27 bits | Through 27 bits |
+| Verdict | Exactly 28 bits | Through 28 bits |
 |---|---:|---:|
-| Total | 47,096 | 107,808 |
-| Nowhere defined | 44 | 160 |
-| Mixed | 6 | 25 |
+| Total | 88,981 | 196,789 |
+| Nowhere defined | 238 | 398 |
+| Mixed | 51 | 76 |
 | Open | 0 | 0 |
 
-The [185 non-total programs](results/failures.csv) first fail at zero (160), one (17), two (7) or three (1). The unique champion is [a delayed input](reports/11-delayed-input.md). Every domain through 27 bits is an initial segment or all inputs. The smallest internal gap therefore needs 28 to 33 bits. The [33-bit example](reports/08-gaps.md) misses every odd input from three onward.
+The [474 non-total programs](results/failures.csv) first fail at zero (398), one (52), two (21) or three (3). Every domain through 28 bits is an initial segment or all inputs. The smallest internal gap needs 29 to 33 bits. The [33-bit example](reports/08-gaps.md) misses every odd input from three onward.
 
-The [52 former holdouts](results/frontier27.csv) now have a [rule-by-rule ledger](results/proofs27.csv). Read about [affine expansion and neutral powers](reports/12-closure.md), [constant functions](reports/13-iterators.md) and [a growing head loop](reports/14-cycle.md). Earlier investigations are preserved in the [notebook](reports/README.md) and [pilot](results/pilot/summary.csv).
+The [99 former holdouts](results/initial28.csv) have a [rule-by-rule ledger](results/proofs28.csv). Read about [finite words of operations](reports/15-words.md), [a weight that survives erasure](reports/16-weight.md) and [infinite binder chains](reports/17-binders.md). Beyond the census, [eight recoveries](reports/18-recovery.md) have proofs covering all positive inputs. Earlier investigations are preserved in the [notebook](reports/README.md) and [pilot](results/pilot/summary.csv).
 
 Columns 0–4 give exact sizes, D for proved absence of a full normal form, or ? for missing size. A total row can contain ? even when a proof guarantees a finite answer. The positive policy and judgment count describe one proof search, with zero checked separately. They do not measure shortest proofs.
 
@@ -35,12 +35,13 @@ Columns 0–4 give exact sizes, D for proved absence of a full normal form, or ?
 
 Python 3.13 standard library. Run from a checkout on goblin.
 
-    python3 atlas.py --bits 27 --upto 4
+    python3 atlas.py --bits 28 --upto 4
     python3 study.py
     python3 first_failure.py
     python3 gaps.py
-    python3 replay27.py
-    python3 frontier.py 27
+    python3 replay27.py results/initial28.csv
+    python3 frontier.py 28
+    python3 recoveries.py
     python3 -m unittest -v
     python3 atlas.py --program 000101100001101010 --upto 5
 

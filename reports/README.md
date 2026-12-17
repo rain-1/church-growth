@@ -14,3 +14,7 @@
 12. [Duplication before normalization](12-closure.md) proves two infinite classes and derives a size law involving n^n.
 13. [A small algebra of constant functions](13-iterators.md) closes thirteen cases with one class and analyzes other iterators.
 14. [A fixed point that loops when iterated twice](14-cycle.md) proves an infinite head reduction and completes all domains through 27 bits.
+15. [Repetition changes length, not nesting depth](15-words.md) proves a closure theorem for finite sequences of lambda operations.
+16. [Counting the applications that survive erasure](16-weight.md) gives a nondecreasing weight for an infinite head reduction.
+17. [Infinitely many lambdas and the 28-bit census](17-binders.md) finishes the 99 holdouts and identifies three first-failure champions.
+18. [Eight more recoveries](18-recovery.md) proves eight positive domains beyond the census, including a function that returns its own code.

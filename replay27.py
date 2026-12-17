@@ -1,4 +1,4 @@
-"""Replay the historical 52 holdouts with named proof rules."""
+"""Replay historical holdouts with named proof rules."""
 import csv
 from pathlib import Path
 import sys
@@ -22,8 +22,8 @@ def resolve(bits):
     raise ValueError(bits)
 
 
-def rows():
-    with Path("results/frontier27.csv").open() as src:
+def rows(path=Path("results/frontier27.csv")):
+    with path.open() as src:
         for row in csv.DictReader(src):
             bits = row["program"]
             yield bits, *resolve(bits)
@@ -32,4 +32,4 @@ def rows():
 if __name__ == "__main__":
     out = csv.writer(sys.stdout, lineterminator="\n")
     out.writerow(["program", "status", "first_failure", "rule"])
-    out.writerows(rows())
+    out.writerows(rows(Path(sys.argv[1])) if len(sys.argv) > 1 else rows())
