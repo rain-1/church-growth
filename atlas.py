@@ -104,7 +104,9 @@ def classify(f, upto=4):
             proof["judgments"] if proof else "", *values]
 
 
-def census(bits, upto, folder):
+def census(bits, upto, folder, pool=None):
+    from functools import partial
+    evaluate = partial(classify, upto=upto)
     folder.mkdir(parents=True, exist_ok=True)
     with (folder / "atlas.csv").open("w") as out, (folder / "summary.csv").open("w") as stats:
         write = csv.writer(out, lineterminator="\n").writerow
@@ -114,8 +116,9 @@ def census(bits, upto, folder):
         summary(["bits", "count", *labels])
         for size in range(4, bits + 1):
             counts = Counter()
-            for f in blc.generate("bits", size):
-                row = classify(f, upto)
+            terms = blc.generate("bits", size)
+            rows = pool.imap(evaluate, terms, chunksize=128) if pool else map(evaluate, terms)
+            for row in rows:
                 write(row)
                 counts[row[1]] += 1
             assert sum(counts.values()) == blc.count("bits", size)
@@ -125,14 +128,21 @@ def census(bits, upto, folder):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--bits", type=int, default=28)
+    cli.add_argument("--bits", type=int, default=29)
     cli.add_argument("--upto", type=int, default=4)
     cli.add_argument("--output", type=Path, default=Path("results"))
     cli.add_argument("--program", help="inspect one closed BLC program")
+    cli.add_argument("--jobs", type=int, default=1, help="parallel census workers")
     args = cli.parse_args()
+    if args.jobs < 1:
+        cli.error("use at least one worker")
     if args.upto < 0 or args.bits < 4:
         cli.error("use nonnegative inputs and at least four bits")
     if args.program:
         print(classify(blc.parse(args.program), args.upto))
+    elif args.jobs > 1:
+        from multiprocessing import Pool
+        with Pool(args.jobs) as pool:
+            census(args.bits, args.upto, args.output, pool)
     else:
         census(args.bits, args.upto, args.output)

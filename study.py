@@ -63,3 +63,16 @@ def square_neutral_score(n):
     if n < 2:
         return (8, 11)[n]
     return (9 * n**n + 14) * 2**(n-2) - 4
+
+
+def layer_score(rule, n):
+    """Exact diagonal scores for the three layer rules in note 21."""
+    if n < 0:
+        raise ValueError("negative input")
+    if rule == "constant-swap":
+        return 6 if not n else 15 + 5*n + 2*((1-n) % 3)
+    if rule == "constant-coat":
+        return (6, 14)[n] if n < 2 else n**3 + 3*n*n + 7*n + 10
+    if rule == "coat-square":
+        return (8, 16, 24)[n] if n < 3 else n**3 + 2*n*n + 5*n + 12
+    raise ValueError(rule)

@@ -134,4 +134,5 @@ def cutoff(f):
             return p[0], "root-" + p[1]
     import closure
     import traps
-    return closure.cutoff(f) or traps.cutoff(f)
+    import frontier29
+    return closure.cutoff(f) or traps.cutoff(f) or frontier29.cutoff(f)

@@ -21,7 +21,7 @@ def verify(path=Path("results/atlas.csv")):
         for row in csv.DictReader(src):
             bits = row["program"]
             f = blc.parse(bits)
-            if len(bits) > 28 or blc.encode(f) != bits:
+            if len(bits) > 29 or blc.encode(f) != bits:
                 raise ValueError(bits)
             counts[bits] += 1
             if row["status"] == "total":
@@ -41,7 +41,7 @@ def verify(path=Path("results/atlas.csv")):
                     if not isinstance(atlas.point(f, i), int):
                         raise ValueError(bits)
                 residual.append((bits, k, rule))
-    if (len(counts) != sum(blc.count("bits", n) for n in range(4, 29))
+    if (len(counts) != sum(blc.count("bits", n) for n in range(4, 30))
             or max(counts.values()) != 1):
         raise ValueError("incomplete or duplicate coverage")
     return residual
@@ -53,7 +53,7 @@ if __name__ == "__main__":
         w = csv.writer(out, lineterminator="\n")
         w.writerow(["program", "first_failure", "rule"])
         w.writerows(rows)
-    for size in range(4, 29):
+    for size in range(4, 30):
         cases = [(k, b) for b, k, _ in rows if len(b) <= size]
         if cases:
             best = max(k for k, _ in cases)

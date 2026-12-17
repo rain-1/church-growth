@@ -18,3 +18,8 @@
 16. [Counting the applications that survive erasure](16-weight.md) gives a nondecreasing weight for an infinite head reduction.
 17. [Infinitely many lambdas and the 28-bit census](17-binders.md) finishes the 99 holdouts and identifies three first-failure champions.
 18. [Eight more recoveries](18-recovery.md) proves eight positive domains beyond the census, including a function that returns its own code.
+19. [Six arrangements of three leaves](19-ranks.md) separates two total programs from four that fail at two.
+20. [A substitution calculus for divergence](20-persistence.md) checks persistence under reduction, including under binders.
+21. [A counter made of unused binders](21-layers.md) derives two cubic size laws and a periodic correction.
+22. [When the argument returns to the head](22-returns.md) explains the residual cycles and numeral-dependent self-applications.
+23. [All domains through 29 bits](23-census.md) gives the census and 122 proofs transferred to size 30.
