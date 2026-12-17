@@ -11,3 +11,6 @@
 9. [Two programs, one exponential law](09-orbits.md) derives an exact size recurrence and proves fourteen totality cases.
 10. [Two forks and a knot](10-forks.md) completes all domains through 26 bits.
 11. [Three successes before the first failure](11-delayed-input.md) proves a new lower bound and opens the 27-bit frontier.
+12. [Duplication before normalization](12-closure.md) proves two infinite classes and derives a size law involving n^n.
+13. [A small algebra of constant functions](13-iterators.md) closes thirteen cases with one class and analyzes other iterators.
+14. [A fixed point that loops when iterated twice](14-cycle.md) proves an infinite head reduction and completes all domains through 27 bits.

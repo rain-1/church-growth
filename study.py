@@ -54,3 +54,12 @@ def list_score(n):
         return str((6, 17)[n])
     m = f"tower({n}, {n*n+n-1})" if n < 4 else f"H^{n // 2}({n})"
     return f"4+{m}*(5*{m}+8)" if n % 2 else f"5*{m}+6"
+
+
+def square_neutral_score(n):
+    """Score of λn q.n (λx.x x q) n. See note 12."""
+    if n < 0:
+        raise ValueError("negative input")
+    if n < 2:
+        return (8, 11)[n]
+    return (9 * n**n + 14) * 2**(n-2) - 4

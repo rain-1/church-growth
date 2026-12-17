@@ -71,7 +71,7 @@ def prove(f, limit):
         if u is None:
             continue
         if u != f:
-            p = positive.search(u, limit, tuple(p for p in positive.ALL if p != "orbits"))
+            p = positive.search(u, limit, positive.POLICIES + positive.EXTRA + ("families",))
             if p:
                 return dict(p, policy="orbits", rule="reduce-" + p["policy"])
         rule = orbit(u)

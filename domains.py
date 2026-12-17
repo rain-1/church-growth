@@ -131,3 +131,5 @@ def cutoff(f):
         p = cutoff(u) if len(u) == 1 else orbits.cutoff(u)
         if p:
             return p[0], "root-" + p[1]
+    import closure
+    return closure.cutoff(f)
