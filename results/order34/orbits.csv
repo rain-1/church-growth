@@ -1,0 +1,975 @@
+left,relation,right,proof
+5759,=,D17,"('forward', 0, 'x')"
+D17,=,D92,"('forward', 0, 'x')"
+D92,<,5762,"('forward', 0, 'x')"
+5762,<,5763,"('forward', 0, 'x')"
+5763,<,5764,"('forward', 0, 'x')"
+5764,=,D7,"('forward', 0, 'x')"
+D7,<,5765,separate
+5765,<,5766,"('forward', 0, 'x')"
+5766,<,5769,"('forward', 0, 'x')"
+5769,<,D25,"('forward', 0, 'x')"
+D25,<,5770,"('forward', 0, 'x')"
+5770,<,5771,separate
+5771,<,5772,separate
+5772,<,5774,separate
+5774,=,D16,"('forward', 0, 'x')"
+D16,=,D32,"('forward', 0, 'x')"
+D32,=,D34,"('forward', 0, 'x')"
+D34,=,D42,"('forward', 0, 'x')"
+D42,=,D72,"('forward', 0, 'x')"
+D72,=,D73,"('forward', 0, 'x')"
+D73,=,D88,"('forward', 0, 'x')"
+D88,<,5777,"('forward', 0, 'x')"
+5777,<,5778,"('forward', 0, 'x')"
+5778,<,5779,"('forward', 0, 'x')"
+5779,<,5780,"('forward', 0, 'x')"
+5780,<,5781,"('forward', 0, 'x')"
+5781,<,5782,"('forward', 0, 'x')"
+5782,<,5783,"('forward', 0, 'x')"
+5783,<,5784,"('forward', 0, 'x')"
+5784,<,5785,"('forward', 0, 'x')"
+5785,<,5786,separate
+5786,<,5787,"('forward', -1, ('^', 'x', 'n'))"
+5787,<,5788,"('forward', 1, ('*', 'x', 'n'))"
+5788,<,5789,separate
+5789,<,5790,"('forward', 0, 'x')"
+5790,=,D71,"('forward', 0, 'x')"
+D71,<,5791,"('forward', 0, 'x')"
+5791,<,5792,"('forward', 0, 'x')"
+5792,<,5793,"('forward', 0, 'x')"
+5793,<,5794,"('forward', 0, 'x')"
+5794,<,5805,"('forward', 0, 'x')"
+5805,<,5807,"('reverse', 1, ('^', 'n', 'x'))"
+5807,<,5811,"('forward', 1, ('^', 'n', 'x'))"
+5811,=,D20,"('forward', 0, 'x')"
+D20,<,5812,"('forward', 0, 'x')"
+5812,<,5813,"('forward', 0, 'x')"
+5813,<,5814,"('forward', 0, 'x')"
+5814,<,5815,"('forward', 0, 'x')"
+5815,<,5816,"('forward', 0, 'x')"
+5816,<,5817,"('forward', 0, 'x')"
+5817,<,5818,"('forward', 0, 'x')"
+5818,<,5819,"('forward', 0, 'x')"
+5819,<,5820,separate
+5820,<,5821,separate
+5821,<,5822,separate
+5822,<,5823,separate
+5823,<,5824,"('forward', 1, ('^', 'x', 2))"
+5824,<,5825,separate
+5825,<,5826,separate
+5826,<,5827,separate
+5827,<,5828,separate
+5828,<,5829,separate
+5829,<,5830,separate
+5830,<,5831,"('forward', 0, 'x')"
+5831,<,5832,"('forward', 0, 'x')"
+5832,<,5833,separate
+5833,<,5834,"('forward', 0, ('^', 'x', 'n'))"
+5834,<,5835,separate
+5835,<,5836,"('forward', 0, 'x')"
+5836,<,5837,"('forward', 0, 'x')"
+5837,=,D59,"('forward', 0, 'x')"
+D59,=,D61,"('forward', 0, 'x')"
+D61,<,5838,"('forward', 0, 'x')"
+5838,<,5839,"('forward', 0, 'x')"
+5839,<,5840,separate
+5840,<,5841,"('forward', 0, 'x')"
+5841,<,5842,"('forward', 0, 'x')"
+5842,=,D57,"('forward', 0, 'x')"
+D57,<,5843,"('forward', 0, 'x')"
+5843,<,5844,"('forward', 0, 'x')"
+5844,<,5845,separate
+5845,<,5846,"('forward', 0, 'x')"
+5846,<,5847,"('forward', 0, 'x')"
+5847,<,5850,"('forward', 0, ('^', 'x', 2))"
+5850,<,5851,"('reverse', 0, ('^', 'x', 2))"
+5851,<,5852,"('forward', 0, 'x')"
+5852,<,5853,"('forward', 0, 'x')"
+5853,<,5854,separate
+5854,<,5855,separate
+5855,<,5856,separate
+5856,<,5857,separate
+5857,<,5858,separate
+5858,<,5859,separate
+5859,<,5860,separate
+5860,<,5861,separate
+5861,<,5862,"('forward', 0, 'x')"
+5862,<,5863,separate
+5863,<,5864,"('forward', 0, 'x')"
+5864,<,5865,separate
+5865,<,5866,"('forward', 0, 'x')"
+5866,<,5867,"('forward', 0, 'x')"
+5867,<,5868,separate
+5868,<,5869,separate
+5869,<,5870,separate
+5870,<,5871,separate
+5871,<,5872,separate
+5872,<,5873,separate
+5873,<,5874,separate
+5874,<,5875,separate
+5875,<,5876,"('forward', 0, ('^', 'x', 2))"
+5876,<,5877,separate
+5877,<,5878,separate
+5878,<,5879,"('forward', 1, 'x')"
+5879,<,5880,"('forward', 0, 'x')"
+5880,<,5881,"('forward', 0, 'x')"
+5881,<,5882,separate
+5882,<,5883,separate
+5883,<,5884,"('forward', 0, 'x')"
+5884,<,5885,"('forward', 0, 'x')"
+5885,<,5886,"('forward', 0, ('^', 'x', 'n'))"
+5886,<,5887,separate
+5887,<,5888,separate
+5888,<,5889,"('reverse', 1, ('^', 'x', 'n'))"
+5889,<,5890,"('forward', 0, 'x')"
+5890,<,5891,"('forward', 1, ('^', 'x', 'n'))"
+5891,<,5894,"('forward', 0, ('^', 'x', 'x'))"
+5894,<,5895,"('reverse', 0, ('^', 'x', 'n'))"
+5895,=,D65,"('forward', 0, 'x')"
+D65,<,5896,"('forward', 1, ('^', 'x', 'n'))"
+5896,<,D75,"('forward', 0, 'x')"
+D75,<,5899,"('reverse', 1, ('^', 'x', 'n'))"
+5899,<,5900,"('forward', 1, ('^', 'x', 'n'))"
+5900,=,D44,"('forward', 0, 'x')"
+D44,=,D105,"('forward', 0, 'x')"
+D105,<,5901,"('forward', 0, 'x')"
+5901,<,5902,"('forward', 0, 'x')"
+5902,<,5903,"('forward', 0, 'x')"
+5903,<,5904,"('forward', 0, 'x')"
+5904,<,5905,"('forward', 0, 'x')"
+5905,<,5906,"('forward', 0, 'x')"
+5906,<,5907,separate
+5907,<,5908,separate
+5908,<,5909,separate
+5909,<,5910,separate
+5910,<,5911,"('forward', 0, 'x')"
+5911,<,5912,"('forward', 1, ('^', 'x', 'x'))"
+5912,=,D8,"('forward', 0, 'x')"
+D8,<,5913,"('forward', 0, ('^', 'x', 'n'))"
+5913,<,5914,separate
+5914,<,5915,separate
+5915,<,5916,"('forward', 0, 'x')"
+5916,<,5917,separate
+5917,<,5918,"('forward', 0, 'x')"
+5918,<,5919,separate
+5919,<,5920,separate
+5920,<,5921,separate
+5921,<,5922,separate
+5922,<,5923,separate
+5923,<,5924,separate
+5924,<,5925,separate
+5925,<,5926,separate
+5926,<,5927,separate
+5927,<,5928,separate
+5928,<,5929,separate
+5929,<,5930,"('reverse', 0, ('^', 'x', 'n'))"
+5930,<,5931,separate
+5931,<,5932,separate
+5932,<,5933,"('reverse', 0, ('^', 'x', 'n'))"
+5933,<,5934,separate
+5934,<,5935,separate
+5935,<,5936,separate
+5936,<,5937,separate
+5937,<,5938,separate
+5938,<,5939,separate
+5939,<,5940,separate
+5940,<,5941,"('forward', 1, ('^', 'x', ('*', 'n', 'n')))"
+5941,<,5942,separate
+5942,<,5943,separate
+5943,<,5944,separate
+5944,<,5945,separate
+5945,<,5946,separate
+5946,<,5947,separate
+5947,<,5948,"('forward', 0, 'x')"
+5948,<,5949,separate
+5949,<,5950,separate
+5950,<,5951,separate
+5951,<,5952,separate
+5952,<,5953,separate
+5953,<,5954,separate
+5954,=,D22,"('forward', 0, 'x')"
+D22,=,D46,"('forward', 2, 'x')"
+D46,<,5955,"('forward', 0, 'x')"
+5955,<,5956,"('forward', 0, ('^', 'n', 'x'))"
+5956,<,5957,"('forward', 1, 'x')"
+5957,<,5958,"('forward', 0, 'x')"
+5958,<,5959,separate
+5959,<,5960,separate
+5960,<,5961,separate
+5961,<,5962,separate
+5962,<,5963,"('forward', 0, ('^', 'x', ('^', 'n', 'n')))"
+5963,<,5964,separate
+5964,<,5965,"('forward', 0, ('^', 'x', ('^', 'n', 'n')))"
+5965,<,5966,"('forward', 0, 'x')"
+5966,<,5967,separate
+5967,<,5968,separate
+5968,<,5969,"('forward', 0, ('^', 'x', ('^', 'n', 'n')))"
+5969,<,5970,separate
+5970,<,5971,separate
+5971,<,5972,separate
+5972,<,5973,separate
+5973,<,5974,separate
+5974,<,5975,separate
+5975,<,5976,separate
+5976,<,5977,separate
+5977,<,5978,separate
+5978,<,5979,"('forward', 0, 'x')"
+5979,<,5980,"('forward', 0, 'x')"
+5980,<,5981,"('forward', 0, 'x')"
+5981,<,5982,"('forward', 0, 'x')"
+5982,<,5983,"('forward', 0, 'x')"
+5983,<,5984,"('forward', 0, 'x')"
+5984,<,5985,"('forward', 0, ('^', 'x', 'x'))"
+5985,<,5986,"('forward', 0, 'x')"
+5986,<,5987,"('forward', 1, 'x')"
+5987,<,5988,"('reverse', 2, ('^', 'x', ('*', ('^', 'n', 'n'), 'n')))"
+5988,<,5989,"('forward', 0, ('^', 'x', ('^', 'n', 'n')))"
+5989,<,5990,"('forward', 1, ('^', 'x', 'n'))"
+5990,<,5991,"('forward', 0, 'x')"
+5991,<,5992,"('forward', 0, 'x')"
+5992,<,5993,"('forward', 1, 'x')"
+5993,<,5994,"('forward', 0, 'x')"
+5994,<,5995,separate
+5995,<,5996,separate
+5996,<,5997,separate
+5997,<,5998,separate
+5998,<,5999,"('forward', 0, 'x')"
+5999,<,6000,separate
+6000,<,6001,separate
+6001,<,6002,separate
+6002,<,6003,separate
+6003,<,6004,"('forward', 0, ('^', 'x', ('^', 'n', ('*', 'n', 'n'))))"
+6004,<,6005,separate
+6005,<,6006,separate
+6006,<,6007,separate
+6007,<,6008,"('forward', 0, ('^', 'x', 'n'))"
+6008,<,6009,"('forward', 0, 'x')"
+6009,<,6010,separate
+6010,<,6011,separate
+6011,<,6012,"('forward', -1, ('^', 'n', ('*', 'x', 'x')))"
+6012,<,6013,separate
+6013,<,6014,"('forward', 0, 'x')"
+6014,<,6015,"('forward', 0, ('^', 'x', ('*', 'x', 'x')))"
+6015,<,6016,separate
+6016,<,6017,separate
+6017,<,6018,separate
+6018,<,6019,separate
+6019,<,6020,separate
+6020,<,6021,"('reverse', 0, ('^', 'x', ('^', 'n', ('^', 'n', 'n'))))"
+6021,<,6022,separate
+6022,<,6023,separate
+6023,<,6024,separate
+6024,<,6025,"('forward', 0, 'x')"
+6025,<,6026,separate
+6026,<,6027,"('reverse', 1, ('^', 'x', 'n'))"
+6027,<,6028,"('forward', 0, ('^', 'x', 'n'))"
+6028,<,6029,"('forward', 0, ('^', 'x', 'x'))"
+6029,<,6030,"('forward', 2, 'x')"
+6030,<,6031,separate
+6031,<,6032,"('forward', 0, 'x')"
+6032,<,6033,separate
+6033,<,6034,separate
+6034,<,6035,separate
+6035,<,6036,separate
+6036,<,6037,separate
+6037,<,6038,"('forward', 0, ('^', 'x', 'x'))"
+6038,<,D18,speed
+D18,<,6039,separate
+6039,=,D2,"('forward', 0, 'x')"
+D2,=,D74,"('forward', 0, 'x')"
+D74,<,6040,separate
+6040,<,6041,separate
+6041,<,6042,separate
+6042,<,6043,separate
+6043,<,6044,separate
+6044,<,6045,separate
+6045,<,6046,separate
+6046,<,6047,separate
+6047,<,6048,separate
+6048,<,6049,"('forward', 0, ('^', 'x', 'n'))"
+6049,<,6050,separate
+6050,<,6051,separate
+6051,<,6052,"('forward', 0, 'x')"
+6052,<,6053,separate
+6053,<,6054,separate
+6054,<,6055,separate
+6055,<,6056,separate
+6056,<,6057,"('forward', 0, ('^', 'x', 'x'))"
+6057,<,6058,separate
+6058,<,6059,separate
+6059,<,6060,separate
+6060,<,6061,"('forward', 0, 'x')"
+6061,<,6062,"('forward', 0, 'x')"
+6062,<,6063,separate
+6063,=,D64,"('forward', 0, 'x')"
+D64,<,6064,"('forward', 0, 'x')"
+6064,<,6065,separate
+6065,<,6066,separate
+6066,=,D62,"('forward', 0, 'x')"
+D62,<,6067,"('forward', 0, 'x')"
+6067,<,6068,separate
+6068,=,D55,"('forward', 0, 'x')"
+D55,<,6071,"('forward', 0, 'x')"
+6071,<,6072,"('forward', 0, 'x')"
+6072,<,6073,separate
+6073,<,6074,separate
+6074,<,6075,separate
+6075,<,6076,separate
+6076,<,6077,separate
+6077,<,6078,"('forward', 0, 'x')"
+6078,<,6079,"('forward', 1, ('^', 'x', 'x'))"
+6079,<,6080,"('forward', 0, ('^', 'n', 'x'))"
+6080,<,6081,separate
+6081,<,6082,separate
+6082,<,6083,separate
+6083,<,6084,separate
+6084,<,6085,separate
+6085,<,6086,separate
+6086,<,6087,separate
+6087,<,6088,"('forward', 1, ('^', 'x', 'x'))"
+6088,<,6089,"('forward', 0, 'x')"
+6089,<,6090,separate
+6090,<,6091,separate
+6091,<,6092,separate
+6092,<,6093,separate
+6093,<,6094,separate
+6094,<,6095,separate
+6095,<,6096,separate
+6096,<,6097,separate
+6097,<,6098,separate
+6098,<,6099,separate
+6099,<,6100,separate
+6100,<,6101,separate
+6101,<,6102,separate
+6102,<,6103,separate
+6103,<,6104,separate
+6104,<,6105,separate
+6105,<,6106,separate
+6106,<,6107,separate
+6107,<,6108,"('reverse', 0, ('^', 'n', 'x'))"
+6108,<,6109,separate
+6109,<,6110,separate
+6110,<,6111,separate
+6111,<,6112,separate
+6112,<,6113,separate
+6113,<,6114,separate
+6114,<,6115,separate
+6115,<,6116,separate
+6116,<,6117,separate
+6117,<,6118,separate
+6118,<,6119,"('reverse', 0, ('^', 'n', 'x'))"
+6119,<,6120,separate
+6120,<,6121,separate
+6121,<,6122,separate
+6122,<,6123,separate
+6123,<,6124,separate
+6124,<,6125,separate
+6125,<,6126,separate
+6126,<,6127,separate
+6127,<,6128,separate
+6128,<,6129,"('forward', 0, 'x')"
+6129,<,6130,separate
+6130,<,6131,separate
+6131,<,6132,separate
+6132,<,6133,separate
+6133,<,6134,separate
+6134,<,6135,separate
+6135,<,6136,separate
+6136,<,6137,separate
+6137,<,6138,separate
+6138,<,6139,separate
+6139,<,6140,separate
+6140,<,6141,separate
+6141,<,6142,separate
+6142,<,6143,separate
+6143,<,6144,separate
+6144,<,6145,separate
+6145,<,6146,separate
+6146,<,6147,separate
+6147,<,6148,separate
+6148,<,6149,separate
+6149,<,6150,separate
+6150,<,6151,separate
+6151,<,6152,separate
+6152,<,6153,separate
+6153,<,6154,separate
+6154,<,6155,separate
+6155,<,6156,separate
+6156,<,6157,separate
+6157,<,6158,separate
+6158,<,6159,separate
+6159,<,6160,separate
+6160,<,6161,separate
+6161,<,6162,separate
+6162,<,6163,separate
+6163,<,6164,separate
+6164,<,6165,separate
+6165,<,6166,separate
+6166,<,6167,separate
+6167,<,6168,separate
+6168,<,6169,separate
+6169,<,6170,separate
+6170,<,6171,separate
+6171,<,6172,separate
+6172,<,6173,separate
+6173,<,6174,separate
+6174,<,6175,separate
+6175,<,6176,separate
+6176,<,6177,separate
+6177,<,6178,separate
+6178,<,6179,separate
+6179,<,6180,separate
+6180,<,6181,separate
+6181,<,6182,separate
+6182,<,6183,separate
+6183,<,6184,separate
+6184,<,6185,"('forward', 0, 'x')"
+6185,<,6186,separate
+6186,<,6187,separate
+6187,<,6188,separate
+6188,<,6189,separate
+6189,<,6190,separate
+6190,<,6191,separate
+6191,<,6192,separate
+6192,<,6193,separate
+6193,<,6194,separate
+6194,<,6195,separate
+6195,<,6196,separate
+6196,<,6197,separate
+6197,<,6198,separate
+6198,<,6199,separate
+6199,<,6200,separate
+6200,<,6201,separate
+6201,<,6202,"('forward', 1, ('^', ('^', 'x', 'n'), ('^', 'x', 'n')))"
+6202,<,6203,separate
+6203,<,6204,separate
+6204,<,6205,separate
+6205,<,6206,separate
+6206,<,6207,separate
+6207,<,6208,separate
+6208,<,6209,separate
+6209,<,6210,separate
+6210,<,6211,separate
+6211,<,6212,separate
+6212,<,6213,"('reverse', 1, ('^', 'x', ('^', 'n', 'n')))"
+6213,<,6214,"('forward', 0, ('^', 'x', ('^', 'n', 'n')))"
+6214,<,6215,separate
+6215,<,6216,separate
+6216,<,6217,separate
+6217,<,6218,separate
+6218,<,6219,"('forward', 0, ('^', 'n', ('^', 'x', 'x')))"
+6219,<,6220,separate
+6220,<,6221,"('forward', 0, 'x')"
+6221,<,6222,"('forward', 0, ('^', 'x', ('^', 'x', 'x')))"
+6222,<,6223,separate
+6223,<,6224,separate
+6224,<,6225,separate
+6225,<,6226,separate
+6226,<,6227,"('forward', 0, 'x')"
+6227,<,6228,separate
+6228,<,6229,"('forward', 0, ('^', 'x', 'x'))"
+6229,<,6230,separate
+6230,<,6231,separate
+6231,<,6232,separate
+6232,<,6233,separate
+6233,<,6234,speed
+6234,<,6235,separate
+6235,<,6236,separate
+6236,<,6237,separate
+6237,<,6238,separate
+6238,<,6239,separate
+6239,<,6240,separate
+6240,<,6241,separate
+6241,<,6242,separate
+6242,=,C40,"('forward', 0, 'x')"
+C40,<,6243,separate
+6243,<,6244,separate
+6244,<,6245,separate
+6245,<,6246,separate
+6246,<,6247,separate
+6247,<,6248,separate
+6248,<,6249,separate
+6249,<,6250,"('forward', 0, 'x')"
+6250,<,6251,separate
+6251,<,6252,separate
+6252,<,6253,separate
+6253,<,6254,separate
+6254,<,6255,separate
+6255,<,6256,separate
+6256,<,6257,separate
+6257,<,6258,separate
+6258,<,6259,separate
+6259,<,6260,separate
+6260,<,6261,separate
+6261,<,6262,separate
+6262,<,6263,separate
+6263,<,6264,separate
+6264,<,6265,separate
+6265,<,6266,separate
+6266,<,6267,separate
+6267,<,6268,separate
+6268,<,6269,separate
+6269,<,6270,separate
+6270,<,6271,separate
+6271,<,6272,separate
+6272,<,6273,separate
+6273,<,6274,separate
+6274,<,6275,separate
+6275,<,6276,separate
+6276,<,6277,separate
+6277,<,6278,separate
+6278,<,6279,separate
+6279,<,6280,separate
+6280,<,6281,separate
+6281,<,6282,separate
+6282,<,6283,separate
+6283,<,6284,separate
+6284,<,6285,separate
+6285,<,6286,separate
+6286,<,6287,separate
+6287,<,6288,separate
+6288,<,6289,separate
+6289,<,6290,separate
+6290,<,6291,separate
+6291,<,6292,separate
+6292,<,6293,separate
+6293,<,6294,separate
+6294,<,6295,separate
+6295,<,6296,separate
+6296,<,6297,separate
+6297,<,6298,separate
+6298,<,6299,separate
+6299,<,6300,separate
+6300,<,6301,separate
+6301,<,6302,separate
+6302,<,6303,separate
+6303,<,6304,separate
+6304,<,6305,separate
+6305,<,6306,separate
+6306,<,6307,separate
+6307,<,6308,separate
+6308,<,6309,separate
+6309,<,6310,separate
+6310,<,6311,separate
+6311,<,6312,separate
+6312,<,6313,separate
+6313,<,6314,separate
+6314,<,6315,separate
+6315,<,6316,separate
+6316,<,6317,separate
+6317,<,6318,separate
+6318,<,6319,separate
+6319,<,6320,separate
+6320,<,6321,separate
+6321,<,6322,separate
+6322,<,6323,separate
+6323,<,6324,separate
+6324,<,6325,separate
+6325,<,6326,speed
+6326,<,6327,separate
+6327,<,6328,separate
+6328,=,C109,"('forward', 0, 'x')"
+C109,<,6329,separate
+6329,<,6330,separate
+6330,<,6331,separate
+6331,<,6332,separate
+6332,<,6333,separate
+6333,<,6334,separate
+6334,<,6335,separate
+6335,<,6336,separate
+6336,<,6337,separate
+6337,<,6338,separate
+6338,<,6339,separate
+6339,<,6340,separate
+6340,<,6341,separate
+6341,<,6342,separate
+6342,<,6343,separate
+6343,<,6344,separate
+6344,<,6345,separate
+6345,<,6346,separate
+6346,<,6347,separate
+6347,<,6348,separate
+6348,<,6349,separate
+6349,<,6350,separate
+6350,<,6351,speed
+6351,<,6352,separate
+6352,<,6354,speed
+6354,<,6356,speed
+6356,<,6357,separate
+6357,<,6358,separate
+6358,=,D56,"('forward', 0, 'x')"
+D56,<,6359,"('forward', 0, 'x')"
+6359,<,6360,"('forward', 0, 'x')"
+6360,<,6361,"('forward', 0, 'x')"
+6361,<,6363,separate
+6363,<,6364,"('forward', 0, 'x')"
+6364,<,6365,"('forward', 0, 'x')"
+6365,<,6368,"('forward', 0, 'x')"
+6368,<,6369,"('forward', 0, 'x')"
+6369,<,6370,"('forward', 0, 'x')"
+6370,<,6371,separate
+6371,<,6372,separate
+6372,<,6373,separate
+6373,<,6374,separate
+6374,<,6375,separate
+6375,<,6376,"('forward', 0, 'x')"
+6376,<,6377,separate
+6377,<,6378,"('forward', 0, 'x')"
+6378,<,6379,separate
+6379,<,6380,"('forward', 0, 'x')"
+6380,<,6381,"('forward', 0, ('^', 'x', 2))"
+6381,<,6382,"('reverse', 0, ('^', 'x', 2))"
+6382,<,6383,separate
+6383,<,6384,separate
+6384,<,6385,separate
+6385,<,6386,separate
+6386,<,6387,separate
+6387,<,6388,separate
+6388,<,6389,separate
+6389,<,6390,separate
+6390,<,6391,separate
+6391,<,6392,separate
+6392,<,6393,"('forward', 0, 'x')"
+6393,<,6394,separate
+6394,<,6395,separate
+6395,<,6396,"('forward', 0, 'x')"
+6396,<,6397,"('forward', 1, ('^', 'x', 'n'))"
+6397,<,6398,"('forward', 0, 'x')"
+6398,<,6399,separate
+6399,<,6400,separate
+6400,<,6401,separate
+6401,<,6402,"('forward', 1, ('^', 'x', 'x'))"
+6402,<,6403,separate
+6403,<,6404,separate
+6404,<,6405,separate
+6405,<,6406,separate
+6406,<,6407,separate
+6407,<,6408,separate
+6408,<,6409,separate
+6409,<,6410,separate
+6410,<,6411,"('forward', 0, ('^', 'x', ('^', 'n', 'n')))"
+6411,<,6412,separate
+6412,<,6413,separate
+6413,<,6414,"('forward', 0, 'x')"
+6414,<,6415,"('forward', 0, ('^', 'x', 'x'))"
+6415,<,6416,"('forward', 0, 'x')"
+6416,<,6417,separate
+6417,<,6418,separate
+6418,<,6419,separate
+6419,<,6420,separate
+6420,<,6421,speed
+6421,<,6422,separate
+6422,<,6423,separate
+6423,<,6424,speed
+6424,<,6425,separate
+6425,<,6426,separate
+6426,<,6427,separate
+6427,<,6428,separate
+6428,<,6429,separate
+6429,<,6430,separate
+6430,<,6431,"('forward', 0, 'x')"
+6431,<,6432,separate
+6432,<,6433,separate
+6433,<,6434,separate
+6434,<,6435,"('forward', 1, ('^', 'x', 'x'))"
+6435,<,6436,separate
+6436,<,6437,separate
+6437,<,6438,separate
+6438,<,6439,separate
+6439,<,6440,separate
+6440,<,6441,separate
+6441,<,6442,separate
+6442,<,6443,separate
+6443,<,6444,separate
+6444,<,6445,separate
+6445,<,6446,separate
+6446,<,6447,separate
+6447,<,6448,separate
+6448,<,6449,separate
+6449,<,6450,separate
+6450,<,6451,separate
+6451,<,6452,separate
+6452,<,6453,separate
+6453,<,6454,separate
+6454,<,6455,separate
+6455,<,6456,separate
+6456,<,6457,separate
+6457,<,6458,separate
+6458,<,6459,separate
+6459,<,6460,"('forward', 0, ('^', 'x', ('^', 'x', 'x')))"
+6460,<,6461,separate
+6461,<,6462,speed
+6462,<,6463,separate
+6463,<,6464,separate
+6464,<,6465,separate
+6465,<,6466,separate
+6466,<,6467,separate
+6467,<,6468,separate
+6468,<,6469,separate
+6469,<,6470,separate
+6470,<,6471,separate
+6471,<,6472,separate
+6472,<,6473,speed
+6473,<,6474,speed
+6474,<,6475,separate
+6475,<,6476,"('forward', 0, 'x')"
+6476,<,6477,"('forward', 0, 'x')"
+6477,<,6478,separate
+6478,<,6479,separate
+6479,<,6480,separate
+6480,<,6481,separate
+6481,<,6482,separate
+6482,<,6483,separate
+6483,<,6484,separate
+6484,<,6485,"('forward', 1, ('^', 'x', 'n'))"
+6485,<,6486,separate
+6486,<,6487,separate
+6487,<,6488,"('forward', 0, ('^', 'x', 'x'))"
+6488,<,6489,speed
+6489,<,6490,separate
+6490,<,6491,separate
+6491,<,6492,separate
+6492,<,6493,separate
+6493,<,6494,separate
+6494,<,6495,speed
+6495,<,6496,speed
+6496,<,6497,separate
+6497,<,6498,separate
+6498,<,6499,speed
+6499,<,6500,speed
+6500,<,6501,speed
+6501,<,6502,separate
+6502,<,6503,separate
+6503,<,6504,separate
+6504,<,6505,"('forward', 0, ('^', 'x', 'n'))"
+6505,<,6506,separate
+6506,<,6507,"('forward', 0, 'x')"
+6507,<,6508,separate
+6508,<,6509,"('forward', 0, 'x')"
+6509,<,6510,"('forward', 0, 'x')"
+6510,<,6511,separate
+6511,<,6512,separate
+6512,<,6513,separate
+6513,<,6514,separate
+6514,<,6515,separate
+6515,<,6516,separate
+6516,<,6517,separate
+6517,<,6518,separate
+6518,<,6519,separate
+6519,<,6520,separate
+6520,<,6521,"('forward', 0, 'x')"
+6521,<,6524,"('forward', 0, 'x')"
+6524,<,6525,separate
+6525,<,6526,separate
+6526,<,6527,separate
+6527,=,D38,"('forward', 1, 'x')"
+D38,<,6528,"('forward', 0, ('^', 'n', 'x'))"
+6528,<,6529,"('forward', 1, 'x')"
+6529,<,6530,separate
+6530,<,6531,separate
+6531,<,6532,separate
+6532,<,6533,separate
+6533,<,6534,"('reverse', 1, ('^', 'x', 'n'))"
+6534,<,6535,"('forward', 1, ('^', 'x', 'n'))"
+6535,<,6536,"('forward', 0, 'x')"
+6536,<,6537,"('reverse', 1, ('^', 'x', 'n'))"
+6537,<,6538,"('forward', 1, ('^', 'x', 'n'))"
+6538,<,6539,"('forward', 0, 'x')"
+6539,<,6540,"('forward', 0, 'x')"
+6540,<,6541,separate
+6541,<,6542,separate
+6542,<,6543,separate
+6543,<,6544,separate
+6544,<,6545,separate
+6545,<,6546,separate
+6546,<,6547,separate
+6547,<,6548,separate
+6548,<,6549,separate
+6549,<,6550,separate
+6550,<,6551,"('forward', 0, 'x')"
+6551,<,6552,separate
+6552,<,6553,separate
+6553,<,6554,separate
+6554,<,6555,separate
+6555,<,6556,"('forward', 0, ('^', 'x', 'x'))"
+6556,<,6557,"('forward', 0, 'x')"
+6557,<,6558,separate
+6558,<,6559,separate
+6559,<,6560,separate
+6560,<,6561,separate
+6561,<,6562,speed
+6562,<,6563,speed
+6563,<,6564,separate
+6564,<,6565,separate
+6565,<,6566,separate
+6566,<,6567,separate
+6567,<,6568,separate
+6568,<,6569,separate
+6569,<,6570,separate
+6570,<,6571,separate
+6571,<,6572,separate
+6572,<,6573,separate
+6573,<,6574,separate
+6574,<,6575,separate
+6575,<,6576,separate
+6576,<,6577,separate
+6577,<,6578,"('forward', 0, 'x')"
+6578,<,6579,separate
+6579,<,6580,separate
+6580,<,6581,separate
+6581,<,6582,separate
+6582,<,6583,separate
+6583,<,6584,separate
+6584,<,6585,separate
+6585,<,6586,separate
+6586,<,6587,separate
+6587,<,6588,separate
+6588,<,6589,separate
+6589,<,6590,separate
+6590,<,6591,separate
+6591,<,6592,separate
+6592,<,6593,separate
+6593,<,6594,"('forward', 0, ('^', 'x', ('^', 'x', 'x')))"
+6594,<,6595,separate
+6595,<,6596,speed
+6596,<,6597,separate
+6597,<,6598,separate
+6598,<,6599,separate
+6599,<,6600,separate
+6600,<,6601,separate
+6601,<,6602,separate
+6602,<,6603,speed
+6603,<,6604,speed
+6604,<,6605,separate
+6605,<,6606,"('forward', 0, 'x')"
+6606,<,6607,"('forward', 0, 'x')"
+6607,<,6608,separate
+6608,<,6609,separate
+6609,<,6610,separate
+6610,<,6611,separate
+6611,<,6612,separate
+6612,<,6613,separate
+6613,<,6614,separate
+6614,<,6615,"('forward', 1, ('^', 'x', 'n'))"
+6615,<,6616,separate
+6616,<,6617,separate
+6617,<,6618,"('forward', 0, ('^', 'x', 'x'))"
+6618,<,6619,speed
+6619,<,6620,separate
+6620,<,6621,speed
+6621,<,6622,separate
+6622,<,6623,separate
+6623,<,6624,separate
+6624,<,6625,separate
+6625,<,6626,separate
+6626,<,6627,speed
+6627,<,6628,speed
+6628,<,6629,separate
+6629,<,6630,separate
+6630,<,6631,speed
+6631,<,6632,speed
+6632,<,6633,speed
+6633,<,6634,separate
+6634,<,6635,separate
+6635,<,6636,separate
+6636,<,6637,speed
+6637,<,6638,speed
+6638,<,6639,speed
+6639,<,6640,separate
+6640,<,6641,separate
+6641,<,6642,separate
+6642,<,6643,separate
+6643,<,6644,separate
+6644,<,6645,separate
+6645,<,6646,separate
+6646,<,6647,separate
+6647,<,6648,separate
+6648,<,6649,"('reverse', 1, ('^', 'x', 'n'))"
+6649,<,6650,"('forward', 1, ('^', 'x', 'n'))"
+6650,<,6651,separate
+6651,<,6652,separate
+6652,<,6653,separate
+6653,<,6654,separate
+6654,<,6655,speed
+6655,<,6656,separate
+6656,<,6657,separate
+6657,<,6658,separate
+6658,<,6659,separate
+6659,<,6660,separate
+6660,<,6661,separate
+6661,<,6662,speed
+6662,<,6663,separate
+6663,<,6664,separate
+6664,<,6665,speed
+6665,<,6666,speed
+6666,<,6667,speed
+6667,<,6668,separate
+6668,<,6669,separate
+6669,<,6670,speed
+6670,<,6671,speed
+6671,<,6672,speed
+6672,<,6673,separate
+6673,<,6674,"('forward', 0, 'x')"
+6674,<,6675,"('forward', 0, 'x')"
+6675,<,6676,separate
+6676,<,6677,separate
+6677,<,6678,separate
+6678,<,6679,separate
+6679,<,6680,separate
+6680,<,6681,separate
+6681,<,6682,separate
+6682,<,6683,separate
+6683,<,6684,"('forward', 1, ('^', 'x', 'n'))"
+6684,<,6685,separate
+6685,<,6686,separate
+6686,<,6687,separate
+6687,<,6688,separate
+6688,<,6689,"('forward', 0, ('^', 'x', 'x'))"
+6689,<,6690,speed
+6690,<,6691,separate
+6691,<,6692,separate
+6692,<,6693,separate
+6693,<,6694,separate
+6694,<,6695,separate
+6695,<,6696,separate
+6696,<,6697,speed
+6697,<,6698,speed
+6698,<,6699,separate
+6699,<,6700,separate
+6700,<,6701,speed
+6701,<,6702,separate
+6702,<,6703,speed
+6703,<,6704,speed
+6704,<,6705,speed
+6705,<,6706,separate
+6706,<,6707,separate
+6707,<,6708,separate
+6708,<,6709,speed
+6709,<,6710,speed
+6710,<,6711,speed
+6711,<,6712,speed
+6712,<,6713,speed
+6713,<,6714,separate
+6714,<,6715,separate
+6715,<,6716,speed
+6716,<,6717,speed
+6717,<,6718,speed
+6718,<,6719,speed
+6719,<,6720,speed
+6720,<,6721,speed
+6721,<,6722,speed
+6722,<,6723,separate
+6723,<,6724,separate
+6724,<,6725,speed
+6725,<,6726,separate
+6726,<,6727,speed
+6727,<,6728,separate
+6728,<,6729,speed
+6729,<,6730,speed
+6730,<,6731,speed
+6731,<,6732,speed
+6732,<,6733,speed
+6733,<,6734,speed
+6734,<,6735,speed
+6735,<,6736,speed

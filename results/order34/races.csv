@@ -1,0 +1,78 @@
+left,relation,right,proof
+6750,<,6751,second reserve
+6751,<,6752,second reserve
+6752,<,6753,second reserve
+6753,<,C49,"('first', ('forward', 0, 'x'))"
+C49,<,C51,second reserve
+C51,<,C54,second reserve
+C54,<,C5,decoration
+C5,<,6754,"('first', 'separate')"
+6754,<,6755,second reserve
+6755,<,C53,"('first', ('forward', 0, 'x'))"
+C53,<,C4,decoration
+C4,<,C7,second reserve
+C7,<,6757,decoration
+6757,<,C81,"('first', 'separate')"
+C81,=,C83,identical
+C83,<,C66,"('first', 'separate')"
+C66,=,C67,identical
+C67,<,C82,second reserve
+C82,=,C84,identical
+C84,<,C17,second reserve
+C17,=,C18,identical
+C18,<,C65,"('first', 'separate')"
+C65,<,C80,second reserve
+C80,<,C16,second reserve
+C16,<,C11,"('first', 'separate')"
+C11,<,6758,second reserve
+6758,<,C58,"('first', 'separate')"
+C58,=,C102,identical
+C102,<,C103,second reserve
+C103,<,C57,second reserve
+C57,<,C61,second reserve
+C61,<,C78,second reserve
+C78,<,C10,decoration
+C10,=,C29,identical
+C29,<,C87,"('first', 'separate')"
+C87,<,C77,"('first', 'separate')"
+C77,<,C28,decoration
+C28,<,C15,second reserve
+C15,<,6759,decoration
+6759,<,C89,"('first', ('reverse', 1, ('^', 'x', 'n')))"
+C89,<,C70,second reserve
+C70,<,C21,second reserve
+C21,<,C56,"('first', ('forward', 0, ('^', 'x', 'n')))"
+C56,<,C9,second reserve
+C9,<,C8,second reserve
+C8,<,6760,second reserve
+6760,<,C86,"('first', 'speed')"
+C86,<,C69,"('first', 'separate')"
+C69,<,C88,second reserve
+C88,<,C20,second reserve
+C20,<,C68,"('first', 'separate')"
+C68,<,C85,second reserve
+C85,<,C19,second reserve
+C19,<,C12,"('first', 'separate')"
+C12,<,6761,second reserve
+6761,<,C91,clock band
+C91,=,C98,identical
+C98,<,C71,second clock
+C71,<,C90,second reserve
+C90,<,C22,second reserve
+C22,<,C72,"('first', 'separate')"
+C72,=,C73,identical
+C73,<,C23,second reserve
+C23,=,C24,identical
+C24,<,C13,second clock
+C13,<,6762,second reserve
+6762,<,C101,clock band
+C101,<,C76,"('first', 'separate')"
+C76,<,C27,second reserve
+C27,<,C100,clock band
+C100,<,C74,second clock
+C74,<,C99,second reserve
+C99,<,C25,second reserve
+C25,<,C75,"('first', 'separate')"
+C75,<,C26,second reserve
+C26,<,C14,second clock
+C14,<,6763,second reserve

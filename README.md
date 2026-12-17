@@ -10,11 +10,13 @@ where Cₙ = λf x.fⁿ x, starting at zero. Only F counts toward the program bu
 
 ## Numerical programs through 34 bits
 
-[Download the offline numerical atlas](https://raw.githubusercontent.com/rain-1/church-growth/main/results/34/index.html) and open the saved file. [Strict census](reports/35-carriers.md) · [Growth hierarchy](reports/38-order.md) · [231 growth holdouts](results/34/frontier.csv) · [Every numerical program, gzip CSV](results/34/members.csv.gz)
+[Download the offline numerical atlas](https://raw.githubusercontent.com/rain-1/church-growth/main/results/order34/index.html) and open the saved file. [Strict census](reports/35-carriers.md) · [Complete growth hierarchy](reports/41-finish.md) · [All 231 resolutions](results/order34/resolutions.csv) · [Every numerical program, gzip CSV](results/order34/members.csv.gz)
 
-Among **7,199,335** programs, **911,794** always return a Church numeral. Every rejected program fails on at least one input from zero through five. The ordered subset contains **911,563** programs with **1,304** distinct eventual laws. The remaining 231 still need an index derivation or comparison.
+Among **7,199,335** programs, **911,794** always return a Church numeral. Every rejected program fails on at least one input from zero through five. All numerical programs have positions in **1,445 eventual laws** spanning **1,414 layers**. [The incomparable pairs](results/order34/incomparable.csv) include 1,084 pairs whose winner changes infinitely often.
 
-The 33-bit `000101011000011010000101101101010` eventually beats every always-numerical program through 32 bits. [The proof](reports/36-loops.md) turns self-application into arithmetic on the number of repetitions. Two self-applications already suffice. This is the highest placed law. The open frontier could still contain a faster program.
+The 33-bit `010001101000000101010110101101010` eventually beats every other always-numerical program through 34 bits. It builds a hierarchy of functions, then selects level n^n. [The proof](reports/39-diagonals.md) compares it with a rival that builds lists of lists. Seventeen programs beat [the previous leader](reports/36-loops.md). The new calculations combine [symbolic loop comparison](reports/40-races.md), automatic recurrence extraction and hand proofs of family-specific inequalities.
+
+[Four more bits buy a faster diagonal](reports/42-tree-clocks.md). The 37-bit `0100011010000001010101100110101101010` beats the winner at every input from two onward. This gives a lower bound beyond the exhaustive census.
 
 ## Through 32 bits
 
