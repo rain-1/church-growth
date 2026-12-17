@@ -1,0 +1,1519 @@
+left,relation,right,proof
+"iter(n, 1, x0 -> (n^x0))",=,5631,"('forward', 0, ('^', 'n', 'x'))"
+5631,=,"tower(n,n)","('forward', 0, 'x')"
+"tower(n,n)",=,"(n^iter((n-1), 1, x0 -> (n^x0)))","('forward', 1, 'x')"
+"(n^iter((n-1), 1, x0 -> (n^x0)))",<,"(n*iter((n-1), n, x0 -> (n^x0)))","('forward', 0, ('^', 'n', 'x'))"
+"(n*iter((n-1), n, x0 -> (n^x0)))",=,"(iter((n-1), n, x0 -> (n^x0))*n)","('forward', 0, 'x')"
+"(iter((n-1), n, x0 -> (n^x0))*n)",<,"(n^n)^tower(n,n-1)","('forward', 0, 'x')"
+"(n^n)^tower(n,n-1)",<,"n^(tower(n,n-1)^n)","('forward', 0, 'x')"
+"n^(tower(n,n-1)^n)",<,"n^iter(n-2,n,x -> x^x)",separate
+"n^iter(n-2,n,x -> x^x)",<,5634,"('forward', 0, 'x')"
+5634,<,"(n*iter((n-1), n, x0 -> (x0^x0)))","('forward', 0, 'x')"
+"(n*iter((n-1), n, x0 -> (x0^x0)))",<,"n^(iter(n-2,n,x -> x^x)^n)","('forward', 0, 'x')"
+"n^(iter(n-2,n,x -> x^x)^n)",<,"iter(n, (1+1), x0 -> (n^x0))",separate
+"iter(n, (1+1), x0 -> (n^x0))",<,"iter(n, 1, x0 -> (n^(x0*x0)))",separate
+"iter(n, 1, x0 -> (n^(x0*x0)))",<,"(n^iter((n-1), n, x0 -> (n^x0)))",separate
+"(n^iter((n-1), n, x0 -> (n^x0)))",=,"iter((n-1), (n^n), x0 -> (n^x0))","('forward', 0, ('^', 'n', 'x'))"
+"iter((n-1), (n^n), x0 -> (n^x0))",=,"iter(n, n, x0 -> (n^x0))","('forward', 1, 'x')"
+"iter(n, n, x0 -> (n^x0))",=,"(n^iter(n, 1, x0 -> (n^x0)))","('forward', 1, 'x')"
+"(n^iter(n, 1, x0 -> (n^x0)))",=,5637,"('forward', 0, ('^', 'n', 'x'))"
+5637,=,"tower(n,n+1)","('forward', 0, 'x')"
+"tower(n,n+1)",<,"(n*iter(n, n, x0 -> (n^x0)))","('forward', 0, 'x')"
+"(n*iter(n, n, x0 -> (n^x0)))",=,"(iter(n, n, x0 -> (n^x0))*n)","('forward', 0, 'x')"
+"(iter(n, n, x0 -> (n^x0))*n)",<,"(n^(n*iter((n-1), n, x0 -> (n^x0))))","('forward', 0, 'x')"
+"(n^(n*iter((n-1), n, x0 -> (n^x0))))",<,"(n^((n*n)*iter((n-1), n, x0 -> (n^x0))))","('forward', 0, 'x')"
+"(n^((n*n)*iter((n-1), n, x0 -> (n^x0))))",<,"(iter(n, n, x0 -> (n^x0))^(n^n))","('forward', 0, 'x')"
+"(iter(n, n, x0 -> (n^x0))^(n^n))",=,"(n^(iter((n-1), n, x0 -> (n^x0))*(n^n)))","('forward', 0, 'x')"
+"(n^(iter((n-1), n, x0 -> (n^x0))*(n^n)))",=,"(n^((n^n)*iter((n-1), n, x0 -> (n^x0))))","('forward', 0, 'x')"
+"(n^((n^n)*iter((n-1), n, x0 -> (n^x0))))",<,"(iter(n, n, x0 -> (n^x0))^(n^(n*n)))","('forward', 0, 'x')"
+"(iter(n, n, x0 -> (n^x0))^(n^(n*n)))",<,"(iter((n-1), n, x0 -> (n^x0))^iter((n-1), n, x0 -> (n^x0)))","('forward', 0, 'x')"
+"(iter((n-1), n, x0 -> (n^x0))^iter((n-1), n, x0 -> (n^x0)))",<,"(n^(iter((n-1), n, x0 -> (n^x0))^n))","('forward', 0, 'x')"
+"(n^(iter((n-1), n, x0 -> (n^x0))^n))",<,"(n^(iter((n-1), n, x0 -> (n^x0))^(n*n)))","('forward', 0, 'x')"
+"(n^(iter((n-1), n, x0 -> (n^x0))^(n*n)))",<,"(n^(iter((n-1), n, x0 -> (n^x0))^(n^n)))","('forward', 0, 'x')"
+"(n^(iter((n-1), n, x0 -> (n^x0))^(n^n)))",<,"iter(n, 1, x0 -> (n^(x0^n)))",separate
+"iter(n, 1, x0 -> (n^(x0^n)))",<,"iter((n-1), (n^n), x0 -> (n^(n*x0)))","('forward', -1, ('^', 'x', 'n'))"
+"iter((n-1), (n^n), x0 -> (n^(n*x0)))",=,"iter(n, 1, x0 -> (n^(n*x0)))","('forward', 1, 'x')"
+"iter(n, 1, x0 -> (n^(n*x0)))",=,"iter(n, 1, x0 -> (n^(x0*n)))","('forward', 0, 'x')"
+"iter(n, 1, x0 -> (n^(x0*n)))",<,"iter(n, n, x0 -> (n*(n^x0)))","('forward', 0, ('*', 'x', 'n'))"
+"iter(n, n, x0 -> (n*(n^x0)))",=,"iter(n, n, x0 -> ((n^x0)*n))","('forward', 0, 'x')"
+"iter(n, n, x0 -> ((n^x0)*n))",<,"n^(n^iter(n-2,n,x -> x^x))",separate
+"n^(n^iter(n-2,n,x -> x^x))",<,"(n^iter((n-1), n, x0 -> (x0^x0)))","('forward', 0, 'x')"
+"(n^iter((n-1), n, x0 -> (x0^x0)))",<,"(n^(n*iter((n-1), n, x0 -> (x0^x0))))","('forward', 0, 'x')"
+"(n^(n*iter((n-1), n, x0 -> (x0^x0))))",<,"(n^((n*n)*iter((n-1), n, x0 -> (x0^x0))))","('forward', 0, 'x')"
+"(n^((n*n)*iter((n-1), n, x0 -> (x0^x0))))",<,"(n^(iter((n-1), n, x0 -> (x0^x0))*(n^n)))","('forward', 0, 'x')"
+"(n^(iter((n-1), n, x0 -> (x0^x0))*(n^n)))",=,"(n^((n^n)*iter((n-1), n, x0 -> (x0^x0))))","('forward', 0, 'x')"
+"(n^((n^n)*iter((n-1), n, x0 -> (x0^x0))))",<,"iter(n, n, x0 -> (x0^x0))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^x0))",=,"iter((n-1), (n^n), x0 -> (x0^x0))","('forward', 0, ('^', 'x', 'x'))"
+"iter((n-1), (n^n), x0 -> (x0^x0))",=,"(iter((n-1), n, x0 -> (x0^x0))^iter((n-1), n, x0 -> (x0^x0)))","('forward', 1, 'x')"
+"(iter((n-1), n, x0 -> (x0^x0))^iter((n-1), n, x0 -> (x0^x0)))",=,5640,"('forward', 0, 'x')"
+5640,=,"iter(n,n,x -> x^x)","('forward', 0, 'x')"
+"iter(n,n,x -> x^x)",<,"(n*iter(n, n, x0 -> (x0^x0)))","('forward', 0, 'x')"
+"(n*iter(n, n, x0 -> (x0^x0)))",=,"(iter(n, n, x0 -> (x0^x0))*n)","('forward', 0, 'x')"
+"(iter(n, n, x0 -> (x0^x0))*n)",=,g1*n,"('forward', 0, 'x')"
+g1*n,<,"iter(n, n, x0 -> (x0*(n^x0)))","('reverse', 1, ('^', 'n', 'x'))"
+"iter(n, n, x0 -> (x0*(n^x0)))",=,"iter(n, n, x0 -> ((n^x0)*x0))","('forward', 0, 'x')"
+"iter(n, n, x0 -> ((n^x0)*x0))",<,5652,"('forward', 1, ('^', 'n', 'x'))"
+5652,<,"(iter(n, n, x0 -> (x0^x0))^(n^n))","('forward', 0, 'x')"
+"(iter(n, n, x0 -> (x0^x0))^(n^n))",=,"(iter((n-1), (n^n), x0 -> (x0^x0))^(n^n))","('forward', 0, ('^', 'x', 'x'))"
+"(iter((n-1), (n^n), x0 -> (x0^x0))^(n^n))",<,"(iter(n, n, x0 -> (x0^x0))^((n^n)*(n^n)))","('forward', 1, 'x')"
+"(iter(n, n, x0 -> (x0^x0))^((n^n)*(n^n)))",<,"(iter(n, n, x0 -> (x0^x0))^(n^(n*n)))","('forward', 0, 'x')"
+"(iter(n, n, x0 -> (x0^x0))^(n^(n*n)))",<,"(iter(n, n, x0 -> (x0^x0))^(n^((n*n)*n)))","('forward', 0, 'x')"
+"(iter(n, n, x0 -> (x0^x0))^(n^((n*n)*n)))",<,"(iter(n, n, x0 -> (x0^x0))^(n^((n^n)*n)))","('forward', 0, 'x')"
+"(iter(n, n, x0 -> (x0^x0))^(n^((n^n)*n)))",=,"(iter(n, n, x0 -> (x0^x0))^(n^(n*(n^n))))","('forward', 0, 'x')"
+"(iter(n, n, x0 -> (x0^x0))^(n^(n*(n^n))))",<,"(iter(n, n, x0 -> (x0^x0))^(n^(n^(n^n))))","('forward', 0, 'x')"
+"(iter(n, n, x0 -> (x0^x0))^(n^(n^(n^n))))",<,"(n^(iter((n-1), n, x0 -> (x0^x0))^n))","('forward', 0, 'x')"
+"(n^(iter((n-1), n, x0 -> (x0^x0))^n))",<,"(n^(iter((n-1), n, x0 -> (x0^x0))^(n*n)))","('forward', 0, 'x')"
+"(n^(iter((n-1), n, x0 -> (x0^x0))^(n*n)))",<,"(n^(iter((n-1), n, x0 -> (x0^x0))^(n^n)))","('forward', 0, 'x')"
+"(n^(iter((n-1), n, x0 -> (x0^x0))^(n^n)))",<,"iter((n-1), (n^n), x0 -> (x0^(n*x0)))",separate
+"iter((n-1), (n^n), x0 -> (x0^(n*x0)))",<,"iter(n, n, x0 -> (n*(x0^x0)))",separate
+"iter(n, n, x0 -> (n*(x0^x0)))",=,"iter(n, n, x0 -> ((x0^x0)*n))","('forward', 0, 'x')"
+"iter(n, n, x0 -> ((x0^x0)*n))",<,"iter(n, n, x0 -> (x0*(x0^x0)))",separate
+"iter(n, n, x0 -> (x0*(x0^x0)))",=,"iter(n, n, x0 -> ((x0^x0)*x0))","('forward', 0, 'x')"
+"iter(n, n, x0 -> ((x0^x0)*x0))",<,"iter((n-1), (n^n), x0 -> (n^(x0*x0)))",separate
+"iter((n-1), (n^n), x0 -> (n^(x0*x0)))",<,"iter(n, n, x0 -> ((n*n)^x0))","('forward', 1, ('^', 'x', 2))"
+"iter(n, n, x0 -> ((n*n)^x0))",<,"iter((n-1), (n^n), x0 -> (x0^(x0*x0)))",separate
+"iter((n-1), (n^n), x0 -> (x0^(x0*x0)))",<,"iter(n, n, x0 -> ((x0*n)^x0))",separate
+"iter(n, n, x0 -> ((x0*n)^x0))",=,"iter(n, n, x0 -> ((n*x0)^x0))","('forward', 0, 'x')"
+"iter(n, n, x0 -> ((n*x0)^x0))",<,"iter(n, n, x0 -> ((x0*x0)^x0))",separate
+"iter(n, n, x0 -> ((x0*x0)^x0))",<,"iter((n-1), (n^n), x0 -> (x0^((x0*x0)*x0)))",separate
+"iter((n-1), (n^n), x0 -> (x0^((x0*x0)*x0)))",<,"iter((n-1), (n^(n*n)), x0 -> (n^x0))",separate
+"iter((n-1), (n^(n*n)), x0 -> (n^x0))",=,"iter(n, (n*n), x0 -> (n^x0))","('forward', 1, 'x')"
+"iter(n, (n*n), x0 -> (n^x0))",<,"(n^iter((n-1), n, x0 -> (n^(n*x0))))",separate
+"(n^iter((n-1), n, x0 -> (n^(n*x0))))",=,"iter((n-1), (n^n), x0 -> (n^(x0^n)))","('forward', 0, ('^', 'n', 'x'))"
+"iter((n-1), (n^n), x0 -> (n^(x0^n)))",<,"iter(n, n, x0 -> (n^(n*x0)))","('forward', 1, ('^', 'x', 'n'))"
+"iter(n, n, x0 -> (n^(n*x0)))",=,"iter(n, n, x0 -> (n^(x0*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(x0*n)))",=,"iter((n-1), (n^(n*n)), x0 -> (n^(x0*n)))","('forward', 0, ('^', 'n', ('*', 'x', 'n')))"
+"iter((n-1), (n^(n*n)), x0 -> (n^(x0*n)))",<,"(iter(n, n, x0 -> (n^(n*x0)))^(n^n))","('forward', 1, 'x')"
+"(iter(n, n, x0 -> (n^(n*x0)))^(n^n))",=,"(iter(n, n, x0 -> (n^(x0*n)))^(n^n))","('forward', 0, 'x')"
+"(iter(n, n, x0 -> (n^(x0*n)))^(n^n))",<,"iter((n-1), (n^n), x0 -> (x0^(x0^n)))",separate
+"iter((n-1), (n^n), x0 -> (x0^(x0^n)))",<,"iter((n-1), (n^(n*n)), x0 -> (x0^x0))","('forward', 0, ('^', 'x', 'n'))"
+"iter((n-1), (n^(n*n)), x0 -> (x0^x0))",<,"(n^iter((n-1), n, x0 -> (x0^(n*x0))))",separate
+"(n^iter((n-1), n, x0 -> (x0^(n*x0))))",<,"(n^(n*iter((n-1), n, x0 -> (x0^(n*x0)))))","('forward', 0, 'x')"
+"(n^(n*iter((n-1), n, x0 -> (x0^(n*x0)))))",<,"iter(n, n, x0 -> (x0^(n*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(n*x0)))",=,"iter(n, n, x0 -> (x0^(x0*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0*n)))",=,"iter((n-1), (n^(n*n)), x0 -> (x0^(x0*n)))","('forward', 0, ('^', 'x', ('*', 'x', 'n')))"
+"iter((n-1), (n^(n*n)), x0 -> (x0^(x0*n)))",<,"(iter(n, n, x0 -> (x0^(n*x0)))^(n^n))","('forward', 1, 'x')"
+"(iter(n, n, x0 -> (x0^(n*x0)))^(n^n))",=,"(iter(n, n, x0 -> (x0^(x0*n)))^(n^n))","('forward', 0, 'x')"
+"(iter(n, n, x0 -> (x0^(x0*n)))^(n^n))",<,"(n^(iter((n-1), n, x0 -> (x0^(n*x0)))^n))","('forward', 0, 'x')"
+"(n^(iter((n-1), n, x0 -> (x0^(n*x0)))^n))",<,"(n^iter((n-1), n, x0 -> (n^(x0*x0))))",separate
+"(n^iter((n-1), n, x0 -> (n^(x0*x0))))",<,"(n^(n*iter((n-1), n, x0 -> (n^(x0*x0)))))","('forward', 0, 'x')"
+"(n^(n*iter((n-1), n, x0 -> (n^(x0*x0)))))",<,"iter(n, n, x0 -> (n^(x0*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(x0*x0)))",<,"(iter(n, n, x0 -> (n^(x0*x0)))^(n^n))","('forward', 0, 'x')"
+"(iter(n, n, x0 -> (n^(x0*x0)))^(n^n))",<,"(n^(iter((n-1), n, x0 -> (n^(x0*x0)))^n))","('forward', 0, 'x')"
+"(n^(iter((n-1), n, x0 -> (n^(x0*x0)))^n))",<,"(n^iter((n-1), n, x0 -> (x0^(x0*x0))))",separate
+"(n^iter((n-1), n, x0 -> (x0^(x0*x0))))",<,"(n^(n*iter((n-1), n, x0 -> (x0^(x0*x0)))))","('forward', 0, 'x')"
+"(n^(n*iter((n-1), n, x0 -> (x0^(x0*x0)))))",<,"iter(n, n, x0 -> (x0^(x0*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0*x0)))",=,5655,"('forward', 0, 'x')"
+5655,<,"iter(n, (n*n), x0 -> (x0^x0))","('forward', 0, ('^', 'x', 2))"
+"iter(n, (n*n), x0 -> (x0^x0))",<,"(iter(n, n, x0 -> (x0^(x0*x0)))^(n^n))","('reverse', 0, ('^', 'x', 2))"
+"(iter(n, n, x0 -> (x0^(x0*x0)))^(n^n))",<,"(iter(n, n, x0 -> (x0^(x0*x0)))^(n^(n*n)))","('forward', 0, 'x')"
+"(iter(n, n, x0 -> (x0^(x0*x0)))^(n^(n*n)))",<,"(n^(iter((n-1), n, x0 -> (x0^(x0*x0)))^n))","('forward', 0, 'x')"
+"(n^(iter((n-1), n, x0 -> (x0^(x0*x0)))^n))",<,"iter(n, n, x0 -> ((x0*x0)^(x0*x0)))",separate
+"iter(n, n, x0 -> ((x0*x0)^(x0*x0)))",<,"iter((n-1), (n^((n*n)*n)), x0 -> (n^x0))",separate
+"iter((n-1), (n^((n*n)*n)), x0 -> (n^x0))",<,"iter((n-1), (n^((n*n)*n)), x0 -> (n^(x0*n)))",separate
+"iter((n-1), (n^((n*n)*n)), x0 -> (n^(x0*n)))",<,"iter(n, n, x0 -> (n^((n*n)*x0)))",separate
+"iter(n, n, x0 -> (n^((n*n)*x0)))",=,"iter(n, n, x0 -> (n^((n*x0)*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((n*x0)*n)))",=,"iter(n, n, x0 -> (n^((x0*n)*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((x0*n)*n)))",<,"iter((n-1), (n^((n*n)*n)), x0 -> (x0^x0))",separate
+"iter((n-1), (n^((n*n)*n)), x0 -> (x0^x0))",<,"iter(n, n, x0 -> (x0^((n*n)*x0)))",separate
+"iter(n, n, x0 -> (x0^((n*n)*x0)))",=,"iter(n, n, x0 -> (x0^((n*x0)*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((n*x0)*n)))",=,"iter(n, n, x0 -> (x0^((x0*n)*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((x0*n)*n)))",<,"iter(n, n, x0 -> (n^((n*x0)*x0)))",separate
+"iter(n, n, x0 -> (n^((n*x0)*x0)))",=,"iter(n, n, x0 -> (n^((x0*n)*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((x0*n)*x0)))",=,"iter(n, n, x0 -> (n^((x0*x0)*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((x0*x0)*n)))",<,"(n^iter((n-1), n, x0 -> (x0^((n*x0)*x0))))",separate
+"(n^iter((n-1), n, x0 -> (x0^((n*x0)*x0))))",=,"(n^iter((n-1), n, x0 -> (x0^((x0*n)*x0))))","('forward', 0, 'x')"
+"(n^iter((n-1), n, x0 -> (x0^((x0*n)*x0))))",<,"iter(n, n, x0 -> (x0^((n*x0)*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((n*x0)*x0)))",=,"iter(n, n, x0 -> (x0^((x0*n)*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((x0*n)*x0)))",=,"iter(n, n, x0 -> (x0^((x0*x0)*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((x0*x0)*n)))",<,"(n^iter((n-1), n, x0 -> (n^((x0*x0)*x0))))",separate
+"(n^iter((n-1), n, x0 -> (n^((x0*x0)*x0))))",<,"iter(n, n, x0 -> (n^((x0*x0)*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((x0*x0)*x0)))",<,"(n^iter((n-1), n, x0 -> (x0^((x0*x0)*x0))))",separate
+"(n^iter((n-1), n, x0 -> (x0^((x0*x0)*x0))))",<,"iter(n, n, x0 -> (x0^((x0*x0)*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((x0*x0)*x0)))",=,"iter(n, n, x0 -> (x0^(x0*(x0*x0))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0*(x0*x0))))",<,"(iter(n, n, x0 -> (x0^((x0*x0)*x0)))^(n^n))","('forward', 0, 'x')"
+"(iter(n, n, x0 -> (x0^((x0*x0)*x0)))^(n^n))",<,"iter(n, n, x0 -> (n^(((n*n)*n)*x0)))",separate
+"iter(n, n, x0 -> (n^(((n*n)*n)*x0)))",=,"iter(n, n, x0 -> (n^(((n*n)*x0)*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(((n*n)*x0)*n)))",=,"iter(n, n, x0 -> (n^(((n*x0)*n)*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(((n*x0)*n)*n)))",=,"iter(n, n, x0 -> (n^(((x0*n)*n)*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(((x0*n)*n)*n)))",<,"iter(n, n, x0 -> (x0^(((n*n)*n)*x0)))",separate
+"iter(n, n, x0 -> (x0^(((n*n)*n)*x0)))",=,"iter(n, n, x0 -> (x0^(((n*n)*x0)*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(((n*n)*x0)*n)))",=,"iter(n, n, x0 -> (x0^(((n*x0)*n)*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(((n*x0)*n)*n)))",=,"iter(n, n, x0 -> (x0^(((x0*n)*n)*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(((x0*n)*n)*n)))",<,"iter(n, n, x0 -> (n^(((n*n)*x0)*x0)))",separate
+"iter(n, n, x0 -> (n^(((n*n)*x0)*x0)))",=,"iter(n, n, x0 -> (n^(((n*x0)*n)*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(((n*x0)*n)*x0)))",=,"iter(n, n, x0 -> (n^(((x0*n)*n)*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(((x0*n)*n)*x0)))",=,"iter(n, n, x0 -> (n^(((n*x0)*x0)*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(((n*x0)*x0)*n)))",=,"iter(n, n, x0 -> (n^(((x0*n)*x0)*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(((x0*n)*x0)*n)))",=,"iter(n, n, x0 -> (n^(((x0*x0)*n)*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(((x0*x0)*n)*n)))",<,"iter(n, n, x0 -> (x0^(((n*n)*x0)*x0)))",separate
+"iter(n, n, x0 -> (x0^(((n*n)*x0)*x0)))",=,"iter(n, n, x0 -> (x0^(((n*x0)*n)*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(((n*x0)*n)*x0)))",=,"iter(n, n, x0 -> (x0^(((x0*n)*n)*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(((x0*n)*n)*x0)))",=,"iter(n, n, x0 -> (x0^(((n*x0)*x0)*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(((n*x0)*x0)*n)))",=,"iter(n, n, x0 -> (x0^(((x0*n)*x0)*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(((x0*n)*x0)*n)))",=,"iter(n, n, x0 -> (x0^(((x0*x0)*n)*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(((x0*x0)*n)*n)))",<,"iter(n, n, x0 -> (n^(((n*x0)*x0)*x0)))",separate
+"iter(n, n, x0 -> (n^(((n*x0)*x0)*x0)))",=,"iter(n, n, x0 -> (n^(((x0*n)*x0)*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(((x0*n)*x0)*x0)))",=,"iter(n, n, x0 -> (n^(((x0*x0)*n)*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(((x0*x0)*n)*x0)))",=,"iter(n, n, x0 -> (n^(((x0*x0)*x0)*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(((x0*x0)*x0)*n)))",<,"iter(n, n, x0 -> (x0^(((n*x0)*x0)*x0)))",separate
+"iter(n, n, x0 -> (x0^(((n*x0)*x0)*x0)))",=,"iter(n, n, x0 -> (x0^(((x0*n)*x0)*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(((x0*n)*x0)*x0)))",=,"iter(n, n, x0 -> (x0^(((x0*x0)*n)*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(((x0*x0)*n)*x0)))",=,"iter(n, n, x0 -> (x0^(((x0*x0)*x0)*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(((x0*x0)*x0)*n)))",<,"iter(n, n, x0 -> (n^(((x0*x0)*x0)*x0)))",separate
+"iter(n, n, x0 -> (n^(((x0*x0)*x0)*x0)))",<,"iter(n, n, x0 -> (x0^(((x0*x0)*x0)*x0)))",separate
+"iter(n, n, x0 -> (x0^(((x0*x0)*x0)*x0)))",<,"iter(n, (n*n), x0 -> (x0^(x0*x0)))","('forward', 0, ('^', 'x', 2))"
+"iter(n, (n*n), x0 -> (x0^(x0*x0)))",<,"iter(n, n, x0 -> (x0^((((x0*x0)*x0)*x0)*x0)))",separate
+"iter(n, n, x0 -> (x0^((((x0*x0)*x0)*x0)*x0)))",<,"(n^(n*iter((n-1), (n^n), x0 -> (n^x0))))",separate
+"(n^(n*iter((n-1), (n^n), x0 -> (n^x0))))",<,"(n^(iter(n, n, x0 -> (n^x0))^n))","('forward', 1, 'x')"
+"(n^(iter(n, n, x0 -> (n^x0))^n))",=,"(n^(iter((n-1), (n^n), x0 -> (n^x0))^n))","('forward', 0, ('^', 'n', 'x'))"
+"(n^(iter((n-1), (n^n), x0 -> (n^x0))^n))",=,"(n^(n^(iter((n-1), n, x0 -> (n^x0))*n)))","('forward', 1, 'x')"
+"(n^(n^(iter((n-1), n, x0 -> (n^x0))*n)))",=,"(n^(n^(n*iter((n-1), n, x0 -> (n^x0)))))","('forward', 0, 'x')"
+"(n^(n^(n*iter((n-1), n, x0 -> (n^x0)))))",<,"(iter(n, n, x0 -> (n^x0))^(iter(n, n, x0 -> (n^x0))^n))","('forward', 0, 'x')"
+"(iter(n, n, x0 -> (n^x0))^(iter(n, n, x0 -> (n^x0))^n))",<,"(n^(iter(n, n, x0 -> (n^x0))^(n*n)))","('forward', 0, 'x')"
+"(n^(iter(n, n, x0 -> (n^x0))^(n*n)))",<,"iter((n-1), (n^((n^n)*n)), x0 -> (n^x0))",separate
+"iter((n-1), (n^((n^n)*n)), x0 -> (n^x0))",<,"(n^iter((n-1), n, x0 -> (n^(x0^n))))",separate
+"(n^iter((n-1), n, x0 -> (n^(x0^n))))",<,"iter(n, n, x0 -> (n^(x0^n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(x0^n)))",=,"(n^iter((n-1), (n^n), x0 -> (n^(n*x0))))","('forward', 0, ('^', 'x', 'n'))"
+"(n^iter((n-1), (n^n), x0 -> (n^(n*x0))))",=,"(n^iter((n-1), (n^n), x0 -> (n^(x0*n))))","('forward', 0, 'x')"
+"(n^iter((n-1), (n^n), x0 -> (n^(x0*n))))",=,"(n^(iter((n-1), n, x0 -> (n^(x0^n)))^n))","('forward', 1, ('^', 'n', 'x'))"
+"(n^(iter((n-1), n, x0 -> (n^(x0^n)))^n))",<,"(iter(n, n, x0 -> (n^(x0^n)))^(n^n))","('forward', 0, 'x')"
+"(iter(n, n, x0 -> (n^(x0^n)))^(n^n))",<,"(n^(iter((n-1), (n^n), x0 -> (n^(n*x0)))^n))","('forward', 0, ('^', 'x', 'n'))"
+"(n^(iter((n-1), (n^n), x0 -> (n^(n*x0)))^n))",=,"(n^(iter((n-1), (n^n), x0 -> (n^(x0*n)))^n))","('forward', 0, 'x')"
+"(n^(iter((n-1), (n^n), x0 -> (n^(x0*n)))^n))",<,"iter(n, n, x0 -> (n^((n^n)*x0)))",separate
+"iter(n, n, x0 -> (n^((n^n)*x0)))",=,"iter(n, n, x0 -> (n^(x0*(n^n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(x0*(n^n))))",<,"(n^(n^(iter((n-1), n, x0 -> (x0^x0))*n)))",separate
+"(n^(n^(iter((n-1), n, x0 -> (x0^x0))*n)))",<,"(n^iter((n-1), n, x0 -> (x0^(x0^n))))","('reverse', 1, ('^', 'x', 'n'))"
+"(n^iter((n-1), n, x0 -> (x0^(x0^n))))",<,"(n^(n*iter((n-1), n, x0 -> (x0^(x0^n)))))","('forward', 0, 'x')"
+"(n^(n*iter((n-1), n, x0 -> (x0^(x0^n)))))",<,5658,"('forward', 1, ('^', 'x', 'n'))"
+5658,=,"(n^(iter((n-1), n, x0 -> (x0^(x0^n)))^n))","('reverse', 1, ('^', 'x', 'n'))"
+"(n^(iter((n-1), n, x0 -> (x0^(x0^n)))^n))",=,"(n^iter((n-1), (n^n), x0 -> (x0^x0)))","('forward', 0, ('^', 'x', 'n'))"
+"(n^iter((n-1), (n^n), x0 -> (x0^x0)))",<,"(n^(n*iter((n-1), (n^n), x0 -> (x0^x0))))","('forward', 0, 'x')"
+"(n^(n*iter((n-1), (n^n), x0 -> (x0^x0))))",<,"iter(n, n, x0 -> (x0^(x0^n)))","('reverse', 0, ('^', 'x', 'n'))"
+"iter(n, n, x0 -> (x0^(x0^n)))",<,5661,"('forward', 1, ('^', 'x', 'n'))"
+5661,<,"(iter(n, n, x0 -> (x0^(x0^n)))^(n^n))","('reverse', 1, ('^', 'x', 'n'))"
+"(iter(n, n, x0 -> (x0^(x0^n)))^(n^n))",<,"(n^(iter(n, n, x0 -> (x0^x0))^n))","('forward', 1, ('^', 'x', 'n'))"
+"(n^(iter(n, n, x0 -> (x0^x0))^n))",=,"(n^(iter((n-1), (n^n), x0 -> (x0^x0))^n))","('forward', 0, ('^', 'x', 'x'))"
+"(n^(iter((n-1), (n^n), x0 -> (x0^x0))^n))",<,"(n^((iter(n, n, x0 -> (x0^x0))^n)*(n^n)))","('forward', 1, 'x')"
+"(n^((iter(n, n, x0 -> (x0^x0))^n)*(n^n)))",=,"(n^((n^n)*(iter(n, n, x0 -> (x0^x0))^n)))","('forward', 0, 'x')"
+"(n^((n^n)*(iter(n, n, x0 -> (x0^x0))^n)))",<,"(iter(n, n, x0 -> (x0^x0))^(iter(n, n, x0 -> (x0^x0))^n))","('forward', 0, 'x')"
+"(iter(n, n, x0 -> (x0^x0))^(iter(n, n, x0 -> (x0^x0))^n))",<,"(n^(iter(n, n, x0 -> (x0^x0))^(n*n)))","('forward', 0, 'x')"
+"(n^(iter(n, n, x0 -> (x0^x0))^(n*n)))",<,"(n^(iter(n, n, x0 -> (x0^x0))^((n*n)*n)))","('forward', 0, 'x')"
+"(n^(iter(n, n, x0 -> (x0^x0))^((n*n)*n)))",<,"(n^(iter(n, n, x0 -> (x0^x0))^((n^n)*n)))","('forward', 0, 'x')"
+"(n^(iter(n, n, x0 -> (x0^x0))^((n^n)*n)))",=,"(n^(iter(n, n, x0 -> (x0^x0))^(n*(n^n))))","('forward', 0, 'x')"
+"(n^(iter(n, n, x0 -> (x0^x0))^(n*(n^n))))",<,"(n^(iter(n, n, x0 -> (x0^x0))^(n^(n^n))))","('forward', 0, 'x')"
+"(n^(iter(n, n, x0 -> (x0^x0))^(n^(n^n))))",<,"iter(n, n, x0 -> (x0^((n^n)*x0)))",separate
+"iter(n, n, x0 -> (x0^((n^n)*x0)))",=,"iter(n, n, x0 -> (x0^(x0*(n^n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0*(n^n))))",<,"iter(n, n, x0 -> (n^((x0^n)*n)))",separate
+"iter(n, n, x0 -> (n^((x0^n)*n)))",=,"iter(n, n, x0 -> (n^(n*(x0^n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(n*(x0^n))))",<,"iter(n, n, x0 -> (n^(((n^n)*n)*x0)))",separate
+"iter(n, n, x0 -> (n^(((n^n)*n)*x0)))",=,"iter(n, n, x0 -> (n^((n*(n^n))*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((n*(n^n))*x0)))",=,"iter(n, n, x0 -> (n^(((n^n)*x0)*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(((n^n)*x0)*n)))",=,"iter(n, n, x0 -> (n^((x0*(n^n))*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((x0*(n^n))*n)))",=,"iter(n, n, x0 -> (n^((n*x0)*(n^n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((n*x0)*(n^n))))",=,"iter(n, n, x0 -> (n^((x0*n)*(n^n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((x0*n)*(n^n))))",<,"(n^iter((n-1), (n^n), x0 -> (x0^(x0*n))))",separate
+"(n^iter((n-1), (n^n), x0 -> (x0^(x0*n))))",<,"(n^(n*iter((n-1), (n^n), x0 -> (x0^(x0*n)))))","('forward', 0, 'x')"
+"(n^(n*iter((n-1), (n^n), x0 -> (x0^(x0*n)))))",<,"iter(n, n, x0 -> (x0^((x0^n)*n)))","('forward', 1, ('^', 'x', 'x'))"
+"iter(n, n, x0 -> (x0^((x0^n)*n)))",=,"iter(n, n, x0 -> (x0^(n*(x0^n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(n*(x0^n))))",<,"(n^(iter((n-1), (n^n), x0 -> (x0^(x0*n)))^n))","('forward', 0, ('^', 'x', 'n'))"
+"(n^(iter((n-1), (n^n), x0 -> (x0^(x0*n)))^n))",<,"iter(n, n, x0 -> (x0^(((n^n)*n)*x0)))",separate
+"iter(n, n, x0 -> (x0^(((n^n)*n)*x0)))",=,"iter(n, n, x0 -> (x0^((n*(n^n))*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((n*(n^n))*x0)))",=,"iter(n, n, x0 -> (x0^(((n^n)*x0)*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(((n^n)*x0)*n)))",=,"iter(n, n, x0 -> (x0^((x0*(n^n))*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((x0*(n^n))*n)))",=,"iter(n, n, x0 -> (x0^((n*x0)*(n^n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((n*x0)*(n^n))))",=,"iter(n, n, x0 -> (x0^((x0*n)*(n^n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((x0*n)*(n^n))))",<,"(n^iter((n-1), n, x0 -> (n^((x0^n)*x0))))",separate
+"(n^iter((n-1), n, x0 -> (n^((x0^n)*x0))))",=,"(n^iter((n-1), n, x0 -> (n^(x0*(x0^n)))))","('forward', 0, 'x')"
+"(n^iter((n-1), n, x0 -> (n^(x0*(x0^n)))))",<,"iter(n, n, x0 -> (n^((x0^n)*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((x0^n)*x0)))",=,"iter(n, n, x0 -> (n^(x0*(x0^n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(x0*(x0^n))))",<,"(n^iter((n-1), n, x0 -> (x0^((x0^n)*x0))))",separate
+"(n^iter((n-1), n, x0 -> (x0^((x0^n)*x0))))",=,"(n^iter((n-1), n, x0 -> (x0^(x0*(x0^n)))))","('forward', 0, 'x')"
+"(n^iter((n-1), n, x0 -> (x0^(x0*(x0^n)))))",<,"iter(n, n, x0 -> (x0^((x0^n)*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((x0^n)*x0)))",=,"iter(n, n, x0 -> (x0^(x0*(x0^n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0*(x0^n))))",<,"iter(n, n, x0 -> (n^(((n^n)*x0)*x0)))",separate
+"iter(n, n, x0 -> (n^(((n^n)*x0)*x0)))",=,"iter(n, n, x0 -> (n^((x0*(n^n))*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((x0*(n^n))*x0)))",=,"iter(n, n, x0 -> (n^((x0*x0)*(n^n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((x0*x0)*(n^n))))",<,"iter(n, n, x0 -> (x0^(((n^n)*x0)*x0)))",separate
+"iter(n, n, x0 -> (x0^(((n^n)*x0)*x0)))",=,"iter(n, n, x0 -> (x0^((x0*(n^n))*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((x0*(n^n))*x0)))",=,"iter(n, n, x0 -> (x0^((x0*x0)*(n^n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((x0*x0)*(n^n))))",<,"iter(n, n, x0 -> (n^(((x0^n)*n)*n)))",separate
+"iter(n, n, x0 -> (n^(((x0^n)*n)*n)))",=,"iter(n, n, x0 -> (n^((n*(x0^n))*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((n*(x0^n))*n)))",=,"iter(n, n, x0 -> (n^((n*n)*(x0^n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((n*n)*(x0^n))))",<,"iter(n, n, x0 -> (x0^(((x0^n)*n)*n)))",separate
+"iter(n, n, x0 -> (x0^(((x0^n)*n)*n)))",=,"iter(n, n, x0 -> (x0^((n*(x0^n))*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((n*(x0^n))*n)))",=,"iter(n, n, x0 -> (x0^((n*n)*(x0^n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((n*n)*(x0^n))))",<,"iter(n, n, x0 -> (n^(((x0^n)*n)*x0)))",separate
+"iter(n, n, x0 -> (n^(((x0^n)*n)*x0)))",=,"iter(n, n, x0 -> (n^((n*(x0^n))*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((n*(x0^n))*x0)))",=,"iter(n, n, x0 -> (n^(((x0^n)*x0)*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(((x0^n)*x0)*n)))",=,"iter(n, n, x0 -> (n^((x0*(x0^n))*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((x0*(x0^n))*n)))",=,"iter(n, n, x0 -> (n^((n*x0)*(x0^n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((n*x0)*(x0^n))))",=,"iter(n, n, x0 -> (n^((x0*n)*(x0^n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((x0*n)*(x0^n))))",<,"iter(n, n, x0 -> (x0^(((x0^n)*n)*x0)))",separate
+"iter(n, n, x0 -> (x0^(((x0^n)*n)*x0)))",=,"iter(n, n, x0 -> (x0^((n*(x0^n))*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((n*(x0^n))*x0)))",=,"iter(n, n, x0 -> (x0^(((x0^n)*x0)*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(((x0^n)*x0)*n)))",=,"iter(n, n, x0 -> (x0^((x0*(x0^n))*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((x0*(x0^n))*n)))",=,"iter(n, n, x0 -> (x0^((n*x0)*(x0^n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((n*x0)*(x0^n))))",=,"iter(n, n, x0 -> (x0^((x0*n)*(x0^n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((x0*n)*(x0^n))))",<,"iter(n, n, x0 -> (n^(((x0^n)*x0)*x0)))",separate
+"iter(n, n, x0 -> (n^(((x0^n)*x0)*x0)))",=,"iter(n, n, x0 -> (n^((x0*(x0^n))*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((x0*(x0^n))*x0)))",=,"iter(n, n, x0 -> (n^((x0*x0)*(x0^n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((x0*x0)*(x0^n))))",<,"iter(n, n, x0 -> (x0^(((x0^n)*x0)*x0)))",separate
+"iter(n, n, x0 -> (x0^(((x0^n)*x0)*x0)))",=,"iter(n, n, x0 -> (x0^((x0*(x0^n))*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((x0*(x0^n))*x0)))",=,"iter(n, n, x0 -> (x0^((x0*x0)*(x0^n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((x0*x0)*(x0^n))))",<,"iter(n, n, x0 -> (n^((n^n)*(x0^n))))",separate
+"iter(n, n, x0 -> (n^((n^n)*(x0^n))))",=,"iter(n, n, x0 -> (n^((x0^n)*(n^n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((x0^n)*(n^n))))",<,"iter(n, n, x0 -> (x0^((n^n)*(x0^n))))",separate
+"iter(n, n, x0 -> (x0^((n^n)*(x0^n))))",=,"iter(n, n, x0 -> (x0^((x0^n)*(n^n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((x0^n)*(n^n))))",<,"(n^iter((n-1), (n^n), x0 -> (n^((n*x0)*x0))))",separate
+"(n^iter((n-1), (n^n), x0 -> (n^((n*x0)*x0))))",=,"(n^iter((n-1), (n^n), x0 -> (n^((x0*n)*x0))))","('forward', 0, 'x')"
+"(n^iter((n-1), (n^n), x0 -> (n^((x0*n)*x0))))",=,"(n^iter((n-1), (n^n), x0 -> (n^((x0*x0)*n))))","('forward', 0, 'x')"
+"(n^iter((n-1), (n^n), x0 -> (n^((x0*x0)*n))))",<,"iter(n, n, x0 -> (n^((x0^n)*(x0^n))))","('reverse', 0, ('^', 'x', 'n'))"
+"iter(n, n, x0 -> (n^((x0^n)*(x0^n))))",<,"iter(n, n, x0 -> (x0^((x0^n)*(x0^n))))",separate
+"iter(n, n, x0 -> (x0^((x0^n)*(x0^n))))",<,"(n^iter((n-1), (n^n), x0 -> (x0^((x0*x0)*n))))",separate
+"(n^iter((n-1), (n^n), x0 -> (x0^((x0*x0)*n))))",<,"iter(n, n, x0 -> (x0^((n*(x0^n))*(x0^n))))","('reverse', 0, ('^', 'x', 'n'))"
+"iter(n, n, x0 -> (x0^((n*(x0^n))*(x0^n))))",<,"(n^(iter(n, n, x0 -> (n^(n*x0)))^n))",separate
+"(n^(iter(n, n, x0 -> (n^(n*x0)))^n))",=,"(n^(iter(n, n, x0 -> (n^(x0*n)))^n))","('forward', 0, 'x')"
+"(n^(iter(n, n, x0 -> (n^(x0*n)))^n))",<,"iter(n, n, x0 -> (n^((n^(n*n))*x0)))",separate
+"iter(n, n, x0 -> (n^((n^(n*n))*x0)))",=,"iter(n, n, x0 -> (n^(x0*(n^(n*n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(x0*(n^(n*n)))))",<,"iter(n, n, x0 -> (x0^((n^(n*n))*x0)))",separate
+"iter(n, n, x0 -> (x0^((n^(n*n))*x0)))",=,"iter(n, n, x0 -> (x0^(x0*(n^(n*n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0*(n^(n*n)))))",<,"iter(n, n, x0 -> (n^(x0^(n*n))))",separate
+"iter(n, n, x0 -> (n^(x0^(n*n))))",<,"iter(n, n, x0 -> (x0^(x0^(n*n))))",separate
+"iter(n, n, x0 -> (x0^(x0^(n*n))))",<,"iter(n, n, x0 -> (n^((x0^(n*n))*n)))",separate
+"iter(n, n, x0 -> (n^((x0^(n*n))*n)))",=,"iter(n, n, x0 -> (n^(n*(x0^(n*n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(n*(x0^(n*n)))))",<,"iter(n, n, x0 -> (x0^((x0^(n*n))*n)))",separate
+"iter(n, n, x0 -> (x0^((x0^(n*n))*n)))",=,"iter(n, n, x0 -> (x0^(n*(x0^(n*n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(n*(x0^(n*n)))))",<,"(n^(iter(n, n, x0 -> (x0^(n*x0)))^n))","('forward', 1, ('^', 'x', ('*', 'n', 'n')))"
+"(n^(iter(n, n, x0 -> (x0^(n*x0)))^n))",=,"(n^(iter(n, n, x0 -> (x0^(x0*n)))^n))","('forward', 0, 'x')"
+"(n^(iter(n, n, x0 -> (x0^(x0*n)))^n))",<,"iter(n, n, x0 -> (n^((x0^(n*n))*x0)))",separate
+"iter(n, n, x0 -> (n^((x0^(n*n))*x0)))",=,"iter(n, n, x0 -> (n^(x0*(x0^(n*n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(x0*(x0^(n*n)))))",<,"iter(n, n, x0 -> (x0^((x0^(n*n))*x0)))",separate
+"iter(n, n, x0 -> (x0^((x0^(n*n))*x0)))",=,"iter(n, n, x0 -> (x0^(x0*(x0^(n*n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0*(x0^(n*n)))))",<,"iter((n-1), (n^(((n*n)*(n^(n*n)))*n)), x0 -> (n^(x0*x0)))",separate
+"iter((n-1), (n^(((n*n)*(n^(n*n)))*n)), x0 -> (n^(x0*x0)))",<,"iter(n, n, x0 -> (x0^((n*n)*(x0^(n*n)))))",separate
+"iter(n, n, x0 -> (x0^((n*n)*(x0^(n*n)))))",<,"(n^(iter(n, n, x0 -> (n^(x0*x0)))^n))",separate
+"(n^(iter(n, n, x0 -> (n^(x0*x0)))^n))",<,"(n^(iter(n, n, x0 -> (x0^(x0*x0)))^n))",separate
+"(n^(iter(n, n, x0 -> (x0^(x0*x0)))^n))",<,"(n^(iter(n, n, x0 -> (x0^(x0*x0)))^(n*n)))","('forward', 0, 'x')"
+"(n^(iter(n, n, x0 -> (x0^(x0*x0)))^(n*n)))",<,"iter((n-1), (n^((n^((n*n)*n))*n)), x0 -> (x0^(x0*x0)))",separate
+"iter((n-1), (n^((n^((n*n)*n))*n)), x0 -> (x0^(x0*x0)))",<,"iter(n, n, x0 -> (n^(x0^((n*n)*n))))",separate
+"iter(n, n, x0 -> (n^(x0^((n*n)*n))))",<,"iter(n, n, x0 -> (x0^(x0^((n*n)*n))))",separate
+"iter(n, n, x0 -> (x0^(x0^((n*n)*n))))",<,"iter((n-1), (n^((((n^((n*n)*n))*(n^((n*n)*n)))*n)*n)), x0 -> (x0^x0))",separate
+"iter((n-1), (n^((((n^((n*n)*n))*(n^((n*n)*n)))*n)*n)), x0 -> (x0^x0))",<,"(n^(iter(n, n, x0 -> (x0^((x0*x0)*x0)))^n))",separate
+"(n^(iter(n, n, x0 -> (x0^((x0*x0)*x0)))^n))",<,"iter(n, (n^(n^n)), x0 -> (n^x0))",separate
+"iter(n, (n^(n^n)), x0 -> (n^x0))",=,"(n^iter(n, (n^n), x0 -> (n^x0)))","('forward', 1, 'x')"
+"(n^iter(n, (n^n), x0 -> (n^x0)))",=,"(n^(n^iter(n, n, x0 -> (n^x0))))","('forward', 1, 'x')"
+"(n^(n^iter(n, n, x0 -> (n^x0))))",=,"(n^iter((n-1), (n^(n^n)), x0 -> (n^x0)))","('forward', -1, ('^', 'n', 'x'))"
+"(n^iter((n-1), (n^(n^n)), x0 -> (n^x0)))",=,"(n^(n^iter((n-1), (n^n), x0 -> (n^x0))))","('forward', 1, 'x')"
+"(n^(n^iter((n-1), (n^n), x0 -> (n^x0))))",=,"(n^(n^(n^iter((n-1), n, x0 -> (n^x0)))))","('forward', 1, 'x')"
+"(n^(n^(n^iter((n-1), n, x0 -> (n^x0)))))",<,"(iter(n, n, x0 -> (n^x0))^(n^iter(n, n, x0 -> (n^x0))))","('forward', 0, 'x')"
+"(iter(n, n, x0 -> (n^x0))^(n^iter(n, n, x0 -> (n^x0))))",<,"(n^(iter(n, (n^n), x0 -> (n^x0))^n))","('forward', 0, ('^', 'n', 'x'))"
+"(n^(iter(n, (n^n), x0 -> (n^x0))^n))",=,"(n^(n^(iter(n, n, x0 -> (n^x0))*n)))","('forward', 1, 'x')"
+"(n^(n^(iter(n, n, x0 -> (n^x0))*n)))",=,"(n^(n^(n*iter(n, n, x0 -> (n^x0)))))","('forward', 0, 'x')"
+"(n^(n^(n*iter(n, n, x0 -> (n^x0)))))",<,"(n^(iter(n, n, x0 -> (n^x0))^iter(n, n, x0 -> (n^x0))))","('forward', 0, 'x')"
+"(n^(iter(n, n, x0 -> (n^x0))^iter(n, n, x0 -> (n^x0))))",<,"(iter(n, n, x0 -> (n^x0))^(iter(n, n, x0 -> (n^x0))^iter(n, n, x0 -> (n^x0))))","('forward', 0, 'x')"
+"(iter(n, n, x0 -> (n^x0))^(iter(n, n, x0 -> (n^x0))^iter(n, n, x0 -> (n^x0))))",<,"iter(n, (n^(n^n)), x0 -> (n^(n*x0)))",separate
+"iter(n, (n^(n^n)), x0 -> (n^(n*x0)))",=,"iter(n, (n^(n^n)), x0 -> (n^(x0*n)))","('forward', 0, 'x')"
+"iter(n, (n^(n^n)), x0 -> (n^(x0*n)))",<,"iter(n, n, x0 -> (n^((n^(n^n))*x0)))",separate
+"iter(n, n, x0 -> (n^((n^(n^n))*x0)))",=,"iter(n, n, x0 -> (n^(x0*(n^(n^n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(x0*(n^(n^n)))))",<,"iter(n, n, x0 -> (x0^((n^(n^n))*x0)))",separate
+"iter(n, n, x0 -> (x0^((n^(n^n))*x0)))",=,"iter(n, n, x0 -> (x0^(x0*(n^(n^n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0*(n^(n^n)))))",<,"iter(n, n, x0 -> (n^(x0^(n^n))))",separate
+"iter(n, n, x0 -> (n^(x0^(n^n))))",<,"iter(n, (n^(n^n)), x0 -> (n^((n^n)*x0)))","('forward', 0, ('^', 'x', ('^', 'n', 'n')))"
+"iter(n, (n^(n^n)), x0 -> (n^((n^n)*x0)))",<,"iter(n, n, x0 -> (x0^(x0^(n^n))))",separate
+"iter(n, n, x0 -> (x0^(x0^(n^n))))",<,"iter(n, (n^(n^n)), x0 -> (x0^x0))","('forward', 0, ('^', 'x', ('^', 'n', 'n')))"
+"iter(n, (n^(n^n)), x0 -> (x0^x0))",<,"(iter(n, (n^(n^n)), x0 -> (x0^x0))^(n^n))","('forward', 0, 'x')"
+"(iter(n, (n^(n^n)), x0 -> (x0^x0))^(n^n))",<,"iter(n, n, x0 -> (n^((x0^(n^n))*n)))",separate
+"iter(n, n, x0 -> (n^((x0^(n^n))*n)))",=,"iter(n, n, x0 -> (n^(n*(x0^(n^n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(n*(x0^(n^n)))))",<,"iter(n, n, x0 -> (x0^((x0^(n^n))*n)))",separate
+"iter(n, n, x0 -> (x0^((x0^(n^n))*n)))",=,"iter(n, n, x0 -> (x0^(n*(x0^(n^n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(n*(x0^(n^n)))))",<,"iter(n, (n^(n^n)), x0 -> (x0^(n*x0)))","('forward', 0, ('^', 'x', ('^', 'n', 'n')))"
+"iter(n, (n^(n^n)), x0 -> (x0^(n*x0)))",=,"iter(n, (n^(n^n)), x0 -> (x0^(x0*n)))","('forward', 0, 'x')"
+"iter(n, (n^(n^n)), x0 -> (x0^(x0*n)))",<,"iter(n, n, x0 -> (n^((x0^(n^n))*x0)))",separate
+"iter(n, n, x0 -> (n^((x0^(n^n))*x0)))",=,"iter(n, n, x0 -> (n^(x0*(x0^(n^n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(x0*(x0^(n^n)))))",<,"iter(n, n, x0 -> (x0^((x0^(n^n))*x0)))",separate
+"iter(n, n, x0 -> (x0^((x0^(n^n))*x0)))",=,"iter(n, n, x0 -> (x0^(x0*(x0^(n^n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0*(x0^(n^n)))))",<,"iter(n, n, x0 -> (x0^((n^n)*(x0^(n^n)))))",separate
+"iter(n, n, x0 -> (x0^((n^n)*(x0^(n^n)))))",<,"iter(n, (n^(n^n)), x0 -> (n^(x0*x0)))",separate
+"iter(n, (n^(n^n)), x0 -> (n^(x0*x0)))",<,"iter(n, (n^(n^n)), x0 -> (x0^(x0*x0)))",separate
+"iter(n, (n^(n^n)), x0 -> (x0^(x0*x0)))",<,"iter(n, (n^(n^n)), x0 -> (x0^((x0*x0)*x0)))",separate
+"iter(n, (n^(n^n)), x0 -> (x0^((x0*x0)*x0)))",<,"(n^(iter(n, n, x0 -> (n^(x0^n)))^n))",separate
+"(n^(iter(n, n, x0 -> (n^(x0^n)))^n))",=,"iter(n, (n^(n^n)), x0 -> (n^(x0^n)))","('forward', 0, ('^', 'n', ('^', 'x', 'n')))"
+"iter(n, (n^(n^n)), x0 -> (n^(x0^n)))",=,"(n^iter(n, (n^n), x0 -> (n^(n*x0))))","('forward', 1, ('^', 'x', 'n'))"
+"(n^iter(n, (n^n), x0 -> (n^(n*x0))))",=,"(n^iter(n, (n^n), x0 -> (n^(x0*n))))","('forward', 0, 'x')"
+"(n^iter(n, (n^n), x0 -> (n^(x0*n))))",<,"iter(n, n, x0 -> (n^(x0^((n^n)*n))))",separate
+"iter(n, n, x0 -> (n^(x0^((n^n)*n))))",=,"iter(n, n, x0 -> (n^(x0^(n*(n^n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(x0^(n*(n^n)))))",<,"(n^(n^(n^iter((n-1), n, x0 -> (x0^x0)))))",separate
+"(n^(n^(n^iter((n-1), n, x0 -> (x0^x0)))))",<,"(n^(n^iter(n, n, x0 -> (x0^x0))))","('forward', 0, 'x')"
+"(n^(n^iter(n, n, x0 -> (x0^x0))))",=,"(n^(n^iter((n-1), (n^n), x0 -> (x0^x0))))","('forward', 0, ('^', 'x', 'x'))"
+"(n^(n^iter((n-1), (n^n), x0 -> (x0^x0))))",<,"(n^((n^iter(n, n, x0 -> (x0^x0)))*(n^n)))","('forward', 1, 'x')"
+"(n^((n^iter(n, n, x0 -> (x0^x0)))*(n^n)))",=,"(n^((n^n)*(n^iter(n, n, x0 -> (x0^x0)))))","('forward', 0, 'x')"
+"(n^((n^n)*(n^iter(n, n, x0 -> (x0^x0)))))",<,"(iter(n, n, x0 -> (x0^x0))^(n^iter(n, n, x0 -> (x0^x0))))","('forward', 0, 'x')"
+"(iter(n, n, x0 -> (x0^x0))^(n^iter(n, n, x0 -> (x0^x0))))",<,"(n^(n^(iter(n, n, x0 -> (x0^x0))*n)))","('forward', 0, 'x')"
+"(n^(n^(iter(n, n, x0 -> (x0^x0))*n)))",=,"(n^(n^(n*iter(n, n, x0 -> (x0^x0)))))","('forward', 0, 'x')"
+"(n^(n^(n*iter(n, n, x0 -> (x0^x0)))))",<,"(n^(n^((iter(n, n, x0 -> (x0^x0))*n)*n)))","('forward', 0, 'x')"
+"(n^(n^((iter(n, n, x0 -> (x0^x0))*n)*n)))",=,"(n^(n^((n*iter(n, n, x0 -> (x0^x0)))*n)))","('forward', 0, 'x')"
+"(n^(n^((n*iter(n, n, x0 -> (x0^x0)))*n)))",=,"(n^(n^((n*n)*iter(n, n, x0 -> (x0^x0)))))","('forward', 0, 'x')"
+"(n^(n^((n*n)*iter(n, n, x0 -> (x0^x0)))))",<,"(n^(n^(iter(n, n, x0 -> (x0^x0))*(n^n))))","('forward', 0, 'x')"
+"(n^(n^(iter(n, n, x0 -> (x0^x0))*(n^n))))",=,"(n^(n^((n^n)*iter(n, n, x0 -> (x0^x0)))))","('forward', 0, 'x')"
+"(n^(n^((n^n)*iter(n, n, x0 -> (x0^x0)))))",<,"(n^iter(n, (n^n), x0 -> (x0^x0)))","('forward', 0, ('^', 'x', 'x'))"
+"(n^iter(n, (n^n), x0 -> (x0^x0)))",=,"(n^(iter(n, n, x0 -> (x0^(x0^n)))^n))","('reverse', 0, ('^', 'x', 'n'))"
+"(n^(iter(n, n, x0 -> (x0^(x0^n)))^n))",=,"(n^(iter(n, n, x0 -> (x0^x0))^iter(n, n, x0 -> (x0^x0))))","('forward', 1, ('^', 'x', 'n'))"
+"(n^(iter(n, n, x0 -> (x0^x0))^iter(n, n, x0 -> (x0^x0))))",<,"(n^(iter(n, (n^n), x0 -> (x0^x0))*(n^n)))","('forward', 0, ('^', 'x', 'x'))"
+"(n^(iter(n, (n^n), x0 -> (x0^x0))*(n^n)))",=,"(n^((n^n)*iter(n, (n^n), x0 -> (x0^x0))))","('forward', 0, 'x')"
+"(n^((n^n)*iter(n, (n^n), x0 -> (x0^x0))))",<,"(iter(n, n, x0 -> (x0^x0))^(iter(n, n, x0 -> (x0^x0))^iter(n, n, x0 -> (x0^x0))))","('forward', 1, 'x')"
+"(iter(n, n, x0 -> (x0^x0))^(iter(n, n, x0 -> (x0^x0))^iter(n, n, x0 -> (x0^x0))))",<,"iter(n, n, x0 -> (x0^(x0^((n^n)*n))))","('reverse', 2, ('^', 'x', ('*', ('^', 'n', 'n'), 'n')))"
+"iter(n, n, x0 -> (x0^(x0^((n^n)*n))))",=,"iter(n, n, x0 -> (x0^(x0^(n*(n^n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0^(n*(n^n)))))",<,"iter(n, (n^(n^n)), x0 -> (x0^(x0^n)))","('forward', 0, ('^', 'x', ('^', 'n', 'n')))"
+"iter(n, (n^(n^n)), x0 -> (x0^(x0^n)))",<,"(n^(iter(n, (n^n), x0 -> (x0^x0))^n))","('forward', 1, ('^', 'x', 'n'))"
+"(n^(iter(n, (n^n), x0 -> (x0^x0))^n))",<,"(n^(iter(n, (n^n), x0 -> (x0^x0))^(n*n)))","('forward', 0, 'x')"
+"(n^(iter(n, (n^n), x0 -> (x0^x0))^(n*n)))",<,"(n^(iter(n, (n^n), x0 -> (x0^x0))^(n^n)))","('forward', 0, 'x')"
+"(n^(iter(n, (n^n), x0 -> (x0^x0))^(n^n)))",<,"(n^(n^((iter(n, n, x0 -> (x0^x0))^n)*n)))","('forward', 1, 'x')"
+"(n^(n^((iter(n, n, x0 -> (x0^x0))^n)*n)))",=,"(n^(n^(n*(iter(n, n, x0 -> (x0^x0))^n))))","('forward', 0, 'x')"
+"(n^(n^(n*(iter(n, n, x0 -> (x0^x0))^n))))",<,"(n^(n^(iter(n, n, x0 -> (x0^x0))^(n^n))))","('forward', 0, 'x')"
+"(n^(n^(iter(n, n, x0 -> (x0^x0))^(n^n))))",<,"(n^iter(n, (n^n), x0 -> (x0^(n*x0))))",separate
+"(n^iter(n, (n^n), x0 -> (x0^(n*x0))))",=,"(n^iter(n, (n^n), x0 -> (x0^(x0*n))))","('forward', 0, 'x')"
+"(n^iter(n, (n^n), x0 -> (x0^(x0*n))))",<,"iter(n, (n^((n^n)*(n^n))), x0 -> (x0^x0))",separate
+"iter(n, (n^((n^n)*(n^n))), x0 -> (x0^x0))",<,"(n^iter(n, (n^n), x0 -> (n^(x0*x0))))",separate
+"(n^iter(n, (n^n), x0 -> (n^(x0*x0))))",<,"(n^iter(n, (n^n), x0 -> (x0^(x0*x0))))",separate
+"(n^iter(n, (n^n), x0 -> (x0^(x0*x0))))",<,"(n^(iter(n, (n^n), x0 -> (x0^(x0*x0)))^n))","('forward', 0, 'x')"
+"(n^(iter(n, (n^n), x0 -> (x0^(x0*x0)))^n))",<,"(n^iter(n, (n^n), x0 -> (x0^((x0*x0)*x0))))",separate
+"(n^iter(n, (n^n), x0 -> (x0^((x0*x0)*x0))))",<,"iter(n, (n^(n^(n*n))), x0 -> (n^x0))",separate
+"iter(n, (n^(n^(n*n))), x0 -> (n^x0))",=,"(n^iter(n, (n^(n*n)), x0 -> (n^x0)))","('forward', 1, 'x')"
+"(n^iter(n, (n^(n*n)), x0 -> (n^x0)))",<,"iter(n, n, x0 -> (n^(x0^(n^(n*n)))))",separate
+"iter(n, n, x0 -> (n^(x0^(n^(n*n)))))",<,"iter(n, n, x0 -> (x0^(x0^(n^(n*n)))))",separate
+"iter(n, n, x0 -> (x0^(x0^(n^(n*n)))))",<,"iter(n, (n^(n^(n*n))), x0 -> (x0^x0))","('forward', 0, ('^', 'x', ('^', 'n', ('*', 'n', 'n'))))"
+"iter(n, (n^(n^(n*n))), x0 -> (x0^x0))",<,"iter(n, (n^(n^(n*n))), x0 -> (x0^(x0*x0)))",separate
+"iter(n, (n^(n^(n*n))), x0 -> (x0^(x0*x0)))",<,"(n^iter(n, (n^n), x0 -> (n^(x0^n))))",separate
+"(n^iter(n, (n^n), x0 -> (n^(x0^n))))",=,"(n^(n^iter(n, n, x0 -> (n^(n*x0)))))","('forward', 1, ('^', 'x', 'n'))"
+"(n^(n^iter(n, n, x0 -> (n^(n*x0)))))",=,"(n^(n^iter(n, n, x0 -> (n^(x0*n)))))","('forward', 0, 'x')"
+"(n^(n^iter(n, n, x0 -> (n^(x0*n)))))",<,"(n^iter(n, (n^n), x0 -> (x0^(x0^n))))",separate
+"(n^iter(n, (n^n), x0 -> (x0^(x0^n))))",<,"(n^iter(n, (n^(n*n)), x0 -> (x0^x0)))","('forward', 0, ('^', 'x', 'n'))"
+"(n^iter(n, (n^(n*n)), x0 -> (x0^x0)))",<,"(n^(iter(n, (n^(n*n)), x0 -> (x0^x0))^n))","('forward', 0, 'x')"
+"(n^(iter(n, (n^(n*n)), x0 -> (x0^x0))^n))",<,"(n^(n^iter(n, n, x0 -> (x0^(n*x0)))))",separate
+"(n^(n^iter(n, n, x0 -> (x0^(n*x0)))))",=,"(n^(n^iter(n, n, x0 -> (x0^(x0*n)))))","('forward', 0, 'x')"
+"(n^(n^iter(n, n, x0 -> (x0^(x0*n)))))",<,"(n^(n^iter(n, n, x0 -> (n^(x0*x0)))))",separate
+"(n^(n^iter(n, n, x0 -> (n^(x0*x0)))))",<,"(n^(iter((n-1), (n^((n^(n*n))*(n^(n*n)))), x0 -> (n^(x0*x0)))*iter((n-1), (n^((n^(n*n))*(n^(n*n)))), x0 -> (n^(x0*x0)))))","('forward', -1, ('^', 'n', ('*', 'x', 'x')))"
+"(n^(iter((n-1), (n^((n^(n*n))*(n^(n*n)))), x0 -> (n^(x0*x0)))*iter((n-1), (n^((n^(n*n))*(n^(n*n)))), x0 -> (n^(x0*x0)))))",=,"iter(n, (n^((n^(n*n))*(n^(n*n)))), x0 -> (n^(x0*x0)))","('forward', 0, 'x')"
+"iter(n, (n^((n^(n*n))*(n^(n*n)))), x0 -> (n^(x0*x0)))",<,"(n^(n^iter(n, n, x0 -> (x0^(x0*x0)))))",separate
+"(n^(n^iter(n, n, x0 -> (x0^(x0*x0)))))",<,"(n^(n^(iter(n, n, x0 -> (x0^(x0*x0)))*n)))","('forward', 0, 'x')"
+"(n^(n^(iter(n, n, x0 -> (x0^(x0*x0)))*n)))",=,"(n^(n^(n*iter(n, n, x0 -> (x0^(x0*x0))))))","('forward', 0, 'x')"
+"(n^(n^(n*iter(n, n, x0 -> (x0^(x0*x0))))))",<,"(n^iter(n, (n^(n*n)), x0 -> (x0^(x0*x0))))","('forward', 0, ('^', 'x', ('*', 'x', 'x')))"
+"(n^iter(n, (n^(n*n)), x0 -> (x0^(x0*x0))))",<,"iter(n, (n^(n^((n*n)*n))), x0 -> (x0^x0))",separate
+"iter(n, (n^(n^((n*n)*n))), x0 -> (x0^x0))",<,"(n^iter(n, (n^((n*n)*n)), x0 -> (x0^x0)))",separate
+"(n^iter(n, (n^((n*n)*n)), x0 -> (x0^x0)))",<,"(n^(n^iter(n, n, x0 -> (x0^((x0*x0)*x0)))))",separate
+"(n^(n^iter(n, n, x0 -> (x0^((x0*x0)*x0)))))",<,"iter(n, n, x0 -> (n^(x0^(n^(n^n)))))",separate
+"iter(n, n, x0 -> (n^(x0^(n^(n^n)))))",<,"(n^iter((n-1), (n^(n^(n^n))), x0 -> (x0^x0)))",separate
+"(n^iter((n-1), (n^(n^(n^n))), x0 -> (x0^x0)))",<,"iter(n, n, x0 -> (x0^(x0^(n^(n^n)))))","('reverse', 0, ('^', 'x', ('^', 'n', ('^', 'n', 'n'))))"
+"iter(n, n, x0 -> (x0^(x0^(n^(n^n)))))",<,"(n^(iter(n, (n^(n^n)), x0 -> (x0^x0))^n))",separate
+"(n^(iter(n, (n^(n^n)), x0 -> (x0^x0))^n))",<,"iter(n, (n^(n^((n^n)*n))), x0 -> (x0^x0))",separate
+"iter(n, (n^(n^((n^n)*n))), x0 -> (x0^x0))",=,"iter(n, (n^(n^(n*(n^n)))), x0 -> (x0^x0))","('forward', 0, 'x')"
+"iter(n, (n^(n^(n*(n^n)))), x0 -> (x0^x0))",<,"(n^(n^iter(n, n, x0 -> (n^(x0^n)))))",separate
+"(n^(n^iter(n, n, x0 -> (n^(x0^n)))))",<,"(n^(n^((iter(n, n, x0 -> (n^(x0^n)))^n)*n)))","('forward', 0, 'x')"
+"(n^(n^((iter(n, n, x0 -> (n^(x0^n)))^n)*n)))",<,"(n^(n^((n^iter(n, n, x0 -> (x0^x0)))*n)))",separate
+"(n^(n^((n^iter(n, n, x0 -> (x0^x0)))*n)))",=,"(n^(n^(n*(n^iter(n, n, x0 -> (x0^x0))))))","('forward', 0, 'x')"
+"(n^(n^(n*(n^iter(n, n, x0 -> (x0^x0))))))",<,"(n^(n^iter(n, n, x0 -> (x0^(x0^n)))))","('reverse', 1, ('^', 'x', 'n'))"
+"(n^(n^iter(n, n, x0 -> (x0^(x0^n)))))",<,"(n^(n^(iter(n, (n^n), x0 -> (x0^x0))*n)))","('forward', 0, ('^', 'x', 'n'))"
+"(n^(n^(iter(n, (n^n), x0 -> (x0^x0))*n)))",=,"(n^(n^(n*iter(n, (n^n), x0 -> (x0^x0)))))","('forward', 0, 'x')"
+"(n^(n^(n*iter(n, (n^n), x0 -> (x0^x0)))))",<,"(n^iter(n, (n^((n^n)*n)), x0 -> (x0^x0)))","('forward', 0, ('^', 'x', 'x'))"
+"(n^iter(n, (n^((n^n)*n)), x0 -> (x0^x0)))",=,"(n^iter(n, (n^(n*(n^n))), x0 -> (x0^x0)))","('forward', 0, 'x')"
+"(n^iter(n, (n^(n*(n^n))), x0 -> (x0^x0)))",<,"(n^(n^(n^(iter(n, n, x0 -> (x0^x0))^n))))","('forward', 2, 'x')"
+"(n^(n^(n^(iter(n, n, x0 -> (x0^x0))^n))))",<,"(n^(n^((iter(n, n, x0 -> (n^((x0^n)*x0)))^n)*iter(n, n, x0 -> (n^((x0^n)*x0))))))",separate
+"(n^(n^((iter(n, n, x0 -> (n^((x0^n)*x0)))^n)*iter(n, n, x0 -> (n^((x0^n)*x0))))))",=,"(n^iter(n, (n^(n*(n^n))), x0 -> (n^(x0*(x0^n)))))","('forward', 0, ('^', 'n', ('*', ('^', 'x', 'n'), 'x')))"
+"(n^iter(n, (n^(n*(n^n))), x0 -> (n^(x0*(x0^n)))))",<,"(n^((n^(((iter(n, n, x0 -> (n^((x0^n)*x0)))^n)*iter(n, n, x0 -> (n^((x0^n)*x0))))*n))*(n^((iter(n, n, x0 -> (n^((x0^n)*x0)))^n)*iter(n, n, x0 -> (n^((x0^n)*x0)))))))","('forward', 1, 'x')"
+"(n^((n^(((iter(n, n, x0 -> (n^((x0^n)*x0)))^n)*iter(n, n, x0 -> (n^((x0^n)*x0))))*n))*(n^((iter(n, n, x0 -> (n^((x0^n)*x0)))^n)*iter(n, n, x0 -> (n^((x0^n)*x0)))))))",=,"(n^(iter(n, (n^(n*(n^n))), x0 -> (n^(x0*(x0^n))))*(iter(n, (n^(n*(n^n))), x0 -> (n^(x0*(x0^n))))^n)))","('forward', 0, ('^', 'n', ('*', ('^', 'x', 'n'), 'x')))"
+"(n^(iter(n, (n^(n*(n^n))), x0 -> (n^(x0*(x0^n))))*(iter(n, (n^(n*(n^n))), x0 -> (n^(x0*(x0^n))))^n)))",<,"(n^(((n^((((iter(n, n, x0 -> (n^(((x0^n)*x0)*x0)))^n)*iter(n, n, x0 -> (n^(((x0^n)*x0)*x0))))*iter(n, n, x0 -> (n^(((x0^n)*x0)*x0))))*n))*(n^(((iter(n, n, x0 -> (n^(((x0^n)*x0)*x0)))^n)*iter(n, n, x0 -> (n^(((x0^n)*x0)*x0))))*iter(n, n, x0 -> (n^(((x0^n)*x0)*x0))))))*(n^(((iter(n, n, x0 -> (n^(((x0^n)*x0)*x0)))^n)*iter(n, n, x0 -> (n^(((x0^n)*x0)*x0))))*iter(n, n, x0 -> (n^(((x0^n)*x0)*x0)))))))",separate
+"(n^(((n^((((iter(n, n, x0 -> (n^(((x0^n)*x0)*x0)))^n)*iter(n, n, x0 -> (n^(((x0^n)*x0)*x0))))*iter(n, n, x0 -> (n^(((x0^n)*x0)*x0))))*n))*(n^(((iter(n, n, x0 -> (n^(((x0^n)*x0)*x0)))^n)*iter(n, n, x0 -> (n^(((x0^n)*x0)*x0))))*iter(n, n, x0 -> (n^(((x0^n)*x0)*x0))))))*(n^(((iter(n, n, x0 -> (n^(((x0^n)*x0)*x0)))^n)*iter(n, n, x0 -> (n^(((x0^n)*x0)*x0))))*iter(n, n, x0 -> (n^(((x0^n)*x0)*x0)))))))",=,"(n^((iter(n, (n^((n*(n^n))*n)), x0 -> (n^((x0*(x0^n))*x0)))*(iter(n, (n^((n*(n^n))*n)), x0 -> (n^((x0*(x0^n))*x0)))^n))*iter(n, (n^((n*(n^n))*n)), x0 -> (n^((x0*(x0^n))*x0)))))","('forward', 0, ('^', 'n', ('*', ('*', ('^', 'x', 'n'), 'x'), 'x')))"
+"(n^((iter(n, (n^((n*(n^n))*n)), x0 -> (n^((x0*(x0^n))*x0)))*(iter(n, (n^((n*(n^n))*n)), x0 -> (n^((x0*(x0^n))*x0)))^n))*iter(n, (n^((n*(n^n))*n)), x0 -> (n^((x0*(x0^n))*x0)))))",=,"iter(n, (n^(((n^((n*n)*(n^n)))*(n^((n*n)*(n^n))))*(n^(((n*n)*(n^n))*n)))), x0 -> (n^((x0*x0)*(x0^n))))","('forward', 0, ('^', 'n', ('*', ('*', 'x', ('^', 'x', 'n')), 'x')))"
+"iter(n, (n^(((n^((n*n)*(n^n)))*(n^((n*n)*(n^n))))*(n^(((n*n)*(n^n))*n)))), x0 -> (n^((x0*x0)*(x0^n))))",<,"iter(n, (n^(n^(n^(n^n)))), x0 -> (x0^x0))",separate
+"iter(n, (n^(n^(n^(n^n)))), x0 -> (x0^x0))",<,"(n^iter(n, (n^(n^(n^n))), x0 -> (x0^x0)))",separate
+"(n^iter(n, (n^(n^(n^n))), x0 -> (x0^x0)))",<,"(n^(n^iter(n, (n^(n^n)), x0 -> (x0^x0))))",separate
+"(n^(n^iter(n, (n^(n^n)), x0 -> (x0^x0))))",<,"(n^(n^(n^(n^iter(n, n, x0 -> (x0^x0))))))",separate
+"(n^(n^(n^(n^iter(n, n, x0 -> (x0^x0))))))",<,"(n^(n^(n^iter(n, (n^n), x0 -> (x0^x0)))))","('forward', 0, ('^', 'x', 'x'))"
+"(n^(n^(n^iter(n, (n^n), x0 -> (x0^x0)))))",<,"iter((n-1), n, x0 -> (n^(n^x0)))",speed
+"iter((n-1), n, x0 -> (n^(n^x0)))",=,"iter((n-1), iter((n-1), n, x0 -> (n^x0)), x0 -> (n^x0))","('forward', 0, 'x')"
+"iter((n-1), iter((n-1), n, x0 -> (n^x0)), x0 -> (n^x0))",<,"iter((n-1), n, x0 -> (x0^(n^x0)))",separate
+"iter((n-1), n, x0 -> (x0^(n^x0)))",<,"iter((n-1), n, x0 -> (n^(x0^x0)))",separate
+"iter((n-1), n, x0 -> (n^(x0^x0)))",=,"iter(n, 1, x0 -> (n^(x0^x0)))","('forward', 1, 'x')"
+"iter(n, 1, x0 -> (n^(x0^x0)))",<,"iter((n-1), n, x0 -> (x0^(x0^x0)))",separate
+"iter((n-1), n, x0 -> (x0^(x0^x0)))",<,"iter((n-1), n, x0 -> (n^(n^(n*x0))))",separate
+"iter((n-1), n, x0 -> (n^(n^(n*x0))))",=,"iter((n-1), n, x0 -> (n^(n^(x0*n))))","('forward', 0, 'x')"
+"iter((n-1), n, x0 -> (n^(n^(x0*n))))",<,"iter((n-1), n, x0 -> (n^(x0^(n*x0))))",separate
+"iter((n-1), n, x0 -> (n^(x0^(n*x0))))",=,"iter((n-1), n, x0 -> (n^(x0^(x0*n))))","('forward', 0, 'x')"
+"iter((n-1), n, x0 -> (n^(x0^(x0*n))))",<,"iter((n-1), n, x0 -> (n^(n^(x0*x0))))",separate
+"iter((n-1), n, x0 -> (n^(n^(x0*x0))))",<,"iter((n-1), n, x0 -> (n^(x0^(x0*x0))))",separate
+"iter((n-1), n, x0 -> (n^(x0^(x0*x0))))",<,"iter(n, 1, x0 -> (n^(n^x0)))",separate
+"iter(n, 1, x0 -> (n^(n^x0)))",<,"iter((n-1), n, x0 -> (n^(n^(x0^n))))",separate
+"iter((n-1), n, x0 -> (n^(n^(x0^n))))",<,"iter((n-1), (n^n), x0 -> (n^((n^x0)*n)))","('forward', 0, ('^', 'x', 'n'))"
+"iter((n-1), (n^n), x0 -> (n^((n^x0)*n)))",=,"iter((n-1), (n^n), x0 -> (n^(n*(n^x0))))","('forward', 0, 'x')"
+"iter((n-1), (n^n), x0 -> (n^(n*(n^x0))))",<,"iter((n-1), n, x0 -> (n^(x0^(x0^n))))",separate
+"iter((n-1), n, x0 -> (n^(x0^(x0^n))))",<,"(n^iter((n-1), n, x0 -> (n^(x0^x0))))",separate
+"(n^iter((n-1), n, x0 -> (n^(x0^x0))))",<,"(n^(iter((n-1), n, x0 -> (n^(x0^x0)))^n))","('forward', 0, 'x')"
+"(n^(iter((n-1), n, x0 -> (n^(x0^x0)))^n))",<,"(n^iter((n-1), n, x0 -> (x0^((n^x0)*x0))))",separate
+"(n^iter((n-1), n, x0 -> (x0^((n^x0)*x0))))",<,"iter((n-1), (n^n), x0 -> (n^((x0^x0)*n)))",separate
+"iter((n-1), (n^n), x0 -> (n^((x0^x0)*n)))",=,"iter((n-1), (n^n), x0 -> (n^(n*(x0^x0))))","('forward', 0, 'x')"
+"iter((n-1), (n^n), x0 -> (n^(n*(x0^x0))))",<,"(n^iter((n-1), n, x0 -> (n^((x0^x0)*x0))))",separate
+"(n^iter((n-1), n, x0 -> (n^((x0^x0)*x0))))",=,"(n^iter((n-1), n, x0 -> (n^(x0*(x0^x0)))))","('forward', 0, 'x')"
+"(n^iter((n-1), n, x0 -> (n^(x0*(x0^x0)))))",<,"(n^iter((n-1), n, x0 -> (x0^((x0^x0)*x0))))",separate
+"(n^iter((n-1), n, x0 -> (x0^((x0^x0)*x0))))",<,"iter((n-1), (n^n), x0 -> (x0^((x0^x0)*x0)))","('forward', 0, ('^', 'x', 'x'))"
+"iter((n-1), (n^n), x0 -> (x0^((x0^x0)*x0)))",<,"(n^iter((n-1), n, x0 -> (n^(x0^(n*x0)))))",separate
+"(n^iter((n-1), n, x0 -> (n^(x0^(n*x0)))))",=,"(n^iter((n-1), n, x0 -> (n^(x0^(x0*n)))))","('forward', 0, 'x')"
+"(n^iter((n-1), n, x0 -> (n^(x0^(x0*n)))))",<,"(n^iter((n-1), n, x0 -> (n^(x0^(x0*x0)))))",separate
+"(n^iter((n-1), n, x0 -> (n^(x0^(x0*x0)))))",<,"iter(n, n, x0 -> (n^(n^x0)))",separate
+"iter(n, n, x0 -> (n^(n^x0)))",=,"(n^iter((n-1), iter(n, n, x0 -> (n^x0)), x0 -> (n^x0)))","('forward', 0, 'x')"
+"(n^iter((n-1), iter(n, n, x0 -> (n^x0)), x0 -> (n^x0)))",=,"iter(n, iter(n, n, x0 -> (n^x0)), x0 -> (n^x0))","('forward', 0, 'x')"
+"iter(n, iter(n, n, x0 -> (n^x0)), x0 -> (n^x0))",=,"(n^iter((n-1), (n^n), x0 -> (n^(n^x0))))","('forward', 0, ('^', 'n', 'x'))"
+"(n^iter((n-1), (n^n), x0 -> (n^(n^x0))))",=,"iter((n-1), (n^(n^n)), x0 -> (n^(n^x0)))","('forward', 0, ('^', 'n', 'x'))"
+"iter((n-1), (n^(n^n)), x0 -> (n^(n^x0)))",<,"(iter(n, n, x0 -> (n^(n^x0)))^(n^n))","('forward', 1, 'x')"
+"(iter(n, n, x0 -> (n^(n^x0)))^(n^n))",<,"(n^(iter((n-1), iter(n, n, x0 -> (n^x0)), x0 -> (n^x0))^n))","('forward', 0, 'x')"
+"(n^(iter((n-1), iter(n, n, x0 -> (n^x0)), x0 -> (n^x0))^n))",=,"(n^(iter((n-1), (n^n), x0 -> (n^(n^x0)))^n))","('forward', 0, ('^', 'n', 'x'))"
+"(n^(iter((n-1), (n^n), x0 -> (n^(n^x0)))^n))",<,"iter(n, n, x0 -> (x0^(n^x0)))",separate
+"iter(n, n, x0 -> (x0^(n^x0)))",<,"(iter(n, n, x0 -> (x0^(n^x0)))^(n^n))","('forward', 0, 'x')"
+"(iter(n, n, x0 -> (x0^(n^x0)))^(n^n))",<,"(n^iter((n-1), n, x0 -> (n^(x0^(x0^n)))))",separate
+"(n^iter((n-1), n, x0 -> (n^(x0^(x0^n)))))",<,"iter(n, n, x0 -> (n^(x0^x0)))",separate
+"iter(n, n, x0 -> (n^(x0^x0)))",=,"iter((n-1), (n^(n^n)), x0 -> (n^(x0^x0)))","('forward', 0, ('^', 'n', ('^', 'x', 'x')))"
+"iter((n-1), (n^(n^n)), x0 -> (n^(x0^x0)))",=,"(n^iter((n-1), (n^n), x0 -> (n^((n^x0)*x0))))","('forward', 1, ('^', 'x', 'x'))"
+"(n^iter((n-1), (n^n), x0 -> (n^((n^x0)*x0))))",=,"(n^iter((n-1), (n^n), x0 -> (n^(x0*(n^x0)))))","('forward', 0, 'x')"
+"(n^iter((n-1), (n^n), x0 -> (n^(x0*(n^x0)))))",<,"(iter(n, n, x0 -> (n^(x0^x0)))^(n^n))","('forward', 1, ('^', 'n', 'x'))"
+"(iter(n, n, x0 -> (n^(x0^x0)))^(n^n))",<,"iter(n, n, x0 -> (x0^(x0^x0)))",separate
+"iter(n, n, x0 -> (x0^(x0^x0)))",=,5664,"('forward', 0, 'x')"
+5664,<,"(iter(n, n, x0 -> (x0^(x0^x0)))^(n^n))","('forward', 0, 'x')"
+"(iter(n, n, x0 -> (x0^(x0^x0)))^(n^n))",<,"(iter(n, n, x0 -> (x0^(x0^x0)))^(n^(n*n)))","('forward', 0, 'x')"
+"(iter(n, n, x0 -> (x0^(x0^x0)))^(n^(n*n)))",<,"(n^iter((n-1), (n^n), x0 -> (x0^(x0*(n^x0)))))",separate
+"(n^iter((n-1), (n^n), x0 -> (x0^(x0*(n^x0)))))",<,"iter(n, n, x0 -> ((x0*x0)^(x0^x0)))",separate
+"iter(n, n, x0 -> ((x0*x0)^(x0^x0)))",<,"iter(n, n, x0 -> (n^((n^x0)*n)))",separate
+"iter(n, n, x0 -> (n^((n^x0)*n)))",=,"iter(n, n, x0 -> (n^(n*(n^x0))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(n*(n^x0))))",<,"iter(n, n, x0 -> (x0^((n^x0)*n)))",separate
+"iter(n, n, x0 -> (x0^((n^x0)*n)))",=,"iter(n, n, x0 -> (x0^(n*(n^x0))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(n*(n^x0))))",<,"(n^iter((n-1), (n^n), x0 -> (n^(x0^x0))))",separate
+"(n^iter((n-1), (n^n), x0 -> (n^(x0^x0))))",<,"(n^(n*iter((n-1), (n^n), x0 -> (n^(x0^x0)))))","('forward', 0, 'x')"
+"(n^(n*iter((n-1), (n^n), x0 -> (n^(x0^x0)))))",<,"iter(n, n, x0 -> (n^((n^x0)*x0)))","('forward', 1, ('^', 'x', 'x'))"
+"iter(n, n, x0 -> (n^((n^x0)*x0)))",=,"iter(n, n, x0 -> (n^(x0*(n^x0))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(x0*(n^x0))))",<,"(n^(iter((n-1), (n^n), x0 -> (n^(x0^x0)))^n))","('forward', 0, ('^', 'n', 'x'))"
+"(n^(iter((n-1), (n^n), x0 -> (n^(x0^x0)))^n))",<,"iter(n, n, x0 -> (x0^((n^x0)*x0)))",separate
+"iter(n, n, x0 -> (x0^((n^x0)*x0)))",=,"iter(n, n, x0 -> (x0^(x0*(n^x0))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0*(n^x0))))",<,"(n^iter((n-1), (n^n), x0 -> (n^((x0^x0)*n))))",separate
+"(n^iter((n-1), (n^n), x0 -> (n^((x0^x0)*n))))",=,"(n^iter((n-1), (n^n), x0 -> (n^(n*(x0^x0)))))","('forward', 0, 'x')"
+"(n^iter((n-1), (n^n), x0 -> (n^(n*(x0^x0)))))",<,"(n^iter((n-1), (n^n), x0 -> (n^(x0*(x0^x0)))))",separate
+"(n^iter((n-1), (n^n), x0 -> (n^(x0*(x0^x0)))))",<,"iter(n, n, x0 -> (n^((x0^x0)*n)))",separate
+"iter(n, n, x0 -> (n^((x0^x0)*n)))",=,"iter(n, n, x0 -> (n^(n*(x0^x0))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(n*(x0^x0))))",<,"iter(n, n, x0 -> (x0^((x0^x0)*n)))",separate
+"iter(n, n, x0 -> (x0^((x0^x0)*n)))",=,"iter(n, n, x0 -> (x0^(n*(x0^x0))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(n*(x0^x0))))",<,"iter(n, n, x0 -> (n^((x0^x0)*x0)))",separate
+"iter(n, n, x0 -> (n^((x0^x0)*x0)))",=,"iter(n, n, x0 -> (n^(x0*(x0^x0))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(x0*(x0^x0))))",<,"(n^iter((n-1), (n^n), x0 -> (x0^(x0*(x0^x0)))))",separate
+"(n^iter((n-1), (n^n), x0 -> (x0^(x0*(x0^x0)))))",<,"iter(n, n, x0 -> (x0^((x0^x0)*x0)))","('forward', 1, ('^', 'x', 'x'))"
+"iter(n, n, x0 -> (x0^((x0^x0)*x0)))",=,"iter(n, n, x0 -> (x0^(x0*(x0^x0))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0*(x0^x0))))",=,"iter(n, iter(n, n, x0 -> (x0^x0)), x0 -> (x0^x0))","('forward', 0, 'x')"
+"iter(n, iter(n, n, x0 -> (x0^x0)), x0 -> (x0^x0))",=,"iter((n-1), (n^(n*(n^n))), x0 -> (x0^(x0*(x0^x0))))","('forward', 0, ('^', 'x', ('*', 'x', ('^', 'x', 'x'))))"
+"iter((n-1), (n^(n*(n^n))), x0 -> (x0^(x0*(x0^x0))))",<,"(iter(n, n, x0 -> (x0^((x0^x0)*x0)))^(n^n))","('forward', 1, 'x')"
+"(iter(n, n, x0 -> (x0^((x0^x0)*x0)))^(n^n))",=,"(iter(n, n, x0 -> (x0^(x0*(x0^x0))))^(n^n))","('forward', 0, 'x')"
+"(iter(n, n, x0 -> (x0^(x0*(x0^x0))))^(n^n))",<,"iter(n, n, x0 -> (n^(((n^x0)*n)*n)))",separate
+"iter(n, n, x0 -> (n^(((n^x0)*n)*n)))",=,"iter(n, n, x0 -> (n^((n*(n^x0))*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((n*(n^x0))*n)))",=,"iter(n, n, x0 -> (n^((n*n)*(n^x0))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((n*n)*(n^x0))))",<,"iter(n, n, x0 -> (x0^(((n^x0)*n)*n)))",separate
+"iter(n, n, x0 -> (x0^(((n^x0)*n)*n)))",=,"iter(n, n, x0 -> (x0^((n*(n^x0))*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((n*(n^x0))*n)))",=,"iter(n, n, x0 -> (x0^((n*n)*(n^x0))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((n*n)*(n^x0))))",<,"iter(n, n, x0 -> (n^(((n^x0)*n)*x0)))",separate
+"iter(n, n, x0 -> (n^(((n^x0)*n)*x0)))",=,"iter(n, n, x0 -> (n^((n*(n^x0))*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((n*(n^x0))*x0)))",=,"iter(n, n, x0 -> (n^(((n^x0)*x0)*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(((n^x0)*x0)*n)))",=,"iter(n, n, x0 -> (n^((x0*(n^x0))*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((x0*(n^x0))*n)))",=,"iter(n, n, x0 -> (n^((n*x0)*(n^x0))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((n*x0)*(n^x0))))",=,"iter(n, n, x0 -> (n^((x0*n)*(n^x0))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((x0*n)*(n^x0))))",<,"iter(n, n, x0 -> (x0^(((n^x0)*n)*x0)))",separate
+"iter(n, n, x0 -> (x0^(((n^x0)*n)*x0)))",=,"iter(n, n, x0 -> (x0^((n*(n^x0))*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((n*(n^x0))*x0)))",=,"iter(n, n, x0 -> (x0^(((n^x0)*x0)*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(((n^x0)*x0)*n)))",=,"iter(n, n, x0 -> (x0^((x0*(n^x0))*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((x0*(n^x0))*n)))",=,"iter(n, n, x0 -> (x0^((n*x0)*(n^x0))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((n*x0)*(n^x0))))",=,"iter(n, n, x0 -> (x0^((x0*n)*(n^x0))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((x0*n)*(n^x0))))",<,"iter(n, n, x0 -> (n^(((n^x0)*x0)*x0)))",separate
+"iter(n, n, x0 -> (n^(((n^x0)*x0)*x0)))",=,"iter(n, n, x0 -> (n^((x0*(n^x0))*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((x0*(n^x0))*x0)))",=,"iter(n, n, x0 -> (n^((x0*x0)*(n^x0))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((x0*x0)*(n^x0))))",<,"iter(n, n, x0 -> (x0^(((n^x0)*x0)*x0)))",separate
+"iter(n, n, x0 -> (x0^(((n^x0)*x0)*x0)))",=,"iter(n, n, x0 -> (x0^((x0*(n^x0))*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((x0*(n^x0))*x0)))",=,"iter(n, n, x0 -> (x0^((x0*x0)*(n^x0))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((x0*x0)*(n^x0))))",<,"iter(n, n, x0 -> (n^(((x0^x0)*n)*n)))",separate
+"iter(n, n, x0 -> (n^(((x0^x0)*n)*n)))",=,"iter(n, n, x0 -> (n^((n*(x0^x0))*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((n*(x0^x0))*n)))",=,"iter(n, n, x0 -> (n^((n*n)*(x0^x0))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((n*n)*(x0^x0))))",<,"iter(n, n, x0 -> (x0^(((x0^x0)*n)*n)))",separate
+"iter(n, n, x0 -> (x0^(((x0^x0)*n)*n)))",=,"iter(n, n, x0 -> (x0^((n*(x0^x0))*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((n*(x0^x0))*n)))",=,"iter(n, n, x0 -> (x0^((n*n)*(x0^x0))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((n*n)*(x0^x0))))",<,"iter(n, n, x0 -> (n^(((x0^x0)*n)*x0)))",separate
+"iter(n, n, x0 -> (n^(((x0^x0)*n)*x0)))",=,"iter(n, n, x0 -> (n^((n*(x0^x0))*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((n*(x0^x0))*x0)))",=,"iter(n, n, x0 -> (n^(((x0^x0)*x0)*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(((x0^x0)*x0)*n)))",=,"iter(n, n, x0 -> (n^((x0*(x0^x0))*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((x0*(x0^x0))*n)))",=,"iter(n, n, x0 -> (n^((n*x0)*(x0^x0))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((n*x0)*(x0^x0))))",=,"iter(n, n, x0 -> (n^((x0*n)*(x0^x0))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((x0*n)*(x0^x0))))",<,"iter(n, n, x0 -> (x0^(((x0^x0)*n)*x0)))",separate
+"iter(n, n, x0 -> (x0^(((x0^x0)*n)*x0)))",=,"iter(n, n, x0 -> (x0^((n*(x0^x0))*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((n*(x0^x0))*x0)))",=,"iter(n, n, x0 -> (x0^(((x0^x0)*x0)*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(((x0^x0)*x0)*n)))",=,"iter(n, n, x0 -> (x0^((x0*(x0^x0))*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((x0*(x0^x0))*n)))",=,"iter(n, n, x0 -> (x0^((n*x0)*(x0^x0))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((n*x0)*(x0^x0))))",=,"iter(n, n, x0 -> (x0^((x0*n)*(x0^x0))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((x0*n)*(x0^x0))))",<,"iter(n, n, x0 -> (n^(((x0^x0)*x0)*x0)))",separate
+"iter(n, n, x0 -> (n^(((x0^x0)*x0)*x0)))",=,"iter(n, n, x0 -> (n^((x0*(x0^x0))*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((x0*(x0^x0))*x0)))",=,"iter(n, n, x0 -> (n^((x0*x0)*(x0^x0))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((x0*x0)*(x0^x0))))",<,"iter(n, n, x0 -> (x0^(((x0^x0)*x0)*x0)))",separate
+"iter(n, n, x0 -> (x0^(((x0^x0)*x0)*x0)))",=,"iter(n, n, x0 -> (x0^((x0*(x0^x0))*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((x0*(x0^x0))*x0)))",=,"iter(n, n, x0 -> (x0^((x0*x0)*(x0^x0))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((x0*x0)*(x0^x0))))",<,"iter(n, n, x0 -> (x0^((((x0^x0)*x0)*x0)*x0)))",separate
+"iter(n, n, x0 -> (x0^((((x0^x0)*x0)*x0)*x0)))",=,"iter(n, n, x0 -> (x0^(((x0*(x0^x0))*x0)*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(((x0*(x0^x0))*x0)*x0)))",=,"iter(n, n, x0 -> (x0^(((x0*x0)*(x0^x0))*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(((x0*x0)*(x0^x0))*x0)))",=,"iter(n, n, x0 -> (x0^(((x0*x0)*x0)*(x0^x0))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(((x0*x0)*x0)*(x0^x0))))",<,"iter(n, n, x0 -> (n^((n^n)*(n^x0))))",separate
+"iter(n, n, x0 -> (n^((n^n)*(n^x0))))",=,"iter(n, n, x0 -> (n^((n^x0)*(n^n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((n^x0)*(n^n))))",<,"iter(n, n, x0 -> (x0^((n^n)*(n^x0))))",separate
+"iter(n, n, x0 -> (x0^((n^n)*(n^x0))))",=,"iter(n, n, x0 -> (x0^((n^x0)*(n^n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((n^x0)*(n^n))))",<,"iter(n, n, x0 -> (n^((x0^n)*(n^x0))))",separate
+"iter(n, n, x0 -> (n^((x0^n)*(n^x0))))",=,"iter(n, n, x0 -> (n^((n^x0)*(x0^n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((n^x0)*(x0^n))))",<,"iter(n, n, x0 -> (x0^((x0^n)*(n^x0))))",separate
+"iter(n, n, x0 -> (x0^((x0^n)*(n^x0))))",=,"iter(n, n, x0 -> (x0^((n^x0)*(x0^n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((n^x0)*(x0^n))))",<,"(n^iter((n-1), (n^n), x0 -> (n^(n^(x0*x0)))))",separate
+"(n^iter((n-1), (n^n), x0 -> (n^(n^(x0*x0)))))",<,"iter(n, n, x0 -> (n^((n^x0)*(n^x0))))","('reverse', 0, ('^', 'n', 'x'))"
+"iter(n, n, x0 -> (n^((n^x0)*(n^x0))))",<,"iter(n, n, x0 -> (x0^((n^x0)*(n^x0))))",separate
+"iter(n, n, x0 -> (x0^((n^x0)*(n^x0))))",<,"iter(n, n, x0 -> (n^((n^n)*(x0^x0))))",separate
+"iter(n, n, x0 -> (n^((n^n)*(x0^x0))))",=,"iter(n, n, x0 -> (n^((x0^x0)*(n^n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((x0^x0)*(n^n))))",<,"iter(n, n, x0 -> (x0^((n^n)*(x0^x0))))",separate
+"iter(n, n, x0 -> (x0^((n^n)*(x0^x0))))",=,"iter(n, n, x0 -> (x0^((x0^x0)*(n^n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((x0^x0)*(n^n))))",<,"iter(n, n, x0 -> (n^((x0^n)*(x0^x0))))",separate
+"iter(n, n, x0 -> (n^((x0^n)*(x0^x0))))",=,"iter(n, n, x0 -> (n^((x0^x0)*(x0^n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((x0^x0)*(x0^n))))",<,"iter(n, n, x0 -> (x0^((x0^n)*(x0^x0))))",separate
+"iter(n, n, x0 -> (x0^((x0^n)*(x0^x0))))",=,"iter(n, n, x0 -> (x0^((x0^x0)*(x0^n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((x0^x0)*(x0^n))))",<,"iter(n, n, x0 -> (n^((n^x0)*(x0^x0))))",separate
+"iter(n, n, x0 -> (n^((n^x0)*(x0^x0))))",=,"iter(n, n, x0 -> (n^((x0^x0)*(n^x0))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((x0^x0)*(n^x0))))",<,"iter(n, n, x0 -> (x0^((n^x0)*(x0^x0))))",separate
+"iter(n, n, x0 -> (x0^((n^x0)*(x0^x0))))",=,"iter(n, n, x0 -> (x0^((x0^x0)*(n^x0))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((x0^x0)*(n^x0))))",<,"iter(n, n, x0 -> (n^((x0^x0)*(x0^x0))))",separate
+"iter(n, n, x0 -> (n^((x0^x0)*(x0^x0))))",<,"iter(n, n, x0 -> (x0^((x0^x0)*(x0^x0))))",separate
+"iter(n, n, x0 -> (x0^((x0^x0)*(x0^x0))))",=,"iter(n, n, x0 -> (x0^((x0*x0)^x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((x0*x0)^x0)))",<,"(n^iter((n-1), (n^n), x0 -> (n^(x0^(x0*x0)))))",separate
+"(n^iter((n-1), (n^n), x0 -> (n^(x0^(x0*x0)))))",<,"iter(n, n, x0 -> (n^((x0*(n^x0))*(n^x0))))","('reverse', 0, ('^', 'n', 'x'))"
+"iter(n, n, x0 -> (n^((x0*(n^x0))*(n^x0))))",<,"iter(n, n, x0 -> (x0^((x0*(x0^x0))*(x0^x0))))",separate
+"iter(n, n, x0 -> (x0^((x0*(x0^x0))*(x0^x0))))",=,"iter(n, n, x0 -> (x0^(((x0^x0)*(x0^x0))*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(((x0^x0)*(x0^x0))*x0)))",=,"iter(n, n, x0 -> (x0^(((x0^x0)*x0)*(x0^x0))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(((x0^x0)*x0)*(x0^x0))))",<,"iter(n, n, x0 -> (n^(n^(n*x0))))",separate
+"iter(n, n, x0 -> (n^(n^(n*x0))))",=,"iter(n, n, x0 -> (n^(n^(x0*n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(n^(x0*n))))",<,"iter(n, n, x0 -> (x0^(n^(n*x0))))",separate
+"iter(n, n, x0 -> (x0^(n^(n*x0))))",=,"iter(n, n, x0 -> (x0^(n^(x0*n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(n^(x0*n))))",<,"iter(n, n, x0 -> (n^(x0^(n*x0))))",separate
+"iter(n, n, x0 -> (n^(x0^(n*x0))))",=,"iter(n, n, x0 -> (n^(x0^(x0*n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(x0^(x0*n))))",<,"iter(n, n, x0 -> (x0^(x0^(n*x0))))",separate
+"iter(n, n, x0 -> (x0^(x0^(n*x0))))",=,"iter(n, n, x0 -> (x0^(x0^(x0*n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0^(x0*n))))",<,"iter(n, n, x0 -> (n^(n^(x0*x0))))",separate
+"iter(n, n, x0 -> (n^(n^(x0*x0))))",<,"iter(n, n, x0 -> (x0^(n^(x0*x0))))",separate
+"iter(n, n, x0 -> (x0^(n^(x0*x0))))",<,"iter(n, n, x0 -> (n^(x0^(x0*x0))))",separate
+"iter(n, n, x0 -> (n^(x0^(x0*x0))))",<,"iter(n, n, x0 -> (x0^(x0^(x0*x0))))",separate
+"iter(n, n, x0 -> (x0^(x0^(x0*x0))))",<,"(iter(n, n, x0 -> (x0^(x0^(x0*x0))))^(n^n))","('forward', 0, 'x')"
+"(iter(n, n, x0 -> (x0^(x0^(x0*x0))))^(n^n))",<,"iter(n, n, x0 -> (n^((n^(n*x0))*n)))",separate
+"iter(n, n, x0 -> (n^((n^(n*x0))*n)))",=,"iter(n, n, x0 -> (n^((n^(x0*n))*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((n^(x0*n))*n)))",=,"iter(n, n, x0 -> (n^(n*(n^(n*x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(n*(n^(n*x0)))))",=,"iter(n, n, x0 -> (n^(n*(n^(x0*n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(n*(n^(x0*n)))))",<,"iter(n, n, x0 -> (x0^((n^(n*x0))*n)))",separate
+"iter(n, n, x0 -> (x0^((n^(n*x0))*n)))",=,"iter(n, n, x0 -> (x0^((n^(x0*n))*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((n^(x0*n))*n)))",=,"iter(n, n, x0 -> (x0^(n*(n^(n*x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(n*(n^(n*x0)))))",=,"iter(n, n, x0 -> (x0^(n*(n^(x0*n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(n*(n^(x0*n)))))",<,"iter(n, n, x0 -> (n^((n^(n*x0))*x0)))",separate
+"iter(n, n, x0 -> (n^((n^(n*x0))*x0)))",=,"iter(n, n, x0 -> (n^((n^(x0*n))*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((n^(x0*n))*x0)))",=,"iter(n, n, x0 -> (n^(x0*(n^(n*x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(x0*(n^(n*x0)))))",=,"iter(n, n, x0 -> (n^(x0*(n^(x0*n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(x0*(n^(x0*n)))))",<,"iter(n, n, x0 -> (x0^((n^(n*x0))*x0)))",separate
+"iter(n, n, x0 -> (x0^((n^(n*x0))*x0)))",=,"iter(n, n, x0 -> (x0^((n^(x0*n))*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((n^(x0*n))*x0)))",=,"iter(n, n, x0 -> (x0^(x0*(n^(n*x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0*(n^(n*x0)))))",=,"iter(n, n, x0 -> (x0^(x0*(n^(x0*n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0*(n^(x0*n)))))",<,"iter(n, n, x0 -> (n^((x0^(n*x0))*n)))",separate
+"iter(n, n, x0 -> (n^((x0^(n*x0))*n)))",=,"iter(n, n, x0 -> (n^((x0^(x0*n))*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((x0^(x0*n))*n)))",=,"iter(n, n, x0 -> (n^(n*(x0^(n*x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(n*(x0^(n*x0)))))",=,"iter(n, n, x0 -> (n^(n*(x0^(x0*n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(n*(x0^(x0*n)))))",<,"iter(n, n, x0 -> (x0^((x0^(n*x0))*n)))",separate
+"iter(n, n, x0 -> (x0^((x0^(n*x0))*n)))",=,"iter(n, n, x0 -> (x0^((x0^(x0*n))*n)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((x0^(x0*n))*n)))",=,"iter(n, n, x0 -> (x0^(n*(x0^(n*x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(n*(x0^(n*x0)))))",=,"iter(n, n, x0 -> (x0^(n*(x0^(x0*n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(n*(x0^(x0*n)))))",<,"iter(n, n, x0 -> (n^((x0^(n*x0))*x0)))",separate
+"iter(n, n, x0 -> (n^((x0^(n*x0))*x0)))",=,"iter(n, n, x0 -> (n^((x0^(x0*n))*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((x0^(x0*n))*x0)))",=,"iter(n, n, x0 -> (n^(x0*(x0^(n*x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(x0*(x0^(n*x0)))))",=,"iter(n, n, x0 -> (n^(x0*(x0^(x0*n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(x0*(x0^(x0*n)))))",<,"iter(n, n, x0 -> (x0^((x0^(n*x0))*x0)))",separate
+"iter(n, n, x0 -> (x0^((x0^(n*x0))*x0)))",=,"iter(n, n, x0 -> (x0^((x0^(x0*n))*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((x0^(x0*n))*x0)))",=,"iter(n, n, x0 -> (x0^(x0*(x0^(n*x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0*(x0^(n*x0)))))",=,"iter(n, n, x0 -> (x0^(x0*(x0^(x0*n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0*(x0^(x0*n)))))",<,"iter(n, n, x0 -> (n^((n^(x0*x0))*n)))",separate
+"iter(n, n, x0 -> (n^((n^(x0*x0))*n)))",=,"iter(n, n, x0 -> (n^(n*(n^(x0*x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(n*(n^(x0*x0)))))",<,"iter(n, n, x0 -> (x0^((n^(x0*x0))*n)))",separate
+"iter(n, n, x0 -> (x0^((n^(x0*x0))*n)))",=,"iter(n, n, x0 -> (x0^(n*(n^(x0*x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(n*(n^(x0*x0)))))",<,"iter(n, n, x0 -> (n^((n^(x0*x0))*x0)))",separate
+"iter(n, n, x0 -> (n^((n^(x0*x0))*x0)))",=,"iter(n, n, x0 -> (n^(x0*(n^(x0*x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(x0*(n^(x0*x0)))))",<,"iter(n, n, x0 -> (x0^((n^(x0*x0))*x0)))",separate
+"iter(n, n, x0 -> (x0^((n^(x0*x0))*x0)))",=,"iter(n, n, x0 -> (x0^(x0*(n^(x0*x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0*(n^(x0*x0)))))",<,"iter(n, n, x0 -> (n^((x0^(x0*x0))*n)))",separate
+"iter(n, n, x0 -> (n^((x0^(x0*x0))*n)))",=,"iter(n, n, x0 -> (n^(n*(x0^(x0*x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(n*(x0^(x0*x0)))))",<,"iter(n, n, x0 -> (x0^((x0^(x0*x0))*n)))",separate
+"iter(n, n, x0 -> (x0^((x0^(x0*x0))*n)))",=,"iter(n, n, x0 -> (x0^(n*(x0^(x0*x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(n*(x0^(x0*x0)))))",<,"iter(n, n, x0 -> (n^((x0^(x0*x0))*x0)))",separate
+"iter(n, n, x0 -> (n^((x0^(x0*x0))*x0)))",=,"iter(n, n, x0 -> (n^(x0*(x0^(x0*x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(x0*(x0^(x0*x0)))))",<,"iter(n, n, x0 -> (x0^((x0^(x0*x0))*x0)))",separate
+"iter(n, n, x0 -> (x0^((x0^(x0*x0))*x0)))",=,"iter(n, n, x0 -> (x0^(x0*(x0^(x0*x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0*(x0^(x0*x0)))))",<,"iter(n, n, x0 -> (n^((n*x0)*(n^(n*x0)))))",separate
+"iter(n, n, x0 -> (n^((n*x0)*(n^(n*x0)))))",=,"iter(n, n, x0 -> (n^((x0*n)*(n^(x0*n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^((x0*n)*(n^(x0*n)))))",<,"iter(n, n, x0 -> (x0^((n*x0)*(x0^(n*x0)))))",separate
+"iter(n, n, x0 -> (x0^((n*x0)*(x0^(n*x0)))))",=,"iter(n, n, x0 -> (x0^((x0*n)*(x0^(x0*n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((x0*n)*(x0^(x0*n)))))",<,"iter(n, n, x0 -> (n^((x0*x0)*(n^(x0*x0)))))",separate
+"iter(n, n, x0 -> (n^((x0*x0)*(n^(x0*x0)))))",<,"iter(n, n, x0 -> (x0^((x0*x0)*(x0^(x0*x0)))))",separate
+"iter(n, n, x0 -> (x0^((x0*x0)*(x0^(x0*x0)))))",=,"iter(n, n, x0 -> (x0^(((x0^(x0*x0))*x0)*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(((x0^(x0*x0))*x0)*x0)))",=,"iter(n, n, x0 -> (x0^((x0*(x0^(x0*x0)))*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((x0*(x0^(x0*x0)))*x0)))",<,"iter(n, iter(n, n, x0 -> (x0^(n*x0))), x0 -> (x0^(n*x0)))",separate
+"iter(n, iter(n, n, x0 -> (x0^(n*x0))), x0 -> (x0^(n*x0)))",=,"iter(n, iter(n, n, x0 -> (x0^(x0*n))), x0 -> (x0^(x0*n)))","('forward', 0, 'x')"
+"iter(n, iter(n, n, x0 -> (x0^(x0*n))), x0 -> (x0^(x0*n)))",<,"iter(n, n, x0 -> (x0^((x0^(x0*x0))*(x0^x0))))",separate
+"iter(n, n, x0 -> (x0^((x0^(x0*x0))*(x0^x0))))",=,"iter(n, n, x0 -> (x0^((x0^x0)*(x0^(x0*x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((x0^x0)*(x0^(x0*x0)))))",<,"iter(n, iter(n, n, x0 -> (n^(x0*x0))), x0 -> (n^(x0*x0)))",separate
+"iter(n, iter(n, n, x0 -> (n^(x0*x0))), x0 -> (n^(x0*x0)))",<,"iter(n, (n*n), x0 -> (x0^(x0^x0)))",separate
+"iter(n, (n*n), x0 -> (x0^(x0^x0)))",<,"iter(n, iter(n, n, x0 -> (x0^(x0*x0))), x0 -> (x0^(x0*x0)))",separate
+"iter(n, iter(n, n, x0 -> (x0^(x0*x0))), x0 -> (x0^(x0*x0)))",<,"iter(n, n, x0 -> (n^(n^((n*n)*x0))))",separate
+"iter(n, n, x0 -> (n^(n^((n*n)*x0))))",=,"iter(n, n, x0 -> (n^(n^((n*x0)*n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(n^((n*x0)*n))))",=,"iter(n, n, x0 -> (n^(n^((x0*n)*n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(n^((x0*n)*n))))",<,"iter(n, n, x0 -> (x0^(n^((n*n)*x0))))",separate
+"iter(n, n, x0 -> (x0^(n^((n*n)*x0))))",=,"iter(n, n, x0 -> (x0^(n^((n*x0)*n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(n^((n*x0)*n))))",=,"iter(n, n, x0 -> (x0^(n^((x0*n)*n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(n^((x0*n)*n))))",<,"iter(n, n, x0 -> (n^(x0^((n*n)*x0))))",separate
+"iter(n, n, x0 -> (n^(x0^((n*n)*x0))))",=,"iter(n, n, x0 -> (n^(x0^((n*x0)*n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(x0^((n*x0)*n))))",=,"iter(n, n, x0 -> (n^(x0^((x0*n)*n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(x0^((x0*n)*n))))",<,"iter(n, n, x0 -> (x0^(x0^((n*n)*x0))))",separate
+"iter(n, n, x0 -> (x0^(x0^((n*n)*x0))))",=,"iter(n, n, x0 -> (x0^(x0^((n*x0)*n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0^((n*x0)*n))))",=,"iter(n, n, x0 -> (x0^(x0^((x0*n)*n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0^((x0*n)*n))))",<,"iter(n, n, x0 -> (n^(n^((n*x0)*x0))))",separate
+"iter(n, n, x0 -> (n^(n^((n*x0)*x0))))",=,"iter(n, n, x0 -> (n^(n^((x0*n)*x0))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(n^((x0*n)*x0))))",=,"iter(n, n, x0 -> (n^(n^((x0*x0)*n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(n^((x0*x0)*n))))",<,"iter(n, n, x0 -> (x0^(n^((n*x0)*x0))))",separate
+"iter(n, n, x0 -> (x0^(n^((n*x0)*x0))))",=,"iter(n, n, x0 -> (x0^(n^((x0*n)*x0))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(n^((x0*n)*x0))))",=,"iter(n, n, x0 -> (x0^(n^((x0*x0)*n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(n^((x0*x0)*n))))",<,"iter(n, n, x0 -> (n^(x0^((n*x0)*x0))))",separate
+"iter(n, n, x0 -> (n^(x0^((n*x0)*x0))))",=,"iter(n, n, x0 -> (n^(x0^((x0*n)*x0))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(x0^((x0*n)*x0))))",=,"iter(n, n, x0 -> (n^(x0^((x0*x0)*n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(x0^((x0*x0)*n))))",<,"iter(n, n, x0 -> (x0^(x0^((n*x0)*x0))))",separate
+"iter(n, n, x0 -> (x0^(x0^((n*x0)*x0))))",=,"iter(n, n, x0 -> (x0^(x0^((x0*n)*x0))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0^((x0*n)*x0))))",=,"iter(n, n, x0 -> (x0^(x0^((x0*x0)*n))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0^((x0*x0)*n))))",<,"iter(n, n, x0 -> (n^(n^((x0*x0)*x0))))",separate
+"iter(n, n, x0 -> (n^(n^((x0*x0)*x0))))",<,"iter(n, n, x0 -> (x0^(n^((x0*x0)*x0))))",separate
+"iter(n, n, x0 -> (x0^(n^((x0*x0)*x0))))",<,"iter(n, n, x0 -> (n^(x0^((x0*x0)*x0))))",separate
+"iter(n, n, x0 -> (n^(x0^((x0*x0)*x0))))",<,"iter(n, n, x0 -> (x0^(x0^((x0*x0)*x0))))",separate
+"iter(n, n, x0 -> (x0^(x0^((x0*x0)*x0))))",<,"iter(n, n, x0 -> (x0^((x0^((x0*x0)*x0))*x0)))",separate
+"iter(n, n, x0 -> (x0^((x0^((x0*x0)*x0))*x0)))",=,"iter(n, n, x0 -> (x0^(x0*(x0^((x0*x0)*x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0*(x0^((x0*x0)*x0)))))",<,"iter(n, n, x0 -> (x0^(x0^(((x0*x0)*x0)*x0))))",separate
+"iter(n, n, x0 -> (x0^(x0^(((x0*x0)*x0)*x0))))",<,"(n^(iter(n, n, x0 -> (n^(n^x0)))^n))",separate
+"(n^(iter(n, n, x0 -> (n^(n^x0)))^n))",<,"(n^(iter(n, n, x0 -> (x0^(n^x0)))^n))",separate
+"(n^(iter(n, n, x0 -> (x0^(n^x0)))^n))",<,"iter(n, n, x0 -> (n^(n^(x0^n))))",separate
+"iter(n, n, x0 -> (n^(n^(x0^n))))",<,"iter(n, n, x0 -> (x0^(n^(x0^n))))",separate
+"iter(n, n, x0 -> (x0^(n^(x0^n))))",<,"iter(n, n, x0 -> (n^(x0^(x0^n))))",separate
+"iter(n, n, x0 -> (n^(x0^(x0^n))))",<,"iter(n, n, x0 -> (x0^(x0^(x0^n))))",separate
+"iter(n, n, x0 -> (x0^(x0^(x0^n))))",<,"iter(n, n, x0 -> (n^((n^(x0^n))*n)))",separate
+"iter(n, n, x0 -> (n^((n^(x0^n))*n)))",=,"iter(n, n, x0 -> (n^(n*(n^(x0^n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(n*(n^(x0^n)))))",<,"iter(n, n, x0 -> (x0^((n^(x0^n))*n)))",separate
+"iter(n, n, x0 -> (x0^((n^(x0^n))*n)))",=,"iter(n, n, x0 -> (x0^(n*(n^(x0^n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(n*(n^(x0^n)))))",<,"iter(n, n, x0 -> (n^((n^(x0^n))*x0)))",separate
+"iter(n, n, x0 -> (n^((n^(x0^n))*x0)))",=,"iter(n, n, x0 -> (n^(x0*(n^(x0^n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(x0*(n^(x0^n)))))",<,"iter(n, n, x0 -> (x0^((n^(x0^n))*x0)))",separate
+"iter(n, n, x0 -> (x0^((n^(x0^n))*x0)))",=,"iter(n, n, x0 -> (x0^(x0*(n^(x0^n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0*(n^(x0^n)))))",<,"iter(n, n, x0 -> (n^((x0^(x0^n))*n)))",separate
+"iter(n, n, x0 -> (n^((x0^(x0^n))*n)))",=,"iter(n, n, x0 -> (n^(n*(x0^(x0^n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(n*(x0^(x0^n)))))",<,"iter(n, n, x0 -> (x0^((x0^(x0^n))*n)))",separate
+"iter(n, n, x0 -> (x0^((x0^(x0^n))*n)))",=,"iter(n, n, x0 -> (x0^(n*(x0^(x0^n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(n*(x0^(x0^n)))))",<,"iter(n, n, x0 -> (n^((x0^(x0^n))*x0)))",separate
+"iter(n, n, x0 -> (n^((x0^(x0^n))*x0)))",=,"iter(n, n, x0 -> (n^(x0*(x0^(x0^n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(x0*(x0^(x0^n)))))",<,"iter(n, n, x0 -> (x0^((x0^(x0^n))*x0)))",separate
+"iter(n, n, x0 -> (x0^((x0^(x0^n))*x0)))",=,"iter(n, n, x0 -> (x0^(x0*(x0^(x0^n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0*(x0^(x0^n)))))",<,"(n^(iter(n, n, x0 -> (n^(x0^x0)))^n))",separate
+"(n^(iter(n, n, x0 -> (n^(x0^x0)))^n))",<,"(n^(iter(n, n, x0 -> (x0^(x0^x0)))^n))",separate
+"(n^(iter(n, n, x0 -> (x0^(x0^x0)))^n))",<,"(n^(iter(n, n, x0 -> (x0^(x0^x0)))^(n*n)))","('forward', 0, 'x')"
+"(n^(iter(n, n, x0 -> (x0^(x0^x0)))^(n*n)))",<,"iter(n, n, x0 -> (n^((x0^n)*(n^(x0^n)))))",separate
+"iter(n, n, x0 -> (n^((x0^n)*(n^(x0^n)))))",<,"iter(n, n, x0 -> (x0^((x0^n)*(x0^(x0^n)))))",separate
+"iter(n, n, x0 -> (x0^((x0^n)*(x0^(x0^n)))))",<,"iter(n, n, x0 -> (n^(n^((n^n)*x0))))",separate
+"iter(n, n, x0 -> (n^(n^((n^n)*x0))))",=,"iter(n, n, x0 -> (n^(n^(x0*(n^n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(n^(x0*(n^n)))))",<,"iter(n, n, x0 -> (x0^(n^((n^n)*x0))))",separate
+"iter(n, n, x0 -> (x0^(n^((n^n)*x0))))",=,"iter(n, n, x0 -> (x0^(n^(x0*(n^n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(n^(x0*(n^n)))))",<,"iter(n, n, x0 -> (n^(x0^((n^n)*x0))))",separate
+"iter(n, n, x0 -> (n^(x0^((n^n)*x0))))",=,"iter(n, n, x0 -> (n^(x0^(x0*(n^n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(x0^(x0*(n^n)))))",<,"iter(n, n, x0 -> (x0^(x0^((n^n)*x0))))",separate
+"iter(n, n, x0 -> (x0^(x0^((n^n)*x0))))",=,"iter(n, n, x0 -> (x0^(x0^(x0*(n^n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0^(x0*(n^n)))))",<,"iter(n, n, x0 -> (n^(n^((x0^n)*n))))",separate
+"iter(n, n, x0 -> (n^(n^((x0^n)*n))))",=,"iter(n, n, x0 -> (n^(n^(n*(x0^n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(n^(n*(x0^n)))))",=,"(n^iter((n-1), iter(n, (n^n), x0 -> (n^(n*x0))), x0 -> (n^(n*x0))))","('forward', 0, ('^', 'x', 'n'))"
+"(n^iter((n-1), iter(n, (n^n), x0 -> (n^(n*x0))), x0 -> (n^(n*x0))))",<,"iter(n, n, x0 -> (x0^(n^((x0^n)*n))))",separate
+"iter(n, n, x0 -> (x0^(n^((x0^n)*n))))",=,"iter(n, n, x0 -> (x0^(n^(n*(x0^n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(n^(n*(x0^n)))))",<,"iter(n, n, x0 -> (n^(x0^((x0^n)*n))))",separate
+"iter(n, n, x0 -> (n^(x0^((x0^n)*n))))",=,"iter(n, n, x0 -> (n^(x0^(n*(x0^n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(x0^(n*(x0^n)))))",<,"iter(n, n, x0 -> (x0^(x0^((x0^n)*n))))",separate
+"iter(n, n, x0 -> (x0^(x0^((x0^n)*n))))",=,"iter(n, n, x0 -> (x0^(x0^(n*(x0^n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0^(n*(x0^n)))))",<,"iter(n, n, x0 -> (n^(n^((x0^n)*x0))))",separate
+"iter(n, n, x0 -> (n^(n^((x0^n)*x0))))",=,"iter(n, n, x0 -> (n^(n^(x0*(x0^n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(n^(x0*(x0^n)))))",<,"iter(n, n, x0 -> (x0^(n^((x0^n)*x0))))",separate
+"iter(n, n, x0 -> (x0^(n^((x0^n)*x0))))",=,"iter(n, n, x0 -> (x0^(n^(x0*(x0^n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(n^(x0*(x0^n)))))",<,"iter(n, n, x0 -> (n^(x0^((x0^n)*x0))))",separate
+"iter(n, n, x0 -> (n^(x0^((x0^n)*x0))))",=,"iter(n, n, x0 -> (n^(x0^(x0*(x0^n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(x0^(x0*(x0^n)))))",<,"iter(n, n, x0 -> (x0^(x0^((x0^n)*x0))))",separate
+"iter(n, n, x0 -> (x0^(x0^((x0^n)*x0))))",=,"iter(n, n, x0 -> (x0^(x0^(x0*(x0^n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0^(x0*(x0^n)))))",<,"iter(n, n, x0 -> (x0^(n*(x0^(n*(x0^n))))))",separate
+"iter(n, n, x0 -> (x0^(n*(x0^(n*(x0^n))))))",<,"iter(n, iter(n, n, x0 -> (x0^(x0^n))), x0 -> (x0^(x0^n)))",separate
+"iter(n, iter(n, n, x0 -> (x0^(x0^n))), x0 -> (x0^(x0^n)))",<,"(n^(iter(n, n, x0 -> (x0^((x0^x0)*x0)))^n))","('forward', 1, ('^', ('^', 'x', 'n'), ('^', 'x', 'n')))"
+"(n^(iter(n, n, x0 -> (x0^((x0^x0)*x0)))^n))",=,"(n^(iter(n, n, x0 -> (x0^(x0*(x0^x0))))^n))","('forward', 0, 'x')"
+"(n^(iter(n, n, x0 -> (x0^(x0*(x0^x0))))^n))",<,"iter(n, n, x0 -> (x0^(x0^((x0*(n^n))*x0))))",separate
+"iter(n, n, x0 -> (x0^(x0^((x0*(n^n))*x0))))",<,"iter(n, n, x0 -> (n^(n^(x0^(n*n)))))",separate
+"iter(n, n, x0 -> (n^(n^(x0^(n*n)))))",<,"iter(n, n, x0 -> (x0^(n^(x0^(n*n)))))",separate
+"iter(n, n, x0 -> (x0^(n^(x0^(n*n)))))",<,"iter(n, n, x0 -> (n^(x0^(x0^(n*n)))))",separate
+"iter(n, n, x0 -> (n^(x0^(x0^(n*n)))))",<,"iter(n, n, x0 -> (x0^(x0^(x0^(n*n)))))",separate
+"iter(n, n, x0 -> (x0^(x0^(x0^(n*n)))))",<,"(n^(iter(n, n, x0 -> (x0^(x0^(n*x0))))^n))",separate
+"(n^(iter(n, n, x0 -> (x0^(x0^(n*x0))))^n))",<,"(n^(iter(n, n, x0 -> (x0^(x0^(x0*x0))))^n))",separate
+"(n^(iter(n, n, x0 -> (x0^(x0^(x0*x0))))^n))",<,"iter(n, (n^(n^n)), x0 -> (n^(n^x0)))",separate
+"iter(n, (n^(n^n)), x0 -> (n^(n^x0)))",=,"(n^iter(n, (n^n), x0 -> (n^(n^x0))))","('forward', 1, ('^', 'n', 'x'))"
+"(n^iter(n, (n^n), x0 -> (n^(n^x0))))",=,"(n^(n^iter(n, n, x0 -> (n^(n^x0)))))","('forward', 1, ('^', 'n', 'x'))"
+"(n^(n^iter(n, n, x0 -> (n^(n^x0)))))",<,"iter(n, n, x0 -> (n^(n^(x0^(n^n)))))",separate
+"iter(n, n, x0 -> (n^(n^(x0^(n^n)))))",<,"(n^(n^iter(n, n, x0 -> (x0^(n^x0)))))",separate
+"(n^(n^iter(n, n, x0 -> (x0^(n^x0)))))",<,"iter(n, n, x0 -> (x0^(n^(x0^(n^n)))))","('reverse', 1, ('^', 'x', ('^', 'n', 'n')))"
+"iter(n, n, x0 -> (x0^(n^(x0^(n^n)))))",<,"iter(n, (n^(n^n)), x0 -> (x0^(n^x0)))","('forward', 0, ('^', 'x', ('^', 'n', 'n')))"
+"iter(n, (n^(n^n)), x0 -> (x0^(n^x0)))",<,"iter(n, n, x0 -> (n^(x0^(x0^(n^n)))))",separate
+"iter(n, n, x0 -> (n^(x0^(x0^(n^n)))))",<,"iter(n, n, x0 -> (x0^(x0^(x0^(n^n)))))",separate
+"iter(n, n, x0 -> (x0^(x0^(x0^(n^n)))))",<,"(n^iter(n, (n^n), x0 -> (x0^(n^x0))))",separate
+"(n^iter(n, (n^n), x0 -> (x0^(n^x0))))",<,"(n^(n^iter(n, n, x0 -> (n^(x0^x0)))))",separate
+"(n^(n^iter(n, n, x0 -> (n^(x0^x0)))))",<,"iter(n, (n^(n^n)), x0 -> (n^(x0^x0)))","('forward', 0, ('^', 'n', ('^', 'x', 'x')))"
+"iter(n, (n^(n^n)), x0 -> (n^(x0^x0)))",<,"(n^(n^iter(n, n, x0 -> (x0^(x0^x0)))))",separate
+"(n^(n^iter(n, n, x0 -> (x0^(x0^x0)))))",<,"(n^(n^(iter(n, n, x0 -> (x0^(x0^x0)))*n)))","('forward', 0, 'x')"
+"(n^(n^(iter(n, n, x0 -> (x0^(x0^x0)))*n)))",=,"(n^(n^(n*iter(n, n, x0 -> (x0^(x0^x0))))))","('forward', 0, 'x')"
+"(n^(n^(n*iter(n, n, x0 -> (x0^(x0^x0))))))",<,"iter(n, (n^(n^n)), x0 -> (x0^(x0^x0)))","('forward', 0, ('^', 'x', ('^', 'x', 'x')))"
+"iter(n, (n^(n^n)), x0 -> (x0^(x0^x0)))",=,"(iter(n, n, x0 -> (x0^(x0^x0)))^(iter(n, n, x0 -> (x0^(x0^x0)))^iter(n, n, x0 -> (x0^(x0^x0)))))","('forward', 1, 'x')"
+"(iter(n, n, x0 -> (x0^(x0^x0)))^(iter(n, n, x0 -> (x0^(x0^x0)))^iter(n, n, x0 -> (x0^(x0^x0)))))",<,"iter(n, (n^(n^n)), x0 -> (x0^((x0^x0)*x0)))",separate
+"iter(n, (n^(n^n)), x0 -> (x0^((x0^x0)*x0)))",=,"iter(n, (n^(n^n)), x0 -> (x0^(x0*(x0^x0))))","('forward', 0, 'x')"
+"iter(n, (n^(n^n)), x0 -> (x0^(x0*(x0^x0))))",<,"iter(n, (n^(n^n)), x0 -> (x0^(x0^(x0*x0))))",separate
+"iter(n, (n^(n^n)), x0 -> (x0^(x0^(x0*x0))))",<,"(n^iter(n, (n^n), x0 -> (n^(x0^x0))))",separate
+"(n^iter(n, (n^n), x0 -> (n^(x0^x0))))",<,"(n^iter(n, (n^n), x0 -> (x0^(x0^x0))))",separate
+"(n^iter(n, (n^n), x0 -> (x0^(x0^x0))))",<,"(n^(iter(n, (n^n), x0 -> (x0^(x0^x0)))^n))","('forward', 0, 'x')"
+"(n^(iter(n, (n^n), x0 -> (x0^(x0^x0)))^n))",<,"(n^(n^iter(n, n, x0 -> (x0^((x0^x0)*x0)))))",separate
+"(n^(n^iter(n, n, x0 -> (x0^((x0^x0)*x0)))))",=,"(n^(n^iter(n, n, x0 -> (x0^(x0*(x0^x0))))))","('forward', 0, 'x')"
+"(n^(n^iter(n, n, x0 -> (x0^(x0*(x0^x0))))))",<,"(n^iter(n, (n^n), x0 -> (x0^((x0^x0)*x0))))","('forward', 0, ('^', 'x', 'x'))"
+"(n^iter(n, (n^n), x0 -> (x0^((x0^x0)*x0))))",=,"(n^iter(n, (n^n), x0 -> (x0^(x0*(x0^x0)))))","('forward', 0, 'x')"
+"(n^iter(n, (n^n), x0 -> (x0^(x0*(x0^x0)))))",<,"(n^iter(n, (n^n), x0 -> (x0^(x0^(x0*x0)))))",separate
+"(n^iter(n, (n^n), x0 -> (x0^(x0^(x0*x0)))))",<,"iter(n, (n^(n^(n*n))), x0 -> (x0^(x0^x0)))",separate
+"iter(n, (n^(n^(n*n))), x0 -> (x0^(x0^x0)))",<,"(n^(n^iter(n, n, x0 -> (x0^(x0^(x0*x0))))))",separate
+"(n^(n^iter(n, n, x0 -> (x0^(x0^(x0*x0))))))",<,"(n^iter(n, (n^(n*n)), x0 -> (x0^(x0^x0))))",separate
+"(n^iter(n, (n^(n*n)), x0 -> (x0^(x0^x0))))",<,"tower(n,3*n-1)",speed
+"tower(n,3*n-1)",=,"iter((n-1), iter((n-1), iter(n, n, x0 -> (n^x0)), x0 -> (n^x0)), x0 -> (n^x0))","('forward', 0, 'x')"
+"iter((n-1), iter((n-1), iter(n, n, x0 -> (n^x0)), x0 -> (n^x0)), x0 -> (n^x0))",=,"iter((n-1), (n^n), x0 -> (n^(n^(n^x0))))","('forward', 0, ('^', 'n', 'x'))"
+"iter((n-1), (n^n), x0 -> (n^(n^(n^x0))))",<,"(n^iter((n-1), n, x0 -> (n^(x0^(n^x0)))))",separate
+"(n^iter((n-1), n, x0 -> (n^(x0^(n^x0)))))",<,"(n^iter((n-1), n, x0 -> (x0^(x0^(n^x0)))))",separate
+"(n^iter((n-1), n, x0 -> (x0^(x0^(n^x0)))))",<,"(n^iter((n-1), n, x0 -> (n^(x0^(x0^x0)))))",separate
+"(n^iter((n-1), n, x0 -> (n^(x0^(x0^x0)))))",<,"(n^iter((n-1), n, x0 -> (x0^(x0^(x0^x0)))))",separate
+"(n^iter((n-1), n, x0 -> (x0^(x0^(x0^x0)))))",<,"iter((n-1), (n^n), x0 -> (n^(n^(x0^x0))))",separate
+"iter((n-1), (n^n), x0 -> (n^(n^(x0^x0))))",<,"iter((n-1), (n^n), x0 -> (x0^(x0^(x0^x0))))",separate
+"iter((n-1), (n^n), x0 -> (x0^(x0^(x0^x0))))",<,"(n^iter((n-1), (n^n), x0 -> (n^(n^(x0^x0)))))",separate
+"(n^iter((n-1), (n^n), x0 -> (n^(n^(x0^x0)))))",<,"iter(n, n, x0 -> (n^(n^(n^x0))))",separate
+"iter(n, n, x0 -> (n^(n^(n^x0))))",=,"(n^iter(n, iter((n-1), iter(n, n, x0 -> (n^x0)), x0 -> (n^x0)), x0 -> (n^x0)))","('forward', 0, 'x')"
+"(n^iter(n, iter((n-1), iter(n, n, x0 -> (n^x0)), x0 -> (n^x0)), x0 -> (n^x0)))",=,"iter(n, iter(n, iter(n, n, x0 -> (n^x0)), x0 -> (n^x0)), x0 -> (n^x0))","('forward', 0, 'x')"
+"iter(n, iter(n, iter(n, n, x0 -> (n^x0)), x0 -> (n^x0)), x0 -> (n^x0))",<,"iter(n, n, x0 -> (x0^(n^(n^x0))))",separate
+"iter(n, n, x0 -> (x0^(n^(n^x0))))",<,"iter(n, n, x0 -> (n^(x0^(n^x0))))",separate
+"iter(n, n, x0 -> (n^(x0^(n^x0))))",<,"iter(n, n, x0 -> (x0^(x0^(n^x0))))",separate
+"iter(n, n, x0 -> (x0^(x0^(n^x0))))",<,"iter(n, n, x0 -> (n^(n^(x0^x0))))",separate
+"iter(n, n, x0 -> (n^(n^(x0^x0))))",<,"iter(n, n, x0 -> (x0^(n^(x0^x0))))",separate
+"iter(n, n, x0 -> (x0^(n^(x0^x0))))",<,"iter(n, n, x0 -> (n^(x0^(x0^x0))))",separate
+"iter(n, n, x0 -> (n^(x0^(x0^x0))))",<,"iter(n, n, x0 -> (x0^(x0^(x0^x0))))",separate
+"iter(n, n, x0 -> (x0^(x0^(x0^x0))))",<,"(iter(n, n, x0 -> (x0^(x0^(x0^x0))))^(n^n))","('forward', 0, 'x')"
+"(iter(n, n, x0 -> (x0^(x0^(x0^x0))))^(n^n))",<,"iter(n, n, x0 -> (n^((n^(n^x0))*n)))",separate
+"iter(n, n, x0 -> (n^((n^(n^x0))*n)))",=,"iter(n, n, x0 -> (n^(n*(n^(n^x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(n*(n^(n^x0)))))",<,"iter(n, n, x0 -> (x0^((n^(n^x0))*n)))",separate
+"iter(n, n, x0 -> (x0^((n^(n^x0))*n)))",=,"iter(n, n, x0 -> (x0^(n*(n^(n^x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(n*(n^(n^x0)))))",<,"iter(n, n, x0 -> (n^((n^(n^x0))*x0)))",separate
+"iter(n, n, x0 -> (n^((n^(n^x0))*x0)))",=,"iter(n, n, x0 -> (n^(x0*(n^(n^x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(x0*(n^(n^x0)))))",<,"iter(n, n, x0 -> (x0^((n^(n^x0))*x0)))",separate
+"iter(n, n, x0 -> (x0^((n^(n^x0))*x0)))",=,"iter(n, n, x0 -> (x0^(x0*(n^(n^x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0*(n^(n^x0)))))",<,"iter(n, n, x0 -> (n^((x0^(n^x0))*n)))",separate
+"iter(n, n, x0 -> (n^((x0^(n^x0))*n)))",=,"iter(n, n, x0 -> (n^(n*(x0^(n^x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(n*(x0^(n^x0)))))",<,"iter(n, n, x0 -> (x0^((x0^(n^x0))*n)))",separate
+"iter(n, n, x0 -> (x0^((x0^(n^x0))*n)))",=,"iter(n, n, x0 -> (x0^(n*(x0^(n^x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(n*(x0^(n^x0)))))",<,"iter(n, n, x0 -> (n^((x0^(n^x0))*x0)))",separate
+"iter(n, n, x0 -> (n^((x0^(n^x0))*x0)))",=,"iter(n, n, x0 -> (n^(x0*(x0^(n^x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(x0*(x0^(n^x0)))))",<,"iter(n, n, x0 -> (x0^((x0^(n^x0))*x0)))",separate
+"iter(n, n, x0 -> (x0^((x0^(n^x0))*x0)))",=,"iter(n, n, x0 -> (x0^(x0*(x0^(n^x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0*(x0^(n^x0)))))",<,"iter(n, n, x0 -> (n^((n^(x0^x0))*n)))",separate
+"iter(n, n, x0 -> (n^((n^(x0^x0))*n)))",=,"iter(n, n, x0 -> (n^(n*(n^(x0^x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(n*(n^(x0^x0)))))",<,"iter(n, n, x0 -> (x0^((n^(x0^x0))*n)))",separate
+"iter(n, n, x0 -> (x0^((n^(x0^x0))*n)))",=,"iter(n, n, x0 -> (x0^(n*(n^(x0^x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(n*(n^(x0^x0)))))",<,"iter(n, n, x0 -> (n^((n^(x0^x0))*x0)))",separate
+"iter(n, n, x0 -> (n^((n^(x0^x0))*x0)))",=,"iter(n, n, x0 -> (n^(x0*(n^(x0^x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(x0*(n^(x0^x0)))))",<,"iter(n, n, x0 -> (x0^((n^(x0^x0))*x0)))",separate
+"iter(n, n, x0 -> (x0^((n^(x0^x0))*x0)))",=,"iter(n, n, x0 -> (x0^(x0*(n^(x0^x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0*(n^(x0^x0)))))",<,"iter(n, n, x0 -> (n^((x0^(x0^x0))*n)))",separate
+"iter(n, n, x0 -> (n^((x0^(x0^x0))*n)))",=,"iter(n, n, x0 -> (n^(n*(x0^(x0^x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(n*(x0^(x0^x0)))))",<,"iter(n, n, x0 -> (x0^((x0^(x0^x0))*n)))",separate
+"iter(n, n, x0 -> (x0^((x0^(x0^x0))*n)))",=,"iter(n, n, x0 -> (x0^(n*(x0^(x0^x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(n*(x0^(x0^x0)))))",<,"iter(n, n, x0 -> (n^((x0^(x0^x0))*x0)))",separate
+"iter(n, n, x0 -> (n^((x0^(x0^x0))*x0)))",=,"iter(n, n, x0 -> (n^(x0*(x0^(x0^x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(x0*(x0^(x0^x0)))))",<,"iter(n, n, x0 -> (x0^((x0^(x0^x0))*x0)))",separate
+"iter(n, n, x0 -> (x0^((x0^(x0^x0))*x0)))",=,"iter(n, n, x0 -> (x0^(x0*(x0^(x0^x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0*(x0^(x0^x0)))))",<,"iter(n, n, x0 -> (x0^(((x0^(x0^x0))*x0)*x0)))",separate
+"iter(n, n, x0 -> (x0^(((x0^(x0^x0))*x0)*x0)))",=,"iter(n, n, x0 -> (x0^((x0*(x0^(x0^x0)))*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((x0*(x0^(x0^x0)))*x0)))",=,"iter(n, n, x0 -> (x0^((x0*x0)*(x0^(x0^x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((x0*x0)*(x0^(x0^x0)))))",<,"iter(n, n, x0 -> (n^((n^x0)*(n^(n^x0)))))",separate
+"iter(n, n, x0 -> (n^((n^x0)*(n^(n^x0)))))",<,"iter(n, n, x0 -> (x0^((n^x0)*(x0^(n^x0)))))",separate
+"iter(n, n, x0 -> (x0^((n^x0)*(x0^(n^x0)))))",<,"iter(n, n, x0 -> (n^((x0^x0)*(n^(x0^x0)))))",separate
+"iter(n, n, x0 -> (n^((x0^x0)*(n^(x0^x0)))))",<,"iter(n, n, x0 -> (x0^((x0^x0)*(x0^(x0^x0)))))",separate
+"iter(n, n, x0 -> (x0^((x0^x0)*(x0^(x0^x0)))))",=,"iter(n, n, x0 -> (x0^((x0^(x0^x0))*(x0^x0))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((x0^(x0^x0))*(x0^x0))))",<,"iter(n, n, x0 -> (n^(n^((n^x0)*n))))",separate
+"iter(n, n, x0 -> (n^(n^((n^x0)*n))))",=,"iter(n, n, x0 -> (n^(n^(n*(n^x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(n^(n*(n^x0)))))",<,"iter(n, n, x0 -> (x0^(n^((n^x0)*n))))",separate
+"iter(n, n, x0 -> (x0^(n^((n^x0)*n))))",=,"iter(n, n, x0 -> (x0^(n^(n*(n^x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(n^(n*(n^x0)))))",<,"iter(n, n, x0 -> (n^(x0^((n^x0)*n))))",separate
+"iter(n, n, x0 -> (n^(x0^((n^x0)*n))))",=,"iter(n, n, x0 -> (n^(x0^(n*(n^x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(x0^(n*(n^x0)))))",<,"iter(n, n, x0 -> (x0^(x0^((n^x0)*n))))",separate
+"iter(n, n, x0 -> (x0^(x0^((n^x0)*n))))",=,"iter(n, n, x0 -> (x0^(x0^(n*(n^x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0^(n*(n^x0)))))",<,"iter(n, n, x0 -> (n^(n^((n^x0)*x0))))",separate
+"iter(n, n, x0 -> (n^(n^((n^x0)*x0))))",=,"iter(n, n, x0 -> (n^(n^(x0*(n^x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(n^(x0*(n^x0)))))",<,"iter(n, n, x0 -> (x0^(n^((n^x0)*x0))))",separate
+"iter(n, n, x0 -> (x0^(n^((n^x0)*x0))))",=,"iter(n, n, x0 -> (x0^(n^(x0*(n^x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(n^(x0*(n^x0)))))",<,"iter(n, n, x0 -> (n^(x0^((n^x0)*x0))))",separate
+"iter(n, n, x0 -> (n^(x0^((n^x0)*x0))))",=,"iter(n, n, x0 -> (n^(x0^(x0*(n^x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(x0^(x0*(n^x0)))))",<,"iter(n, n, x0 -> (x0^(x0^((n^x0)*x0))))",separate
+"iter(n, n, x0 -> (x0^(x0^((n^x0)*x0))))",=,"iter(n, n, x0 -> (x0^(x0^(x0*(n^x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0^(x0*(n^x0)))))",<,"iter(n, n, x0 -> (n^(n^((x0^x0)*n))))",separate
+"iter(n, n, x0 -> (n^(n^((x0^x0)*n))))",=,"iter(n, n, x0 -> (n^(n^(n*(x0^x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(n^(n*(x0^x0)))))",<,"iter(n, n, x0 -> (x0^(n^((x0^x0)*n))))",separate
+"iter(n, n, x0 -> (x0^(n^((x0^x0)*n))))",=,"iter(n, n, x0 -> (x0^(n^(n*(x0^x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(n^(n*(x0^x0)))))",<,"iter(n, n, x0 -> (n^(x0^((x0^x0)*n))))",separate
+"iter(n, n, x0 -> (n^(x0^((x0^x0)*n))))",=,"iter(n, n, x0 -> (n^(x0^(n*(x0^x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(x0^(n*(x0^x0)))))",<,"iter(n, n, x0 -> (x0^(x0^((x0^x0)*n))))",separate
+"iter(n, n, x0 -> (x0^(x0^((x0^x0)*n))))",=,"iter(n, n, x0 -> (x0^(x0^(n*(x0^x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0^(n*(x0^x0)))))",<,"iter(n, n, x0 -> (n^(n^((x0^x0)*x0))))",separate
+"iter(n, n, x0 -> (n^(n^((x0^x0)*x0))))",=,"iter(n, n, x0 -> (n^(n^(x0*(x0^x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(n^(x0*(x0^x0)))))",<,"iter(n, n, x0 -> (x0^(n^((x0^x0)*x0))))",separate
+"iter(n, n, x0 -> (x0^(n^((x0^x0)*x0))))",=,"iter(n, n, x0 -> (x0^(n^(x0*(x0^x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(n^(x0*(x0^x0)))))",<,"iter(n, n, x0 -> (n^(x0^((x0^x0)*x0))))",separate
+"iter(n, n, x0 -> (n^(x0^((x0^x0)*x0))))",=,"iter(n, n, x0 -> (n^(x0^(x0*(x0^x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(x0^(x0*(x0^x0)))))",<,"iter(n, n, x0 -> (x0^(x0^((x0^x0)*x0))))",separate
+"iter(n, n, x0 -> (x0^(x0^((x0^x0)*x0))))",=,"iter(n, n, x0 -> (x0^(x0^(x0*(x0^x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0^(x0*(x0^x0)))))",<,"iter(n, n, x0 -> (n^(x0*(n^(x0*(n^x0))))))",separate
+"iter(n, n, x0 -> (n^(x0*(n^(x0*(n^x0))))))",<,"iter(n, n, x0 -> (x0^(x0*(x0^(x0*(x0^x0))))))",separate
+"iter(n, n, x0 -> (x0^(x0*(x0^(x0*(x0^x0))))))",=,"iter(n, n, x0 -> (x0^((x0^((x0^x0)*x0))*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((x0^((x0^x0)*x0))*x0)))",=,"iter(n, n, x0 -> (x0^((x0^(x0*(x0^x0)))*x0)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^((x0^(x0*(x0^x0)))*x0)))",=,"iter(n, n, x0 -> (x0^(x0*(x0^((x0^x0)*x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0*(x0^((x0^x0)*x0)))))",<,"iter(n, iter(n, iter(n, n, x0 -> (x0^x0)), x0 -> (x0^x0)), x0 -> (x0^x0))",separate
+"iter(n, iter(n, iter(n, n, x0 -> (x0^x0)), x0 -> (x0^x0)), x0 -> (x0^x0))",<,"iter(n, n, x0 -> (x0^(x0^(((x0^x0)*x0)*x0))))",separate
+"iter(n, n, x0 -> (x0^(x0^(((x0^x0)*x0)*x0))))",=,"iter(n, n, x0 -> (x0^(x0^((x0*(x0^x0))*x0))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0^((x0*(x0^x0))*x0))))",=,"iter(n, n, x0 -> (x0^(x0^((x0*x0)*(x0^x0)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0^((x0*x0)*(x0^x0)))))",<,"iter(n, n, x0 -> (x0^(x0^((x0^x0)*(x0^x0)))))",separate
+"iter(n, n, x0 -> (x0^(x0^((x0^x0)*(x0^x0)))))",<,"iter(n, n, x0 -> (n^(n^(n^(n*x0)))))",separate
+"iter(n, n, x0 -> (n^(n^(n^(n*x0)))))",=,"iter(n, n, x0 -> (n^(n^(n^(x0*n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(n^(n^(x0*n)))))",<,"iter(n, n, x0 -> (x0^(n^(n^(n*x0)))))",separate
+"iter(n, n, x0 -> (x0^(n^(n^(n*x0)))))",=,"iter(n, n, x0 -> (x0^(n^(n^(x0*n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(n^(n^(x0*n)))))",<,"iter(n, n, x0 -> (n^(x0^(n^(n*x0)))))",separate
+"iter(n, n, x0 -> (n^(x0^(n^(n*x0)))))",=,"iter(n, n, x0 -> (n^(x0^(n^(x0*n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(x0^(n^(x0*n)))))",<,"iter(n, n, x0 -> (x0^(x0^(n^(n*x0)))))",separate
+"iter(n, n, x0 -> (x0^(x0^(n^(n*x0)))))",=,"iter(n, n, x0 -> (x0^(x0^(n^(x0*n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0^(n^(x0*n)))))",<,"iter(n, n, x0 -> (n^(n^(x0^(n*x0)))))",separate
+"iter(n, n, x0 -> (n^(n^(x0^(n*x0)))))",=,"iter(n, n, x0 -> (n^(n^(x0^(x0*n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(n^(x0^(x0*n)))))",<,"iter(n, n, x0 -> (x0^(n^(x0^(n*x0)))))",separate
+"iter(n, n, x0 -> (x0^(n^(x0^(n*x0)))))",=,"iter(n, n, x0 -> (x0^(n^(x0^(x0*n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(n^(x0^(x0*n)))))",<,"iter(n, n, x0 -> (n^(x0^(x0^(n*x0)))))",separate
+"iter(n, n, x0 -> (n^(x0^(x0^(n*x0)))))",=,"iter(n, n, x0 -> (n^(x0^(x0^(x0*n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (n^(x0^(x0^(x0*n)))))",<,"iter(n, n, x0 -> (x0^(x0^(x0^(n*x0)))))",separate
+"iter(n, n, x0 -> (x0^(x0^(x0^(n*x0)))))",=,"iter(n, n, x0 -> (x0^(x0^(x0^(x0*n)))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0^(x0^(x0*n)))))",<,"iter(n, n, x0 -> (n^(n^(n^(x0*x0)))))",separate
+"iter(n, n, x0 -> (n^(n^(n^(x0*x0)))))",<,"iter(n, n, x0 -> (x0^(n^(n^(x0*x0)))))",separate
+"iter(n, n, x0 -> (x0^(n^(n^(x0*x0)))))",<,"iter(n, n, x0 -> (n^(x0^(n^(x0*x0)))))",separate
+"iter(n, n, x0 -> (n^(x0^(n^(x0*x0)))))",<,"iter(n, n, x0 -> (x0^(x0^(n^(x0*x0)))))",separate
+"iter(n, n, x0 -> (x0^(x0^(n^(x0*x0)))))",<,"iter(n, n, x0 -> (n^(n^(x0^(x0*x0)))))",separate
+"iter(n, n, x0 -> (n^(n^(x0^(x0*x0)))))",<,"iter(n, n, x0 -> (x0^(n^(x0^(x0*x0)))))",separate
+"iter(n, n, x0 -> (x0^(n^(x0^(x0*x0)))))",<,"iter(n, n, x0 -> (n^(x0^(x0^(x0*x0)))))",separate
+"iter(n, n, x0 -> (n^(x0^(x0^(x0*x0)))))",<,"iter(n, n, x0 -> (x0^(x0^(x0^(x0*x0)))))",separate
+"iter(n, n, x0 -> (x0^(x0^(x0^(x0*x0)))))",<,"iter(n, n, x0 -> (x0^((x0^(x0^(x0*x0)))*x0)))",separate
+"iter(n, n, x0 -> (x0^((x0^(x0^(x0*x0)))*x0)))",=,"iter(n, n, x0 -> (x0^(x0*(x0^(x0^(x0*x0))))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0*(x0^(x0^(x0*x0))))))",<,"iter(n, n, x0 -> (x0^(x0^((x0^(x0*x0))*x0))))",separate
+"iter(n, n, x0 -> (x0^(x0^((x0^(x0*x0))*x0))))",=,"iter(n, n, x0 -> (x0^(x0^(x0*(x0^(x0*x0))))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0^(x0*(x0^(x0*x0))))))",<,"(n^iter((n-1), iter(n, iter(n, n, x0 -> (n^(x0*x0))), x0 -> (n^(x0*x0))), x0 -> (n^(x0*x0))))",separate
+"(n^iter((n-1), iter(n, iter(n, n, x0 -> (n^(x0*x0))), x0 -> (n^(x0*x0))), x0 -> (n^(x0*x0))))",<,"iter(n, n, x0 -> (x0^(x0^(x0^((x0*x0)*x0)))))",separate
+"iter(n, n, x0 -> (x0^(x0^(x0^((x0*x0)*x0)))))",<,"iter(n, iter(n, iter(n, n, x0 -> (n^((x0*x0)*x0))), x0 -> (n^((x0*x0)*x0))), x0 -> (n^((x0*x0)*x0)))",separate
+"iter(n, iter(n, iter(n, n, x0 -> (n^((x0*x0)*x0))), x0 -> (n^((x0*x0)*x0))), x0 -> (n^((x0*x0)*x0)))",<,"iter(n, n, x0 -> (n^(n^(n^(x0^n)))))",separate
+"iter(n, n, x0 -> (n^(n^(n^(x0^n)))))",<,"iter(n, n, x0 -> (x0^(n^(n^(x0^n)))))",separate
+"iter(n, n, x0 -> (x0^(n^(n^(x0^n)))))",<,"iter(n, n, x0 -> (n^(x0^(n^(x0^n)))))",separate
+"iter(n, n, x0 -> (n^(x0^(n^(x0^n)))))",<,"iter(n, n, x0 -> (x0^(x0^(n^(x0^n)))))",separate
+"iter(n, n, x0 -> (x0^(x0^(n^(x0^n)))))",<,"iter(n, n, x0 -> (n^(n^(x0^(x0^n)))))",separate
+"iter(n, n, x0 -> (n^(n^(x0^(x0^n)))))",<,"iter(n, n, x0 -> (x0^(n^(x0^(x0^n)))))",separate
+"iter(n, n, x0 -> (x0^(n^(x0^(x0^n)))))",<,"iter(n, n, x0 -> (n^(x0^(x0^(x0^n)))))",separate
+"iter(n, n, x0 -> (n^(x0^(x0^(x0^n)))))",<,"iter(n, n, x0 -> (x0^(x0^(x0^(x0^n)))))",separate
+"iter(n, n, x0 -> (x0^(x0^(x0^(x0^n)))))",<,"(n^(iter(n, n, x0 -> (x0^(x0^(x0^x0))))^n))",separate
+"(n^(iter(n, n, x0 -> (x0^(x0^(x0^x0))))^n))",<,"(n^(n^iter(n, n, x0 -> (x0^(x0^(x0^x0))))))",separate
+"(n^(n^iter(n, n, x0 -> (x0^(x0^(x0^x0))))))",<,"iter(n, (n^(n^n)), x0 -> (x0^(x0^(x0^x0))))",separate
+"iter(n, (n^(n^n)), x0 -> (x0^(x0^(x0^x0))))",<,"(n^iter(n, (n^n), x0 -> (x0^(x0^(x0^x0)))))",separate
+"(n^iter(n, (n^n), x0 -> (x0^(x0^(x0^x0)))))",<,"iter((n-1), iter(n, n, x0 -> (n^(n^x0))), x0 -> (n^(n^x0)))",speed
+"iter((n-1), iter(n, n, x0 -> (n^(n^x0))), x0 -> (n^(n^x0)))",<,"iter((n-1), iter(n, n, x0 -> (n^(x0^x0))), x0 -> (n^(x0^x0)))",separate
+"iter((n-1), iter(n, n, x0 -> (n^(x0^x0))), x0 -> (n^(x0^x0)))",<,"iter(n, n, x0 -> (n^(n^(n^(n^x0)))))",separate
+"iter(n, n, x0 -> (n^(n^(n^(n^x0)))))",<,"iter(n, n, x0 -> (x0^(n^(n^(n^x0)))))",separate
+"iter(n, n, x0 -> (x0^(n^(n^(n^x0)))))",<,"iter(n, n, x0 -> (n^(x0^(n^(n^x0)))))",separate
+"iter(n, n, x0 -> (n^(x0^(n^(n^x0)))))",<,"iter(n, n, x0 -> (x0^(x0^(n^(n^x0)))))",separate
+"iter(n, n, x0 -> (x0^(x0^(n^(n^x0)))))",<,"iter(n, n, x0 -> (n^(n^(x0^(n^x0)))))",separate
+"iter(n, n, x0 -> (n^(n^(x0^(n^x0)))))",<,"iter(n, n, x0 -> (x0^(n^(x0^(n^x0)))))",separate
+"iter(n, n, x0 -> (x0^(n^(x0^(n^x0)))))",<,"iter(n, n, x0 -> (n^(x0^(x0^(n^x0)))))",separate
+"iter(n, n, x0 -> (n^(x0^(x0^(n^x0)))))",<,"iter(n, n, x0 -> (x0^(x0^(x0^(n^x0)))))",separate
+"iter(n, n, x0 -> (x0^(x0^(x0^(n^x0)))))",<,"iter(n, n, x0 -> (n^(n^(n^(x0^x0)))))",separate
+"iter(n, n, x0 -> (n^(n^(n^(x0^x0)))))",<,"iter(n, n, x0 -> (x0^(n^(n^(x0^x0)))))",separate
+"iter(n, n, x0 -> (x0^(n^(n^(x0^x0)))))",<,"iter(n, n, x0 -> (n^(x0^(n^(x0^x0)))))",separate
+"iter(n, n, x0 -> (n^(x0^(n^(x0^x0)))))",<,"iter(n, n, x0 -> (x0^(x0^(n^(x0^x0)))))",separate
+"iter(n, n, x0 -> (x0^(x0^(n^(x0^x0)))))",<,"iter(n, n, x0 -> (n^(n^(x0^(x0^x0)))))",separate
+"iter(n, n, x0 -> (n^(n^(x0^(x0^x0)))))",<,"iter(n, n, x0 -> (x0^(n^(x0^(x0^x0)))))",separate
+"iter(n, n, x0 -> (x0^(n^(x0^(x0^x0)))))",<,"iter(n, n, x0 -> (n^(x0^(x0^(x0^x0)))))",separate
+"iter(n, n, x0 -> (n^(x0^(x0^(x0^x0)))))",<,"iter(n, n, x0 -> (x0^(x0^(x0^(x0^x0)))))",separate
+"iter(n, n, x0 -> (x0^(x0^(x0^(x0^x0)))))",<,"iter(n, n, x0 -> (x0^((x0^(x0^(x0^x0)))*x0)))",separate
+"iter(n, n, x0 -> (x0^((x0^(x0^(x0^x0)))*x0)))",=,"iter(n, n, x0 -> (x0^(x0*(x0^(x0^(x0^x0))))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0*(x0^(x0^(x0^x0))))))",<,"iter(n, iter(n, n, x0 -> (x0^(n^x0))), x0 -> (x0^(n^x0)))",separate
+"iter(n, iter(n, n, x0 -> (x0^(n^x0))), x0 -> (x0^(n^x0)))",<,"iter(n, n, x0 -> (x0^(x0^((x0^(x0^x0))*x0))))",separate
+"iter(n, n, x0 -> (x0^(x0^((x0^(x0^x0))*x0))))",=,"iter(n, n, x0 -> (x0^(x0^(x0*(x0^(x0^x0))))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0^(x0*(x0^(x0^x0))))))",<,"iter(n, iter(n, n, x0 -> (n^(x0^x0))), x0 -> (n^(x0^x0)))",separate
+"iter(n, iter(n, n, x0 -> (n^(x0^x0))), x0 -> (n^(x0^x0)))",<,"iter(n, iter(n, n, x0 -> (x0^(x0^x0))), x0 -> (x0^(x0^x0)))",separate
+"iter(n, iter(n, n, x0 -> (x0^(x0^x0))), x0 -> (x0^(x0^x0)))",<,"iter(n, n, x0 -> (x0^(x0^(x0^((x0^x0)*x0)))))",separate
+"iter(n, n, x0 -> (x0^(x0^(x0^((x0^x0)*x0)))))",=,"iter(n, n, x0 -> (x0^(x0^(x0^(x0*(x0^x0))))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> (x0^(x0^(x0^(x0*(x0^x0))))))",<,"iter(n, n, x0 -> (x0^(x0^(x0^(x0^(x0*x0))))))",separate
+"iter(n, n, x0 -> (x0^(x0^(x0^(x0^(x0*x0))))))",<,"iter(n, n, x0 -> (x0^(x0^(x0^(x0^(x0^x0))))))",speed
+"iter(n, n, x0 -> (x0^(x0^(x0^(x0^(x0^x0))))))",<,"iter(n, n, x0 -> (x0^(x0^(((x0^((n*n)*x0))*(x0^((((x0^((n*n)*x0))*n)*n)*(x0^(x0^((n*n)*x0))))))*x0))))",separate
+"iter(n, n, x0 -> (x0^(x0^(((x0^((n*n)*x0))*(x0^((((x0^((n*n)*x0))*n)*n)*(x0^(x0^((n*n)*x0))))))*x0))))",<,"iter(n, n, x0 -> iter((n-1), x0, x1 -> (x1^x1)))",speed
+"iter(n, n, x0 -> iter((n-1), x0, x1 -> (x1^x1)))",<,"iter(((((n*n)-1)-1)-1), n, x0 -> (n^x0))",speed
+"iter(((((n*n)-1)-1)-1), n, x0 -> (n^x0))",<,"iter((n*n), 1, x0 -> (n^x0))",separate
+"iter((n*n), 1, x0 -> (n^x0))",<,"iter((n*n), n, x0 -> (n^x0))",separate
+"iter((n*n), n, x0 -> (n^x0))",=,"(n^iter(((n*n)-1), n, x0 -> (n^x0)))","('forward', 0, 'x')"
+"(n^iter(((n*n)-1), n, x0 -> (n^x0)))",=,"iter(((n*n)-1), (n^n), x0 -> (n^x0))","('forward', 0, ('^', 'n', 'x'))"
+"iter(((n*n)-1), (n^n), x0 -> (n^x0))",=,"iter(n, n, x0 -> iter(n, x0, x1 -> (n^x1)))","('forward', 1, 'x')"
+"iter(n, n, x0 -> iter(n, x0, x1 -> (n^x1)))",<,"(n^(n*iter(((n*n)-1), n, x0 -> (n^x0))))","('forward', 0, 'x')"
+"(n^(n*iter(((n*n)-1), n, x0 -> (n^x0))))",<,"(iter((n*n), n, x0 -> (n^x0))^(n^n))","('forward', 0, 'x')"
+"(iter((n*n), n, x0 -> (n^x0))^(n^n))",<,"(n^(iter(((n*n)-1), n, x0 -> (n^x0))^n))","('forward', 0, 'x')"
+"(n^(iter(((n*n)-1), n, x0 -> (n^x0))^n))",<,"(n^iter(((n*n)-1), n, x0 -> (x0^x0)))",separate
+"(n^iter(((n*n)-1), n, x0 -> (x0^x0)))",<,"(n^(n*iter(((n*n)-1), n, x0 -> (x0^x0))))","('forward', 0, 'x')"
+"(n^(n*iter(((n*n)-1), n, x0 -> (x0^x0))))",<,"iter((n*n), n, x0 -> (x0^x0))","('forward', 0, 'x')"
+"iter((n*n), n, x0 -> (x0^x0))",=,"iter(((n*n)-1), (n^n), x0 -> (x0^x0))","('forward', 0, ('^', 'x', 'x'))"
+"iter(((n*n)-1), (n^n), x0 -> (x0^x0))",=,5667,"('forward', 1, 'x')"
+5667,=,"iter(n, n, x0 -> iter(n, x0, x1 -> (x1^x1)))","('forward', 0, 'x')"
+"iter(n, n, x0 -> iter(n, x0, x1 -> (x1^x1)))",<,"(iter((n*n), n, x0 -> (x0^x0))^(n^n))","('forward', 0, 'x')"
+"(iter((n*n), n, x0 -> (x0^x0))^(n^n))",<,"(iter((n*n), n, x0 -> (x0^x0))^(n^(n*n)))","('forward', 0, 'x')"
+"(iter((n*n), n, x0 -> (x0^x0))^(n^(n*n)))",<,"(n^(iter(((n*n)-1), n, x0 -> (x0^x0))^n))","('forward', 0, 'x')"
+"(n^(iter(((n*n)-1), n, x0 -> (x0^x0))^n))",<,"iter(((n*n)-1), (n^n), x0 -> (x0^(x0*x0)))",separate
+"iter(((n*n)-1), (n^n), x0 -> (x0^(x0*x0)))",<,"iter((n*n), n, x0 -> ((x0*x0)^x0))",separate
+"iter((n*n), n, x0 -> ((x0*x0)^x0))",<,"iter(((n*n)-1), (n^(n*n)), x0 -> (n^x0))",separate
+"iter(((n*n)-1), (n^(n*n)), x0 -> (n^x0))",<,"iter((n*n), n, x0 -> (n^(n*x0)))",separate
+"iter((n*n), n, x0 -> (n^(n*x0)))",=,"iter((n*n), n, x0 -> (n^(x0*n)))","('forward', 0, 'x')"
+"iter((n*n), n, x0 -> (n^(x0*n)))",<,"(n^iter(((n*n)-1), n, x0 -> (x0^(n*x0))))",separate
+"(n^iter(((n*n)-1), n, x0 -> (x0^(n*x0))))",<,"iter((n*n), n, x0 -> (x0^(n*x0)))","('forward', 0, 'x')"
+"iter((n*n), n, x0 -> (x0^(n*x0)))",=,"iter((n*n), n, x0 -> (x0^(x0*n)))","('forward', 0, 'x')"
+"iter((n*n), n, x0 -> (x0^(x0*n)))",<,"(n^iter(((n*n)-1), n, x0 -> (n^(x0*x0))))",separate
+"(n^iter(((n*n)-1), n, x0 -> (n^(x0*x0))))",<,"iter((n*n), n, x0 -> (n^(x0*x0)))","('forward', 0, 'x')"
+"iter((n*n), n, x0 -> (n^(x0*x0)))",<,"(n^iter(((n*n)-1), n, x0 -> (x0^(x0*x0))))",separate
+"(n^iter(((n*n)-1), n, x0 -> (x0^(x0*x0))))",<,"iter((n*n), n, x0 -> (x0^(x0*x0)))","('forward', 0, 'x')"
+"iter((n*n), n, x0 -> (x0^(x0*x0)))",=,"iter(n, n, x0 -> iter(n, x0, x1 -> (x1^(x1*x1))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> iter(n, x0, x1 -> (x1^(x1*x1))))",<,"iter((n*n), (n*n), x0 -> (x0^x0))","('forward', 0, ('^', 'x', 2))"
+"iter((n*n), (n*n), x0 -> (x0^x0))",<,"(iter((n*n), n, x0 -> (x0^(x0*x0)))^(n^n))","('reverse', 0, ('^', 'x', 2))"
+"(iter((n*n), n, x0 -> (x0^(x0*x0)))^(n^n))",<,"iter((n*n), n, x0 -> (n^((n*n)*x0)))",separate
+"iter((n*n), n, x0 -> (n^((n*n)*x0)))",=,"iter((n*n), n, x0 -> (n^((n*x0)*n)))","('forward', 0, 'x')"
+"iter((n*n), n, x0 -> (n^((n*x0)*n)))",=,"iter((n*n), n, x0 -> (n^((x0*n)*n)))","('forward', 0, 'x')"
+"iter((n*n), n, x0 -> (n^((x0*n)*n)))",<,"iter(((n*n)-1), (n^((n*n)*n)), x0 -> (x0^x0))",separate
+"iter(((n*n)-1), (n^((n*n)*n)), x0 -> (x0^x0))",<,"iter((n*n), n, x0 -> (x0^((n*n)*x0)))",separate
+"iter((n*n), n, x0 -> (x0^((n*n)*x0)))",=,"iter((n*n), n, x0 -> (x0^((n*x0)*n)))","('forward', 0, 'x')"
+"iter((n*n), n, x0 -> (x0^((n*x0)*n)))",=,"iter((n*n), n, x0 -> (x0^((x0*n)*n)))","('forward', 0, 'x')"
+"iter((n*n), n, x0 -> (x0^((x0*n)*n)))",<,"iter((n*n), n, x0 -> (n^((n*x0)*x0)))",separate
+"iter((n*n), n, x0 -> (n^((n*x0)*x0)))",=,"iter((n*n), n, x0 -> (n^((x0*n)*x0)))","('forward', 0, 'x')"
+"iter((n*n), n, x0 -> (n^((x0*n)*x0)))",=,"iter((n*n), n, x0 -> (n^((x0*x0)*n)))","('forward', 0, 'x')"
+"iter((n*n), n, x0 -> (n^((x0*x0)*n)))",<,"iter((n*n), n, x0 -> (x0^((n*x0)*x0)))",separate
+"iter((n*n), n, x0 -> (x0^((n*x0)*x0)))",=,"iter((n*n), n, x0 -> (x0^((x0*n)*x0)))","('forward', 0, 'x')"
+"iter((n*n), n, x0 -> (x0^((x0*n)*x0)))",=,"iter((n*n), n, x0 -> (x0^((x0*x0)*n)))","('forward', 0, 'x')"
+"iter((n*n), n, x0 -> (x0^((x0*x0)*n)))",<,"iter((n*n), n, x0 -> (n^((x0*x0)*x0)))",separate
+"iter((n*n), n, x0 -> (n^((x0*x0)*x0)))",<,"iter((n*n), n, x0 -> (x0^((x0*x0)*x0)))",separate
+"iter((n*n), n, x0 -> (x0^((x0*x0)*x0)))",<,"iter((n*n), n, x0 -> (x0^(((x0*x0)*x0)*x0)))",separate
+"iter((n*n), n, x0 -> (x0^(((x0*x0)*x0)*x0)))",<,"(n^(iter((n*n), n, x0 -> (n^x0))^n))",separate
+"(n^(iter((n*n), n, x0 -> (n^x0))^n))",<,"(n^iter(((n*n)-1), n, x0 -> (n^(x0^n))))",separate
+"(n^iter(((n*n)-1), n, x0 -> (n^(x0^n))))",<,"iter((n*n), n, x0 -> (n^(x0^n)))","('forward', 0, 'x')"
+"iter((n*n), n, x0 -> (n^(x0^n)))",=,"(n^iter(((n*n)-1), (n^n), x0 -> (n^(n*x0))))","('forward', 0, ('^', 'x', 'n'))"
+"(n^iter(((n*n)-1), (n^n), x0 -> (n^(n*x0))))",=,"(n^iter(((n*n)-1), (n^n), x0 -> (n^(x0*n))))","('forward', 0, 'x')"
+"(n^iter(((n*n)-1), (n^n), x0 -> (n^(x0*n))))",<,"iter((n*n), n, x0 -> (n^((n^n)*x0)))",separate
+"iter((n*n), n, x0 -> (n^((n^n)*x0)))",=,"iter((n*n), n, x0 -> (n^(x0*(n^n))))","('forward', 0, 'x')"
+"iter((n*n), n, x0 -> (n^(x0*(n^n))))",<,"(n^iter(((n*n)-1), n, x0 -> (x0^(x0^n))))",separate
+"(n^iter(((n*n)-1), n, x0 -> (x0^(x0^n))))",<,"iter((n*n), n, x0 -> (x0^(x0^n)))","('forward', 0, 'x')"
+"iter((n*n), n, x0 -> (x0^(x0^n)))",<,"(n^(iter((n*n), n, x0 -> (x0^x0))^n))","('forward', 1, ('^', 'x', 'n'))"
+"(n^(iter((n*n), n, x0 -> (x0^x0))^n))",<,"(n^(iter((n*n), n, x0 -> (x0^x0))^(n*n)))","('forward', 0, 'x')"
+"(n^(iter((n*n), n, x0 -> (x0^x0))^(n*n)))",<,"iter((n*n), n, x0 -> (x0^((n^n)*x0)))",separate
+"iter((n*n), n, x0 -> (x0^((n^n)*x0)))",=,"iter((n*n), n, x0 -> (x0^(x0*(n^n))))","('forward', 0, 'x')"
+"iter((n*n), n, x0 -> (x0^(x0*(n^n))))",<,"iter((n*n), n, x0 -> (n^((x0^n)*n)))",separate
+"iter((n*n), n, x0 -> (n^((x0^n)*n)))",=,"iter((n*n), n, x0 -> (n^(n*(x0^n))))","('forward', 0, 'x')"
+"iter((n*n), n, x0 -> (n^(n*(x0^n))))",<,"(n^iter(((n*n)-1), (n^n), x0 -> (x0^(x0*n))))",separate
+"(n^iter(((n*n)-1), (n^n), x0 -> (x0^(x0*n))))",<,"iter((n*n), n, x0 -> (x0^((x0^n)*n)))","('forward', 1, ('^', 'x', 'x'))"
+"iter((n*n), n, x0 -> (x0^((x0^n)*n)))",=,"iter((n*n), n, x0 -> (x0^(n*(x0^n))))","('forward', 0, 'x')"
+"iter((n*n), n, x0 -> (x0^(n*(x0^n))))",<,"iter((n*n), n, x0 -> (n^((x0^n)*x0)))",separate
+"iter((n*n), n, x0 -> (n^((x0^n)*x0)))",=,"iter((n*n), n, x0 -> (n^(x0*(x0^n))))","('forward', 0, 'x')"
+"iter((n*n), n, x0 -> (n^(x0*(x0^n))))",<,"iter((n*n), n, x0 -> (x0^((x0^n)*x0)))",separate
+"iter((n*n), n, x0 -> (x0^((x0^n)*x0)))",=,"iter((n*n), n, x0 -> (x0^(x0*(x0^n))))","('forward', 0, 'x')"
+"iter((n*n), n, x0 -> (x0^(x0*(x0^n))))",<,"iter((n*n), n, x0 -> (n^(x0^(n*n))))",separate
+"iter((n*n), n, x0 -> (n^(x0^(n*n))))",<,"iter((n*n), n, x0 -> (x0^(x0^(n*n))))",separate
+"iter((n*n), n, x0 -> (x0^(x0^(n*n))))",<,"(n^(iter((n*n), n, x0 -> (x0^(x0*x0)))^n))",separate
+"(n^(iter((n*n), n, x0 -> (x0^(x0*x0)))^n))",<,"iter((n*n), (n^(n^n)), x0 -> (n^x0))",separate
+"iter((n*n), (n^(n^n)), x0 -> (n^x0))",=,"(n^iter((n*n), (n^n), x0 -> (n^x0)))","('forward', 1, 'x')"
+"(n^iter((n*n), (n^n), x0 -> (n^x0)))",=,"(n^(n^iter((n*n), n, x0 -> (n^x0))))","('forward', 1, 'x')"
+"(n^(n^iter((n*n), n, x0 -> (n^x0))))",<,"iter((n*n), n, x0 -> (n^(x0^(n^n))))",separate
+"iter((n*n), n, x0 -> (n^(x0^(n^n))))",<,"iter((n*n), n, x0 -> (x0^(x0^(n^n))))",separate
+"iter((n*n), n, x0 -> (x0^(x0^(n^n))))",<,"iter((n*n), (n^(n^n)), x0 -> (x0^x0))","('forward', 0, ('^', 'x', ('^', 'n', 'n')))"
+"iter((n*n), (n^(n^n)), x0 -> (x0^x0))",<,"iter((n*n), (n^(n^n)), x0 -> (x0^(x0*x0)))",separate
+"iter((n*n), (n^(n^n)), x0 -> (x0^(x0*x0)))",<,"(n^(n^iter((n*n), n, x0 -> (x0^x0))))",separate
+"(n^(n^iter((n*n), n, x0 -> (x0^x0))))",<,"(n^(n^(iter((n*n), n, x0 -> (x0^x0))*n)))","('forward', 0, 'x')"
+"(n^(n^(iter((n*n), n, x0 -> (x0^x0))*n)))",=,"(n^(n^(n*iter((n*n), n, x0 -> (x0^x0)))))","('forward', 0, 'x')"
+"(n^(n^(n*iter((n*n), n, x0 -> (x0^x0)))))",<,"(n^iter((n*n), (n^n), x0 -> (x0^x0)))","('forward', 0, ('^', 'x', 'x'))"
+"(n^iter((n*n), (n^n), x0 -> (x0^x0)))",<,"(n^(iter((n*n), (n^n), x0 -> (x0^x0))^n))","('forward', 0, 'x')"
+"(n^(iter((n*n), (n^n), x0 -> (x0^x0))^n))",<,"(n^iter((n*n), (n^n), x0 -> (x0^(x0*x0))))",separate
+"(n^iter((n*n), (n^n), x0 -> (x0^(x0*x0))))",<,"iter((n*n), (n^(n^(n*n))), x0 -> (x0^x0))",separate
+"iter((n*n), (n^(n^(n*n))), x0 -> (x0^x0))",<,"(n^iter((n*n), (n^(n*n)), x0 -> (x0^x0)))",separate
+"(n^iter((n*n), (n^(n*n)), x0 -> (x0^x0)))",<,"(n^(n^iter((n*n), n, x0 -> (x0^(x0*x0)))))",separate
+"(n^(n^iter((n*n), n, x0 -> (x0^(x0*x0)))))",<,"(n^iter((n-1), iter((n*n), n, x0 -> (n^x0)), x0 -> (n^x0)))",speed
+"(n^iter((n-1), iter((n*n), n, x0 -> (n^x0)), x0 -> (n^x0)))",=,"(n^iter(((n*n)-1), iter(n, n, x0 -> (n^x0)), x0 -> (n^x0)))","('forward', 0, 'x')"
+"(n^iter(((n*n)-1), iter(n, n, x0 -> (n^x0)), x0 -> (n^x0)))",<,"iter(n, n, x0 -> iter(n, (x0^x0), x1 -> (x1^x1)))",separate
+"iter(n, n, x0 -> iter(n, (x0^x0), x1 -> (x1^x1)))",=,"iter(n, iter((n*n), n, x0 -> (x0^x0)), x0 -> (x0^x0))","('forward', 0, 'x')"
+"iter(n, iter((n*n), n, x0 -> (x0^x0)), x0 -> (x0^x0))",=,"iter((n*n), iter(n, n, x0 -> (x0^x0)), x0 -> (x0^x0))","('forward', 0, 'x')"
+"iter((n*n), iter(n, n, x0 -> (x0^x0)), x0 -> (x0^x0))",<,"(n^iter((n-1), iter((n*n), n, x0 -> (n^(x0^n))), x0 -> (n^(x0^n))))",separate
+"(n^iter((n-1), iter((n*n), n, x0 -> (n^(x0^n))), x0 -> (n^(x0^n))))",<,"iter(((n*n)-1), n, x0 -> (n^(n^x0)))",speed
+"iter(((n*n)-1), n, x0 -> (n^(n^x0)))",<,"iter(((n*n)-1), n, x0 -> (n^(x0^x0)))",separate
+"iter(((n*n)-1), n, x0 -> (n^(x0^x0)))",<,"(n^iter(((n*n)-1), n, x0 -> (n^(x0^x0))))",separate
+"(n^iter(((n*n)-1), n, x0 -> (n^(x0^x0))))",<,"iter((n*n), n, x0 -> (n^(n^x0)))",separate
+"iter((n*n), n, x0 -> (n^(n^x0)))",=,"(n^iter(((n*n)-1), iter((n*n), n, x0 -> (n^x0)), x0 -> (n^x0)))","('forward', 0, 'x')"
+"(n^iter(((n*n)-1), iter((n*n), n, x0 -> (n^x0)), x0 -> (n^x0)))",=,"iter((n*n), iter((n*n), n, x0 -> (n^x0)), x0 -> (n^x0))","('forward', 0, 'x')"
+"iter((n*n), iter((n*n), n, x0 -> (n^x0)), x0 -> (n^x0))",=,"(n^iter(((n*n)-1), (n^n), x0 -> (n^(n^x0))))","('forward', 0, ('^', 'n', 'x'))"
+"(n^iter(((n*n)-1), (n^n), x0 -> (n^(n^x0))))",<,"iter((n*n), n, x0 -> (x0^(n^x0)))",separate
+"iter((n*n), n, x0 -> (x0^(n^x0)))",<,"iter((n*n), n, x0 -> (n^(x0^x0)))",separate
+"iter((n*n), n, x0 -> (n^(x0^x0)))",<,"iter((n*n), n, x0 -> (x0^(x0^x0)))",separate
+"iter((n*n), n, x0 -> (x0^(x0^x0)))",=,"iter(n, n, x0 -> iter(n, x0, x1 -> (x1^(x1^x1))))","('forward', 0, 'x')"
+"iter(n, n, x0 -> iter(n, x0, x1 -> (x1^(x1^x1))))",<,"(iter((n*n), n, x0 -> (x0^(x0^x0)))^(n^n))","('forward', 0, 'x')"
+"(iter((n*n), n, x0 -> (x0^(x0^x0)))^(n^n))",<,"iter((n*n), n, x0 -> (n^((n^x0)*n)))",separate
+"iter((n*n), n, x0 -> (n^((n^x0)*n)))",=,"iter((n*n), n, x0 -> (n^(n*(n^x0))))","('forward', 0, 'x')"
+"iter((n*n), n, x0 -> (n^(n*(n^x0))))",<,"iter((n*n), n, x0 -> (x0^((n^x0)*n)))",separate
+"iter((n*n), n, x0 -> (x0^((n^x0)*n)))",=,"iter((n*n), n, x0 -> (x0^(n*(n^x0))))","('forward', 0, 'x')"
+"iter((n*n), n, x0 -> (x0^(n*(n^x0))))",<,"(n^iter(((n*n)-1), (n^n), x0 -> (n^(x0^x0))))",separate
+"(n^iter(((n*n)-1), (n^n), x0 -> (n^(x0^x0))))",<,"iter((n*n), n, x0 -> (n^((n^x0)*x0)))","('forward', 1, ('^', 'x', 'x'))"
+"iter((n*n), n, x0 -> (n^((n^x0)*x0)))",=,"iter((n*n), n, x0 -> (n^(x0*(n^x0))))","('forward', 0, 'x')"
+"iter((n*n), n, x0 -> (n^(x0*(n^x0))))",<,"iter((n*n), n, x0 -> (x0^((n^x0)*x0)))",separate
+"iter((n*n), n, x0 -> (x0^((n^x0)*x0)))",=,"iter((n*n), n, x0 -> (x0^(x0*(n^x0))))","('forward', 0, 'x')"
+"iter((n*n), n, x0 -> (x0^(x0*(n^x0))))",<,"iter((n*n), n, x0 -> (n^((x0^x0)*n)))",separate
+"iter((n*n), n, x0 -> (n^((x0^x0)*n)))",=,"iter((n*n), n, x0 -> (n^(n*(x0^x0))))","('forward', 0, 'x')"
+"iter((n*n), n, x0 -> (n^(n*(x0^x0))))",<,"iter((n*n), n, x0 -> (x0^((x0^x0)*n)))",separate
+"iter((n*n), n, x0 -> (x0^((x0^x0)*n)))",=,"iter((n*n), n, x0 -> (x0^(n*(x0^x0))))","('forward', 0, 'x')"
+"iter((n*n), n, x0 -> (x0^(n*(x0^x0))))",<,"iter((n*n), n, x0 -> (n^((x0^x0)*x0)))",separate
+"iter((n*n), n, x0 -> (n^((x0^x0)*x0)))",=,"iter((n*n), n, x0 -> (n^(x0*(x0^x0))))","('forward', 0, 'x')"
+"iter((n*n), n, x0 -> (n^(x0*(x0^x0))))",<,"iter((n*n), n, x0 -> (x0^((x0^x0)*x0)))",separate
+"iter((n*n), n, x0 -> (x0^((x0^x0)*x0)))",=,"iter((n*n), n, x0 -> (x0^(x0*(x0^x0))))","('forward', 0, 'x')"
+"iter((n*n), n, x0 -> (x0^(x0*(x0^x0))))",=,"iter((n*n), iter((n*n), n, x0 -> (x0^x0)), x0 -> (x0^x0))","('forward', 0, 'x')"
+"iter((n*n), iter((n*n), n, x0 -> (x0^x0)), x0 -> (x0^x0))",<,"iter((n*n), n, x0 -> (x0^(((x0^x0)*x0)*x0)))",separate
+"iter((n*n), n, x0 -> (x0^(((x0^x0)*x0)*x0)))",=,"iter((n*n), n, x0 -> (x0^((x0*(x0^x0))*x0)))","('forward', 0, 'x')"
+"iter((n*n), n, x0 -> (x0^((x0*(x0^x0))*x0)))",=,"iter((n*n), n, x0 -> (x0^((x0*x0)*(x0^x0))))","('forward', 0, 'x')"
+"iter((n*n), n, x0 -> (x0^((x0*x0)*(x0^x0))))",<,"iter((n*n), n, x0 -> (x0^((x0^x0)*(x0^x0))))",separate
+"iter((n*n), n, x0 -> (x0^((x0^x0)*(x0^x0))))",<,"iter((n*n), n, x0 -> (n^(n^(n*x0))))",separate
+"iter((n*n), n, x0 -> (n^(n^(n*x0))))",=,"iter((n*n), n, x0 -> (n^(n^(x0*n))))","('forward', 0, 'x')"
+"iter((n*n), n, x0 -> (n^(n^(x0*n))))",<,"iter((n*n), n, x0 -> (x0^(n^(n*x0))))",separate
+"iter((n*n), n, x0 -> (x0^(n^(n*x0))))",=,"iter((n*n), n, x0 -> (x0^(n^(x0*n))))","('forward', 0, 'x')"
+"iter((n*n), n, x0 -> (x0^(n^(x0*n))))",<,"iter((n*n), n, x0 -> (n^(x0^(n*x0))))",separate
+"iter((n*n), n, x0 -> (n^(x0^(n*x0))))",=,"iter((n*n), n, x0 -> (n^(x0^(x0*n))))","('forward', 0, 'x')"
+"iter((n*n), n, x0 -> (n^(x0^(x0*n))))",<,"iter((n*n), n, x0 -> (x0^(x0^(n*x0))))",separate
+"iter((n*n), n, x0 -> (x0^(x0^(n*x0))))",=,"iter((n*n), n, x0 -> (x0^(x0^(x0*n))))","('forward', 0, 'x')"
+"iter((n*n), n, x0 -> (x0^(x0^(x0*n))))",<,"iter((n*n), n, x0 -> (n^(n^(x0*x0))))",separate
+"iter((n*n), n, x0 -> (n^(n^(x0*x0))))",<,"iter((n*n), n, x0 -> (x0^(n^(x0*x0))))",separate
+"iter((n*n), n, x0 -> (x0^(n^(x0*x0))))",<,"iter((n*n), n, x0 -> (n^(x0^(x0*x0))))",separate
+"iter((n*n), n, x0 -> (n^(x0^(x0*x0))))",<,"iter((n*n), n, x0 -> (x0^(x0^(x0*x0))))",separate
+"iter((n*n), n, x0 -> (x0^(x0^(x0*x0))))",<,"iter((n*n), n, x0 -> (x0^((x0^(x0*x0))*x0)))",separate
+"iter((n*n), n, x0 -> (x0^((x0^(x0*x0))*x0)))",=,"iter((n*n), n, x0 -> (x0^(x0*(x0^(x0*x0)))))","('forward', 0, 'x')"
+"iter((n*n), n, x0 -> (x0^(x0*(x0^(x0*x0)))))",<,"iter((n*n), n, x0 -> (x0^(x0^((n*x0)*x0))))",separate
+"iter((n*n), n, x0 -> (x0^(x0^((n*x0)*x0))))",<,"iter((n*n), n, x0 -> (x0^(x0^((x0*x0)*x0))))",separate
+"iter((n*n), n, x0 -> (x0^(x0^((x0*x0)*x0))))",<,"iter((n*n), n, x0 -> (n^(n^(x0^n))))",separate
+"iter((n*n), n, x0 -> (n^(n^(x0^n))))",<,"iter((n*n), n, x0 -> (x0^(n^(x0^n))))",separate
+"iter((n*n), n, x0 -> (x0^(n^(x0^n))))",<,"iter((n*n), n, x0 -> (n^(x0^(x0^n))))",separate
+"iter((n*n), n, x0 -> (n^(x0^(x0^n))))",<,"iter((n*n), n, x0 -> (x0^(x0^(x0^n))))",separate
+"iter((n*n), n, x0 -> (x0^(x0^(x0^n))))",<,"(n^(iter((n*n), n, x0 -> (x0^(x0^x0)))^n))",separate
+"(n^(iter((n*n), n, x0 -> (x0^(x0^x0)))^n))",<,"(n^(n^iter((n*n), n, x0 -> (x0^(x0^x0)))))",separate
+"(n^(n^iter((n*n), n, x0 -> (x0^(x0^x0)))))",<,"iter((n*n), (n^(n^n)), x0 -> (x0^(x0^x0)))","('forward', 0, ('^', 'x', ('^', 'x', 'x')))"
+"iter((n*n), (n^(n^n)), x0 -> (x0^(x0^x0)))",<,"(n^iter((n*n), (n^n), x0 -> (x0^(x0^x0))))",separate
+"(n^iter((n*n), (n^n), x0 -> (x0^(x0^x0))))",<,"iter((n*n), n, x0 -> (n^(n^(n^x0))))",speed
+"iter((n*n), n, x0 -> (n^(n^(n^x0))))",<,"iter((n*n), n, x0 -> (x0^(n^(n^x0))))",separate
+"iter((n*n), n, x0 -> (x0^(n^(n^x0))))",<,"iter((n*n), n, x0 -> (n^(x0^(n^x0))))",separate
+"iter((n*n), n, x0 -> (n^(x0^(n^x0))))",<,"iter((n*n), n, x0 -> (x0^(x0^(n^x0))))",separate
+"iter((n*n), n, x0 -> (x0^(x0^(n^x0))))",<,"iter((n*n), n, x0 -> (n^(n^(x0^x0))))",separate
+"iter((n*n), n, x0 -> (n^(n^(x0^x0))))",<,"iter((n*n), n, x0 -> (x0^(n^(x0^x0))))",separate
+"iter((n*n), n, x0 -> (x0^(n^(x0^x0))))",<,"iter((n*n), n, x0 -> (n^(x0^(x0^x0))))",separate
+"iter((n*n), n, x0 -> (n^(x0^(x0^x0))))",<,"iter((n*n), n, x0 -> (x0^(x0^(x0^x0))))",separate
+"iter((n*n), n, x0 -> (x0^(x0^(x0^x0))))",<,"iter((n*n), n, x0 -> (x0^((x0^(x0^x0))*x0)))",separate
+"iter((n*n), n, x0 -> (x0^((x0^(x0^x0))*x0)))",=,"iter((n*n), n, x0 -> (x0^(x0*(x0^(x0^x0)))))","('forward', 0, 'x')"
+"iter((n*n), n, x0 -> (x0^(x0*(x0^(x0^x0)))))",<,"iter((n*n), n, x0 -> (x0^(x0^((x0^x0)*x0))))",separate
+"iter((n*n), n, x0 -> (x0^(x0^((x0^x0)*x0))))",=,"iter((n*n), n, x0 -> (x0^(x0^(x0*(x0^x0)))))","('forward', 0, 'x')"
+"iter((n*n), n, x0 -> (x0^(x0^(x0*(x0^x0)))))",<,"iter((n*n), n, x0 -> (x0^(x0^(x0^(x0*x0)))))",separate
+"iter((n*n), n, x0 -> (x0^(x0^(x0^(x0*x0)))))",<,"iter((n*n), n, x0 -> (x0^(x0^(x0^(x0^x0)))))",speed
+"iter((n*n), n, x0 -> (x0^(x0^(x0^(x0^x0)))))",<,"iter((n*(n*n)), n, x0 -> (n^x0))",speed
+"iter((n*(n*n)), n, x0 -> (n^x0))",=,"(n^iter(((n*(n*n))-1), n, x0 -> (n^x0)))","('forward', 0, 'x')"
+"(n^iter(((n*(n*n))-1), n, x0 -> (n^x0)))",<,"(n^iter(((n*(n*n))-1), n, x0 -> (x0^x0)))",separate
+"(n^iter(((n*(n*n))-1), n, x0 -> (x0^x0)))",<,"iter((n*(n*n)), n, x0 -> (x0^x0))","('forward', 0, 'x')"
+"iter((n*(n*n)), n, x0 -> (x0^x0))",=,"iter((n*n), n, x0 -> iter(n, x0, x1 -> (x1^x1)))","('forward', 0, 'x')"
+"iter((n*n), n, x0 -> iter(n, x0, x1 -> (x1^x1)))",=,"iter(((n*(n*n))-1), (n^n), x0 -> (x0^x0))","('forward', 0, ('^', 'x', 'x'))"
+"iter(((n*(n*n))-1), (n^n), x0 -> (x0^x0))",=,"iter(n, n, x0 -> iter((n*n), x0, x1 -> (x1^x1)))","('forward', 1, 'x')"
+"iter(n, n, x0 -> iter((n*n), x0, x1 -> (x1^x1)))",=,"iter(((n*n)*n), n, x0 -> (x0^x0))","('forward', 0, 'x')"
+"iter(((n*n)*n), n, x0 -> (x0^x0))",<,"(iter((n*(n*n)), n, x0 -> (x0^x0))^(n^n))","('forward', 0, 'x')"
+"(iter((n*(n*n)), n, x0 -> (x0^x0))^(n^n))",<,"iter((n*(n*n)), n, x0 -> (n^(n*x0)))",separate
+"iter((n*(n*n)), n, x0 -> (n^(n*x0)))",=,"iter((n*(n*n)), n, x0 -> (n^(x0*n)))","('forward', 0, 'x')"
+"iter((n*(n*n)), n, x0 -> (n^(x0*n)))",<,"iter((n*(n*n)), n, x0 -> (x0^(n*x0)))",separate
+"iter((n*(n*n)), n, x0 -> (x0^(n*x0)))",=,"iter((n*(n*n)), n, x0 -> (x0^(x0*n)))","('forward', 0, 'x')"
+"iter((n*(n*n)), n, x0 -> (x0^(x0*n)))",<,"iter((n*(n*n)), n, x0 -> (n^(x0*x0)))",separate
+"iter((n*(n*n)), n, x0 -> (n^(x0*x0)))",<,"iter((n*(n*n)), n, x0 -> (x0^(x0*x0)))",separate
+"iter((n*(n*n)), n, x0 -> (x0^(x0*x0)))",<,"iter((n*(n*n)), n, x0 -> (x0^((x0*x0)*x0)))",separate
+"iter((n*(n*n)), n, x0 -> (x0^((x0*x0)*x0)))",<,"iter((n*(n*n)), n, x0 -> (n^(x0^n)))",separate
+"iter((n*(n*n)), n, x0 -> (n^(x0^n)))",<,"iter((n*(n*n)), n, x0 -> (x0^(x0^n)))",separate
+"iter((n*(n*n)), n, x0 -> (x0^(x0^n)))",<,"(n^(iter((n*(n*n)), n, x0 -> (x0^x0))^n))","('forward', 1, ('^', 'x', 'n'))"
+"(n^(iter((n*(n*n)), n, x0 -> (x0^x0))^n))",<,"iter((n*(n*n)), (n^(n^n)), x0 -> (x0^x0))",separate
+"iter((n*(n*n)), (n^(n^n)), x0 -> (x0^x0))",<,"(n^(n^iter((n*(n*n)), n, x0 -> (x0^x0))))",separate
+"(n^(n^iter((n*(n*n)), n, x0 -> (x0^x0))))",<,"(n^iter((n*(n*n)), (n^n), x0 -> (x0^x0)))","('forward', 0, ('^', 'x', 'x'))"
+"(n^iter((n*(n*n)), (n^n), x0 -> (x0^x0)))",<,"iter((n*(n*n)), n, x0 -> (n^(n^x0)))",speed
+"iter((n*(n*n)), n, x0 -> (n^(n^x0)))",<,"iter((n*(n*n)), n, x0 -> (x0^(n^x0)))",separate
+"iter((n*(n*n)), n, x0 -> (x0^(n^x0)))",<,"iter((n*(n*n)), n, x0 -> (n^(x0^x0)))",separate
+"iter((n*(n*n)), n, x0 -> (n^(x0^x0)))",<,"iter((n*(n*n)), n, x0 -> (x0^(x0^x0)))",separate
+"iter((n*(n*n)), n, x0 -> (x0^(x0^x0)))",<,"iter((n*(n*n)), n, x0 -> (x0^((x0^x0)*x0)))",separate
+"iter((n*(n*n)), n, x0 -> (x0^((x0^x0)*x0)))",=,"iter((n*(n*n)), n, x0 -> (x0^(x0*(x0^x0))))","('forward', 0, 'x')"
+"iter((n*(n*n)), n, x0 -> (x0^(x0*(x0^x0))))",<,"iter((n*(n*n)), n, x0 -> (x0^(x0^(x0*x0))))",separate
+"iter((n*(n*n)), n, x0 -> (x0^(x0^(x0*x0))))",<,"iter((n*(n*n)), n, x0 -> (x0^(x0^(x0^x0))))",speed
+"iter((n*(n*n)), n, x0 -> (x0^(x0^(x0^x0))))",<,"iter((n*(n*(n*n))), n, x0 -> (n^x0))",speed
+"iter((n*(n*(n*n))), n, x0 -> (n^x0))",<,"iter((n*(n*(n*n))), n, x0 -> (x0^x0))",separate
+"iter((n*(n*(n*n))), n, x0 -> (x0^x0))",<,"iter((n*(n*(n*n))), n, x0 -> (x0^(x0*x0)))",separate
+"iter((n*(n*(n*n))), n, x0 -> (x0^(x0*x0)))",<,"iter((n*(n*(n*n))), n, x0 -> (x0^(x0^x0)))",speed
+"iter((n*(n*(n*n))), n, x0 -> (x0^(x0^x0)))",<,"iter((n*(n*(n*(n*n)))), n, x0 -> (x0^x0))",speed
+"iter((n*(n*(n*(n*n)))), n, x0 -> (x0^x0))",<,"iter(((((n^n)-1)-1)-1), n, x0 -> (n^x0))",speed
+"iter(((((n^n)-1)-1)-1), n, x0 -> (n^x0))",<,"iter(((((n^n)-1)-1)-1), n, x0 -> (n^(x0*x0)))",separate
+"iter(((((n^n)-1)-1)-1), n, x0 -> (n^(x0*x0)))",<,"iter(((n^n)-1), 1, x0 -> (n^x0))",separate
+"iter(((n^n)-1), 1, x0 -> (n^x0))",<,"iter(((((n^n)-1)-1)-1), n, x0 -> (n^(x0^n)))",separate
+"iter(((((n^n)-1)-1)-1), n, x0 -> (n^(x0^n)))",<,"iter(((((n^n)-1)-1)-1), (n^n), x0 -> (n^(n*x0)))","('forward', 0, ('^', 'x', 'n'))"
+"iter(((((n^n)-1)-1)-1), (n^n), x0 -> (n^(n*x0)))",<,"iter(((n^n)-1), n, x0 -> (n^x0))",separate
+"iter(((n^n)-1), n, x0 -> (n^x0))",=,"(n^iter((((n^n)-1)-1), n, x0 -> (n^x0)))","('forward', 0, 'x')"
+"(n^iter((((n^n)-1)-1), n, x0 -> (n^x0)))",=,"iter((n^n), 1, x0 -> (n^x0))","('forward', 1, 'x')"
+"iter((n^n), 1, x0 -> (n^x0))",<,"(iter(((n^n)-1), n, x0 -> (n^x0))^(n^n))","('forward', 0, ('^', 'n', 'x'))"
+"(iter(((n^n)-1), n, x0 -> (n^x0))^(n^n))",<,"(n^iter((((n^n)-1)-1), n, x0 -> (x0^x0)))",separate
+"(n^iter((((n^n)-1)-1), n, x0 -> (x0^x0)))",<,"iter(((n^n)-1), n, x0 -> (x0^x0))","('forward', 0, 'x')"
+"iter(((n^n)-1), n, x0 -> (x0^x0))",<,"(iter(((n^n)-1), n, x0 -> (x0^x0))^(n^n))","('forward', 0, 'x')"
+"(iter(((n^n)-1), n, x0 -> (x0^x0))^(n^n))",<,"iter(((n^n)-1), n, x0 -> (n^(n*x0)))",separate
+"iter(((n^n)-1), n, x0 -> (n^(n*x0)))",<,"iter(((n^n)-1), n, x0 -> (x0^(n*x0)))",separate
+"iter(((n^n)-1), n, x0 -> (x0^(n*x0)))",<,"iter(((n^n)-1), n, x0 -> (n^(x0*x0)))",separate
+"iter(((n^n)-1), n, x0 -> (n^(x0*x0)))",<,"iter(((n^n)-1), n, x0 -> (x0^(x0*x0)))",separate
+"iter(((n^n)-1), n, x0 -> (x0^(x0*x0)))",<,"iter(((n^n)-1), n, x0 -> (x0^((n*x0)*x0)))",separate
+"iter(((n^n)-1), n, x0 -> (x0^((n*x0)*x0)))",=,"iter(((n^n)-1), n, x0 -> (x0^((x0*n)*x0)))","('forward', 0, 'x')"
+"iter(((n^n)-1), n, x0 -> (x0^((x0*n)*x0)))",<,"iter(((n^n)-1), n, x0 -> (n^((x0*x0)*x0)))",separate
+"iter(((n^n)-1), n, x0 -> (n^((x0*x0)*x0)))",<,"iter(((n^n)-1), n, x0 -> (x0^((x0*x0)*x0)))",separate
+"iter(((n^n)-1), n, x0 -> (x0^((x0*x0)*x0)))",<,"(n^(iter(((n^n)-1), n, x0 -> (n^x0))^n))",separate
+"(n^(iter(((n^n)-1), n, x0 -> (n^x0))^n))",<,"iter(((n^n)-1), n, x0 -> (n^(x0^n)))",separate
+"iter(((n^n)-1), n, x0 -> (n^(x0^n)))",<,"(n^iter(((n^n)-1), n, x0 -> (x0^x0)))",separate
+"(n^iter(((n^n)-1), n, x0 -> (x0^x0)))",<,5670,"('forward', 0, 'x')"
+5670,=,"iter((n^n), n, x0 -> (x0^x0))","('forward', 0, 'x')"
+"iter((n^n), n, x0 -> (x0^x0))",<,"(n^(iter(((n^n)-1), n, x0 -> (x0^x0))^n))","('forward', 0, 'x')"
+"(n^(iter(((n^n)-1), n, x0 -> (x0^x0))^n))",<,"iter(((n^n)-1), n, x0 -> (n^((x0^n)*x0)))",separate
+"iter(((n^n)-1), n, x0 -> (n^((x0^n)*x0)))",=,"iter(((n^n)-1), n, x0 -> (n^(x0*(x0^n))))","('forward', 0, 'x')"
+"iter(((n^n)-1), n, x0 -> (n^(x0*(x0^n))))",<,"iter(((n^n)-1), n, x0 -> (x0^((x0^n)*x0)))",separate
+"iter(((n^n)-1), n, x0 -> (x0^((x0^n)*x0)))",=,"iter(((n^n)-1), n, x0 -> (x0^(x0*(x0^n))))","('forward', 0, 'x')"
+"iter(((n^n)-1), n, x0 -> (x0^(x0*(x0^n))))",<,"iter((n^n), (n^n), x0 -> (n^x0))",separate
+"iter((n^n), (n^n), x0 -> (n^x0))",=,"(n^iter((n^n), n, x0 -> (n^x0)))","('forward', 1, 'x')"
+"(n^iter((n^n), n, x0 -> (n^x0)))",=,"iter(((n^n)-1), (n^(n^n)), x0 -> (n^x0))","('forward', -1, ('^', 'n', 'x'))"
+"iter(((n^n)-1), (n^(n^n)), x0 -> (n^x0))",=,"(n^iter(((n^n)-1), (n^n), x0 -> (n^x0)))","('forward', 1, 'x')"
+"(n^iter(((n^n)-1), (n^n), x0 -> (n^x0)))",=,"(n^(n^iter(((n^n)-1), n, x0 -> (n^x0))))","('forward', 1, 'x')"
+"(n^(n^iter(((n^n)-1), n, x0 -> (n^x0))))",<,"(iter((n^n), (n^n), x0 -> (n^x0))^(n^n))","('forward', 0, ('^', 'n', 'x'))"
+"(iter((n^n), (n^n), x0 -> (n^x0))^(n^n))",<,"(n^(iter((n^n), n, x0 -> (n^x0))^n))","('forward', 1, 'x')"
+"(n^(iter((n^n), n, x0 -> (n^x0))^n))",<,"iter(((n^n)-1), (n^(n^n)), x0 -> (n^(x0*x0)))",separate
+"iter(((n^n)-1), (n^(n^n)), x0 -> (n^(x0*x0)))",<,"iter(((n^n)-1), (n^(n^n)), x0 -> (x0^(x0*x0)))",separate
+"iter(((n^n)-1), (n^(n^n)), x0 -> (x0^(x0*x0)))",<,"iter((n^n), n, x0 -> (n^(x0^n)))",separate
+"iter((n^n), n, x0 -> (n^(x0^n)))",=,"(n^iter(((n^n)-1), (n^n), x0 -> (n^(n*x0))))","('forward', 0, ('^', 'x', 'n'))"
+"(n^iter(((n^n)-1), (n^n), x0 -> (n^(n*x0))))",=,"(n^iter(((n^n)-1), (n^n), x0 -> (n^(x0*n))))","('forward', 0, 'x')"
+"(n^iter(((n^n)-1), (n^n), x0 -> (n^(x0*n))))",<,"(n^(n^iter(((n^n)-1), n, x0 -> (x0^x0))))",separate
+"(n^(n^iter(((n^n)-1), n, x0 -> (x0^x0))))",<,"(n^iter(((n^n)-1), n, x0 -> (x0^(x0^n))))","('reverse', 1, ('^', 'x', 'n'))"
+"(n^iter(((n^n)-1), n, x0 -> (x0^(x0^n))))",<,"(n^iter((n^n), n, x0 -> (x0^x0)))","('forward', 1, ('^', 'x', 'n'))"
+"(n^iter((n^n), n, x0 -> (x0^x0)))",=,"(n^iter(((n^n)-1), (n^n), x0 -> (x0^x0)))","('forward', 0, ('^', 'x', 'x'))"
+"(n^iter(((n^n)-1), (n^n), x0 -> (x0^x0)))",<,"(n^(iter((n^n), n, x0 -> (x0^x0))*(n^n)))","('forward', 1, 'x')"
+"(n^(iter((n^n), n, x0 -> (x0^x0))*(n^n)))",=,"(n^((n^n)*iter((n^n), n, x0 -> (x0^x0))))","('forward', 0, 'x')"
+"(n^((n^n)*iter((n^n), n, x0 -> (x0^x0))))",<,"iter((n^n), n, x0 -> (x0^(x0^n)))","('reverse', 1, ('^', 'x', 'n'))"
+"iter((n^n), n, x0 -> (x0^(x0^n)))",<,"(n^(iter((n^n), n, x0 -> (x0^x0))^n))","('forward', 1, ('^', 'x', 'n'))"
+"(n^(iter((n^n), n, x0 -> (x0^x0))^n))",<,"(n^(iter((n^n), n, x0 -> (x0^x0))^(n*n)))","('forward', 0, 'x')"
+"(n^(iter((n^n), n, x0 -> (x0^x0))^(n*n)))",<,"(n^(iter((n^n), n, x0 -> (x0^x0))^(n^n)))","('forward', 0, 'x')"
+"(n^(iter((n^n), n, x0 -> (x0^x0))^(n^n)))",<,"(n^iter(((n^n)-1), (n^n), x0 -> (x0^(x0*n))))",separate
+"(n^iter(((n^n)-1), (n^n), x0 -> (x0^(x0*n))))",<,"iter((n^n), (n^n), x0 -> (n^(x0*x0)))",separate
+"iter((n^n), (n^n), x0 -> (n^(x0*x0)))",<,"iter((n^n), (n^(n*n)), x0 -> (n^x0))",separate
+"iter((n^n), (n^(n*n)), x0 -> (n^x0))",<,"iter((n^n), (n^n), x0 -> (n^(x0^n)))",separate
+"iter((n^n), (n^n), x0 -> (n^(x0^n)))",=,"(n^iter((n^n), n, x0 -> (n^(n*x0))))","('forward', 1, ('^', 'x', 'n'))"
+"(n^iter((n^n), n, x0 -> (n^(n*x0))))",=,"(n^iter((n^n), n, x0 -> (n^(x0*n))))","('forward', 0, 'x')"
+"(n^iter((n^n), n, x0 -> (n^(x0*n))))",<,"iter((n^n), n, x0 -> (n^(x0^(n*n))))",separate
+"iter((n^n), n, x0 -> (n^(x0^(n*n))))",<,"iter((n^n), n, x0 -> (x0^(x0^(n*n))))",separate
+"iter((n^n), n, x0 -> (x0^(x0^(n*n))))",<,"(n^iter((n^n), n, x0 -> (x0^(n*x0))))",separate
+"(n^iter((n^n), n, x0 -> (x0^(n*x0))))",=,"(n^iter((n^n), n, x0 -> (x0^(x0*n))))","('forward', 0, 'x')"
+"(n^iter((n^n), n, x0 -> (x0^(x0*n))))",<,"iter(((n^n)-1), (n^((n^(n*n))*(n^(n*n)))), x0 -> (x0^x0))",separate
+"iter(((n^n)-1), (n^((n^(n*n))*(n^(n*n)))), x0 -> (x0^x0))",<,"(n^iter((n^n), n, x0 -> (n^(x0*x0))))",separate
+"(n^iter((n^n), n, x0 -> (n^(x0*x0))))",<,"(n^iter((n^n), n, x0 -> (x0^(x0*x0))))",separate
+"(n^iter((n^n), n, x0 -> (x0^(x0*x0))))",<,"(n^(iter((n^n), n, x0 -> (x0^(x0*x0)))^n))","('forward', 0, 'x')"
+"(n^(iter((n^n), n, x0 -> (x0^(x0*x0)))^n))",<,"(n^iter((n^n), n, x0 -> (x0^((x0*x0)*x0))))",separate
+"(n^iter((n^n), n, x0 -> (x0^((x0*x0)*x0))))",<,"iter((n^n), (n^(n*(n^n))), x0 -> (n^x0))",separate
+"iter((n^n), (n^(n*(n^n))), x0 -> (n^x0))",<,"(n^iter((n^n), (n^n), x0 -> (n^(n*x0))))",separate
+"(n^iter((n^n), (n^n), x0 -> (n^(n*x0))))",<,"(n^(n^(iter((n^n), n, x0 -> (x0^x0))*n)))",separate
+"(n^(n^(iter((n^n), n, x0 -> (x0^x0))*n)))",=,"(n^(n^(n*iter((n^n), n, x0 -> (x0^x0)))))","('forward', 0, 'x')"
+"(n^(n^(n*iter((n^n), n, x0 -> (x0^x0)))))",<,"(n^iter((n^n), (n^n), x0 -> (x0^x0)))","('forward', 0, ('^', 'x', 'x'))"
+"(n^iter((n^n), (n^n), x0 -> (x0^x0)))",<,"(n^(iter((n^n), (n^n), x0 -> (x0^x0))^n))","('forward', 0, 'x')"
+"(n^(iter((n^n), (n^n), x0 -> (x0^x0))^n))",<,"(n^iter((n^n), (n^n), x0 -> (x0^(x0*x0))))",separate
+"(n^iter((n^n), (n^n), x0 -> (x0^(x0*x0))))",<,"(n^iter((n^n), (n^(n*n)), x0 -> (x0^x0)))",separate
+"(n^iter((n^n), (n^(n*n)), x0 -> (x0^x0)))",<,"(n^iter((n^n), (n^(n^n)), x0 -> (x0^x0)))",separate
+"(n^iter((n^n), (n^(n^n)), x0 -> (x0^x0)))",<,"(n^(n^(n^iter((n^n), n, x0 -> (x0^x0)))))",separate
+"(n^(n^(n^iter((n^n), n, x0 -> (x0^x0)))))",<,"iter(((n^n)-1), iter(n, n, x0 -> (n^x0)), x0 -> (n^x0))",speed
+"iter(((n^n)-1), iter(n, n, x0 -> (n^x0)), x0 -> (n^x0))",<,"iter(((n^n)-1), n, x0 -> (n^(n^x0)))",speed
+"iter(((n^n)-1), n, x0 -> (n^(n^x0)))",<,"iter(((n^n)-1), n, x0 -> (x0^(n^x0)))",separate
+"iter(((n^n)-1), n, x0 -> (x0^(n^x0)))",<,"iter(((n^n)-1), n, x0 -> (n^(x0^x0)))",separate
+"iter(((n^n)-1), n, x0 -> (n^(x0^x0)))",<,"iter(((n^n)-1), n, x0 -> (x0^(x0^x0)))",separate
+"iter(((n^n)-1), n, x0 -> (x0^(x0^x0)))",<,"iter(((n^n)-1), n, x0 -> (x0^((n^x0)*x0)))",separate
+"iter(((n^n)-1), n, x0 -> (x0^((n^x0)*x0)))",<,"iter(((n^n)-1), n, x0 -> (n^((x0^x0)*x0)))",separate
+"iter(((n^n)-1), n, x0 -> (n^((x0^x0)*x0)))",=,"iter(((n^n)-1), n, x0 -> (n^(x0*(x0^x0))))","('forward', 0, 'x')"
+"iter(((n^n)-1), n, x0 -> (n^(x0*(x0^x0))))",<,"iter(((n^n)-1), n, x0 -> (x0^((x0^x0)*x0)))",separate
+"iter(((n^n)-1), n, x0 -> (x0^((x0^x0)*x0)))",<,"iter(((n^n)-1), n, x0 -> (n^(x0^(n*x0))))",separate
+"iter(((n^n)-1), n, x0 -> (n^(x0^(n*x0))))",=,"iter(((n^n)-1), n, x0 -> (n^(x0^(x0*n))))","('forward', 0, 'x')"
+"iter(((n^n)-1), n, x0 -> (n^(x0^(x0*n))))",<,"iter(((n^n)-1), n, x0 -> (n^(x0^(x0*x0))))",separate
+"iter(((n^n)-1), n, x0 -> (n^(x0^(x0*x0))))",<,"iter(((n^n)-1), n, x0 -> (n^(x0^(x0^n))))",separate
+"iter(((n^n)-1), n, x0 -> (n^(x0^(x0^n))))",<,"iter(((n^n)-1), (n^n), x0 -> (n^(x0^x0)))",separate
+"iter(((n^n)-1), (n^n), x0 -> (n^(x0^x0)))",<,"iter((n^n), n, x0 -> (n^(n^x0)))",separate
+"iter((n^n), n, x0 -> (n^(n^x0)))",=,"(n^iter(((n^n)-1), iter((n^n), n, x0 -> (n^x0)), x0 -> (n^x0)))","('forward', 0, 'x')"
+"(n^iter(((n^n)-1), iter((n^n), n, x0 -> (n^x0)), x0 -> (n^x0)))",=,"iter((n^n), iter((n^n), n, x0 -> (n^x0)), x0 -> (n^x0))","('forward', 0, 'x')"
+"iter((n^n), iter((n^n), n, x0 -> (n^x0)), x0 -> (n^x0))",=,"iter(((n^n)-1), (n^(n^n)), x0 -> (n^(n^x0)))","('forward', 0, ('^', 'n', ('^', 'n', 'x')))"
+"iter(((n^n)-1), (n^(n^n)), x0 -> (n^(n^x0)))",=,"(n^iter(((n^n)-1), (n^n), x0 -> (n^(n^x0))))","('forward', 1, ('^', 'n', 'x'))"
+"(n^iter(((n^n)-1), (n^n), x0 -> (n^(n^x0))))",<,"iter((n^n), n, x0 -> (x0^(n^x0)))",separate
+"iter((n^n), n, x0 -> (x0^(n^x0)))",<,"iter((n^n), n, x0 -> (n^(x0^x0)))",separate
+"iter((n^n), n, x0 -> (n^(x0^x0)))",=,"iter(((n^n)-1), (n^(n^n)), x0 -> (n^(x0^x0)))","('forward', 0, ('^', 'n', ('^', 'x', 'x')))"
+"iter(((n^n)-1), (n^(n^n)), x0 -> (n^(x0^x0)))",<,"iter((n^n), n, x0 -> (x0^(x0^x0)))",separate
+"iter((n^n), n, x0 -> (x0^(x0^x0)))",<,"(iter((n^n), n, x0 -> (x0^(x0^x0)))^(n^n))","('forward', 0, 'x')"
+"(iter((n^n), n, x0 -> (x0^(x0^x0)))^(n^n))",<,"(n^iter(((n^n)-1), (n^n), x0 -> (n^(x0^x0))))",separate
+"(n^iter(((n^n)-1), (n^n), x0 -> (n^(x0^x0))))",<,"iter((n^n), n, x0 -> (x0^((x0^x0)*(x0^x0))))",separate
+"iter((n^n), n, x0 -> (x0^((x0^x0)*(x0^x0))))",<,"iter((n^n), n, x0 -> (n^(n^(n*x0))))",separate
+"iter((n^n), n, x0 -> (n^(n^(n*x0))))",=,"iter((n^n), n, x0 -> (n^(n^(x0*n))))","('forward', 0, 'x')"
+"iter((n^n), n, x0 -> (n^(n^(x0*n))))",<,"iter((n^n), n, x0 -> (x0^(n^(n*x0))))",separate
+"iter((n^n), n, x0 -> (x0^(n^(n*x0))))",=,"iter((n^n), n, x0 -> (x0^(n^(x0*n))))","('forward', 0, 'x')"
+"iter((n^n), n, x0 -> (x0^(n^(x0*n))))",<,"iter((n^n), n, x0 -> (n^(x0^(n*x0))))",separate
+"iter((n^n), n, x0 -> (n^(x0^(n*x0))))",=,"iter((n^n), n, x0 -> (n^(x0^(x0*n))))","('forward', 0, 'x')"
+"iter((n^n), n, x0 -> (n^(x0^(x0*n))))",<,"iter((n^n), n, x0 -> (x0^(x0^(n*x0))))",separate
+"iter((n^n), n, x0 -> (x0^(x0^(n*x0))))",=,"iter((n^n), n, x0 -> (x0^(x0^(x0*n))))","('forward', 0, 'x')"
+"iter((n^n), n, x0 -> (x0^(x0^(x0*n))))",<,"iter((n^n), n, x0 -> (n^(n^(x0*x0))))",separate
+"iter((n^n), n, x0 -> (n^(n^(x0*x0))))",<,"iter((n^n), n, x0 -> (x0^(n^(x0*x0))))",separate
+"iter((n^n), n, x0 -> (x0^(n^(x0*x0))))",<,"iter((n^n), n, x0 -> (n^(x0^(x0*x0))))",separate
+"iter((n^n), n, x0 -> (n^(x0^(x0*x0))))",<,"iter((n^n), n, x0 -> (x0^(x0^(x0*x0))))",separate
+"iter((n^n), n, x0 -> (x0^(x0^(x0*x0))))",<,"iter((n^n), n, x0 -> (x0^(x0^((x0*x0)*x0))))",separate
+"iter((n^n), n, x0 -> (x0^(x0^((x0*x0)*x0))))",<,"(n^(iter((n^n), n, x0 -> (x0^(x0^x0)))^n))",separate
+"(n^(iter((n^n), n, x0 -> (x0^(x0^x0)))^n))",<,"iter((n^n), (n^n), x0 -> (n^(x0^x0)))",separate
+"iter((n^n), (n^n), x0 -> (n^(x0^x0)))",<,"(n^iter((n^n), n, x0 -> (x0^((x0^x0)*x0))))",separate
+"(n^iter((n^n), n, x0 -> (x0^((x0^x0)*x0))))",=,"(n^iter((n^n), n, x0 -> (x0^(x0*(x0^x0)))))","('forward', 0, 'x')"
+"(n^iter((n^n), n, x0 -> (x0^(x0*(x0^x0)))))",<,"(n^(n^iter((n^n), n, x0 -> (x0^(x0^x0)))))",separate
+"(n^(n^iter((n^n), n, x0 -> (x0^(x0^x0)))))",<,"iter((n^n), (n^(n^n)), x0 -> (x0^(x0^x0)))","('forward', 0, ('^', 'x', ('^', 'x', 'x')))"
+"iter((n^n), (n^(n^n)), x0 -> (x0^(x0^x0)))",<,"(n^iter((n^n), (n^n), x0 -> (x0^(x0^x0))))",separate
+"(n^iter((n^n), (n^n), x0 -> (x0^(x0^x0))))",<,"iter(((n^n)-1), n, x0 -> (n^(x0^(n^x0))))",speed
+"iter(((n^n)-1), n, x0 -> (n^(x0^(n^x0))))",<,"iter(((n^n)-1), n, x0 -> (n^(x0^(x0^x0))))",separate
+"iter(((n^n)-1), n, x0 -> (n^(x0^(x0^x0))))",<,"iter((n^n), iter(((n^n)-1), iter((n^n), n, x0 -> (n^x0)), x0 -> (n^x0)), x0 -> (n^x0))",separate
+"iter((n^n), iter(((n^n)-1), iter((n^n), n, x0 -> (n^x0)), x0 -> (n^x0)), x0 -> (n^x0))",<,"iter(((n^n)-1), iter((n^n), iter((n^n), n, x0 -> (n^(x0*x0))), x0 -> (n^(x0*x0))), x0 -> (n^(x0*x0)))",separate
+"iter(((n^n)-1), iter((n^n), iter((n^n), n, x0 -> (n^(x0*x0))), x0 -> (n^(x0*x0))), x0 -> (n^(x0*x0)))",<,"iter((n^n), n, x0 -> (x0^(x0^(n*(x0^x0)))))",separate
+"iter((n^n), n, x0 -> (x0^(x0^(n*(x0^x0)))))",<,"iter((n^n), n, x0 -> (x0^(x0^((x0^x0)*x0))))",separate
+"iter((n^n), n, x0 -> (x0^(x0^((x0^x0)*x0))))",=,"iter((n^n), n, x0 -> (x0^(x0^(x0*(x0^x0)))))","('forward', 0, 'x')"
+"iter((n^n), n, x0 -> (x0^(x0^(x0*(x0^x0)))))",<,"(n^iter((n^n), n, x0 -> (x0^(x0^(x0^x0)))))",separate
+"(n^iter((n^n), n, x0 -> (x0^(x0^(x0^x0)))))",<,"iter((n^n), n, x0 -> (x0^(x0^(x0^(x0^x0)))))",speed
+"iter((n^n), n, x0 -> (x0^(x0^(x0^(x0^x0)))))",<,"iter((n*(n^n)), n, x0 -> (n^x0))",speed
+"iter((n*(n^n)), n, x0 -> (n^x0))",=,"iter(((n^n)*n), n, x0 -> (n^x0))","('forward', 0, 'x')"
+"iter(((n^n)*n), n, x0 -> (n^x0))",=,"(n^iter(((n*(n^n))-1), n, x0 -> (n^x0)))","('forward', 0, 'x')"
+"(n^iter(((n*(n^n))-1), n, x0 -> (n^x0)))",=,"(n^iter((((n^n)*n)-1), n, x0 -> (n^x0)))","('forward', 0, 'x')"
+"(n^iter((((n^n)*n)-1), n, x0 -> (n^x0)))",<,"(n^iter(((n*(n^n))-1), n, x0 -> (x0^x0)))",separate
+"(n^iter(((n*(n^n))-1), n, x0 -> (x0^x0)))",=,"(n^iter((((n^n)*n)-1), n, x0 -> (x0^x0)))","('forward', 0, 'x')"
+"(n^iter((((n^n)*n)-1), n, x0 -> (x0^x0)))",<,"iter((n*(n^n)), n, x0 -> (x0^x0))","('forward', 0, 'x')"
+"iter((n*(n^n)), n, x0 -> (x0^x0))",=,"iter(((n^n)*n), n, x0 -> (x0^x0))","('forward', 0, 'x')"
+"iter(((n^n)*n), n, x0 -> (x0^x0))",=,"iter((n^n), n, x0 -> iter(n, x0, x1 -> (x1^x1)))","('forward', 0, 'x')"
+"iter((n^n), n, x0 -> iter(n, x0, x1 -> (x1^x1)))",=,"iter(((n*(n^n))-1), (n^n), x0 -> (x0^x0))","('forward', 0, ('^', 'x', 'x'))"
+"iter(((n*(n^n))-1), (n^n), x0 -> (x0^x0))",=,"iter((((n^n)*n)-1), (n^n), x0 -> (x0^x0))","('forward', 0, 'x')"
+"iter((((n^n)*n)-1), (n^n), x0 -> (x0^x0))",=,"iter(n, n, x0 -> iter((n^n), x0, x1 -> (x1^x1)))","('forward', 1, 'x')"
+"iter(n, n, x0 -> iter((n^n), x0, x1 -> (x1^x1)))",<,"(iter((n*(n^n)), n, x0 -> (x0^x0))^(n^n))","('forward', 0, 'x')"
+"(iter((n*(n^n)), n, x0 -> (x0^x0))^(n^n))",=,"(iter(((n^n)*n), n, x0 -> (x0^x0))^(n^n))","('forward', 0, 'x')"
+"(iter(((n^n)*n), n, x0 -> (x0^x0))^(n^n))",<,"iter((n*(n^n)), n, x0 -> (n^(n*x0)))",separate
+"iter((n*(n^n)), n, x0 -> (n^(n*x0)))",=,"iter((n*(n^n)), n, x0 -> (n^(x0*n)))","('forward', 0, 'x')"
+"iter((n*(n^n)), n, x0 -> (n^(x0*n)))",=,"iter(((n^n)*n), n, x0 -> (n^(n*x0)))","('forward', 0, 'x')"
+"iter(((n^n)*n), n, x0 -> (n^(n*x0)))",=,"iter(((n^n)*n), n, x0 -> (n^(x0*n)))","('forward', 0, 'x')"
+"iter(((n^n)*n), n, x0 -> (n^(x0*n)))",<,"iter((n*(n^n)), n, x0 -> (x0^(n*x0)))",separate
+"iter((n*(n^n)), n, x0 -> (x0^(n*x0)))",=,"iter((n*(n^n)), n, x0 -> (x0^(x0*n)))","('forward', 0, 'x')"
+"iter((n*(n^n)), n, x0 -> (x0^(x0*n)))",=,"iter(((n^n)*n), n, x0 -> (x0^(n*x0)))","('forward', 0, 'x')"
+"iter(((n^n)*n), n, x0 -> (x0^(n*x0)))",=,"iter(((n^n)*n), n, x0 -> (x0^(x0*n)))","('forward', 0, 'x')"
+"iter(((n^n)*n), n, x0 -> (x0^(x0*n)))",<,"iter((n*(n^n)), n, x0 -> (n^(x0*x0)))",separate
+"iter((n*(n^n)), n, x0 -> (n^(x0*x0)))",=,"iter(((n^n)*n), n, x0 -> (n^(x0*x0)))","('forward', 0, 'x')"
+"iter(((n^n)*n), n, x0 -> (n^(x0*x0)))",<,"iter((n*(n^n)), n, x0 -> (x0^(x0*x0)))",separate
+"iter((n*(n^n)), n, x0 -> (x0^(x0*x0)))",=,"iter(((n^n)*n), n, x0 -> (x0^(x0*x0)))","('forward', 0, 'x')"
+"iter(((n^n)*n), n, x0 -> (x0^(x0*x0)))",<,"iter((n*(n^n)), n, x0 -> (x0^((x0*x0)*x0)))",separate
+"iter((n*(n^n)), n, x0 -> (x0^((x0*x0)*x0)))",=,"iter(((n^n)*n), n, x0 -> (x0^((x0*x0)*x0)))","('forward', 0, 'x')"
+"iter(((n^n)*n), n, x0 -> (x0^((x0*x0)*x0)))",<,"iter((n*(n^n)), n, x0 -> (n^(x0^n)))",separate
+"iter((n*(n^n)), n, x0 -> (n^(x0^n)))",=,"iter(((n^n)*n), n, x0 -> (n^(x0^n)))","('forward', 0, 'x')"
+"iter(((n^n)*n), n, x0 -> (n^(x0^n)))",<,"iter((n*(n^n)), n, x0 -> (x0^(x0^n)))",separate
+"iter((n*(n^n)), n, x0 -> (x0^(x0^n)))",=,"iter(((n^n)*n), n, x0 -> (x0^(x0^n)))","('forward', 0, 'x')"
+"iter(((n^n)*n), n, x0 -> (x0^(x0^n)))",<,"(n^(iter((n*(n^n)), n, x0 -> (x0^x0))^n))","('forward', 1, ('^', 'x', 'n'))"
+"(n^(iter((n*(n^n)), n, x0 -> (x0^x0))^n))",=,"(n^(iter(((n^n)*n), n, x0 -> (x0^x0))^n))","('forward', 0, 'x')"
+"(n^(iter(((n^n)*n), n, x0 -> (x0^x0))^n))",<,"iter((n*(n^n)), (n^(n^n)), x0 -> (x0^x0))",separate
+"iter((n*(n^n)), (n^(n^n)), x0 -> (x0^x0))",=,"iter(((n^n)*n), (n^(n^n)), x0 -> (x0^x0))","('forward', 0, 'x')"
+"iter(((n^n)*n), (n^(n^n)), x0 -> (x0^x0))",<,"(n^(n^iter((n*(n^n)), n, x0 -> (x0^x0))))",separate
+"(n^(n^iter((n*(n^n)), n, x0 -> (x0^x0))))",=,"(n^(n^iter(((n^n)*n), n, x0 -> (x0^x0))))","('forward', 0, 'x')"
+"(n^(n^iter(((n^n)*n), n, x0 -> (x0^x0))))",<,"(n^iter((n*(n^n)), (n^n), x0 -> (x0^x0)))","('forward', 0, ('^', 'x', 'x'))"
+"(n^iter((n*(n^n)), (n^n), x0 -> (x0^x0)))",=,"(n^iter(((n^n)*n), (n^n), x0 -> (x0^x0)))","('forward', 0, 'x')"
+"(n^iter(((n^n)*n), (n^n), x0 -> (x0^x0)))",<,"iter(((n^n)-1), iter((n*(n^n)), n, x0 -> (n^x0)), x0 -> (n^x0))",speed
+"iter(((n^n)-1), iter((n*(n^n)), n, x0 -> (n^x0)), x0 -> (n^x0))",<,"iter(((n^n)-1), iter((n*(n^n)), n, x0 -> (n^(x0^n))), x0 -> (n^(x0^n)))",separate
+"iter(((n^n)-1), iter((n*(n^n)), n, x0 -> (n^(x0^n))), x0 -> (n^(x0^n)))",<,"iter((n*(n^n)), n, x0 -> (n^(n^x0)))",speed
+"iter((n*(n^n)), n, x0 -> (n^(n^x0)))",=,"iter(((n^n)*n), n, x0 -> (n^(n^x0)))","('forward', 0, 'x')"
+"iter(((n^n)*n), n, x0 -> (n^(n^x0)))",<,"iter((n*(n^n)), n, x0 -> (x0^(n^x0)))",separate
+"iter((n*(n^n)), n, x0 -> (x0^(n^x0)))",=,"iter(((n^n)*n), n, x0 -> (x0^(n^x0)))","('forward', 0, 'x')"
+"iter(((n^n)*n), n, x0 -> (x0^(n^x0)))",<,"iter((n*(n^n)), n, x0 -> (n^(x0^x0)))",separate
+"iter((n*(n^n)), n, x0 -> (n^(x0^x0)))",=,"iter(((n^n)*n), n, x0 -> (n^(x0^x0)))","('forward', 0, 'x')"
+"iter(((n^n)*n), n, x0 -> (n^(x0^x0)))",<,"iter((n*(n^n)), n, x0 -> (x0^(x0^x0)))",separate
+"iter((n*(n^n)), n, x0 -> (x0^(x0^x0)))",=,"iter(((n^n)*n), n, x0 -> (x0^(x0^x0)))","('forward', 0, 'x')"
+"iter(((n^n)*n), n, x0 -> (x0^(x0^x0)))",<,"iter((n*(n^n)), n, x0 -> (x0^((x0^x0)*x0)))",separate
+"iter((n*(n^n)), n, x0 -> (x0^((x0^x0)*x0)))",=,"iter((n*(n^n)), n, x0 -> (x0^(x0*(x0^x0))))","('forward', 0, 'x')"
+"iter((n*(n^n)), n, x0 -> (x0^(x0*(x0^x0))))",=,"iter(((n^n)*n), n, x0 -> (x0^((x0^x0)*x0)))","('forward', 0, 'x')"
+"iter(((n^n)*n), n, x0 -> (x0^((x0^x0)*x0)))",=,"iter(((n^n)*n), n, x0 -> (x0^(x0*(x0^x0))))","('forward', 0, 'x')"
+"iter(((n^n)*n), n, x0 -> (x0^(x0*(x0^x0))))",<,"iter((n*(n^n)), n, x0 -> (x0^(x0^(x0*x0))))",separate
+"iter((n*(n^n)), n, x0 -> (x0^(x0^(x0*x0))))",=,"iter(((n^n)*n), n, x0 -> (x0^(x0^(x0*x0))))","('forward', 0, 'x')"
+"iter(((n^n)*n), n, x0 -> (x0^(x0^(x0*x0))))",<,"iter((n*(n^n)), n, x0 -> (x0^(x0^(x0^x0))))",speed
+"iter((n*(n^n)), n, x0 -> (x0^(x0^(x0^x0))))",=,"iter(((n^n)*n), n, x0 -> (x0^(x0^(x0^x0))))","('forward', 0, 'x')"
+"iter(((n^n)*n), n, x0 -> (x0^(x0^(x0^x0))))",<,"iter((n*(n*(n^n))), n, x0 -> (n^x0))",speed
+"iter((n*(n*(n^n))), n, x0 -> (n^x0))",=,"iter((n*((n^n)*n)), n, x0 -> (n^x0))","('forward', 0, 'x')"
+"iter((n*((n^n)*n)), n, x0 -> (n^x0))",=,"iter(((n^n)*(n*n)), n, x0 -> (n^x0))","('forward', 0, 'x')"
+"iter(((n^n)*(n*n)), n, x0 -> (n^x0))",<,"iter((n*(n*(n^n))), n, x0 -> (x0^x0))",separate
+"iter((n*(n*(n^n))), n, x0 -> (x0^x0))",=,"iter((n*((n^n)*n)), n, x0 -> (x0^x0))","('forward', 0, 'x')"
+"iter((n*((n^n)*n)), n, x0 -> (x0^x0))",=,"iter(((n^n)*(n*n)), n, x0 -> (x0^x0))","('forward', 0, 'x')"
+"iter(((n^n)*(n*n)), n, x0 -> (x0^x0))",<,"iter((n*(n*(n^n))), n, x0 -> (x0^(x0*x0)))",separate
+"iter((n*(n*(n^n))), n, x0 -> (x0^(x0*x0)))",=,"iter((n*((n^n)*n)), n, x0 -> (x0^(x0*x0)))","('forward', 0, 'x')"
+"iter((n*((n^n)*n)), n, x0 -> (x0^(x0*x0)))",=,"iter(((n^n)*(n*n)), n, x0 -> (x0^(x0*x0)))","('forward', 0, 'x')"
+"iter(((n^n)*(n*n)), n, x0 -> (x0^(x0*x0)))",<,"iter((n*(n*(n^n))), n, x0 -> (x0^(x0^x0)))",speed
+"iter((n*(n*(n^n))), n, x0 -> (x0^(x0^x0)))",=,"iter((n*((n^n)*n)), n, x0 -> (x0^(x0^x0)))","('forward', 0, 'x')"
+"iter((n*((n^n)*n)), n, x0 -> (x0^(x0^x0)))",=,"iter(((n^n)*(n*n)), n, x0 -> (x0^(x0^x0)))","('forward', 0, 'x')"
+"iter(((n^n)*(n*n)), n, x0 -> (x0^(x0^x0)))",<,"iter((n*(n*(n*(n^n)))), n, x0 -> (x0^x0))",speed
+"iter((n*(n*(n*(n^n)))), n, x0 -> (x0^x0))",=,"iter((n*(n*((n^n)*n))), n, x0 -> (x0^x0))","('forward', 0, 'x')"
+"iter((n*(n*((n^n)*n))), n, x0 -> (x0^x0))",=,"iter((n*((n^n)*(n*n))), n, x0 -> (x0^x0))","('forward', 0, 'x')"
+"iter((n*((n^n)*(n*n))), n, x0 -> (x0^x0))",=,"iter(((n^n)*(n*(n*n))), n, x0 -> (x0^x0))","('forward', 0, 'x')"
+"iter(((n^n)*(n*(n*n))), n, x0 -> (x0^x0))",<,"iter((((n^n)*(n^n))-1), n, x0 -> (n^x0))",speed
+"iter((((n^n)*(n^n))-1), n, x0 -> (n^x0))",<,"iter((((n^n)*(n^n))-1), n, x0 -> (x0^x0))",separate
+"iter((((n^n)*(n^n))-1), n, x0 -> (x0^x0))",<,"iter(((n^n)*(n^n)), (n^n), x0 -> (n^x0))",separate
+"iter(((n^n)*(n^n)), (n^n), x0 -> (n^x0))",<,"(n^iter(((n^n)*(n^n)), n, x0 -> (x0^x0)))",separate
+"(n^iter(((n^n)*(n^n)), n, x0 -> (x0^x0)))",<,"iter(((n^n)*(n^n)), n, x0 -> (x0^(x0^x0)))",speed
+"iter(((n^n)*(n^n)), n, x0 -> (x0^(x0^x0)))",<,"iter((n*((n^n)*(n^n))), n, x0 -> (x0^x0))",speed
+"iter((n*((n^n)*(n^n))), n, x0 -> (x0^x0))",=,"iter(((n^n)*(n*(n^n))), n, x0 -> (x0^x0))","('forward', 0, 'x')"
+"iter(((n^n)*(n*(n^n))), n, x0 -> (x0^x0))",=,"iter(((n^n)*((n^n)*n)), n, x0 -> (x0^x0))","('forward', 0, 'x')"
+"iter(((n^n)*((n^n)*n)), n, x0 -> (x0^x0))",<,"iter(((((n^(n*n))-1)-1)-1), n, x0 -> (n^x0))",speed
+"iter(((((n^(n*n))-1)-1)-1), n, x0 -> (n^x0))",<,"iter(((n^(n*n))-1), n, x0 -> (n^x0))",separate
+"iter(((n^(n*n))-1), n, x0 -> (n^x0))",<,"iter(((n^(n*n))-1), n, x0 -> (x0^x0))",separate
+"iter(((n^(n*n))-1), n, x0 -> (x0^x0))",<,"iter(((n^(n*n))-1), n, x0 -> (x0^(n*x0)))",separate
+"iter(((n^(n*n))-1), n, x0 -> (x0^(n*x0)))",<,"iter(((n^(n*n))-1), n, x0 -> (n^(x0*x0)))",separate
+"iter(((n^(n*n))-1), n, x0 -> (n^(x0*x0)))",<,"iter(((n^(n*n))-1), n, x0 -> (x0^(x0*x0)))",separate
+"iter(((n^(n*n))-1), n, x0 -> (x0^(x0*x0)))",<,"iter(((n^(n*n))-1), n, x0 -> (n^(x0^n)))",separate
+"iter(((n^(n*n))-1), n, x0 -> (n^(x0^n)))",<,"iter((n^(n*n)), (n^n), x0 -> (n^x0))",separate
+"iter((n^(n*n)), (n^n), x0 -> (n^x0))",=,"(n^iter((n^(n*n)), n, x0 -> (n^x0)))","('forward', 1, 'x')"
+"(n^iter((n^(n*n)), n, x0 -> (n^x0)))",<,"iter((n^(n*n)), n, x0 -> (n^(x0^n)))",separate
+"iter((n^(n*n)), n, x0 -> (n^(x0^n)))",<,"(n^iter((n^(n*n)), n, x0 -> (x0^x0)))",separate
+"(n^iter((n^(n*n)), n, x0 -> (x0^x0)))",<,"iter((n^(n*n)), n, x0 -> (x0^(x0^n)))","('reverse', 1, ('^', 'x', 'n'))"
+"iter((n^(n*n)), n, x0 -> (x0^(x0^n)))",<,"(n^(iter((n^(n*n)), n, x0 -> (x0^x0))^n))","('forward', 1, ('^', 'x', 'n'))"
+"(n^(iter((n^(n*n)), n, x0 -> (x0^x0))^n))",<,"iter((n^(n*n)), (n^(n*n)), x0 -> (n^x0))",separate
+"iter((n^(n*n)), (n^(n*n)), x0 -> (n^x0))",<,"iter(((n^(n*n))-1), (n^((n^(n*n))*(n^(n*n)))), x0 -> (n^(x0*x0)))",separate
+"iter(((n^(n*n))-1), (n^((n^(n*n))*(n^(n*n)))), x0 -> (n^(x0*x0)))",<,"(n^iter((n^(n*n)), n, x0 -> (x0^(x0*x0))))",separate
+"(n^iter((n^(n*n)), n, x0 -> (x0^(x0*x0))))",<,"(n^iter((n^(n*n)), (n^n), x0 -> (x0^x0)))",separate
+"(n^iter((n^(n*n)), (n^n), x0 -> (x0^x0)))",<,"iter(((n^(n*n))-1), n, x0 -> (n^(x0^x0)))",speed
+"iter(((n^(n*n))-1), n, x0 -> (n^(x0^x0)))",<,"iter((n^(n*n)), n, x0 -> (n^(n^x0)))",separate
+"iter((n^(n*n)), n, x0 -> (n^(n^x0)))",<,"iter((n^(n*n)), n, x0 -> (x0^(n^x0)))",separate
+"iter((n^(n*n)), n, x0 -> (x0^(n^x0)))",<,"iter((n^(n*n)), n, x0 -> (n^(x0^x0)))",separate
+"iter((n^(n*n)), n, x0 -> (n^(x0^x0)))",<,"iter((n^(n*n)), n, x0 -> (x0^(x0^x0)))",separate
+"iter((n^(n*n)), n, x0 -> (x0^(x0^x0)))",<,"iter((n^(n*n)), n, x0 -> (x0^(x0^(x0*x0))))",separate
+"iter((n^(n*n)), n, x0 -> (x0^(x0^(x0*x0))))",<,"iter((n^(n*n)), iter((n^(n*n)), n, x0 -> (n^(x0*x0))), x0 -> (n^(x0*x0)))",separate
+"iter((n^(n*n)), iter((n^(n*n)), n, x0 -> (n^(x0*x0))), x0 -> (n^(x0*x0)))",<,"iter((n*(n^(n*n))), n, x0 -> (n^x0))",speed
+"iter((n*(n^(n*n))), n, x0 -> (n^x0))",=,"iter(((n^(n*n))*n), n, x0 -> (n^x0))","('forward', 0, 'x')"
+"iter(((n^(n*n))*n), n, x0 -> (n^x0))",<,"iter((n*(n^(n*n))), n, x0 -> (x0^x0))",separate
+"iter((n*(n^(n*n))), n, x0 -> (x0^x0))",=,"iter(((n^(n*n))*n), n, x0 -> (x0^x0))","('forward', 0, 'x')"
+"iter(((n^(n*n))*n), n, x0 -> (x0^x0))",<,"iter((n*(n^(n*n))), n, x0 -> (x0^(x0*x0)))",separate
+"iter((n*(n^(n*n))), n, x0 -> (x0^(x0*x0)))",=,"iter(((n^(n*n))*n), n, x0 -> (x0^(x0*x0)))","('forward', 0, 'x')"
+"iter(((n^(n*n))*n), n, x0 -> (x0^(x0*x0)))",<,"iter((n*(n^(n*n))), n, x0 -> (x0^(x0^x0)))",speed
+"iter((n*(n^(n*n))), n, x0 -> (x0^(x0^x0)))",=,"iter(((n^(n*n))*n), n, x0 -> (x0^(x0^x0)))","('forward', 0, 'x')"
+"iter(((n^(n*n))*n), n, x0 -> (x0^(x0^x0)))",<,"iter((n*(n*(n^(n*n)))), n, x0 -> (x0^x0))",speed
+"iter((n*(n*(n^(n*n)))), n, x0 -> (x0^x0))",=,"iter((n*((n^(n*n))*n)), n, x0 -> (x0^x0))","('forward', 0, 'x')"
+"iter((n*((n^(n*n))*n)), n, x0 -> (x0^x0))",=,"iter(((n^(n*n))*(n*n)), n, x0 -> (x0^x0))","('forward', 0, 'x')"
+"iter(((n^(n*n))*(n*n)), n, x0 -> (x0^x0))",<,"iter(((n^((n*n)*n))-1), n, x0 -> (n^x0))",speed
+"iter(((n^((n*n)*n))-1), n, x0 -> (n^x0))",<,"iter(((n^((n*n)*n))-1), n, x0 -> (x0^x0))",separate
+"iter(((n^((n*n)*n))-1), n, x0 -> (x0^x0))",<,"(n^iter((n^((n*n)*n)), n, x0 -> (x0^x0)))",separate
+"(n^iter((n^((n*n)*n)), n, x0 -> (x0^x0)))",<,"iter((n^((n*n)*n)), n, x0 -> (x0^(x0^x0)))",speed
+"iter((n^((n*n)*n)), n, x0 -> (x0^(x0^x0)))",<,"iter((n*(n^((n*n)*n))), n, x0 -> (x0^x0))",speed
+"iter((n*(n^((n*n)*n))), n, x0 -> (x0^x0))",=,"iter(((n^((n*n)*n))*n), n, x0 -> (x0^x0))","('forward', 0, 'x')"
+"iter(((n^((n*n)*n))*n), n, x0 -> (x0^x0))",<,"iter((n^(n^n)), n, x0 -> (n^x0))",speed
+"iter((n^(n^n)), n, x0 -> (n^x0))",=,"(n^iter(((n^(n^n))-1), n, x0 -> (n^x0)))","('forward', 0, 'x')"
+"(n^iter(((n^(n^n))-1), n, x0 -> (n^x0)))",<,"(n^iter(((n^(n^n))-1), n, x0 -> (x0^x0)))",separate
+"(n^iter(((n^(n^n))-1), n, x0 -> (x0^x0)))",<,"iter((n^(n^n)), n, x0 -> (x0^x0))","('forward', 0, 'x')"
+"iter((n^(n^n)), n, x0 -> (x0^x0))",=,"iter(((n^(n^n))-1), (n^n), x0 -> (x0^x0))","('forward', 0, ('^', 'x', 'x'))"
+"iter(((n^(n^n))-1), (n^n), x0 -> (x0^x0))",<,"(iter((n^(n^n)), n, x0 -> (x0^x0))^(n^n))","('forward', 1, 'x')"
+"(iter((n^(n^n)), n, x0 -> (x0^x0))^(n^n))",<,"iter((n^(n^n)), n, x0 -> (n^(n*x0)))",separate
+"iter((n^(n^n)), n, x0 -> (n^(n*x0)))",=,"iter((n^(n^n)), n, x0 -> (n^(x0*n)))","('forward', 0, 'x')"
+"iter((n^(n^n)), n, x0 -> (n^(x0*n)))",<,"iter((n^(n^n)), n, x0 -> (x0^(n*x0)))",separate
+"iter((n^(n^n)), n, x0 -> (x0^(n*x0)))",=,"iter((n^(n^n)), n, x0 -> (x0^(x0*n)))","('forward', 0, 'x')"
+"iter((n^(n^n)), n, x0 -> (x0^(x0*n)))",<,"iter((n^(n^n)), n, x0 -> (n^(x0*x0)))",separate
+"iter((n^(n^n)), n, x0 -> (n^(x0*x0)))",<,"iter((n^(n^n)), n, x0 -> (x0^(x0*x0)))",separate
+"iter((n^(n^n)), n, x0 -> (x0^(x0*x0)))",<,"iter((n^(n^n)), n, x0 -> (x0^((x0*x0)*x0)))",separate
+"iter((n^(n^n)), n, x0 -> (x0^((x0*x0)*x0)))",<,"iter((n^(n^n)), n, x0 -> (n^(x0^n)))",separate
+"iter((n^(n^n)), n, x0 -> (n^(x0^n)))",<,"iter((n^(n^n)), n, x0 -> (n^((n^n)*x0)))",separate
+"iter((n^(n^n)), n, x0 -> (n^((n^n)*x0)))",<,"iter((n^(n^n)), n, x0 -> (x0^(x0^n)))",separate
+"iter((n^(n^n)), n, x0 -> (x0^(x0^n)))",<,"(n^(iter((n^(n^n)), n, x0 -> (x0^x0))^n))","('forward', 1, ('^', 'x', 'n'))"
+"(n^(iter((n^(n^n)), n, x0 -> (x0^x0))^n))",<,"iter((n^(n^n)), (n^(n^n)), x0 -> (n^x0))",separate
+"iter((n^(n^n)), (n^(n^n)), x0 -> (n^x0))",<,"iter((n^(n^n)), (n^(n^n)), x0 -> (n^((n^n)*x0)))",separate
+"iter((n^(n^n)), (n^(n^n)), x0 -> (n^((n^n)*x0)))",<,"iter((n^(n^n)), (n^(n^n)), x0 -> (x0^x0))",separate
+"iter((n^(n^n)), (n^(n^n)), x0 -> (x0^x0))",<,"(n^(n^iter((n^(n^n)), n, x0 -> (x0^x0))))",separate
+"(n^(n^iter((n^(n^n)), n, x0 -> (x0^x0))))",<,"(n^iter((n^(n^n)), (n^n), x0 -> (x0^x0)))","('forward', 0, ('^', 'x', 'x'))"
+"(n^iter((n^(n^n)), (n^n), x0 -> (x0^x0)))",<,"iter((n^(n^n)), n, x0 -> (n^(n^x0)))",speed
+"iter((n^(n^n)), n, x0 -> (n^(n^x0)))",<,"iter((n^(n^n)), n, x0 -> (x0^(n^x0)))",separate
+"iter((n^(n^n)), n, x0 -> (x0^(n^x0)))",<,"iter((n^(n^n)), n, x0 -> (n^(x0^x0)))",separate
+"iter((n^(n^n)), n, x0 -> (n^(x0^x0)))",<,"iter((n^(n^n)), n, x0 -> (x0^(x0^x0)))",separate
+"iter((n^(n^n)), n, x0 -> (x0^(x0^x0)))",<,"iter((n^(n^n)), n, x0 -> (x0^((x0^x0)*x0)))",separate
+"iter((n^(n^n)), n, x0 -> (x0^((x0^x0)*x0)))",=,"iter((n^(n^n)), n, x0 -> (x0^(x0*(x0^x0))))","('forward', 0, 'x')"
+"iter((n^(n^n)), n, x0 -> (x0^(x0*(x0^x0))))",<,"iter((n^(n^n)), n, x0 -> (x0^(x0^(x0*x0))))",separate
+"iter((n^(n^n)), n, x0 -> (x0^(x0^(x0*x0))))",<,"(iter((n^(n^n)), n, x0 -> (x0^(n^x0)))^(n^iter((n^(n^n)), n, x0 -> (x0^(n^x0)))))",separate
+"(iter((n^(n^n)), n, x0 -> (x0^(n^x0)))^(n^iter((n^(n^n)), n, x0 -> (x0^(n^x0)))))",=,"iter((n^(n^n)), (n^(n^n)), x0 -> (x0^(n^x0)))","('forward', 0, ('^', 'x', ('^', 'n', 'x')))"
+"iter((n^(n^n)), (n^(n^n)), x0 -> (x0^(n^x0)))",<,"iter((n^(n^n)), n, x0 -> (x0^(x0^(x0^x0))))",speed
+"iter((n^(n^n)), n, x0 -> (x0^(x0^(x0^x0))))",<,"iter((n*(n^(n^n))), n, x0 -> (n^x0))",speed
+"iter((n*(n^(n^n))), n, x0 -> (n^x0))",=,"iter(((n^(n^n))*n), n, x0 -> (n^x0))","('forward', 0, 'x')"
+"iter(((n^(n^n))*n), n, x0 -> (n^x0))",<,"iter((n*(n^(n^n))), n, x0 -> (x0^x0))",separate
+"iter((n*(n^(n^n))), n, x0 -> (x0^x0))",=,"iter(((n^(n^n))*n), n, x0 -> (x0^x0))","('forward', 0, 'x')"
+"iter(((n^(n^n))*n), n, x0 -> (x0^x0))",<,"iter((n*(n^(n^n))), n, x0 -> (x0^(x0*x0)))",separate
+"iter((n*(n^(n^n))), n, x0 -> (x0^(x0*x0)))",=,"iter(((n^(n^n))*n), n, x0 -> (x0^(x0*x0)))","('forward', 0, 'x')"
+"iter(((n^(n^n))*n), n, x0 -> (x0^(x0*x0)))",<,"iter((n*(n^(n^n))), n, x0 -> (x0^(n^x0)))",speed
+"iter((n*(n^(n^n))), n, x0 -> (x0^(n^x0)))",<,"iter((n*(n^(n^n))), n, x0 -> (x0^(x0^x0)))",separate
+"iter((n*(n^(n^n))), n, x0 -> (x0^(x0^x0)))",=,"iter(((n^(n^n))*n), n, x0 -> (x0^(x0^x0)))","('forward', 0, 'x')"
+"iter(((n^(n^n))*n), n, x0 -> (x0^(x0^x0)))",<,"iter((n*(n*(n^(n^n)))), n, x0 -> (x0^x0))",speed
+"iter((n*(n*(n^(n^n)))), n, x0 -> (x0^x0))",=,"iter((n*((n^(n^n))*n)), n, x0 -> (x0^x0))","('forward', 0, 'x')"
+"iter((n*((n^(n^n))*n)), n, x0 -> (x0^x0))",=,"iter(((n^(n^n))*(n*n)), n, x0 -> (x0^x0))","('forward', 0, 'x')"
+"iter(((n^(n^n))*(n*n)), n, x0 -> (x0^x0))",<,"iter(((n^n)*(n^(n^n))), n, x0 -> (x0^x0))",speed
+"iter(((n^n)*(n^(n^n))), n, x0 -> (x0^x0))",=,"iter(((n^(n^n))*(n^n)), n, x0 -> (x0^x0))","('forward', 0, 'x')"
+"iter(((n^(n^n))*(n^n)), n, x0 -> (x0^x0))",<,"iter(((n^((n^n)*n))-1), n, x0 -> (n^x0))",speed
+"iter(((n^((n^n)*n))-1), n, x0 -> (n^x0))",=,"iter(((n^(n*(n^n)))-1), n, x0 -> (n^x0))","('forward', 0, 'x')"
+"iter(((n^(n*(n^n)))-1), n, x0 -> (n^x0))",<,"iter(((n^((n^n)*n))-1), n, x0 -> (x0^x0))",separate
+"iter(((n^((n^n)*n))-1), n, x0 -> (x0^x0))",=,"iter(((n^(n*(n^n)))-1), n, x0 -> (x0^x0))","('forward', 0, 'x')"
+"iter(((n^(n*(n^n)))-1), n, x0 -> (x0^x0))",<,"iter((n^(n*(n^n))), (n^n), x0 -> (n^x0))",separate
+"iter((n^(n*(n^n))), (n^n), x0 -> (n^x0))",<,"(n^iter((n^((n^n)*n)), n, x0 -> (x0^x0)))",separate
+"(n^iter((n^((n^n)*n)), n, x0 -> (x0^x0)))",=,"(n^iter((n^(n*(n^n))), n, x0 -> (x0^x0)))","('forward', 0, 'x')"
+"(n^iter((n^(n*(n^n))), n, x0 -> (x0^x0)))",<,"iter((n^((n^n)*n)), n, x0 -> (x0^(x0^x0)))",speed
+"iter((n^((n^n)*n)), n, x0 -> (x0^(x0^x0)))",=,"iter((n^(n*(n^n))), n, x0 -> (x0^(x0^x0)))","('forward', 0, 'x')"
+"iter((n^(n*(n^n))), n, x0 -> (x0^(x0^x0)))",<,"iter((n*(n^((n^n)*n))), n, x0 -> (x0^x0))",speed
+"iter((n*(n^((n^n)*n))), n, x0 -> (x0^x0))",=,"iter((n*(n^(n*(n^n)))), n, x0 -> (x0^x0))","('forward', 0, 'x')"
+"iter((n*(n^(n*(n^n)))), n, x0 -> (x0^x0))",=,"iter(((n^((n^n)*n))*n), n, x0 -> (x0^x0))","('forward', 0, 'x')"
+"iter(((n^((n^n)*n))*n), n, x0 -> (x0^x0))",=,"iter(((n^(n*(n^n)))*n), n, x0 -> (x0^x0))","('forward', 0, 'x')"
+"iter(((n^(n*(n^n)))*n), n, x0 -> (x0^x0))",<,"iter((n*(n^((n^n)*n))), n, x0 -> (x0^((n^x0)*n)))",speed
+"iter((n*(n^((n^n)*n))), n, x0 -> (x0^((n^x0)*n)))",=,"iter(((n^(n*(n^n)))*n), n, x0 -> (x0^(n*(n^x0))))","('forward', 0, 'x')"
+"iter(((n^(n*(n^n)))*n), n, x0 -> (x0^(n*(n^x0))))",<,"iter((n^((n^n)*(n^n))), n, x0 -> (x0^x0))",speed
+"iter((n^((n^n)*(n^n))), n, x0 -> (x0^x0))",<,"iter((n^(n^(n*n))), n, x0 -> (n^x0))",speed
+"iter((n^(n^(n*n))), n, x0 -> (n^x0))",<,"iter((n^(n^(n*n))), n, x0 -> (x0^x0))",separate
+"iter((n^(n^(n*n))), n, x0 -> (x0^x0))",<,"iter((n^(n^(n*n))), n, x0 -> (x0^(x0*x0)))",separate
+"iter((n^(n^(n*n))), n, x0 -> (x0^(x0*x0)))",<,"iter((n^(n^(n*n))), n, x0 -> (x0^(x0^x0)))",speed
+"iter((n^(n^(n*n))), n, x0 -> (x0^(x0^x0)))",<,"iter((n*(n^(n^(n*n)))), n, x0 -> (x0^x0))",speed
+"iter((n*(n^(n^(n*n)))), n, x0 -> (x0^x0))",=,"iter(((n^(n^(n*n)))*n), n, x0 -> (x0^x0))","('forward', 0, 'x')"
+"iter(((n^(n^(n*n)))*n), n, x0 -> (x0^x0))",<,"iter((n^((n^(n*n))*n)), n, x0 -> (x0^(n^(x0*n))))",speed
+"iter((n^((n^(n*n))*n)), n, x0 -> (x0^(n^(x0*n))))",<,"iter((n^((n^(n*n))*(n^(n*n)))), n, x0 -> (n^(x0*x0)))",speed
+"iter((n^((n^(n*n))*(n^(n*n)))), n, x0 -> (n^(x0*x0)))",<,"iter((n^((n^(n*n))*(n^(n*n)))), iter((n^((n^(n*n))*(n^(n*n)))), n, x0 -> (n^(x0*x0))), x0 -> (n^(x0*x0)))",speed
+"iter((n^((n^(n*n))*(n^(n*n)))), iter((n^((n^(n*n))*(n^(n*n)))), n, x0 -> (n^(x0*x0))), x0 -> (n^(x0*x0)))",<,"iter((n^(n^((n*n)*n))), n, x0 -> (x0^x0))",speed
+"iter((n^(n^((n*n)*n))), n, x0 -> (x0^x0))",<,"iter(((n^(n^(n^n)))-1), n, x0 -> (n^x0))",speed
+"iter(((n^(n^(n^n)))-1), n, x0 -> (n^x0))",<,"iter(((n^(n^(n^n)))-1), n, x0 -> (x0^x0))",separate
+"iter(((n^(n^(n^n)))-1), n, x0 -> (x0^x0))",<,"(n^iter((n^(n^(n^n))), n, x0 -> (x0^x0)))",separate
+"(n^iter((n^(n^(n^n))), n, x0 -> (x0^x0)))",<,"iter((n^(n^(n^n))), n, x0 -> (n^(n^x0)))",speed
+"iter((n^(n^(n^n))), n, x0 -> (n^(n^x0)))",<,"iter((n^(n^(n^n))), n, x0 -> (x0^(x0^x0)))",separate
+"iter((n^(n^(n^n))), n, x0 -> (x0^(x0^x0)))",<,"(n^iter((n^(n^(n^n))), n, x0 -> (n^(x0^(n^x0)))))",speed
+"(n^iter((n^(n^(n^n))), n, x0 -> (n^(x0^(n^x0)))))",<,"(n^(iter((n^(n^(n^n))), n, x0 -> (n^(x0^(n^x0))))^(n^iter((n^(n^(n^n))), n, x0 -> (n^(x0^(n^x0)))))))",separate
+"(n^(iter((n^(n^(n^n))), n, x0 -> (n^(x0^(n^x0))))^(n^iter((n^(n^(n^n))), n, x0 -> (n^(x0^(n^x0)))))))",<,"iter((n*(n^(n^(n^n)))), n, x0 -> (x0^x0))",speed
+"iter((n*(n^(n^(n^n)))), n, x0 -> (x0^x0))",=,"iter(((n^(n^(n^n)))*n), n, x0 -> (x0^x0))","('forward', 0, 'x')"
+"iter(((n^(n^(n^n)))*n), n, x0 -> (x0^x0))",<,"(n^((iter((n^((n^(n^n))*n)), n, x0 -> (n^((x0^(n^x0))*x0)))^(n^iter((n^((n^(n^n))*n)), n, x0 -> (n^((x0^(n^x0))*x0)))))*iter((n^((n^(n^n))*n)), n, x0 -> (n^((x0^(n^x0))*x0)))))",speed
+"(n^((iter((n^((n^(n^n))*n)), n, x0 -> (n^((x0^(n^x0))*x0)))^(n^iter((n^((n^(n^n))*n)), n, x0 -> (n^((x0^(n^x0))*x0)))))*iter((n^((n^(n^n))*n)), n, x0 -> (n^((x0^(n^x0))*x0)))))",=,"iter((n^(n*(n^(n^n)))), (n^(n*(n^(n^n)))), x0 -> (n^(x0*(x0^(n^x0)))))","('forward', 0, ('^', 'n', ('*', ('^', 'x', ('^', 'n', 'x')), 'x')))"
+"iter((n^(n*(n^(n^n)))), (n^(n*(n^(n^n)))), x0 -> (n^(x0*(x0^(n^x0)))))",<,"iter((n^(n^((n^n)*n))), n, x0 -> (x0^x0))",speed
+"iter((n^(n^((n^n)*n))), n, x0 -> (x0^x0))",=,"iter((n^(n^(n*(n^n)))), n, x0 -> (x0^x0))","('forward', 0, 'x')"
+"iter((n^(n^(n*(n^n)))), n, x0 -> (x0^x0))",<,"iter((n^(n*(n^(n*(n^n))))), n, x0 -> (x0^(n^(n*x0))))",speed
+"iter((n^(n*(n^(n*(n^n))))), n, x0 -> (x0^(n^(n*x0))))",<,"iter((n^(n^(n^(n^n)))), n, x0 -> (x0^x0))",speed
+"iter((n^(n^(n^(n^n)))), n, x0 -> (x0^x0))",<,"iter((n^(n^(n^(n^n)))), n, x0 -> (x0^(n^(n^x0))))",speed
+"iter((n^(n^(n^(n^n)))), n, x0 -> (x0^(n^(n^x0))))",<,"iter((n^((n^(n*n))*(n^((n^(n^(n*n)))*(n^(n^(n*n))))))), n, x0 -> (x0^(n^(x0*x0))))",speed
+"iter((n^((n^(n*n))*(n^((n^(n^(n*n)))*(n^(n^(n*n))))))), n, x0 -> (x0^(n^(x0*x0))))",<,"iter((n^(n^((n^(n^(n*n)))*(n^((n^(n^(n^(n*n))))*(n^(n^(n^(n*n))))))))), n, x0 -> (n^(x0^(n^(x0*x0)))))",speed

@@ -34,3 +34,7 @@
 32. [Every numerical program through 32 bits](32-census.md) gives the census, offline viewer, verification and open questions.
 33. [When two exponential loops are the same computation](33-towers.md) gives three automatic tests for comparing variable-height towers.
 34. [Two towers exchange places forever](34-order.md) integrates the 2,284 recurrences and classifies every pair of numerical laws through 32 bits.
+35. [Six inputs still suffice through 34 bits](35-carriers.md) gives the extended strict census and induction on classes of maps.
+36. [Self-application as arithmetic](36-loops.md) proves a 33-bit improvement over the 32-bit leader. [Two infinite head reductions](36-divergence.md) proves divergence by preserving a class of pending arguments.
+37. [Why the fifth input breaks the trailing-argument family](37-stacks.md) studies the higher-order list and stack cases.
+38. [The numerical hierarchy through 34 bits](38-order.md) describes the ordered subset, comparison procedure and remaining frontier.

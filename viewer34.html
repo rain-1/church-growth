@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Church Growth · 34 bits</title>
+<style>
+/*COMMON*/
+.grid>*{min-width:0}header p{max-width:950px}section{margin-bottom:16px}
+#front,#compare,#bits{font:14px monospace}#msg{margin-top:9px;color:#1b5851}
+#msg button{margin-left:5px;padding:3px 8px}#aList{max-height:490px}
+#counter{margin-top:10px}details{margin:12px 0}#other{margin-bottom:12px}
+#codes button{font-size:12px}#front{max-width:100%}
+</style>
+<header><main><div class="label">CHURCH GROWTH &nbsp; / &nbsp; NUMERICAL ATLAS &nbsp; · &nbsp; 34 BITS</div>
+<h1>Beyond the 32-bit champion</h1>
+<p>Of 7,199,335 closed programs through 34 bits, 911,794 return a Church numeral on every Church input. We have placed 911,563 in the growth order. The remaining 231 could change the lead.</p>
+</main></header>
+<main><p id="loading">Reading the offline census…</p>
+<div id="app" hidden>
+<section><div class="filters">
+<label>Look up a program by BLC<input id="bits" spellcheck="false" placeholder="0010"></label>
+<label>Explore the 231 growth holdouts<select id="front"></select></label>
+</div><div id="msg"></div></section>
+<nav><button data-pair="1304 1302">New leader vs 32 bits</button><button data-pair="1304 1303">Two self-applications</button><button data-pair="1270 1271">Crossing towers</button><button id="clear">Clear filters</button></nav>
+<div class="grid"><section>
+<h2>Browse numerical laws</h2>
+<div class="filters">
+<label>Program length<select id="size"><option value="">Through 34 bits</option></select></label>
+<label>Formula or #law<input id="search" placeholder="n^n or #1303"></label>
+<label>Block<input type="number" id="block" min="1" placeholder="Any"></label>
+<label>Layer<input type="number" id="layer" min="1" placeholder="Any"></label>
+</div>
+<small id="counter"></small><div id="aList"></div></section>
+<section><div id="panel">
+<h2 id="title"></h2><small id="meta"></small><aside class="mono" id="formula"></aside>
+<label>Compare with law B<select id="comp"></select></label><div class="mono" id="other"></div>
+<p id="verdict"></p><small>EVENTUAL WINNER BY INPUT MODULO 12</small><div class="strip" id="strip"></div>
+<p id="key"></p>
+<small id="range"></small><div id="codes"></div>
+<nav><button id="prev">Previous</button><button id="next">Next</button></nav></div>
+<p id="empty" hidden>Try a different filter to see a comparison.</p></section></div>
+<details><summary>Reading the order and formulas</summary>
+<p>We count unshared BLC bits of the full β-normal form without η. A numeral of index k costs 5k+6 bits. Score formulas apply from input eight. A strict win requires victory on every sufficiently large input, which may start much later. A tie on one residue prevents strict dominance.</p>
+<p>All members of a higher block beat every member of a lower block. A layer is the longest strict chain ending at that law. Filters retain the full numerical order. Rows within a layer have no strict winner.</p>
+<p>iter(k, s, x → B) applies the update B to s exactly k times. tower(b, h) stacks h copies of b. For the lists H(x) = tower(x, x²+x−1), p = floor(n/2), q = iter(p, 1, x → tower(n,x+1)), u = iter(p−1, n, H), v = H(u).</p>
+<p>See the <a href="https://github.com/rain-1/church-growth/blob/main/reports/26-ackermann.md">older formula dictionary</a> and <a href="https://github.com/rain-1/church-growth/blob/main/reports/36-loops.md">self-application proof</a>.</p></details>
+<a href="https://github.com/rain-1/church-growth/tree/main/reports">Research notebook</a> · All data embedded
+</div></main>
+<script>
+const el=id=>document.getElementById(id),bits=n=>n.toString(2).slice(1),fmt=n=>n.toLocaleString('en-US')
+async function start(){
+ const data=Uint8Array.from(atob('/*DATA*/'),c=>c.charCodeAt(0))
+ const [rows,front]=await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+ const row=i=>rows[i-1], label=i=>row(i)[3].join(' / '), formula=i=>row(i)[3].map((v,k,r)=>(r.length>1?'n ≡ '+k+' mod '+r.length+' → ':'')+v.replaceAll('->','→')).join('<br>')
+ let a=rows.length,visible=new Map(),page=0
+ function compare(){
+    let b=+el('comp').value,x=row(a)[2],y=row(b)[2],tags=new Set()
+    el('other').innerHTML=formula(b)
+    el('strip').replaceChildren()
+    for(let j=0;j<12;j++){
+      const d=Math.sign(x[j%x.length]-y[j%y.length])
+      tags.add(d)
+      el('strip').innerHTML+='<span class="'+(d>0?'up':d<0?'down':'')+'">'+j+'<br>'+['B','=','A'][d+1]+'</span>'
+    }
+    el('verdict').textContent=tags.size===1?['B eventually wins','Eventually identical','A eventually wins'][[...tags][0]+1]:
+      tags.has(-1)&&tags.has(1)?'They cross infinitely often':(tags.has(1)?'A':'B')+' sometimes wins and otherwise ties'
+    el('key').textContent=[a,b].some(i=>label(i).includes('a('))?
+      'Start at n. Let a(k) be the result of k updates x → x^(n^x). Write J(k) = k a(k) and L(k) = J iterated k times from k. Superscripts on J and L mean iteration.':
+      [a,b].some(i=>[1270,1271].includes(i))?'See the list definitions below for q, u and v.':''
+ }
+ function codes(){
+    const m=visible.get(a),j=page*60
+    el('range').textContent='Programs '+fmt(j+1)+'–'+fmt(Math.min(j+60,m.length))+' of '+fmt(m.length)
+    el('codes').innerHTML=m.slice(j,j+60).map(n=>'<button data-code="'+n+'">'+bits(n)+'</button>').join('')
+    el('codes').scrollTop=0
+    el('prev').disabled=!page;el('next').disabled=j+60>=m.length
+ }
+ function show(i){
+    a=i;page=0
+    el('title').textContent='Law A · #'+a
+    el('meta').textContent='Block '+row(a)[0]+' / Layer '+row(a)[1]+' / '+fmt(row(a)[4].length)+' programs'
+    el('formula').innerHTML=formula(a)
+    document.querySelector('.sel')?.classList.remove('sel')
+    el('l'+a).classList.add('sel')
+    compare();codes()
+ }
+ const filters=['block','layer','size','search']
+ function clear(){for(const k of filters)el(k).value=''}
+ function list(id){
+    const [u,h,n]=filters.slice(0,3).map(k=>+el(k).value),q=el('search').value.toLowerCase().trim()
+    let html=[],count=0
+    visible.clear()
+    for(let i=rows.length;i;i--){
+      const [block,layer,r,fs,v]=row(i)
+      if(u&&block!==u||h&&layer!==h)continue
+      const f=label(i)
+      if(q.startsWith('#')?q!=='#'+i:!f.toLowerCase().includes(q))continue
+      const members=n?v.filter(c=>Math.floor(Math.log2(c))===n):v
+      if(!members.length)continue
+      count+=members.length;visible.set(i,members)
+      html.push('<button id="l'+i+'" data-id="'+i+'"><small>#'+i+' · Layer '+layer+' · '+fmt(members.length)+' programs</small><code>'+f+'</code></button>')
+    }
+    el('aList').innerHTML=html.join('')
+    el('counter').textContent=fmt(visible.size)+' laws · '+fmt(count)+' programs'
+    el('panel').hidden=!count;el('empty').hidden=!!count
+    if(count){show(visible.has(id)?id:visible.keys().next().value);el('aList').scrollTop=el('l'+a).offsetTop-el('aList').offsetTop}
+ }
+ function inspect(s){
+    el('bits').value=s
+    let j=0
+    function parse(d){
+       if(j>=s.length)throw 0
+       if(s[j++]==='1'){
+          let k=1;while(s[j++]==='1')k++
+          if(k>d||j>s.length)throw 0
+          return 'abcdefghijklmnop'[d-k]
+       }
+       return s[j++]==='0'?'λ'+'abcdefghijklmnop'[d]+'.'+parse(d+1):'('+parse(d)+' '+parse(d)+')'
+    }
+    const box=el('msg')
+    let t
+    try{if(!/^[01]{4,34}$/.test(s))throw 0;t=parse(0);if(j!==s.length)throw 0}
+    catch{box.textContent='Enter one closed BLC program through 34 bits.';return}
+    const n=parseInt('1'+s,2),k=front.find(r=>r[0]===n),id=rows.findIndex(r=>r[4].includes(n))+1
+    box.innerHTML='<code>'+t+'</code> · '+s.length+' bits · '+(id||k?'Always a numeral':'Fails on at least one input from 0 to 5')
+    if(k)box.innerHTML+=k[2]?'<br>Comparison open. Index from two <code>'+k[2]+'</code>':' · Index derivation open'
+    if(id)box.innerHTML+=' · Law #'+id+' <button data-jump="'+id+'">Use as A</button><button data-other="'+id+'">Use as B</button>'
+ }
+ for(let j=4;j<=34;j++)el('size').add(new Option(j+' bits',j))
+ for(let i=rows.length;i;i--)el('comp').add(new Option('#'+i+' · '+label(i).slice(0,60),i))
+ el('front').add(new Option('Choose a holdout',''))
+ for(const [n,d] of front)el('front').add(new Option(bits(n)+' · '+d,n))
+ el('bits').oninput=()=>inspect(el('bits').value.trim())
+ el('front').onchange=()=>{if(el('front').value)inspect(bits(+el('front').value))}
+ for(const f of filters)el(f).oninput=()=>list(a)
+ el('comp').onchange=compare
+ el('clear').onclick=()=>{clear();list(a)}
+ el('prev').onclick=()=>{page--;codes()};el('next').onclick=()=>{page++;codes()}
+ document.onclick=e=>{
+    const d=e.target.closest('button')?.dataset
+    if(d?.pair){let [x,y]=d.pair.split(' ');clear();el('comp').value=y;list(+x);inspect(bits(row(+x)[4][0]))}
+    if(d?.id)show(+d.id)
+    if(d?.jump){clear();list(+d.jump)}
+    if(d?.other){el('comp').value=d.other;if(el('panel').hidden){clear();list(a)}compare()}
+    if(d?.code){inspect(bits(+d.code));el('msg').scrollIntoView({block:'center'})}
+ }
+ el('loading').hidden=true;el('app').hidden=false;document.querySelector('[data-pair]').click()
+}
+start().catch(e=>{el('loading').textContent='Use a current browser. '+e})
+</script></html>

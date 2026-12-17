@@ -156,7 +156,7 @@ def orbit(t):
     h = height(body)
     assert h > 0
     count = compound(k,N)
-    if type(seed) == tuple and seed[0] == 'iter':
+    while type(seed) == tuple and seed[0] == 'iter':
         _,j,seed,w,f = seed
         assert rewrite(f,w,'x') == body
         count = plus(count,compound(j,N))
@@ -232,6 +232,15 @@ def maps(a,b):
     yield 'x'
     yield a.step
     yield b.step
+    # A step x^(x^k) is carried to self-exponentiation by x -> x^k.
+    # Infer k from the update instead of setting a maximum exponent.
+    for body in (a.step,b.step):
+        if body[:2]==('^','x') and type(body[2])==tuple and body[2][:2]==('^','x'):
+            k = body[2][2]
+            if height(k)<0:
+                u = ('^','x',k)
+                yield u
+                yield ('^',u,u)  # one F step to align double updates
     for k in (2,'n',('*','n','n'),('^','n','n')):
         yield ('^','x',k)
         yield ('^','n',('*','x',k))

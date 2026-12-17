@@ -96,7 +96,7 @@ def score(v):
     return s.law(m.add(m.times(v,5),m.const(6)))
 
 
-def finite():
+def finite(extra=None):
     forms = {}
     labels = dict((int(i),v) for i,v in read('branches'))
     for i,_,_,_,_,_,b,ranks,_ in read('laws'):
@@ -127,6 +127,7 @@ def finite():
         else:
             continue
         forms[k] = score(v)
+    forms.update(extra or {})
     groups = []
     for k in sorted(forms,key=lambda k:cmp_to_key(s.compare)(forms[k])):
         if not groups or s.compare(forms[groups[-1][0]],forms[k])<0:
@@ -140,12 +141,14 @@ def finite():
         ([block('((n*x0)^n)'),block('((x0*n)^n)')],m.add(m.times(p,2),u),m.times(m.add(p,u),2)),
         (['(n^((1+n)^n))','(n^((n+1)^n))'],m.times(p,Fraction(2718,1000)),m.times(p,Fraction(2719,1000)))
     ]
+    if extra:
+        cuts.insert(1,([block('(n*(x0^n))'),block('((x0^n)*n)')],m.add(p,u),m.add(p,m.times(u,2))))
     last = 0
     upper = None
     for offset,(keys,lo,hi) in enumerate(cuts):
         a,b = score(m.power(n,lo)),score(m.power(n,hi))
         j = sum(s.compare(forms[g[0]],a)<=0 for g in groups)
-        assert (upper is None or s.compare(upper,a)<0) and j>=last and j<len(groups) and s.compare(b,forms[groups[j][0]])<=0,(keys,j,groups[j-1:j+2])
+        assert (upper is None or s.compare(upper,a)<=0) and j>=last and j<len(groups) and s.compare(b,forms[groups[j][0]])<=0,(keys,j,groups[j-1:j+2])
         results.insert(j+offset,(keys,display(keys[0])))
         last,upper = j,b
     return results
@@ -168,9 +171,10 @@ def high():
     ]
 
 
-def catalog():
+def catalog(extra=None,loops=None):
     old = {int(i):v for i,v in read('branches')}
     orbits = ordinary()
+    orbits.update(loops or {})
     entries = list(t.chain(orbits))
     groups,edges = [],[]
     for k,r,proof in entries:
@@ -179,7 +183,7 @@ def catalog():
         if r:
             groups.append([])
         groups[-1].append(k)
-    rows = finite()
+    rows = finite(extra)
     def add(k):
         rows.append(([k],old[k] if type(k)==int else display(k)))
     def insert(a,b,k):
@@ -187,7 +191,9 @@ def catalog():
         assert b in groups[j+1], (a,b,groups[j+1])
         groups.insert(j+1,[k])
     assert 5631 in groups[0]
-    assert t.compare(max((v.speed for v in orbits.values()),key=cmp_to_key(t.compare)),t.exp(t.exp(square)))==0
+    # Outside this chain the next clock is G(n), above every fixed-height speed.
+    if loops is None:
+        assert t.compare(max((v.speed for v in orbits.values()),key=cmp_to_key(t.compare)),t.exp(t.exp(square)))==0
     add(two)
     insert('iter(n, 1, x0 -> (n^(x0*x0)))',5637,binary)
     assert [k for k,v in orbits.items() if v.speed==short]==[short_f]
@@ -195,7 +201,8 @@ def catalog():
                for v in orbits.values())
     j = groups.index([short_f])
     groups[j:j+1] = [[shorter],[short_f],[reset]]
-    insert('(iter((n*n), n, x0 -> (n^x0))^(n^n))',
+    before = '(n^(iter(((n*n)-1), n, x0 -> (n^x0))^n))' if loops else '(iter((n*n), n, x0 -> (n^x0))^(n^n))'
+    insert(before,
            '(n^iter(((n*n)-1), n, x0 -> (x0^x0)))',changing)
     extras = dict(zip(anchors,[5633,5636,5639,5650,5651,5654,5657,5660,5663,5666,5669,5672],strict=True))
     for g in groups:
@@ -235,7 +242,8 @@ def catalog():
              'even n^n / odd n':['n^n','n']}
     programs = {b:tuple(ranks[x] for x in split.get(k,[k])) for b,d,k in read('indices')}
     assert len(programs)==2284
-    assert set(r for p in programs.values() for r in p) | {ranks[i] for i in old} == set(ranks.values())
+    if loops is None:
+        assert set(r for p in programs.values() for r in p) | {ranks[i] for i in old} == set(ranks.values())
     return rows,ranks,programs,edges
 
 

@@ -8,6 +8,14 @@ where Cₙ = λf x.fⁿ x, starting at zero. Only F counts toward the program bu
 
 [First results](reports/README.md) · [Census](results/summary.csv) · [All profiles](results/atlas.csv) · [Sample leaders](results/observed.csv) · [Example programs](results/examples.csv)
 
+## Numerical programs through 34 bits
+
+[Download the offline numerical atlas](https://raw.githubusercontent.com/rain-1/church-growth/main/results/34/index.html) and open the saved file. [Strict census](reports/35-carriers.md) · [Growth hierarchy](reports/38-order.md) · [231 growth holdouts](results/34/frontier.csv) · [Every numerical program, gzip CSV](results/34/members.csv.gz)
+
+Among **7,199,335** programs, **911,794** always return a Church numeral. Every rejected program fails on at least one input from zero through five. The ordered subset contains **911,563** programs with **1,304** distinct eventual laws. The remaining 231 still need an index derivation or comparison.
+
+The 33-bit `000101011000011010000101101101010` eventually beats every always-numerical program through 32 bits. [The proof](reports/36-loops.md) turns self-application into arithmetic on the number of repetitions. Two self-applications already suffice. This is the highest placed law. The open frontier could still contain a faster program.
+
 ## Through 32 bits
 
 [Download the offline atlas](https://raw.githubusercontent.com/rain-1/church-growth/main/results/order32/index.html) and open the saved HTML file. [Read the census](reports/32-census.md) · [Top ten](reports/31-leaders.md) · [Six-input theorem](reports/30-six-inputs.md) · [Arithmetic interpreter](reports/29-indices.md) · [All programs, gzip CSV](results/order32/programs.csv.gz)
