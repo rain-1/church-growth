@@ -8,7 +8,11 @@ where Cₙ = λf x.fⁿ x, starting at zero. Only F counts toward the program bu
 
 [First results](reports/README.md) · [Census](results/summary.csv) · [All profiles](results/atlas.csv) · [Sample leaders](results/observed.csv) · [Example programs](results/examples.csv)
 
-## The new champion through 37 bits
+## The 37-bit champion survives 38 bits
+
+[The 38-bit census](reports/83-census38.md) finds **4,383,517** programs that always give a Church numeral among **38,071,898** closed programs of exactly 38 bits. Through 38 bits the totals are 9,688,712 out of 82,811,806. [The upper bound](reports/84-ceiling38.md) preserves the top three. [5,849 programs](results/38/frontier.csv) still need placement below them. The interactive atlas covers the completed order through 37 bits.
+
+A new [finite table prover](reports/81-squares.md) explains why a failure at five disappears when the depth is squared. [Growing stacks](reports/82-forcing.md) give an infinite family of weak-head divergers.
 
 **[Ten programs overtake the 33-bit champion](reports/75-atlas37.md)**. The winner is `0100011001101000000101011011001101010`, or (λb.b (b b)) (λt a.a t (a a) a). Each round uses its answer as the depth of the next hierarchy.
 

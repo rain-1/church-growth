@@ -80,3 +80,7 @@
 78. [The triangular hierarchy inside two 37-bit terms](78-quadratic.md) finds quadratic recursion depth inside a linear clock and places G591 sixth.
 79. [How many copies are on the right?](79-pairs.md) distinguishes two orders of self-application.
 80. [The remaining folds and the period-three record](80-tails.md) includes a switch to a map-valued seed.
+81. [A counterexample at five that squares can never hit](81-squares.md) synthesizes a finite table for unbounded levels.
+82. [When an extra copy prevents escape](82-forcing.md) proves infinite head reduction for a family of growing stacks and two recursive calls.
+83. [The 38-bit census](83-census38.md) decides all 38,071,898 programs under the strict Church-numeral criterion.
+84. [Four escapes from the level bound, one way back](84-ceiling38.md) proves that the feedback champion survives 38 bits and opens the new record frontier.
