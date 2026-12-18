@@ -84,3 +84,5 @@
 82. [When an extra copy prevents escape](82-forcing.md) proves infinite head reduction for a family of growing stacks and two recursive calls.
 83. [The 38-bit census](83-census38.md) decides all 38,071,898 programs under the strict Church-numeral criterion.
 84. [Four escapes from the level bound, one way back](84-ceiling38.md) proves that the feedback champion survives 38 bits and opens the new record frontier.
+85. [Automatic scans at 39 and 40 bits](85-stacks-and-probes.md) includes new induction rules for stacks and partial observations of self-application, with 334 programs still open.
+86. [A 39-bit program that tests the least nondivisor](86-least-nondivisor.md) first fails at 38, normalizes everywhere and has an aperiodic set of numerical outputs with computable density.

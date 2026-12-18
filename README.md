@@ -8,6 +8,12 @@ where Cₙ = λf x.fⁿ x, starting at zero. Only F counts toward the program bu
 
 [First results](reports/README.md) · [Census](results/summary.csv) · [All profiles](results/atlas.csv) · [Sample leaders](results/observed.csv) · [Example programs](results/examples.csv)
 
+## First failure at 38
+
+[A 39-bit program](reports/86-least-nondivisor.md) returns Church numerals on inputs 0 through 37, then gives an extra binder at 38. It always normalizes. The full success criterion depends on the smallest integer ≥2 that does not divide n−2.
+
+[The 39- and 40-bit scans](reports/85-stacks-and-probes.md) cover 201,005,449 programs. The strict numeral question is still open for [80 programs at 39 bits](results/39/frontier.csv) and [254 at 40 bits](results/40/frontier.csv). Run `python3 ranges.py lookup 000101011001011000000110110001100011010` to look up the example. Growth rankings are unchanged.
+
 ## The 37-bit champion survives 38 bits
 
 [The 38-bit census](reports/83-census38.md) finds **4,383,517** programs that always give a Church numeral among **38,071,898** closed programs of exactly 38 bits. Through 38 bits the totals are 9,688,712 out of 82,811,806. [The upper bound](reports/84-ceiling38.md) preserves the top three. [5,849 programs](results/38/frontier.csv) still need placement below them. The interactive atlas covers the completed order through 37 bits.
