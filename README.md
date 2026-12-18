@@ -10,17 +10,17 @@ where Cₙ = λf x.fⁿ x, starting at zero. Only F counts toward the program bu
 
 ## The new champion through 37 bits
 
-**[Three programs overtake the 33-bit champion](reports/66-feedback.md)**. The winner is `0100011001101000000101011011001101010`, or (λb.b (b b)) (λt a.a t (a a) a). Each round uses its answer as the depth of the next hierarchy.
+**[Ten programs overtake the 33-bit champion](reports/75-atlas37.md)**. The winner is `0100011001101000000101011011001101010`, or (λb.b (b b)) (λt a.a t (a a) a). Each round uses its answer as the depth of the next hierarchy.
 
 The [37-bit census](reports/65-census37.md) adds 2,358,137 always-numerical programs among 20,414,058. [Every verdict](results/37/strict.csv.gz) · [Proofs of divergence](reports/63-forced.md) · [Four-phase recurrence](reports/64-phases.md) · [Matches to the 36-bit atlas](results/37/growth.csv.gz) · [Original placement frontier](results/37/frontier.csv)
 
 ## How high has each program reached?
 
-[Download the offline record atlas](https://raw.githubusercontent.com/rain-1/church-growth/main/results/records37/index.html) and open the saved file. [Results and proofs](reports/70-atlas37.md) · [Record laws](results/records37/laws.csv) · [Programs by record, gzip CSV](results/records37/members.csv.gz) · [190 placements open](results/records37/frontier.csv)
+[Download the offline record atlas](https://raw.githubusercontent.com/rain-1/church-growth/main/results/records37/index.html) and open the saved file. [Results and proofs](reports/75-atlas37.md) · [Record laws](results/records37/laws.csv) · [Programs by record, gzip CSV](results/records37/members.csv.gz) · [All 3,394 resolutions](results/records37/resolutions.csv)
 
-At each budget N keep the largest output size on inputs 0 through N. We have placed **5,305,005 of 5,305,195** always-numerical programs through 37 bits. They give **4,734 record laws in 4,721 strata**. The order prioritizes the highest recurring peaks. Check the twelve-residue winner strip for exact comparisons. Even among nondecreasing records, 646 pairs trade wins forever. Try #112 and #113, which set the same peaks every six and four inputs respectively.
+At each budget N keep the largest output size on inputs 0 through N. We have placed all **5,305,195** always-numerical programs through 37 bits. They give **4,886 record laws in 4,873 strata**. The order prioritizes the highest recurring peaks. Check the twelve-residue winner strip for exact comparisons. Even among nondecreasing records, 884 pairs trade wins forever. Try #112 and #113, which set the same peaks every six and four inputs respectively.
 
-[Four more challengers](reports/71-seeds.md) bring the number known to beat the 33-bit program to eight. [The clock prover](reports/68-clocks37.md) compares recurrences without evaluating their first outputs. It also led us to [correct two comparisons](reports/69-correction.md) in the [archived 36-bit order](reports/62-complete36.md).
+[A hierarchy hidden in the number of copies](reports/78-quadratic.md) reaches sixth place. Two related programs build hierarchies of triangular depth. The atlas combines automated rules and hand comparisons. It has no independent formal verification. [The clock prover](reports/68-clocks37.md) compares recurrences without evaluating their first outputs. It also led us to [correct two comparisons](reports/69-correction.md) in the [archived 36-bit order](reports/62-complete36.md).
 
 ## Numerical programs through 36 bits
 

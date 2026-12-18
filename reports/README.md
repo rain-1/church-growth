@@ -72,3 +72,11 @@
 70. [Twelve residues for the 37-bit record atlas](70-atlas37.md) places 3,204 of 3,394 holdouts and gives the remaining frontier.
 71. [Four more programs beat the old champion](71-seeds.md) compares hierarchy seeds, spare calls and final powers.
 72. [Reading the value through the wrapper](72-wrappers.md) extracts numerical indices from periodic states.
+73. [Following an argument through a changing function](73-transport.md) separates two iterations and recovers 24 scalar formulas.
+74. [A seed lead can disappear on the second call](74-windows.md) compares hierarchies with unequal inner clocks.
+75. [A placement for every numerical program through 37 bits](75-atlas37.md) gives the complete atlas, top ten and audit guide.
+76. [Measuring a pair of list updates](76-lists.md) derives two-step laws with numerical consumers.
+77. [Two ways to apply three identical blocks](77-powers.md) compiles self-application to exact counts.
+78. [The triangular hierarchy inside two 37-bit terms](78-quadratic.md) finds quadratic recursion depth inside a linear clock and places G591 sixth.
+79. [How many copies are on the right?](79-pairs.md) distinguishes two orders of self-application.
+80. [The remaining folds and the period-three record](80-tails.md) includes a switch to a map-valued seed.

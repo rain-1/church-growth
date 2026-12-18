@@ -1,0 +1,79 @@
+case,update,output,index
+G314,"h[i,u]((x^x))","h[n,n]^(n*n)(n)","iter((n*n), n, x0 -> (iter(n, x0, x1 -> (x1^x1))^n))"
+G315,"h[i,u]^x(x)","h[n,n]^(n*n)(n)",
+G326,"h[i,u]((x^x))","h[n,(n^n)]^n(n)","iter(n, n, x0 -> (iter(n, x0, x1 -> (x1^x1))^(n^n)))"
+G327,"h[i,u]^x(x)","h[n,(n^n)]^n(n)",
+G344,"(h[i,u]((x^x))^x)","h[n,n]^n(n)",
+G345,"(h[i,u]^x(x)^x)","h[n,n]^n(n)",
+G347,"h[i,u](((x^x)^x))","h[n,n]^n(n)","iter(n, n, x0 -> (iter(n, x0, x1 -> (x1^(x1*x1)))^n))"
+G348,"h[i,u]((x^(x^x)))","h[n,n]^n(n)","iter(n, n, x0 -> (iter(n, x0, x1 -> (x1^(x1^x1)))^n))"
+G352,"h[i,u]^x((x^x))","h[n,n]^n(n)",
+G355,"h[i,u]^(x*x)(x)","h[n,n]^n(n)",
+G357,"(x^h[i,u]((x^x)))","h[n,n]^n(n)",
+G358,"h[i,u]^(x^x)(x)","h[n,n]^n(n)",
+G359,"(x^h[i,u]^x(x))","h[n,n]^n(n)",
+G365,"h[i,u]((x^x))","h[(n*n),n]^n(n)","iter(n, n, x0 -> (iter((n*n), x0, x1 -> (x1^x1))^n))"
+G366,"h[i,u]^x(x)","h[(n*n),n]^n(n)",
+G374,"h[i,u]((x^x))","h[(n^n),n]^n(n)","iter(n, n, x0 -> (iter((n^n), x0, x1 -> (x1^x1))^n))"
+G375,"h[i,u]^x(x)","h[(n^n),n]^n(n)",
+G383,"h[i,u]((x^x))","(n^(h[n,n](n)^n))","(n^(iter(n, n, x0 -> (x0^x0))^(n*n)))"
+G384,"h[i,u]^x(x)","(n^(h[n,n](n)^n))",
+G412,"h[i,u]((x^x))","h[n,((n^n)^n)](n)","(iter(n, n, x0 -> (x0^x0))^(n^(n*n)))"
+G413,"h[i,u]^x(x)","h[n,((n^n)^n)](n)",
+G429,"(h[i,u]((x^x))^x)","h[n,(n^n)](n)",
+G430,"(h[i,u]^x(x)^x)","h[n,(n^n)](n)",
+G432,"h[i,u](((x^x)^x))","h[n,(n^n)](n)","(iter(n, n, x0 -> (x0^(x0*x0)))^(n^n))"
+G433,"h[i,u]((x^(x^x)))","h[n,(n^n)](n)","(iter(n, n, x0 -> (x0^(x0^x0)))^(n^n))"
+G437,"h[i,u]^x((x^x))","h[n,(n^n)](n)",
+G440,"h[i,u]^(x*x)(x)","h[n,(n^n)](n)",
+G442,"(x^h[i,u]((x^x)))","h[n,(n^n)](n)",
+G443,"h[i,u]^(x^x)(x)","h[n,(n^n)](n)",
+G444,"(x^h[i,u]^x(x))","h[n,(n^n)](n)",
+G452,"h[i,u]((x^x))","h[(n*n),(n^n)](n)","(iter((n*n), n, x0 -> (x0^x0))^(n^n))"
+G453,"h[i,u]^x(x)","h[(n*n),(n^n)](n)",
+G460,"h[i,u]^x(x)","h[(n^n),(n^n)](n)",
+G469,"h[i,u]((x^x))","(n^h[n,n]((n^n)))","(n^(iter(n, (n^n), x0 -> (x0^x0))^n))"
+G470,"h[i,u]^x(x)","(n^h[n,n]((n^n)))",
+G510,"(h[i,u]((n^x))^x)","h[n,1](n)",
+G511,"(h[i,u]((x^n))^x)","h[n,1](n)",
+G513,"(h[i,u]^x(n)^x)","h[n,1](n)",
+G516,"(h[i,u]^n(x)^x)","h[n,1](n)",
+G517,"h[i,u](((n^x)^x))","h[n,1](n)","iter(n, n, x0 -> (n^(x0*x0)))"
+G518,"h[i,u](((x^n)^x))","h[n,1](n)","iter(n, n, x0 -> (x0^(n*x0)))"
+G519,"h[i,u](((x^x)^n))","h[n,1](n)","iter(n, n, x0 -> (x0^(x0*n)))"
+G520,"h[i,u]((n^(x^x)))","h[n,1](n)","iter(n, n, x0 -> (n^(x0^x0)))"
+G521,"h[i,u]((x^(n^x)))","h[n,1](n)","iter(n, n, x0 -> (x0^(n^x0)))"
+G523,"h[i,u]((x^(x^n)))","h[n,1](n)","iter(n, n, x0 -> (x0^(x0^n)))"
+G525,"(h[i,u]((x^x))^n)","h[n,1](n)","(iter(n, n, x0 -> (x0^x0))^(n^n))"
+G526,"(h[i,u]^x(x)^n)","h[n,1](n)",
+G529,"h[i,u]^x((n^x))","h[n,1](n)",
+G530,"h[i,u]^x((x^n))","h[n,1](n)",
+G539,"h[i,u]^n((x^x))","h[n,1](n)",
+G542,"(n^h[i,u]((x^x)))","h[n,1](n)","iter(n, iter(n, n, x0 -> (x0^x0)), x0 -> (n^x0))"
+G544,"(n^h[i,u]^x(x))","h[n,1](n)",
+G549,"(x^h[i,u]((n^x)))","h[n,1](n)",
+G551,"(x^h[i,u]((x^n)))","h[n,1](n)",
+G554,"(x^h[i,u]^x(n))","h[n,1](n)",
+G561,"(x^h[i,u]^n(x))","h[n,1](n)",
+G588,"h[i,u]^(x*x)(x)","h[(n^n),n](n)",
+G590,"(x^h[i,u]((x^x)))","h[(n^n),n](n)",
+G612,"(h[i,u]((x^x))^x)","(n^h[n,n](n))",
+G613,"(h[i,u]^x(x)^x)","(n^h[n,n](n))",
+G615,"h[i,u](((x^x)^x))","(n^h[n,n](n))","(n^(iter(n, n, x0 -> (x0^(x0*x0)))^n))"
+G616,"h[i,u]((x^(x^x)))","(n^h[n,n](n))","(n^(iter(n, n, x0 -> (x0^(x0^x0)))^n))"
+G619,"h[i,u]^x((x^x))","(n^h[n,n](n))",
+G623,"h[i,u]^(x*x)(x)","(n^h[n,n](n))",
+G625,"(x^h[i,u]((x^x)))","(n^h[n,n](n))",
+G626,"h[i,u]^(x^x)(x)","(n^h[n,n](n))",
+G627,"(x^h[i,u]^x(x))","(n^h[n,n](n))",
+G633,"h[i,u]((x^x))","(n^h[(n*n),n](n))","(n^(iter((n*n), n, x0 -> (x0^x0))^n))"
+G634,"h[i,u]^x(x)","(n^h[(n*n),n](n))",
+G643,"h[i,u]((x^x))","(n^h[(n^n),n](n))","(n^(iter((n^n), n, x0 -> (x0^x0))^n))"
+G649,"(x^((h[i,u]^x(x)^x)^x))","h[n,n]^(n*n)(n)",
+G650,"(x^(h[i,u]^x((x^x))^x))","h[n,(n^n)]^n(n)",
+G651,"(x^(h[i,u]^(x*x)(x)^x))","h[(n*n),n]^n(n)",
+G653,"(x^((x^h[i,u]^x(x))^x))","(n^(h[n,n](n)^n))",
+G654,"(x^h[i,u]^x(((x^x)^x)))","h[n,((n^n)^n)](n)",
+G655,"(x^h[i,u]^(x*x)((x^x)))","h[(n*n),(n^n)](n)",
+G657,"(x^((x^x)^h[i,u]^x(x)))","(n^h[n,n]((n^n)))",
+G661,"(x^(x^h[i,u]^(x*x)(x)))","(n^h[(n*n),n](n))",

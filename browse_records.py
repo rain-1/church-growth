@@ -69,7 +69,7 @@ def build(extended=False, final=False, tier37=False):
             ids={j:ids[k] for j,k in read(final36.OUT/'remap.csv')}
         if final:
             ids={j:ids[k] for j,k in read(records36.OUT/'remap.csv')}
-            if not tier37:html=html.replace(' Another {{open}} await placement.', '')
+            if not open_bits:html=html.replace(' Another {{open}} await placement.', '')
             html=html.replace('max="2219"',f'max="{rows[-1]["s"]}"')
             html=html.replace('Law 23 and its last crossing', 'Law 23 and a surviving crossing')
             html=html.replace('Only #2052 still crosses it.', 'It still crosses #2052.')
@@ -87,7 +87,7 @@ def build(extended=False, final=False, tier37=False):
         if tier37:html=html.replace('LEADERS',f'{len(rows)-1} {len(rows)-2}')
     fields=dict(laws=f'{len(rows)-1:,}',strata=f'{rows[-1]["s"]:,}',placed=f'{placed:,}',
                 open=f'{len(open_bits):,}',source='Previous record' if extended else 'Source laws',
-                report='70-atlas37.md' if tier37 else '62-complete36.md' if final else '56-stairs.md' if extended else '54-records.md',staircase='',staircase_text='')
+                report='75-atlas37.md' if tier37 else '62-complete36.md' if final else '56-stairs.md' if extended else '54-records.md',staircase='',staircase_text='')
     if extended:
         by_code={v:j for j,*_,v,w,f,c,t in read(out/'laws.csv')}
         scale=1000000 if tier37 else 100 if final else 1

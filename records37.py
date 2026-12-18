@@ -16,6 +16,9 @@ def position(term,n):
     k,d=term
     if not d:return (k,0,0)
     j,sub=divmod(k,STEP)
+    if j==218*S and sub:
+        assert d in (1,2) and n%3==d
+        return 218*S*STEP,218,-d
     if j==138*S and sub:
         assert d==1 and n%2==0 and sub in (1,2)
         return (135+sub)*S*STEP+STEP*800000,139,-1
@@ -28,6 +31,9 @@ def position(term,n):
     if j==2041*S+3 and sub:
         assert d==1 and n%2==1
         return j*STEP,2042,-1
+    if n%2 and not sub and j//S in (444,447,448,449,450) and j%S==0:
+        assert d==1
+        return ((442 if j<=447*S else 447)*S+800000)*STEP,j//S,-1
     if j in (441*S,442*S):
         assert d==1
         return (440*S+800000)*STEP,j//S,-1
@@ -86,6 +92,16 @@ def previous():
 def census():
     p=Ledger().solve()
     c=Cuts(p).solve()
+    import transport37
+    maps=transport37.install(c)
+    import lists37
+    lists=lists37.install(c)
+    import powers37
+    powers=powers37.install(c)
+    import tails37
+    tails37.install(c)
+    import rank37
+    degrees=rank37.install(c)
     OUT.mkdir(exist_ok=True)
     def emit(name,header,rows):
         with (OUT/(name+'.csv')).open('w') as f:
@@ -111,6 +127,12 @@ def census():
     import cert37
     emit('checkpoints','lower higher test',cert37.check(c))
     emit('certificates','left relation right method lhs rhs',certificates())
+    emit("maps","case update output index",((case,*entry) for case,entry in maps.items()))
+    emit("lists","case clock seed step even odd",((case,*vars(law).values()) for case,law in lists.items()))
+    emit("powers","case index",powers.items())
+    emit("degrees","case extra level",degrees)
+    import selfpair37
+    emit("pairs","case next_map m next_pair",selfpair37.certificates(c))
     emit('branches','key size_formula',sorted(labels.items()))
     old=dict(previous())
     moved=old.pop(2145)

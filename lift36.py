@@ -37,7 +37,7 @@ def parity(k,n):
     raise Unknown
 
 
-def extract(f,n=None):
+def extract(f,n=None,*,sandwich=False):
     serial=count()
     fuel=6000
     identity=('I',)
@@ -106,7 +106,37 @@ def extract(f,n=None):
             x=z
         return 'U',k,g,history[0]
 
+    def transport(k,g,seed,arg):
+        # h'(x)=u(h(v(x))). Under iteration the two transforms move
+        # independently. A fresh probe cannot inspect the old function.
+        from indices import contains
+        x,h=('v',next(serial)),('v',next(serial))
+        calls=[]
+        op=('probe',next(serial),calls,h)
+        step=act(act(g,op),number(x))
+        if step[0]!='N' or contains(x,step[1]) or not calls:
+            raise Unknown
+        v=calls[0]
+        # An inner loop may have called h on its own moving variable.
+        # Reject such a call even if it had only one syntactic occurrence.
+        def local(a,allowed):
+            if type(a)!=tuple:return True
+            if a[0]=='v':return a in allowed
+            if a[0]=='iter':
+                _,count,start,binder,body=a
+                return local(count,allowed) and local(start,allowed) and local(body,allowed|{binder})
+            return all(local(t,allowed) for t in a[1:])
+        if not local(v,{x}) or not local(step[1],{h}) or not all(a==v for a in calls):
+            raise Unknown
+        entry=number(iteration(k,arg[1],x,v))
+        state=act(seed,entry)
+        if state[0]!='N':raise Unknown
+        return number(iteration(k,state[1],h,step[1]))
+
     def observe(k,g,seed,arg):
+        if sandwich and arg[0]=='N':
+            try:return transport(k,g,seed,arg)
+            except Unknown:pass
         # Observe an entire function orbit at one probe. The step can
         # inspect its predecessor *only* by applying it to this probe.
         start=act(seed,arg)
@@ -134,6 +164,10 @@ def extract(f,n=None):
             return compose(g[1],x)
         if g[0]=='K':
             return g[1]
+        if g[0]=='probe':
+            if x[0]!='N':raise Unknown
+            g[2].append(x[1])
+            return number(g[3])
         if g[0]=='H':
             if x==g[2]:
                 return g[3]
