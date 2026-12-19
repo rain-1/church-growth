@@ -153,7 +153,7 @@ def remaining():
         yield [len(b), b, hits[b], *reps[b]]
 
 
-def update_proofs(folder, d):
+def update_proofs(folder, d, phase="round5"):
     path = folder / "proofs.csv.gz"
     tmp = path.with_suffix(".tmp")
     with (
@@ -171,12 +171,12 @@ def update_proofs(folder, d):
                     assert row[2] == t
                     writer.writerow(row)
                     continue
-                row[2:] = t, r, k, "round5", ref
+                row[2:] = t, r, k, phase, ref
             writer.writerow(row)
     tmp.replace(path)
 
 
-def update(n, d):
+def update(n, d, phase="round5"):
     folder = out(n)
     header, *frontier = rows(folder / "frontier.csv")
     labels, *table = rows(folder / "labels.csv")
@@ -203,7 +203,9 @@ def update(n, d):
         changes[int(rank)] = code
         counts[0] -= 1
         counts[code] += 1
-    assert max(codes.values()) < 256 and counts[0] == len(left) - 1 and changes
+    if not changes:
+        return
+    assert max(codes.values()) < 256 and counts[0] == len(left) - 1
     path = folder / "strict.bin.gz"
     tmp = path.with_suffix(".tmp")
     at = 0
@@ -228,7 +230,7 @@ def update(n, d):
     fields, summary = rows(folder / "summary.csv")
     summary[2:5] = [stats[t] for t in ("yes", "no", "open")]
     summary[-1] = max(int(k) for (t, r, k) in codes if t == "no")
-    update_proofs(folder, d)
+    update_proofs(folder, d, phase)
     tmp.replace(path)
     write(folder, "labels.csv", updated)
     write(folder, "frontier.csv", left)

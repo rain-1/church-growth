@@ -98,3 +98,7 @@
 96. [A loop can change every argument it consumes](96-forgetting.md) proves divergence with a wildcard invariant and a stack check.
 97. [The smallest surviving expression is now 41 bits](97-frontier.md) resolves 9,329 of the 22,173 distinct holdouts from the four new scans.
 98. [Throw away the first million steps](98-suffix.md) keeps only the last few iterations and resolves 1,597 further cases across the combined search.
+99. [Induction from a conjunction of observations](99-observations.md) proves numericality of a tower from a finite invariant preserved by its step, with independent parity classes.
+100. [Divergence from recursively defined argument demands](100-demands.md) proves weak head divergence when each cycle demands an argument that is itself divergent, with an optional probe.
+101. [An odd power of a reversal stack fails the strict reader](101-odd-reversal.md) tracks reversal counts exactly and rejects outputs whose level is positive.
+102. [An initial stack, a long countdown and a finite boundary](102-countdown.md) proves numericality of countdown towers by an exact finite transition table plus a height grade.

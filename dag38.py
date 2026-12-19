@@ -1,7 +1,7 @@
 """A shared finite evaluator. Each node is a set of possible values."""
 from functools import cache
 from symbolic import app,free,I
-from arithmetic import Z
+from arithmetic import Z,R
 from scale import Unknown
 
 
@@ -9,6 +9,7 @@ def classify(f,n,cap=12,mod=12,budget=50000,observe=False):
     """Modes 1 and 2 fold numerals in loops and at iterator creation respectively.
 
     Mode 3 also replaces the prefix of large iterations with an unknown term.
+    Modes 4 and 5 try cycles and suffixes together. See note 101.
     The default retains the original no-probe behavior. See reports 95 and 98.
     """
     assert cap>=4 and mod in (2,6,12)
@@ -38,6 +39,13 @@ def classify(f,n,cap=12,mod=12,budget=50000,observe=False):
         if a=='pow':return compose(v[0],pack(v[1]*k))
         return make('pow',g,k)
 
+    def reverse(x,k):
+        if not k:return x
+        if nodes[x][0]=="rev":
+            _,x,j=nodes[x]
+            k+=j
+        return make("rev",x,k)
+
     busy = False
 
     @cache
@@ -50,7 +58,7 @@ def classify(f,n,cap=12,mod=12,budget=50000,observe=False):
             h = act(g, f0)
             if h == f0:
                 return identity
-            if nodes[h][0] not in ("lam", "pow", "N", "K", "I"):
+            if nodes[h][0] not in ("lam", "pow", "N", "K", "I","rev","R"):
                 return g
             w = act(h, make("chain",0))
             if nodes[w][0] == "chain":
@@ -65,6 +73,7 @@ def classify(f,n,cap=12,mod=12,budget=50000,observe=False):
     def run(t,env):
         if type(t)==int:return env[t]
         if app(t):return act(run(t[0],env),run(t[1],env))
+        if observe >= 6 and t==R:return make("R")
         if t==I:return identity
         if t==Z:return make('N',0)
         if t==(((1,(1,0)),),):return make('N',2)
@@ -73,11 +82,25 @@ def classify(f,n,cap=12,mod=12,budget=50000,observe=False):
             b = t[0]
             if app(b) and b[1] == 0 and not free(b[0]):
                 h = run(b[0], (None,) + env)
-                if nodes[h][0] in ("I","K","N","pow","lam"):
+                if nodes[h][0] in ("I","K","N","pow","lam","rev","R"):
                     return h
         if not free(t[0]):return make('K',run(t[0],(None,)+env))
         return make('lam',t[0],tuple(x if x is not None and free(t,i) else None
                                      for i,x in enumerate(env)))
+
+    checking=set()
+
+    @cache
+    def demands(g):
+        if nodes[g][0] in ("bottom","hungry"):return True
+        if nodes[g][0] not in ("lam","pow","rev") or g in checking:return False
+        checking.add(g)
+        try:
+            return act(g,make("hungry"))==make("bottom")
+        except (Unknown, RecursionError):
+            return False
+        finally:
+            checking.remove(g)
 
     @cache
     def act(g,x):
@@ -85,31 +108,56 @@ def classify(f,n,cap=12,mod=12,budget=50000,observe=False):
         budget-=1
         if budget<0:raise Unknown
         a,*v=nodes[g]
+        if observe >= 8:
+            if a=="bottom":return g
+            if a=="hungry":return make("bottom" if demands(x) else "opaque")
+            if nodes[x][0] in ("bottom","lam","rev","pow") and demands(g) and demands(x):
+                return make("bottom")
         if a == "opaque":return g
         if a=='I':return x
         if a=='K':return v[0]
         if a=="letter" and nodes[x][0]=="chain":return make("chain",pack(nodes[x][1]+1))
         if a in ("letter","chain"):raise Unknown
         if a=='var':
-            if observe == 3 and v[0]=="f" and nodes[x][0]=="opaque":return x
+            if observe >= 3 and v[0]=="f" and nodes[x][0]=="opaque":return x
             if v[0]=='f' and nodes[x]==('var','word'):return x
             return make('var','bad')
         if a=='N':
             if not v[0]:return identity
             if v[0]==1:
-                if nodes[x][0] in ("var","letter","chain"):raise Unknown
+                if nodes[x][0] in ("var","letter","chain") or observe>=8 and nodes[x][0] in ("opaque","hungry","bottom"):raise Unknown
                 return x
             if observe >= 2 and not busy and nodes[x][0] == "lam":
                 x = collapse(x)
             return compose(x,v[0])
         if a=='lam':return run(v[0],(x,)+v[1])
+        if a=="R":return reverse(x,1)
+        if a=="rev":
+            seed,j=v
+            if nodes[x][0]=="rev":
+                _,other,l=nodes[x]
+                m=min(j,l)
+                return act(reverse(seed,j-m),reverse(other,l-m))
+            return act(x,reverse(seed,j-1))
         base,k=v
-        if observe == 3 and k >= cap:
+        if observe >= 6 and nodes[base][0]=="R":
+            if k>=cap:return reverse(make("opaque"),cap)
+            return reverse(x,k)
+        if observe >= 3 and k >= cap:
+            if observe >= 4 and (observe in (4,6,8) or nodes[base][0] != "lam"):
+                try:
+                    return iterate(base,k,x)
+                except (Unknown, RecursionError):
+                    pass
             # k is at least cap. Even a divergent prefix can be discarded.
+            if cap > 100000:raise Unknown
             x = make("opaque")
             for _ in range(cap):
                 x = act(base, x)
             return x
+        return iterate(base,k,x)
+
+    def iterate(base,k,x):
         seen={}
         for i in range(cap+mod+1):
             if observe and not busy and nodes[x][0]=="lam":x=collapse(x)
@@ -126,11 +174,13 @@ def classify(f,n,cap=12,mod=12,budget=50000,observe=False):
 
     try:
         g=act(run(f,()),make('N',pack(n)))
-        if nodes[g][0]=='N':return '+'
+        if observe>=8:
+            return "div" if nodes[g][0]=="bottom" else "?"
+        if nodes[g][0]=='N':return '+' 
         busy=True
         v=make("var","f")
         h=act(g,v)
-        if observe == 3:
+        if observe >= 3:
             if nodes[h][0]=="opaque":return "?"
             if nodes[h][0]=="var":return "-"
             z=act(h,make("var","word"))
@@ -141,6 +191,7 @@ def classify(f,n,cap=12,mod=12,budget=50000,observe=False):
     except (Unknown,RecursionError):
         pass
     finally:
+        demands.cache_clear()
         act.cache_clear()
         collapse.cache_clear()
     return '?'

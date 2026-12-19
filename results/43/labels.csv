@@ -1,5 +1,5 @@
 byte,always,proof,input,programs
-0,open,unresolved,,3158
+0,open,unresolved,,3156
 1,no,native-shape,0,696659978
 2,no,native-shape,1,52200702
 3,no,native-shape,2,400132
@@ -167,3 +167,5 @@ byte,always,proof,input,programs
 174,no,forget,1,9
 175,no,raw-slice,1,1
 176,no,spine450,0,3
+177,yes,countdown,2,1
+178,no,demand,3,1

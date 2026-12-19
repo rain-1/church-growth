@@ -8,6 +8,12 @@ where Cₙ = λf x.fⁿ x, starting at zero. Only F counts toward the program bu
 
 [First results](reports/README.md) · [Census](results/summary.csv) · [All profiles](results/atlas.csv) · [Sample leaders](results/observed.csv) · [Example programs](results/examples.csv)
 
+## Four more provers on the 41-bit slice
+
+The sixth pass [decides 195 of the 359 remaining 41-bit expressions](results/round6.csv): **104 always numerical** and **91 rejections**, replayable with `python3 round6.py`. New rules: [a conjunction of inductive observations](reports/99-observations.md), [recursive argument demands](reports/100-demands.md), [odd powers of reversal stacks](reports/101-odd-reversal.md) and [countdown towers with a finite boundary](reports/102-countdown.md). Two 43-bit and three 44-bit programs share resolved reducts.
+
+**11,061 expressions remain open**: [449 programs at 41 bits](results/41/frontier.csv), [1,320 at 42](results/42/frontier.csv), [3,156 at 43](results/43/frontier.csv) and [6,887 at 44](results/44/frontier.csv). Browse them [shortest first](results/remaining44.csv). Run `python3 -m unittest test_round6` for the controls.
+
 ## Four proofs of numericality and two failures at four
 
 [The six shortest expressions](reports/97-frontier.md) from the 41–44 bit scans are settled. The new rules resolve **10,917 of 22,173** distinct holdouts, covering 12,576 programs. Browse the [remaining 11,256 expressions, shortest first](results/remaining44.csv) or [replay the new proofs](results/round5.csv) with `python3 round5.py`.
