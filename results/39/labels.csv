@@ -27,7 +27,7 @@ byte,always,proof,input,programs
 34,yes,transfer,1,48
 35,yes,transport,8,18
 36,yes,dag,2,38
-37,open,unresolved,,33
+37,open,unresolved,,29
 38,no,long,3,42
 39,yes,index,2,145
 40,no,transfer,2,126
@@ -107,3 +107,7 @@ byte,always,proof,input,programs
 114,yes,rank-I,2,1
 115,yes,rank-Z,2,1
 116,yes,rank-N,2,3
+117,yes,descending,2,1
+118,yes,wrappers,2,1
+119,no,clock-257,4,1
+120,no,fold-6-6,5,1

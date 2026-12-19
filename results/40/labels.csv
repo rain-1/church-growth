@@ -19,7 +19,7 @@ byte,always,proof,input,programs
 26,no,diverges,4,6
 27,no,shape,6,1
 28,yes,stack,8,441
-29,open,unresolved,,162
+29,open,unresolved,,153
 30,yes,automaton,8,327
 31,yes,index,1,167
 32,yes,transport,8,62
@@ -44,7 +44,7 @@ byte,always,proof,input,programs
 51,yes,memory,2,93
 52,no,short,3,331
 53,yes,pair-map,2,53
-54,yes,pairs,2,105
+54,yes,pairs,2,106
 55,no,dag,3,47
 56,no,long,5,76
 57,yes,residue,2,328
@@ -109,3 +109,10 @@ byte,always,proof,input,programs
 116,yes,rank-I,2,4
 117,yes,rank-Z,2,2
 118,yes,rank-N,2,4
+119,yes,erase-last,2,1
+120,no,raw-context-1-5,2,1
+121,no,clock-257,4,1
+122,no,fold-4-2,3,1
+123,yes,fold-4-2,4,2
+124,no,fold-6-6,3,1
+125,no,fold-6-6,5,1

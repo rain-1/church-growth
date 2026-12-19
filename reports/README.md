@@ -93,3 +93,7 @@
 91. [Why an odd list needs two steps](91-list-parity.md) settles 27 older holdouts by list parity, changing list lengths and right ranks.
 92. [First failure at 122, first positive disagreement at 12,602](92-122.md) turns three programs into walks and characterizes every disagreement of two clocks.
 93. [A loop shared by 1,288 programs](93-next-input.md) proves an exact threshold for weak head divergence behind a large numerical output.
+94. [Two heights instead of one](94-pairs.md) proves numericality by induction on pairs of tower levels and gives two countdown arguments.
+95. [Two first failures hidden at level 256](95-folding.md) keeps a large clock exact and recognizes numerals inside higher-order iterations.
+96. [A loop can change every argument it consumes](96-forgetting.md) proves divergence with a wildcard invariant and a stack check.
+97. [The smallest surviving expression is now 41 bits](97-frontier.md) resolves 9,329 of the 22,173 distinct holdouts from the four new scans.
