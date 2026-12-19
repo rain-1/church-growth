@@ -86,3 +86,6 @@
 84. [Four escapes from the level bound, one way back](84-ceiling38.md) proves that the feedback champion survives 38 bits and opens the new record frontier.
 85. [Automatic scans at 39 and 40 bits](85-stacks-and-probes.md) includes new induction rules for stacks and partial observations of self-application, with 334 programs still open.
 86. [A 39-bit program that tests the least nondivisor](86-least-nondivisor.md) first fails at 38, normalizes everywhere and has an aperiodic set of numerical outputs with computable density.
+87. [Observing every power of an unknown function](87-powers.md) refines 112 of the open 39- and 40-bit verdicts with power observations, cancellation and a finite counterexample.
+88. [The same clock, a faster diagonal](88-coupled.md) puts case 331 above the former 33-bit champion and compares two infinite families by their clocks.
+89. [A list that contains its own history](89-history.md) proves a zero output by finding two copies of a shorter suffix and gives automatic cancellation rules.

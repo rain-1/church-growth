@@ -19,7 +19,7 @@ byte,always,proof,input,programs
 26,no,diverges,4,6
 27,no,shape,6,1
 28,yes,stack,8,441
-29,open,unresolved,,254
+29,open,unresolved,,178
 30,yes,automaton,8,327
 31,yes,index,1,167
 32,yes,transport,8,62
@@ -90,3 +90,16 @@ byte,always,proof,input,programs
 97,yes,closed-I,0,129
 98,no,transfer,0,8
 99,no,same-reduct,0,1
+100,yes,balanced,2,8
+101,yes,double-copy,2,3
+102,yes,peel-I,2,1
+103,yes,append-I,2,1
+104,yes,nested-powers,2,11
+105,yes,zero-projection,2,2
+106,yes,powers,2,36
+107,yes,strip,2,2
+108,yes,bury,2,2
+109,yes,residue-powers,8,2
+110,yes,reload,2,3
+111,yes,long-append,2,4
+112,no,dag64,7,1

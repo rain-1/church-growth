@@ -27,7 +27,7 @@ byte,always,proof,input,programs
 34,yes,transfer,1,48
 35,yes,transport,8,18
 36,yes,dag,2,38
-37,open,unresolved,,80
+37,open,unresolved,,44
 38,no,long,3,42
 39,yes,index,2,145
 40,no,transfer,2,126
@@ -86,3 +86,16 @@ byte,always,proof,input,programs
 93,no,prefix,0,4
 94,yes,closed-I,0,29
 95,yes,erase,0,18
+96,yes,balanced,2,4
+97,yes,double-copy,2,2
+98,yes,reload-pair,2,1
+99,yes,zero-projection,2,2
+100,yes,nested-powers,2,3
+101,yes,powers,2,12
+102,yes,strip,2,2
+103,yes,bury,2,2
+104,yes,reload,2,1
+105,yes,alternating,2,1
+106,yes,identity,2,1
+107,yes,history,2,1
+108,yes,long-K,2,4
