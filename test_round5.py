@@ -16,7 +16,7 @@ import numerals
 import pairs44
 import round5
 import tier35
-from arithmetic import KM, diagonal, it
+from arithmetic import KM, D, M, diagonal, it
 from census40 import out
 from symbolic import I
 
@@ -60,6 +60,26 @@ class Examples(unittest.TestCase):
         # A declining stack of operands must not be pumped.
         for n in range(6):
             self.assertIsNone(forget44.prove(I, n))
+
+    def test_last_steps(self):
+        positive = blc.parse("00000101010111011000000110110011010000010")
+        self.assertEqual(frontier44.suffix(positive), ("yes", "suffix", 4))
+        negative = blc.parse("00010101010101010110101010100000110101010")
+        for i in range(8):
+            self.assertEqual(dag38.classify(negative, i, 6, 2, 1400, 3), "+" if i < 2 else "-")
+        # Self-application preserves numerals but needs information about the seed.
+        f = (it(D, M),)
+        self.assertEqual(dag38.classify(f, 5, 4, 2, 1400, 3), "?")
+
+    def test_opaque_controls(self):
+        import ranges
+
+        for n in range(4, 21):
+            for f in ranges.terms(n, 0, ranges.size(n)):
+                for i in (4, 5):
+                    outcome = dag38.classify(f, i, 4, 2, 500, 3)
+                    if outcome != "?":
+                        self.assertIsNot(numerals.concrete(f, i, 400), outcome == "-", (f, i))
 
     def test_pairs(self):
         for length in (2, 4, 6):

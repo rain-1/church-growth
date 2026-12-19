@@ -37,6 +37,8 @@ PASSES = [
     "later",
     "deeper",
     "early",
+    "suffix",
+    "obstruction",
 ]
 
 
@@ -54,6 +56,12 @@ def verify(item):
     f = blc.parse(src)
     g = blc.parse(b)
     assert tier35.simplify(f) == g
+    if r.startswith("obstruction-"):
+        assert t == "no" and dag38.classify(g, k, int(r.split("-")[1]), 2, 1400, 3) == "-", item
+        return
+    if r == "suffix":
+        assert frontier44.suffix(g) == (t, r, k), item
+        return
     if r.startswith(("fold-", "early-")):
         _, cap, mod = r.split("-")
         cap, mod = int(cap), int(mod)

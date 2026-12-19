@@ -1,5 +1,7 @@
 # The smallest surviving expression is now 41 bits
 
+This note records the intermediate results at [d6fd311](https://github.com/rain-1/church-growth/tree/d6fd311). See [note 98](98-suffix.md) for the updated census, ledger and replay command.
+
 Of the 22,173 distinct expressions left by the [41–44 bit census](90-census44.md), **9,329 now have verdicts**. There are 1,446 all-input proofs and 7,883 rejections. Some expressions occur in several programs, so this resolves **10,701 original programs**. A further 13 earlier programs are settled, four at 39 bits and nine at 40.
 
 As before, a yes means that on every Church input Cₙ starting at zero, the program has a full β-normal form Cₖ for some k. We count no η conversions. A no includes both nonnormalization and terminating nonnumerical output. A search timeout cannot justify either conclusion.

@@ -187,7 +187,29 @@ def deeper(f):
         break
 
 
+def suffix(f):
+    for cap in (4, 6, 8):
+        if not all(dag38.classify(f, n, cap, 2, 2000, 3) == "+" for n in (cap, cap + 1)):
+            continue
+        if all(
+            numerals.concrete(f, n, 1200) is True
+            or dag38.classify(f, n, 32, 12, 10000, 2) == "+"
+            or dag38.classify(f, n, cap, 2, 2000, 3) == "+"
+            for n in range(cap)
+        ):
+            return "yes", "suffix", cap
+
+
+def obstruction(f):
+    for cap in (4, 6, 8):
+        for n in (cap, cap + 1, 3, 2):
+            if dag38.classify(f, n, cap, 2, 1400, 3) == "-":
+                return "no", f"obstruction-{cap}", n
+
+
 limits = {
+    "obstruction": 0.012,
+    "suffix": 0.012,
     "early": 0.015,
     "later": 0.028,
     "deeper": 0.05,
@@ -201,6 +223,8 @@ limits = {
     "clocks": 0.020,
 }
 searches = {
+    "obstruction": obstruction,
+    "suffix": suffix,
     "early": early,
     "later": later,
     "deeper": deeper,
@@ -228,7 +252,10 @@ def phase(name, todo, pool):
         with tmp.open("w") as stream:
             writer = csv.writer(stream, lineterminator="\n")
             jobs = (
-                (name, reps[b] if name in ("raw", "contexts", "peel", "later", "deeper") else b)
+                (
+                    name,
+                    reps[b] if name in ("raw", "contexts", "peel", "later", "deeper") else b,
+                )
                 for b in todo
             )
             for i, (b, v) in enumerate(

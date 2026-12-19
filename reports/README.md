@@ -97,3 +97,4 @@
 95. [Two first failures hidden at level 256](95-folding.md) keeps a large clock exact and recognizes numerals inside higher-order iterations.
 96. [A loop can change every argument it consumes](96-forgetting.md) proves divergence with a wildcard invariant and a stack check.
 97. [The smallest surviving expression is now 41 bits](97-frontier.md) resolves 9,329 of the 22,173 distinct holdouts from the four new scans.
+98. [Throw away the first million steps](98-suffix.md) keeps only the last few iterations and resolves 1,597 further cases across the combined search.

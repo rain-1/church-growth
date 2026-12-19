@@ -8,7 +8,8 @@ from scale import Unknown
 def classify(f,n,cap=12,mod=12,budget=50000,observe=False):
     """Modes 1 and 2 fold numerals in loops and at iterator creation respectively.
 
-    The default retains the original no-probe behavior. See report 95.
+    Mode 3 also replaces the prefix of large iterations with an unknown term.
+    The default retains the original no-probe behavior. See reports 95 and 98.
     """
     assert cap>=4 and mod in (2,6,12)
     nodes=[]
@@ -68,7 +69,7 @@ def classify(f,n,cap=12,mod=12,budget=50000,observe=False):
         if t==Z:return make('N',0)
         if t==(((1,(1,0)),),):return make('N',2)
         if t==(((1,0),),):return make('N',1)
-        if observe == 2:
+        if observe >= 2:
             b = t[0]
             if app(b) and b[1] == 0 and not free(b[0]):
                 h = run(b[0], (None,) + env)
@@ -84,11 +85,13 @@ def classify(f,n,cap=12,mod=12,budget=50000,observe=False):
         budget-=1
         if budget<0:raise Unknown
         a,*v=nodes[g]
+        if a == "opaque":return g
         if a=='I':return x
         if a=='K':return v[0]
         if a=="letter" and nodes[x][0]=="chain":return make("chain",pack(nodes[x][1]+1))
         if a in ("letter","chain"):raise Unknown
         if a=='var':
+            if observe == 3 and v[0]=="f" and nodes[x][0]=="opaque":return x
             if v[0]=='f' and nodes[x]==('var','word'):return x
             return make('var','bad')
         if a=='N':
@@ -96,11 +99,17 @@ def classify(f,n,cap=12,mod=12,budget=50000,observe=False):
             if v[0]==1:
                 if nodes[x][0] in ("var","letter","chain"):raise Unknown
                 return x
-            if observe == 2 and not busy and nodes[x][0] == "lam":
+            if observe >= 2 and not busy and nodes[x][0] == "lam":
                 x = collapse(x)
             return compose(x,v[0])
         if a=='lam':return run(v[0],(x,)+v[1])
         base,k=v
+        if observe == 3 and k >= cap:
+            # k is at least cap. Even a divergent prefix can be discarded.
+            x = make("opaque")
+            for _ in range(cap):
+                x = act(base, x)
+            return x
         seen={}
         for i in range(cap+mod+1):
             if observe and not busy and nodes[x][0]=="lam":x=collapse(x)
@@ -121,6 +130,12 @@ def classify(f,n,cap=12,mod=12,budget=50000,observe=False):
         busy=True
         v=make("var","f")
         h=act(g,v)
+        if observe == 3:
+            if nodes[h][0]=="opaque":return "?"
+            if nodes[h][0]=="var":return "-"
+            z=act(h,make("var","word"))
+            if nodes[z][0]=="opaque":return "?"
+            return "+" if z==make("var","word") else "-"
         if nodes[h][0]=='var':return '-'
         return '+' if act(h,make('var','word'))==make('var','word') else '-'
     except (Unknown,RecursionError):
