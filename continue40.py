@@ -50,12 +50,12 @@ def write(root, name, records):
         csv.writer(f, lineterminator="\n").writerows(records)
 
 
-def update(n):
+def update(n, search=refine, ledger_name="round2.csv"):
     assert __debug__
     root = out(n)
     front, *old = rows(root / "frontier.csv")
     with Pool(5) as pool:
-        proofs = pool.map(refine, [r[1] for r in old], chunksize=2)
+        proofs = pool.map(search, [r[1] for r in old], chunksize=2)
     extra = {r[1]: p for r, p in zip(old, proofs, strict=True) if p}
     if not extra:
         return
@@ -97,7 +97,7 @@ def update(n):
     write(root, "labels.csv", [labels, *updated])
     write(root, "resolutions.csv", [ledger, *records])
     write(root, "frontier.csv", [front, *(r for r in old if r[1] not in extra)])
-    write(root, "round2.csv", [ledger, *changes])
+    write(root, ledger_name, [ledger, *changes])
     with gzip.GzipFile(root / "strict.bin.gz", "wb", mtime=0, compresslevel=6) as f:
         f.write(data)
     print(n, stats, Counter(r[4] for r in changes), flush=True)

@@ -89,3 +89,7 @@
 87. [Observing every power of an unknown function](87-powers.md) refines 112 of the open 39- and 40-bit verdicts with power observations, cancellation and a finite counterexample.
 88. [The same clock, a faster diagonal](88-coupled.md) puts case 331 above the former 33-bit champion and compares two infinite families by their clocks.
 89. [A list that contains its own history](89-history.md) proves a zero output by finding two copies of a shorter suffix and gives automatic cancellation rules.
+90. [Scanning 3,109,043,653 more Church functions](90-census44.md) gives the strict census at 41–44 bits, including the native rejection and certification rules.
+91. [Why an odd list needs two steps](91-list-parity.md) settles 27 older holdouts by list parity, changing list lengths and right ranks.
+92. [First failure at 122, first positive disagreement at 12,602](92-122.md) turns three programs into walks and characterizes every disagreement of two clocks.
+93. [A loop shared by 1,288 programs](93-next-input.md) proves an exact threshold for weak head divergence behind a large numerical output.

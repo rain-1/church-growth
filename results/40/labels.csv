@@ -19,7 +19,7 @@ byte,always,proof,input,programs
 26,no,diverges,4,6
 27,no,shape,6,1
 28,yes,stack,8,441
-29,open,unresolved,,178
+29,open,unresolved,,162
 30,yes,automaton,8,327
 31,yes,index,1,167
 32,yes,transport,8,62
@@ -103,3 +103,9 @@ byte,always,proof,input,programs
 110,yes,reload,2,3
 111,yes,long-append,2,4
 112,no,dag64,7,1
+113,yes,tower-self,2,3
+114,yes,tower-restart,2,1
+115,yes,list-probe,2,2
+116,yes,rank-I,2,4
+117,yes,rank-Z,2,2
+118,yes,rank-N,2,4

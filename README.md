@@ -8,6 +8,14 @@ where Cₙ = λf x.fⁿ x, starting at zero. Only F counts toward the program bu
 
 [First results](reports/README.md) · [Census](results/summary.csv) · [All profiles](results/atlas.csv) · [Sample leaders](results/observed.csv) · [Example programs](results/examples.csv)
 
+## First failure at 122
+
+[A 43-bit program](reports/92-122.md) always normalizes. It returns a Church numeral on **0 through 121**, then a nonnumerical result at 122. A close relative agrees on which positive inputs are numerical through 12,601. They first disagree at **12,602**, when a cycle length reaches eight.
+
+[The 41–44 bit scans](reports/90-census44.md) cover 3,109,043,653 more programs. We have 329,278,726 proofs of numericality on every Church input and 2,779,740,339 rejections. **24,588 remain open** across [41](results/41/frontier.csv), [42](results/42/frontier.csv), [43](results/43/frontier.csv) and [44 bits](results/44/frontier.csv). These are strict output tests. The growth order is complete through 37 bits.
+
+[One lazy divergence proof](reports/93-next-input.md) handles 1,288 programs. [List parity and right ranks](reports/91-list-parity.md) settle 27 older holdouts. To check the 43-bit example run `python3 ranges.py lookup 0001010110011001011000000110110001100011010`.
+
 ## A 39-bit challenger
 
 [Two coupled recurrences](reports/88-coupled.md) show how a 39-bit program beats the 33-bit champion with exactly the same number of levels. The 37-bit feedback program still wins this comparison. [Power observations](reports/87-powers.md) and [list cancellation](reports/89-history.md) help decide 112 more programs.
@@ -16,7 +24,7 @@ where Cₙ = λf x.fⁿ x, starting at zero. Only F counts toward the program bu
 
 [A 39-bit program](reports/86-least-nondivisor.md) returns Church numerals on inputs 0 through 37, then gives an extra binder at 38. It always normalizes. The full success criterion depends on the smallest integer ≥2 that does not divide n−2.
 
-[The 39- and 40-bit scans](reports/85-stacks-and-probes.md) cover 201,005,449 programs. The strict numeral question is still open for [44 programs at 39 bits](results/39/frontier.csv) and [178 at 40 bits](results/40/frontier.csv). Run `python3 ranges.py lookup 000101011001011000000110110001100011010` to look up the example. The full growth ranking through 37 bits remains unchanged.
+[The 39- and 40-bit scans](reports/85-stacks-and-probes.md) cover 201,005,449 programs. The strict numeral question is still open for [33 programs at 39 bits](results/39/frontier.csv) and [162 at 40 bits](results/40/frontier.csv). Run `python3 ranges.py lookup 000101011001011000000110110001100011010` to look up the example. The full growth ranking through 37 bits remains unchanged.
 
 ## The 37-bit champion survives 38 bits
 

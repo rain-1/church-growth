@@ -27,7 +27,7 @@ byte,always,proof,input,programs
 34,yes,transfer,1,48
 35,yes,transport,8,18
 36,yes,dag,2,38
-37,open,unresolved,,44
+37,open,unresolved,,33
 38,no,long,3,42
 39,yes,index,2,145
 40,no,transfer,2,126
@@ -99,3 +99,11 @@ byte,always,proof,input,programs
 106,yes,identity,2,1
 107,yes,history,2,1
 108,yes,long-K,2,4
+109,yes,tower-self,2,1
+110,yes,left-positive,2,1
+111,yes,left-K,2,1
+112,yes,list-probe,2,2
+113,yes,trail-K,2,1
+114,yes,rank-I,2,1
+115,yes,rank-Z,2,1
+116,yes,rank-N,2,3
