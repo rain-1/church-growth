@@ -1,5 +1,5 @@
 byte,always,proof,input,programs
-0,open,unresolved,,679
+0,open,unresolved,,676
 1,no,native-shape,0,374159363
 2,no,native-shape,1,27972240
 3,no,native-shape,2,212305
@@ -143,7 +143,7 @@ byte,always,proof,input,programs
 150,no,forget,1,3
 151,no,spine450,0,1
 152,yes,hybrid,4,8
-153,no,demand,3,26
+153,no,demand,3,27
 154,no,demand-probe,3,1
 155,no,hybrid,3,16
 156,no,demand-dag,2,45
@@ -151,7 +151,7 @@ byte,always,proof,input,programs
 158,yes,observations,4,6
 159,no,demand-dag,3,28
 160,no,hybrid,4,5
-161,no,demand,2,20
+161,no,demand,2,21
 162,no,demand-probe,2,2
 163,yes,observations,6,1
 164,no,demand-dag,4,1
@@ -194,3 +194,4 @@ byte,always,proof,input,programs
 201,yes,packet-four,2,1
 202,yes,packet-triple,2,1
 203,no,packet-fixed,2,1
+204,yes,return-mirror,2,1

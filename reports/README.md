@@ -143,3 +143,13 @@
 141. [Case 101 needs a normalization proof to reach a loop](141-loop.md) proves weak head divergence at four.
 142. [Two failed numeral tests with a visible lambda](142-fixed.md) distinguishes cases 252 and 253 from genuine weak head divergence.
 143. [Three argument orders reduce the 41-bit list to fifteen](143-round15.md) records 27 new decisions and the extended 44-bit label format.
+144. [Case 117 doubles the argument list](144-copies.md) uses a paired diagonal after factoring an exponential iteration count.
+145. [Cases 126, 140 and 251 forget the height](145-surplus.md) counts surplus arguments and cancels a tower on its diagonal.
+146. [Looking one level to either side of the diagonal](146-neighbours.md) proves numericality through neighbouring applications in cases 169 and 174.
+147. [A reversal stack can survive its own feedback](147-feedback.md) gives sixteen rejections by tracking height and self-application.
+148. [Case 268 passes its entire history as arguments](148-history.md) reduces a growing table to two columns.
+149. [Case 276 spends exactly one level per update](149-runs.md) proves a numerical return by counting whole blocks.
+150. [Case 304 forces a loop inside the second pair](150-return-loop.md) proves weak head divergence at input three.
+151. [Case 305 exposes the wrong first binder](151-last.md) follows an odd power through four arguments.
+152. [The identity function except at four](152-spike.md) finds a single output of 256 amid an otherwise exact identity function.
+153. [All 359 expressions on the original 41-bit list have verdicts](153-round16.md) records 61 new proofs and separates the two frontiers.

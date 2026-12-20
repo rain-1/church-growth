@@ -5,13 +5,16 @@ from arithmetic import Z,R
 from scale import Unknown
 
 
-def classify(f,n,cap=12,mod=12,budget=50000,observe=False):
+def classify(f,n,cap=12,mod=12,budget=50000,observe=False,*,read_index=False):
     """Modes 1 and 2 fold numerals in loops and at iterator creation respectively.
 
     Mode 3 also replaces the prefix of large iterations with an unknown term.
     Modes 4 and 5 try cycles and suffixes together. See note 101.
+    With read_index=True return an index below the cap or "?" (modes 0-2).
     The default retains the original no-probe behavior. See reports 95 and 98.
     """
+    if read_index and observe not in (0,1,2):
+        raise ValueError('Index reading requires mode 0, 1 or 2')
     assert cap>=4 and mod in (2,6,12)
     nodes=[]
     ids={}
@@ -174,6 +177,9 @@ def classify(f,n,cap=12,mod=12,budget=50000,observe=False):
 
     try:
         g=act(run(f,()),make('N',pack(n)))
+        if read_index:
+            value = nodes[collapse(g)] if nodes[g][0] != "N" else nodes[g]
+            return value[1] if value[0] == "N" and value[1] < cap else "?"
         if observe>=8:
             return "div" if nodes[g][0]=="bottom" else "?"
         if nodes[g][0]=='N':return '+' 

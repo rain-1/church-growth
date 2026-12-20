@@ -8,11 +8,17 @@ where Cₙ = λf x.fⁿ x, starting at zero. Only F counts toward the program bu
 
 [First results](reports/README.md) · [Census](results/summary.csv) · [All profiles](results/atlas.csv) · [Sample leaders](results/observed.csv) · [Example programs](results/examples.csv)
 
+## All 359 expressions on the original 41-bit list have verdicts
+
+[Round 16](reports/153-round16.md) closes the final 15 on [the original list](results/cases41.csv), with **221 universal numericality proofs and 138 rejections** overall. [Case 174](reports/152-spike.md) returns its input everywhere except at four, where it returns 256. [Case 304](reports/150-return-loop.md) diverges at input three, while [case 305](reports/151-last.md) normalizes to a nonnumerical result.
+
+[61 new proofs](results/round16.csv) cover 68 programs. The [5,635 remaining expressions](results/remaining44.csv) start at 42 bits. The [213 open 41-bit source programs](results/41/frontier.csv) expand during simplification to expressions of 50–182 bits. Replay with `python3 round16.py`.
+
 ## Three argument orders, three outcomes
 
 [Case 100](reports/139-odd.md) diverges on exactly the odd inputs above one. [Case 101](reports/141-loop.md) diverges at four. To show that it reaches a loop, the prover [discovers four simultaneous induction claims](reports/140-coupled.md) about levels 512 apart. [Case 102](reports/138-three.md) always returns a numeral.
 
-[Round 15](reports/143-round15.md) also resolves [cases 252 and 253](reports/142-fixed.md), leaving **15 open** on the [original 41-bit list](results/cases41.csv). Across 41–44 bits, [27 new proofs](results/round15.csv) leave [5,696 distinct open expressions](results/remaining44.csv). Replay with `python3 round15.py`.
+[Round 15](reports/143-round15.md) also resolves [cases 252 and 253](reports/142-fixed.md), which left 15 open on the [original 41-bit list](results/cases41.csv). Across 41–44 bits, [27 new proofs](results/round15.csv) left 5,696 distinct open expressions. Replay with `python3 round15.py`.
 
 ## Cases 81, 83 and 86 always return numerals
 
@@ -64,7 +70,7 @@ Across 41–44 bits the [628 proofs](results/round11.csv) cover 683 programs. Th
 
 [A 43-bit program](reports/92-122.md) always normalizes. It returns a Church numeral on **0 through 121**, then a nonnumerical result at 122. A close relative agrees on which positive inputs are numerical through 12,601. They first disagree at **12,602**, when a cycle length reaches eight.
 
-[The 41–44 bit scans](reports/90-census44.md) cover 3,109,043,653 more programs. We have 329,284,464 proofs of numericality on every Church input and 2,779,753,003 rejections. **6,186 remain open** across [41](results/41/frontier.csv), [42](results/42/frontier.csv), [43](results/43/frontier.csv) and [44 bits](results/44/frontier.csv). These are strict output tests. The peak ranking covers all always-numerical programs through 37 bits.
+[The 41–44 bit scans](reports/90-census44.md) cover 3,109,043,653 more programs. We have 329,284,507 proofs of numericality on every Church input and 2,779,753,028 rejections. **6,118 remain open** across [41](results/41/frontier.csv), [42](results/42/frontier.csv), [43](results/43/frontier.csv) and [44 bits](results/44/frontier.csv). These are strict output tests. The peak ranking covers all always-numerical programs through 37 bits.
 
 [One lazy divergence proof](reports/93-next-input.md) handles 1,288 programs. [List parity and right ranks](reports/91-list-parity.md) settle 27 older holdouts. To check the 43-bit example run `python3 ranges.py lookup 0001010110011001011000000110110001100011010`.
 

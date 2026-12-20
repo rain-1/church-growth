@@ -1,5 +1,5 @@
 byte,always,proof,input,programs
-0,open,unresolved,,3576
+0,open,unresolved,,3550
 1,no,native-shape,0,1304931656
 2,no,native-shape,1,97372327
 3,no,native-shape,2,741177
@@ -28,7 +28,7 @@ byte,always,proof,input,programs
 35,no,flow,1,17353
 36,yes,dag,2,12705
 37,no,dag-point,3,1816
-38,yes,observations,2,15789
+38,yes,observations,2,15790
 39,yes,transfer,1,654
 40,no,raw-dag,1,167
 41,yes,raw-dag,2,1843
@@ -190,7 +190,7 @@ byte,always,proof,input,programs
 197,yes,hybrid,4,92
 198,yes,observations,6,15
 199,no,hybrid,4,29
-200,no,demand,2,84
+200,no,demand,2,86
 201,no,wide-dag,4,1
 202,no,hybrid,3,74
 203,yes,observations,4,59
@@ -244,5 +244,5 @@ byte,always,proof,input,programs
 251,yes,orbit-weight,2,11
 252,yes,actions,6,10
 253,yes,actions,8,5
-254,no,by-rank,,6
-255,yes,by-rank,,4
+254,no,by-rank,,17
+255,yes,by-rank,,16
