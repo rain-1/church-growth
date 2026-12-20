@@ -10,7 +10,7 @@ where Cₙ = λf x.fⁿ x, starting at zero. Only F counts toward the program bu
 
 ## The seventh and eighth passes sweep the whole remaining frontier
 
-[Round 7](results/round7.csv) and [round 8](results/round8.csv) re-run every proof rule over all remaining frontier rows — not just the 41-bit slice — plus [wider moduli and exact mid-range scans](reports/103-wide-mod.md). Together they resolve **2,553 expressions** (1,517 numerical, 1,036 rejections), replayable with `python3 round7.py` and `python3 round8.py`. Open programs at 41–44 bits drop from 11,812 to **9,250**: [448 at 41](results/41/frontier.csv), [1,008 at 42](results/42/frontier.csv), [2,418 at 43](results/43/frontier.csv), [5,376 at 44](results/44/frontier.csv). **8,508 expressions remain**, starting with 163 at 41 bits. Run `python3 -m unittest test_round7 test_round8` for the controls.
+[Rounds 7–9](results/round7.csv) re-run every proof rule over all remaining frontier rows — not just the 41-bit slice — plus [wider moduli and exact mid-range scans](reports/103-wide-mod.md). Together they resolve **2,730 expressions** (1,653 numerical, 1,077 rejections), replayable with `python3 round7.py`, `python3 round8.py` and `python3 round9.py`. Open programs at 41–44 bits drop from 11,812 to **9,073**: [448 at 41](results/41/frontier.csv), [1,008 at 42](results/42/frontier.csv), [2,418 at 43](results/43/frontier.csv), [5,199 at 44](results/44/frontier.csv). **8,331 expressions remain**, starting with 163 at 41 bits. Run `python3 -m unittest test_round7 test_round8 test_round9` for the controls.
 
 ## Four more provers on the 41-bit slice
 

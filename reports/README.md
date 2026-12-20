@@ -104,3 +104,4 @@
 102. [An initial stack, a long countdown and a finite boundary](102-countdown.md) proves numericality of countdown towers by an exact finite transition table plus a height grade.
 103. [Wider moduli and exact mid-range scans](103-wide-mod.md) re-runs all frontier rules over every remaining row and resolves 674 expressions, mostly at 42 and 43 bits.
 104. [The eighth pass continues the sweep](104-round8.md) resolves 1,879 further expressions, mostly at 44 bits, with the same rules.
+105. [The ninth pass](105-round9.md) resolves 177 more at 44 bits, bringing the open frontier to 9,073 programs.
