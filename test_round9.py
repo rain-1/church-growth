@@ -47,7 +47,8 @@ class Examples(unittest.TestCase):
         try:
             sys.setrecursionlimit(10000)
             checked = 0
-            for row in round9.rows():
+            import round7, round8
+            for row in [*round7.rows(), *round8.rows(), *round9.rows()]:
                 if row["proof"] not in ("wide-mod", "wide-dag", "wide-div"):
                     continue
                 g = blc.parse(row["reduct"])
