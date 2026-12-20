@@ -1,5 +1,7 @@
 # Church Growth
 
+**[Church Growth’s automatic provers](reports/provers/README.md)** · Eighteen mathematical guides to totality, exact domains, recurrence extraction and the comparison of running maxima.
+
 What functions live in tiny binary lambda programs? For a closed program F we study
 
     s_F(n) = bits of the full beta-normal form of F Cₙ
