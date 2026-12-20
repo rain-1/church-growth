@@ -1,5 +1,7 @@
 # Church Growth
 
+**[A 41-bit program above the feedback ladder](reports/162-transformers.md)** · [Tromp AIT source guide and replay](reports/165-ait.md) · [A proof of the Goodstein fold](reports/163-goodstein.md) · [Hydra’s two kinds of halt](reports/164-hydra.md)
+
 **[Church Growth’s automatic provers](reports/provers/README.md)** · Eighteen mathematical guides to totality, exact domains, recurrence extraction and the comparison of running maxima.
 
 What functions live in tiny binary lambda programs? For a closed program F we study

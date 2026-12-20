@@ -163,3 +163,7 @@
 159. [What does our fastest program do with a two?](159-fast-growers.md) follows the leading programs from repeated self-powers to the 37-bit champion and a faster 41-bit example.
 160. [Four bits beat any fixed seed tree](160-feedback-ladder.md) proves that feedback depth decides the comparison before the seed, across an infinite family of numerical programs.
 161. [Which numericality proofs matter after the first success?](161-reach.md) runs 37 independent searches, tests subsumption on larger expressions and recovers every missed row with a second budget.
+162. [A 41-bit program that iterates the rule for making rules](162-transformers.md) beats every fixed feedback program and any primitive recursive schedule of feedback levels for a fixed seed.
+163. [A direct proof of the optimized Goodstein fold](163-goodstein.md) justifies the executable tree recursion, proves totality and explains the exception to literal numeral output at zero.
+164. [Hydra has two kinds of halt](164-hydra.md) separates weak head and full normalization for one terminal pattern and gives an eight-bit repair.
+165. [Reading Tromp’s fast growers as Church programs](165-ait.md) maps all 35 files, gives the import and replay commands, and checks several corrections and boundary cases.
