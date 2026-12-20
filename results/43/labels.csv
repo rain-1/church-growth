@@ -1,5 +1,5 @@
 byte,always,proof,input,programs
-0,open,unresolved,,2213
+0,open,unresolved,,1953
 1,no,native-shape,0,696659978
 2,no,native-shape,1,52200702
 3,no,native-shape,2,400132
@@ -26,7 +26,7 @@ byte,always,proof,input,programs
 33,no,dag-point,2,4992
 34,yes,powers,2,4146
 35,yes,dag,2,6012
-36,yes,observations,2,7982
+36,yes,observations,2,8042
 37,no,dag,4,740
 38,no,later-flow,2,424
 39,no,dag,3,6661
@@ -99,7 +99,7 @@ byte,always,proof,input,programs
 106,yes,rank-Z,2,5
 107,yes,history,2,5
 108,no,later-pump,5,4
-109,no,spine,4,1
+109,no,spine,4,4
 110,no,later-flow,7,10
 111,no,later-flow,5,10
 112,no,dag,38,4
@@ -169,13 +169,13 @@ byte,always,proof,input,programs
 176,no,spine450,0,3
 177,yes,countdown,2,1
 178,no,demand,3,82
-179,yes,hybrid,4,39
+179,yes,hybrid,4,50
 180,yes,observations,4,17
-181,no,demand,4,19
+181,no,demand,4,20
 182,no,wide-dag,2,3
 183,yes,observations,6,2
 184,no,wide-dag,4,1
-185,no,hybrid,2,40
+185,no,hybrid,2,41
 186,no,demand-dag,2,65
 187,no,hybrid,3,50
 188,no,demand,2,19
@@ -195,3 +195,11 @@ byte,always,proof,input,programs
 202,yes,drain-weight,2,27
 203,no,levels,2,2
 204,no,levels,3,1
+205,no,nested-probe,2,39
+206,no,nested,2,11
+207,yes,right,2,73
+208,yes,pull-observe,2,11
+209,yes,arrow,2,46
+210,yes,pull-levels,2,2
+211,no,spine,5,1
+212,no,nested,4,1

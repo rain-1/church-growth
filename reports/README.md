@@ -113,3 +113,11 @@
 111. [Two interacting classes force a self-application](111-strict.md) synthesizes function classes to prove 22 weak head divergences and one rejection after a probe.
 112. [Using η to rule out a β-normal form](112-eta.md) identifies 18 expressions that cannot give a Church numeral even after allowing η.
 113. [From case 9 to case 18](113-round11.md) tracks all 359 original cases and records 628 new proofs covering 683 programs.
+114. [Case 18 and two levels of functions](114-arrows.md) proves numericality by letting the second argument iterate a function on numeral-preserving functions.
+115. [Case 19 first diverges at four](115-spine.md) shows why three identical arguments force a weak head loop even as the leading numeral grows.
+116. [The right argument determines the result](116-right.md) gives a family of functions closed under application and explains twelve 41-bit cases.
+117. [Case 47 remembers two earlier levels](117-parity.md) eliminates a constant and proves termination with a five-symbol table.
+118. [Cases 70 and 328 fail after one more argument](118-nested.md) checks application rows for functions defined inside functions.
+119. [Moving an iteration across an argument](119-precompose.md) puts three loops within reach of earlier automatic provers.
+120. [An exact growth law with only zero left open](120-zero.md) proves that a 43-bit self-application gives the numeral nⁿ on every positive input.
+121. [Two arguments, two different domains](121-round12.md) records 750 new proofs, including 20 of the 91 surviving 41-bit cases.

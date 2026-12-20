@@ -75,8 +75,11 @@ def original_cases():
     """Preserve round 6 numbering as the frontier shrinks."""
     yield ["case", "reduct", "programs", "always", "round", "proof", "input", "parameters"]
     proofs = {}
-    for i in range(6, 12):
-        with LEDGER.with_name(f"round{i}.csv").open() as stream:
+    for ledger in sorted(LEDGER.parent.glob("round[0-9]*.csv")):
+        i = int(ledger.stem.removeprefix("round"))
+        if i < 6:
+            continue
+        with ledger.open() as stream:
             for r in csv.DictReader(stream):
                 if len(r["reduct"]) == 41 and r["always"] != "open":
                     assert r["reduct"] not in proofs
