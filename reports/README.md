@@ -103,3 +103,4 @@
 101. [An odd power of a reversal stack fails the strict reader](101-odd-reversal.md) tracks reversal counts exactly and rejects outputs whose level is positive.
 102. [An initial stack, a long countdown and a finite boundary](102-countdown.md) proves numericality of countdown towers by an exact finite transition table plus a height grade.
 103. [Wider moduli and exact mid-range scans](103-wide-mod.md) re-runs all frontier rules over every remaining row and resolves 674 expressions, mostly at 42 and 43 bits.
+104. [The eighth pass continues the sweep](104-round8.md) resolves 1,879 further expressions, mostly at 44 bits, with the same rules.
