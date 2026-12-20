@@ -160,3 +160,4 @@
 158. [Let a closed-term proof answer a question about a function](158-lookup.md) uses exact Lambweh lookups to prove 665 missing inputs and distinguishes head demand from full demand.
 159. [What does our fastest program do with a two?](159-fast-growers.md) follows the leading programs from repeated self-powers to the 37-bit champion and a faster 41-bit example.
 160. [Four bits beat any fixed seed tree](160-feedback-ladder.md) proves that feedback depth decides the comparison before the seed, across an infinite family of numerical programs.
+161. [Which numericality proofs matter after the first success?](161-reach.md) runs 37 independent searches, tests subsumption on larger expressions and recovers every missed row with a second budget.

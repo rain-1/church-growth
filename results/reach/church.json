@@ -1,0 +1,4757 @@
+{
+  "41": {
+    "rows": 359,
+    "truth": {
+      "yes": 221,
+      "no": 138
+    },
+    "solved": 349,
+    "minimum": [
+      "balance",
+      "compose",
+      "countdown",
+      "dag",
+      "drain",
+      "eta",
+      "feedback",
+      "forced",
+      "guard",
+      "history",
+      "hybrid",
+      "mixed",
+      "nested",
+      "observe_split",
+      "odd",
+      "orbit",
+      "packets",
+      "parity",
+      "pull",
+      "returns",
+      "reversal",
+      "right",
+      "spine",
+      "stages",
+      "strict",
+      "transform",
+      "wordrank"
+    ],
+    "constraints": [
+      {
+        "winners": [
+          "balance"
+        ],
+        "bits": "00010101100000010110000110000010110001010"
+      },
+      {
+        "winners": [
+          "compose"
+        ],
+        "bits": "00010101100000011100001110001100010000010"
+      },
+      {
+        "winners": [
+          "countdown"
+        ],
+        "bits": "00010101011010100001010110100000110001010"
+      },
+      {
+        "winners": [
+          "dag"
+        ],
+        "bits": "00010101010110011010000110101000001100010"
+      },
+      {
+        "winners": [
+          "drain"
+        ],
+        "bits": "00010101011000000101011100011011010101010"
+      },
+      {
+        "winners": [
+          "eta"
+        ],
+        "bits": "00010101011000000001011101110101001101010"
+      },
+      {
+        "winners": [
+          "feedback"
+        ],
+        "bits": "00010101101000010110110000001101100000110"
+      },
+      {
+        "winners": [
+          "forced"
+        ],
+        "bits": "00010110010101100000000101101101110101010"
+      },
+      {
+        "winners": [
+          "guard"
+        ],
+        "bits": "00010101011000000101110110011000110101010"
+      },
+      {
+        "winners": [
+          "history"
+        ],
+        "bits": "00010110000101011000000101110101101011010"
+      },
+      {
+        "winners": [
+          "hybrid"
+        ],
+        "bits": "00000101011100000011000111011000011110110"
+      },
+      {
+        "winners": [
+          "mixed"
+        ],
+        "bits": "00010101011000000001011110011010110101010"
+      },
+      {
+        "winners": [
+          "nested"
+        ],
+        "bits": "00010101011000000110000111001111010101010"
+      },
+      {
+        "winners": [
+          "observe_split"
+        ],
+        "bits": "00010101011000000101101100110001110101010"
+      },
+      {
+        "winners": [
+          "odd"
+        ],
+        "bits": "00010101011010010110000001101101010000010"
+      },
+      {
+        "winners": [
+          "orbit"
+        ],
+        "bits": "00010101011000011000000110011101010001010"
+      },
+      {
+        "winners": [
+          "packets"
+        ],
+        "bits": "00010101011000011000000101101101110101010"
+      },
+      {
+        "winners": [
+          "parity"
+        ],
+        "bits": "00010101011000000101100111000110110101010"
+      },
+      {
+        "winners": [
+          "pull"
+        ],
+        "bits": "00010101011000000111000011001110110101010"
+      },
+      {
+        "winners": [
+          "returns"
+        ],
+        "bits": "00010101011000011101000000101101101101010"
+      },
+      {
+        "winners": [
+          "reversal"
+        ],
+        "bits": "00010101010101100000011011010100000101010"
+      },
+      {
+        "winners": [
+          "right"
+        ],
+        "bits": "00010101011000010110100001011011010101010"
+      },
+      {
+        "winners": [
+          "spine"
+        ],
+        "bits": "00010101011000000001010111011101010101010"
+      },
+      {
+        "winners": [
+          "stages"
+        ],
+        "bits": "00010101011000000111001100110001110101010"
+      },
+      {
+        "winners": [
+          "strict"
+        ],
+        "bits": "00010101100000010101101101100110100011010"
+      },
+      {
+        "winners": [
+          "transform"
+        ],
+        "bits": "00010101011000000101101101000000000101010"
+      },
+      {
+        "winners": [
+          "wordrank"
+        ],
+        "bits": "00010101011000011000000111001111010101010"
+      }
+    ],
+    "multiplicity": {
+      "0": 10,
+      "1": 170,
+      "2": 72,
+      "3": 44,
+      "4": 30,
+      "5": 20,
+      "6": 3,
+      "7": 10
+    },
+    "methods": {
+      "countdown": {
+        "hits": 16,
+        "unique": 16,
+        "credit": 16.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "hybrid": {
+        "hits": 5,
+        "unique": 2,
+        "credit": 2.92,
+        "timeouts": 1,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "observe": {
+        "hits": 46,
+        "unique": 0,
+        "credit": 17.12,
+        "timeouts": 294,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "observe_split": {
+        "hits": 52,
+        "unique": 4,
+        "credit": 21.27,
+        "timeouts": 252,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "concrete": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "dag": {
+        "hits": 82,
+        "unique": 18,
+        "credit": 38.26,
+        "timeouts": 59,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "wide": {
+        "hits": 10,
+        "unique": 0,
+        "credit": 3.83,
+        "timeouts": 24,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": [
+          "dag"
+        ]
+      },
+      "force0": {
+        "hits": 19,
+        "unique": 0,
+        "credit": 3.43,
+        "timeouts": 249,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "force1": {
+        "hits": 16,
+        "unique": 0,
+        "credit": 2.56,
+        "timeouts": 263,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [
+          "force2"
+        ],
+        "proper_subset_of": [
+          "guard"
+        ]
+      },
+      "force2": {
+        "hits": 16,
+        "unique": 0,
+        "credit": 2.56,
+        "timeouts": 283,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [
+          "force1"
+        ],
+        "proper_subset_of": [
+          "guard"
+        ]
+      },
+      "odd": {
+        "hits": 14,
+        "unique": 1,
+        "credit": 5.83,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "reversal": {
+        "hits": 1,
+        "unique": 1,
+        "credit": 1.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "table": {
+        "hits": 49,
+        "unique": 0,
+        "credit": 12.5,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": [
+          "guard",
+          "nested"
+        ]
+      },
+      "drain": {
+        "hits": 30,
+        "unique": 29,
+        "credit": 29.33,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "levels": {
+        "hits": 25,
+        "unique": 0,
+        "credit": 9.6,
+        "timeouts": 20,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": [
+          "stages"
+        ]
+      },
+      "eta": {
+        "hits": 17,
+        "unique": 4,
+        "credit": 8.83,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "strict": {
+        "hits": 5,
+        "unique": 2,
+        "credit": 2.7,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "spine": {
+        "hits": 1,
+        "unique": 1,
+        "credit": 1.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "parity": {
+        "hits": 1,
+        "unique": 1,
+        "credit": 1.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "arrow": {
+        "hits": 9,
+        "unique": 0,
+        "credit": 2.03,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": [
+          "compose",
+          "right"
+        ]
+      },
+      "right": {
+        "hits": 21,
+        "unique": 12,
+        "credit": 14.03,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "pull": {
+        "hits": 4,
+        "unique": 2,
+        "credit": 3.0,
+        "timeouts": 4,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "nested": {
+        "hits": 55,
+        "unique": 2,
+        "credit": 15.53,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "wordrank": {
+        "hits": 2,
+        "unique": 1,
+        "credit": 1.33,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "guard": {
+        "hits": 77,
+        "unique": 6,
+        "credit": 27.63,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "compose": {
+        "hits": 22,
+        "unique": 12,
+        "credit": 14.53,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "mixed": {
+        "hits": 62,
+        "unique": 7,
+        "credit": 25.8,
+        "timeouts": 39,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "balance": {
+        "hits": 14,
+        "unique": 13,
+        "credit": 13.5,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "orbit": {
+        "hits": 9,
+        "unique": 9,
+        "credit": 9.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "transform": {
+        "hits": 20,
+        "unique": 6,
+        "credit": 10.02,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "stages": {
+        "hits": 34,
+        "unique": 1,
+        "credit": 12.85,
+        "timeouts": 1,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "packets": {
+        "hits": 5,
+        "unique": 5,
+        "credit": 5.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "returns": {
+        "hits": 7,
+        "unique": 7,
+        "credit": 7.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "history": {
+        "hits": 1,
+        "unique": 1,
+        "credit": 1.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "feedback": {
+        "hits": 5,
+        "unique": 5,
+        "credit": 5.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "forced": {
+        "hits": 2,
+        "unique": 2,
+        "credit": 2.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "blocks": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      }
+    }
+  },
+  "larger": {
+    "rows": 119,
+    "truth": {
+      "yes": 73,
+      "no": 46
+    },
+    "solved": 115,
+    "minimum": [
+      "balance",
+      "compose",
+      "concrete",
+      "drain",
+      "eta",
+      "feedback",
+      "guard",
+      "levels",
+      "mixed",
+      "orbit",
+      "packets",
+      "pull",
+      "returns",
+      "right",
+      "spine",
+      "stages",
+      "transform"
+    ],
+    "constraints": [
+      {
+        "winners": [
+          "balance"
+        ],
+        "bits": "000101011000000101100001100000101100011010"
+      },
+      {
+        "winners": [
+          "compose"
+        ],
+        "bits": "00010101011000000111001101000100000011101010"
+      },
+      {
+        "winners": [
+          "drain"
+        ],
+        "bits": "0001011000011000100101100000010110001011010"
+      },
+      {
+        "winners": [
+          "eta"
+        ],
+        "bits": "00010101011000000001011100001111101010101010"
+      },
+      {
+        "winners": [
+          "feedback"
+        ],
+        "bits": "00010101101000010101100000011011001101011010"
+      },
+      {
+        "winners": [
+          "guard"
+        ],
+        "bits": "00000101011100000010101101101100110101100010"
+      },
+      {
+        "winners": [
+          "levels"
+        ],
+        "bits": "0001010101010110101000000101101110110101010"
+      },
+      {
+        "winners": [
+          "mixed"
+        ],
+        "bits": "00010101010110000101101100001101101010001010"
+      },
+      {
+        "winners": [
+          "orbit"
+        ],
+        "bits": "0001010110000001011100101100010110100011010"
+      },
+      {
+        "winners": [
+          "packets"
+        ],
+        "bits": "000101010110000110000001011011011110101010"
+      },
+      {
+        "winners": [
+          "pull"
+        ],
+        "bits": "00010101010110100000011100110000110110101010"
+      },
+      {
+        "winners": [
+          "returns"
+        ],
+        "bits": "0001010101010110011010000110000011010101010"
+      },
+      {
+        "winners": [
+          "right"
+        ],
+        "bits": "00000101010111000011000010110110101101100010"
+      },
+      {
+        "winners": [
+          "spine"
+        ],
+        "bits": "0001010101100000000101011101110101010001010"
+      },
+      {
+        "winners": [
+          "stages"
+        ],
+        "bits": "00010101011000000101100110011100010110101010"
+      },
+      {
+        "winners": [
+          "transform"
+        ],
+        "bits": "00010101010101100000010110110001101010101010"
+      },
+      {
+        "winners": [
+          "concrete",
+          "dag"
+        ],
+        "bits": "00010110010110000101100000110010110101101010"
+      }
+    ],
+    "multiplicity": {
+      "0": 4,
+      "1": 87,
+      "2": 14,
+      "3": 9,
+      "4": 5
+    },
+    "methods": {
+      "countdown": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "hybrid": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "observe": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 106,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "observe_split": {
+        "hits": 1,
+        "unique": 0,
+        "credit": 0.5,
+        "timeouts": 101,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": [
+          "mixed"
+        ]
+      },
+      "concrete": {
+        "hits": 3,
+        "unique": 0,
+        "credit": 1.5,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": [
+          "dag"
+        ]
+      },
+      "dag": {
+        "hits": 6,
+        "unique": 0,
+        "credit": 2.83,
+        "timeouts": 49,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "wide": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 21,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "force0": {
+        "hits": 2,
+        "unique": 0,
+        "credit": 0.5,
+        "timeouts": 72,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [
+          "force1",
+          "force2"
+        ],
+        "proper_subset_of": [
+          "guard"
+        ]
+      },
+      "force1": {
+        "hits": 2,
+        "unique": 0,
+        "credit": 0.5,
+        "timeouts": 91,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [
+          "force0",
+          "force2"
+        ],
+        "proper_subset_of": [
+          "guard"
+        ]
+      },
+      "force2": {
+        "hits": 2,
+        "unique": 0,
+        "credit": 0.5,
+        "timeouts": 97,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [
+          "force0",
+          "force1"
+        ],
+        "proper_subset_of": [
+          "guard"
+        ]
+      },
+      "odd": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "reversal": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "table": {
+        "hits": 6,
+        "unique": 0,
+        "credit": 1.83,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": [
+          "guard",
+          "nested"
+        ]
+      },
+      "drain": {
+        "hits": 11,
+        "unique": 10,
+        "credit": 10.5,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "levels": {
+        "hits": 3,
+        "unique": 3,
+        "credit": 3.0,
+        "timeouts": 4,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "eta": {
+        "hits": 3,
+        "unique": 3,
+        "credit": 3.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "strict": {
+        "hits": 5,
+        "unique": 0,
+        "credit": 1.67,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": [
+          "guard"
+        ]
+      },
+      "spine": {
+        "hits": 1,
+        "unique": 1,
+        "credit": 1.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "parity": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "arrow": {
+        "hits": 3,
+        "unique": 0,
+        "credit": 0.92,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": [
+          "compose",
+          "right"
+        ]
+      },
+      "right": {
+        "hits": 6,
+        "unique": 3,
+        "credit": 3.92,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "pull": {
+        "hits": 6,
+        "unique": 5,
+        "credit": 5.25,
+        "timeouts": 2,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "nested": {
+        "hits": 15,
+        "unique": 0,
+        "credit": 5.83,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": [
+          "guard"
+        ]
+      },
+      "wordrank": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "guard": {
+        "hits": 26,
+        "unique": 6,
+        "credit": 13.83,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "compose": {
+        "hits": 6,
+        "unique": 3,
+        "credit": 3.92,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "mixed": {
+        "hits": 6,
+        "unique": 5,
+        "credit": 5.5,
+        "timeouts": 18,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "balance": {
+        "hits": 12,
+        "unique": 12,
+        "credit": 12.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "orbit": {
+        "hits": 6,
+        "unique": 6,
+        "credit": 6.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "transform": {
+        "hits": 3,
+        "unique": 3,
+        "credit": 3.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "stages": {
+        "hits": 3,
+        "unique": 3,
+        "credit": 3.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "packets": {
+        "hits": 13,
+        "unique": 13,
+        "credit": 13.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "returns": {
+        "hits": 9,
+        "unique": 8,
+        "credit": 8.5,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "history": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "feedback": {
+        "hits": 3,
+        "unique": 3,
+        "credit": 3.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "forced": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "blocks": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      }
+    },
+    "transfer": {
+      "from": "41",
+      "fresh_solved": 115,
+      "lost": 3,
+      "examples": [
+        "0001010101010110101000000101101110110101010",
+        "00010101010101101010100000010111010110100010",
+        "00010101011001101000000101110100000101000110"
+      ]
+    }
+  },
+  "pooled": {
+    "rows": 478,
+    "truth": {
+      "yes": 294,
+      "no": 184
+    },
+    "solved": 464,
+    "minimum": [
+      "balance",
+      "compose",
+      "countdown",
+      "dag",
+      "drain",
+      "eta",
+      "feedback",
+      "forced",
+      "guard",
+      "history",
+      "hybrid",
+      "levels",
+      "mixed",
+      "nested",
+      "observe_split",
+      "odd",
+      "orbit",
+      "packets",
+      "parity",
+      "pull",
+      "returns",
+      "reversal",
+      "right",
+      "spine",
+      "stages",
+      "strict",
+      "transform",
+      "wordrank"
+    ],
+    "constraints": [
+      {
+        "winners": [
+          "balance"
+        ],
+        "bits": "00010101100000010110000110000010110001010"
+      },
+      {
+        "winners": [
+          "compose"
+        ],
+        "bits": "00010101100000011100001110001100010000010"
+      },
+      {
+        "winners": [
+          "countdown"
+        ],
+        "bits": "00010101011010100001010110100000110001010"
+      },
+      {
+        "winners": [
+          "dag"
+        ],
+        "bits": "00010101010110011010000110101000001100010"
+      },
+      {
+        "winners": [
+          "drain"
+        ],
+        "bits": "00010101011000000101011100011011010101010"
+      },
+      {
+        "winners": [
+          "eta"
+        ],
+        "bits": "00010101011000000001011101110101001101010"
+      },
+      {
+        "winners": [
+          "feedback"
+        ],
+        "bits": "00010101101000010110110000001101100000110"
+      },
+      {
+        "winners": [
+          "forced"
+        ],
+        "bits": "00010110010101100000000101101101110101010"
+      },
+      {
+        "winners": [
+          "guard"
+        ],
+        "bits": "00010101011000000101110110011000110101010"
+      },
+      {
+        "winners": [
+          "history"
+        ],
+        "bits": "00010110000101011000000101110101101011010"
+      },
+      {
+        "winners": [
+          "hybrid"
+        ],
+        "bits": "00000101011100000011000111011000011110110"
+      },
+      {
+        "winners": [
+          "levels"
+        ],
+        "bits": "0001010101010110101000000101101110110101010"
+      },
+      {
+        "winners": [
+          "mixed"
+        ],
+        "bits": "00010101011000000001011110011010110101010"
+      },
+      {
+        "winners": [
+          "nested"
+        ],
+        "bits": "00010101011000000110000111001111010101010"
+      },
+      {
+        "winners": [
+          "observe_split"
+        ],
+        "bits": "00010101011000000101101100110001110101010"
+      },
+      {
+        "winners": [
+          "odd"
+        ],
+        "bits": "00010101011010010110000001101101010000010"
+      },
+      {
+        "winners": [
+          "orbit"
+        ],
+        "bits": "00010101011000011000000110011101010001010"
+      },
+      {
+        "winners": [
+          "packets"
+        ],
+        "bits": "00010101011000011000000101101101110101010"
+      },
+      {
+        "winners": [
+          "parity"
+        ],
+        "bits": "00010101011000000101100111000110110101010"
+      },
+      {
+        "winners": [
+          "pull"
+        ],
+        "bits": "00010101011000000111000011001110110101010"
+      },
+      {
+        "winners": [
+          "returns"
+        ],
+        "bits": "00010101011000011101000000101101101101010"
+      },
+      {
+        "winners": [
+          "reversal"
+        ],
+        "bits": "00010101010101100000011011010100000101010"
+      },
+      {
+        "winners": [
+          "right"
+        ],
+        "bits": "00010101011000010110100001011011010101010"
+      },
+      {
+        "winners": [
+          "spine"
+        ],
+        "bits": "00010101011000000001010111011101010101010"
+      },
+      {
+        "winners": [
+          "stages"
+        ],
+        "bits": "00010101011000000111001100110001110101010"
+      },
+      {
+        "winners": [
+          "strict"
+        ],
+        "bits": "00010101100000010101101101100110100011010"
+      },
+      {
+        "winners": [
+          "transform"
+        ],
+        "bits": "00010101011000000101101101000000000101010"
+      },
+      {
+        "winners": [
+          "wordrank"
+        ],
+        "bits": "00010101011000011000000111001111010101010"
+      }
+    ],
+    "multiplicity": {
+      "0": 14,
+      "1": 257,
+      "2": 86,
+      "3": 53,
+      "4": 35,
+      "5": 20,
+      "6": 3,
+      "7": 10
+    },
+    "methods": {
+      "countdown": {
+        "hits": 16,
+        "unique": 16,
+        "credit": 16.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "hybrid": {
+        "hits": 5,
+        "unique": 2,
+        "credit": 2.92,
+        "timeouts": 1,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "observe": {
+        "hits": 46,
+        "unique": 0,
+        "credit": 17.12,
+        "timeouts": 400,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "observe_split": {
+        "hits": 53,
+        "unique": 4,
+        "credit": 21.77,
+        "timeouts": 353,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "concrete": {
+        "hits": 3,
+        "unique": 0,
+        "credit": 1.5,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": [
+          "dag"
+        ]
+      },
+      "dag": {
+        "hits": 88,
+        "unique": 18,
+        "credit": 41.1,
+        "timeouts": 108,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "wide": {
+        "hits": 10,
+        "unique": 0,
+        "credit": 3.83,
+        "timeouts": 45,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": [
+          "dag"
+        ]
+      },
+      "force0": {
+        "hits": 21,
+        "unique": 0,
+        "credit": 3.93,
+        "timeouts": 321,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "force1": {
+        "hits": 18,
+        "unique": 0,
+        "credit": 3.06,
+        "timeouts": 354,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [
+          "force2"
+        ],
+        "proper_subset_of": [
+          "guard"
+        ]
+      },
+      "force2": {
+        "hits": 18,
+        "unique": 0,
+        "credit": 3.06,
+        "timeouts": 380,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [
+          "force1"
+        ],
+        "proper_subset_of": [
+          "guard"
+        ]
+      },
+      "odd": {
+        "hits": 14,
+        "unique": 1,
+        "credit": 5.83,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "reversal": {
+        "hits": 1,
+        "unique": 1,
+        "credit": 1.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "table": {
+        "hits": 55,
+        "unique": 0,
+        "credit": 14.33,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": [
+          "guard",
+          "nested"
+        ]
+      },
+      "drain": {
+        "hits": 41,
+        "unique": 39,
+        "credit": 39.83,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "levels": {
+        "hits": 28,
+        "unique": 3,
+        "credit": 12.6,
+        "timeouts": 24,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "eta": {
+        "hits": 20,
+        "unique": 7,
+        "credit": 11.83,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "strict": {
+        "hits": 10,
+        "unique": 2,
+        "credit": 4.37,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "spine": {
+        "hits": 2,
+        "unique": 2,
+        "credit": 2.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "parity": {
+        "hits": 1,
+        "unique": 1,
+        "credit": 1.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "arrow": {
+        "hits": 12,
+        "unique": 0,
+        "credit": 2.95,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": [
+          "compose",
+          "right"
+        ]
+      },
+      "right": {
+        "hits": 27,
+        "unique": 15,
+        "credit": 17.95,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "pull": {
+        "hits": 10,
+        "unique": 7,
+        "credit": 8.25,
+        "timeouts": 6,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "nested": {
+        "hits": 70,
+        "unique": 2,
+        "credit": 21.36,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "wordrank": {
+        "hits": 2,
+        "unique": 1,
+        "credit": 1.33,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "guard": {
+        "hits": 103,
+        "unique": 12,
+        "credit": 41.46,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "compose": {
+        "hits": 28,
+        "unique": 15,
+        "credit": 18.45,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "mixed": {
+        "hits": 68,
+        "unique": 12,
+        "credit": 31.3,
+        "timeouts": 57,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "balance": {
+        "hits": 26,
+        "unique": 25,
+        "credit": 25.5,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "orbit": {
+        "hits": 15,
+        "unique": 15,
+        "credit": 15.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "transform": {
+        "hits": 23,
+        "unique": 9,
+        "credit": 13.02,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "stages": {
+        "hits": 37,
+        "unique": 4,
+        "credit": 15.85,
+        "timeouts": 1,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "packets": {
+        "hits": 18,
+        "unique": 18,
+        "credit": 18.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "returns": {
+        "hits": 16,
+        "unique": 15,
+        "credit": 15.5,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "history": {
+        "hits": 1,
+        "unique": 1,
+        "credit": 1.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "feedback": {
+        "hits": 8,
+        "unique": 8,
+        "credit": 8.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "forced": {
+        "hits": 2,
+        "unique": 2,
+        "credit": 2.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "blocks": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      }
+    },
+    "transfer": {
+      "from": "41",
+      "fresh_solved": 115,
+      "lost": 3,
+      "examples": [
+        "0001010101010110101000000101101110110101010",
+        "00010101010101101010100000010111010110100010",
+        "00010101011001101000000101110100000101000110"
+      ]
+    }
+  },
+  "41_no": {
+    "rows": 138,
+    "truth": {
+      "no": 138
+    },
+    "solved": 137,
+    "minimum": [
+      "dag",
+      "eta",
+      "feedback",
+      "forced",
+      "guard",
+      "nested",
+      "odd",
+      "packets",
+      "spine",
+      "strict",
+      "wordrank"
+    ],
+    "constraints": [
+      {
+        "winners": [
+          "dag"
+        ],
+        "bits": "00010101010110011010000110101000001100010"
+      },
+      {
+        "winners": [
+          "eta"
+        ],
+        "bits": "00010101011000000001011101110101001101010"
+      },
+      {
+        "winners": [
+          "feedback"
+        ],
+        "bits": "00010101101000010110110000001101100000110"
+      },
+      {
+        "winners": [
+          "forced"
+        ],
+        "bits": "00010110010101100000000101101101110101010"
+      },
+      {
+        "winners": [
+          "guard"
+        ],
+        "bits": "00010101011000000101110110011000110101010"
+      },
+      {
+        "winners": [
+          "nested"
+        ],
+        "bits": "00010101011000000110000111001111010101010"
+      },
+      {
+        "winners": [
+          "odd"
+        ],
+        "bits": "00010101011010010110000001101101010000010"
+      },
+      {
+        "winners": [
+          "packets"
+        ],
+        "bits": "00010101011000011000000101101101110101010"
+      },
+      {
+        "winners": [
+          "spine"
+        ],
+        "bits": "00010101011000000001010111011101010101010"
+      },
+      {
+        "winners": [
+          "strict"
+        ],
+        "bits": "00010101100000010101101101100110100011010"
+      },
+      {
+        "winners": [
+          "wordrank"
+        ],
+        "bits": "00010101011000011000000111001111010101010"
+      }
+    ],
+    "multiplicity": {
+      "0": 1,
+      "1": 46,
+      "2": 25,
+      "3": 26,
+      "4": 22,
+      "5": 6,
+      "6": 2,
+      "7": 10
+    },
+    "methods": {
+      "countdown": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "hybrid": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 1,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "observe": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 122,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "observe_split": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 88,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "concrete": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "dag": {
+        "hits": 82,
+        "unique": 18,
+        "credit": 38.26,
+        "timeouts": 44,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "wide": {
+        "hits": 10,
+        "unique": 0,
+        "credit": 3.83,
+        "timeouts": 9,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": [
+          "dag"
+        ]
+      },
+      "force0": {
+        "hits": 19,
+        "unique": 0,
+        "credit": 3.43,
+        "timeouts": 109,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "force1": {
+        "hits": 16,
+        "unique": 0,
+        "credit": 2.56,
+        "timeouts": 117,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [
+          "force2"
+        ],
+        "proper_subset_of": [
+          "guard"
+        ]
+      },
+      "force2": {
+        "hits": 16,
+        "unique": 0,
+        "credit": 2.56,
+        "timeouts": 118,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [
+          "force1"
+        ],
+        "proper_subset_of": [
+          "guard"
+        ]
+      },
+      "odd": {
+        "hits": 14,
+        "unique": 1,
+        "credit": 5.83,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "reversal": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "table": {
+        "hits": 49,
+        "unique": 0,
+        "credit": 12.5,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": [
+          "guard",
+          "nested"
+        ]
+      },
+      "drain": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "levels": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 1,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "eta": {
+        "hits": 17,
+        "unique": 4,
+        "credit": 8.83,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "strict": {
+        "hits": 5,
+        "unique": 2,
+        "credit": 2.7,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "spine": {
+        "hits": 1,
+        "unique": 1,
+        "credit": 1.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "parity": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "arrow": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "right": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "pull": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "nested": {
+        "hits": 55,
+        "unique": 2,
+        "credit": 15.53,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "wordrank": {
+        "hits": 2,
+        "unique": 1,
+        "credit": 1.33,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "guard": {
+        "hits": 77,
+        "unique": 6,
+        "credit": 27.63,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "compose": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "mixed": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 30,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "balance": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "orbit": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "transform": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "stages": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "packets": {
+        "hits": 4,
+        "unique": 4,
+        "credit": 4.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "returns": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "history": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "feedback": {
+        "hits": 5,
+        "unique": 5,
+        "credit": 5.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "forced": {
+        "hits": 2,
+        "unique": 2,
+        "credit": 2.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "blocks": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      }
+    },
+    "transfer": {
+      "from": "41",
+      "fresh_solved": 0,
+      "lost": 0,
+      "examples": []
+    }
+  },
+  "41_yes": {
+    "rows": 221,
+    "truth": {
+      "yes": 221
+    },
+    "solved": 212,
+    "minimum": [
+      "balance",
+      "compose",
+      "countdown",
+      "drain",
+      "history",
+      "hybrid",
+      "mixed",
+      "observe_split",
+      "orbit",
+      "packets",
+      "parity",
+      "pull",
+      "returns",
+      "reversal",
+      "right",
+      "stages",
+      "transform"
+    ],
+    "constraints": [
+      {
+        "winners": [
+          "balance"
+        ],
+        "bits": "00010101100000010110000110000010110001010"
+      },
+      {
+        "winners": [
+          "compose"
+        ],
+        "bits": "00010101100000011100001110001100010000010"
+      },
+      {
+        "winners": [
+          "countdown"
+        ],
+        "bits": "00010101011010100001010110100000110001010"
+      },
+      {
+        "winners": [
+          "drain"
+        ],
+        "bits": "00010101011000000101011100011011010101010"
+      },
+      {
+        "winners": [
+          "history"
+        ],
+        "bits": "00010110000101011000000101110101101011010"
+      },
+      {
+        "winners": [
+          "hybrid"
+        ],
+        "bits": "00000101011100000011000111011000011110110"
+      },
+      {
+        "winners": [
+          "mixed"
+        ],
+        "bits": "00010101011000000001011110011010110101010"
+      },
+      {
+        "winners": [
+          "observe_split"
+        ],
+        "bits": "00010101011000000101101100110001110101010"
+      },
+      {
+        "winners": [
+          "orbit"
+        ],
+        "bits": "00010101011000011000000110011101010001010"
+      },
+      {
+        "winners": [
+          "packets"
+        ],
+        "bits": "00010101011000011000000101110101110101010"
+      },
+      {
+        "winners": [
+          "parity"
+        ],
+        "bits": "00010101011000000101100111000110110101010"
+      },
+      {
+        "winners": [
+          "pull"
+        ],
+        "bits": "00010101011000000111000011001110110101010"
+      },
+      {
+        "winners": [
+          "returns"
+        ],
+        "bits": "00010101011000011101000000101101101101010"
+      },
+      {
+        "winners": [
+          "reversal"
+        ],
+        "bits": "00010101010101100000011011010100000101010"
+      },
+      {
+        "winners": [
+          "right"
+        ],
+        "bits": "00010101011000010110100001011011010101010"
+      },
+      {
+        "winners": [
+          "stages"
+        ],
+        "bits": "00010101011000000111001100110001110101010"
+      },
+      {
+        "winners": [
+          "transform"
+        ],
+        "bits": "00010101011000000101101101000000000101010"
+      }
+    ],
+    "multiplicity": {
+      "0": 9,
+      "1": 124,
+      "2": 47,
+      "3": 18,
+      "4": 8,
+      "5": 14,
+      "6": 1
+    },
+    "methods": {
+      "countdown": {
+        "hits": 16,
+        "unique": 16,
+        "credit": 16.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "hybrid": {
+        "hits": 5,
+        "unique": 2,
+        "credit": 2.92,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "observe": {
+        "hits": 46,
+        "unique": 0,
+        "credit": 17.12,
+        "timeouts": 172,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "observe_split": {
+        "hits": 52,
+        "unique": 4,
+        "credit": 21.27,
+        "timeouts": 164,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "concrete": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "dag": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 15,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "wide": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 15,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "force0": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 140,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "force1": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 146,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "force2": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 165,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "odd": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "reversal": {
+        "hits": 1,
+        "unique": 1,
+        "credit": 1.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "table": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "drain": {
+        "hits": 30,
+        "unique": 29,
+        "credit": 29.33,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "levels": {
+        "hits": 25,
+        "unique": 0,
+        "credit": 9.6,
+        "timeouts": 19,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": [
+          "stages"
+        ]
+      },
+      "eta": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "strict": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "spine": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "parity": {
+        "hits": 1,
+        "unique": 1,
+        "credit": 1.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "arrow": {
+        "hits": 9,
+        "unique": 0,
+        "credit": 2.03,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": [
+          "compose",
+          "right"
+        ]
+      },
+      "right": {
+        "hits": 21,
+        "unique": 12,
+        "credit": 14.03,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "pull": {
+        "hits": 4,
+        "unique": 2,
+        "credit": 3.0,
+        "timeouts": 4,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "nested": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "wordrank": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "guard": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "compose": {
+        "hits": 22,
+        "unique": 12,
+        "credit": 14.53,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "mixed": {
+        "hits": 62,
+        "unique": 7,
+        "credit": 25.8,
+        "timeouts": 9,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "balance": {
+        "hits": 14,
+        "unique": 13,
+        "credit": 13.5,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "orbit": {
+        "hits": 9,
+        "unique": 9,
+        "credit": 9.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "transform": {
+        "hits": 20,
+        "unique": 6,
+        "credit": 10.02,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "stages": {
+        "hits": 34,
+        "unique": 1,
+        "credit": 12.85,
+        "timeouts": 1,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "packets": {
+        "hits": 1,
+        "unique": 1,
+        "credit": 1.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "returns": {
+        "hits": 7,
+        "unique": 7,
+        "credit": 7.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "history": {
+        "hits": 1,
+        "unique": 1,
+        "credit": 1.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "feedback": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "forced": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "blocks": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      }
+    },
+    "transfer": {
+      "from": "41",
+      "fresh_solved": 0,
+      "lost": 0,
+      "examples": []
+    }
+  },
+  "larger_no": {
+    "rows": 46,
+    "truth": {
+      "no": 46
+    },
+    "solved": 46,
+    "minimum": [
+      "concrete",
+      "eta",
+      "feedback",
+      "guard",
+      "levels",
+      "packets",
+      "spine"
+    ],
+    "constraints": [
+      {
+        "winners": [
+          "eta"
+        ],
+        "bits": "00010101011000000001011100001111101010101010"
+      },
+      {
+        "winners": [
+          "feedback"
+        ],
+        "bits": "00010101101000010101100000011011001101011010"
+      },
+      {
+        "winners": [
+          "guard"
+        ],
+        "bits": "00000101011100000010101101101100110101100010"
+      },
+      {
+        "winners": [
+          "levels"
+        ],
+        "bits": "0001010101010110101000000101101110110101010"
+      },
+      {
+        "winners": [
+          "packets"
+        ],
+        "bits": "000101010110000110000001011011110110101010"
+      },
+      {
+        "winners": [
+          "spine"
+        ],
+        "bits": "0001010101100000000101011101110101010001010"
+      },
+      {
+        "winners": [
+          "concrete",
+          "dag"
+        ],
+        "bits": "00010110010110000101100000110010110101101010"
+      }
+    ],
+    "multiplicity": {
+      "1": 23,
+      "2": 12,
+      "3": 7,
+      "4": 4
+    },
+    "methods": {
+      "countdown": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "hybrid": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "observe": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 35,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "observe_split": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 33,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "concrete": {
+        "hits": 3,
+        "unique": 0,
+        "credit": 1.5,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": [
+          "dag"
+        ]
+      },
+      "dag": {
+        "hits": 6,
+        "unique": 0,
+        "credit": 2.83,
+        "timeouts": 37,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "wide": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 11,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "force0": {
+        "hits": 2,
+        "unique": 0,
+        "credit": 0.5,
+        "timeouts": 31,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [
+          "force1",
+          "force2"
+        ],
+        "proper_subset_of": [
+          "guard"
+        ]
+      },
+      "force1": {
+        "hits": 2,
+        "unique": 0,
+        "credit": 0.5,
+        "timeouts": 43,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [
+          "force0",
+          "force2"
+        ],
+        "proper_subset_of": [
+          "guard"
+        ]
+      },
+      "force2": {
+        "hits": 2,
+        "unique": 0,
+        "credit": 0.5,
+        "timeouts": 43,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [
+          "force0",
+          "force1"
+        ],
+        "proper_subset_of": [
+          "guard"
+        ]
+      },
+      "odd": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "reversal": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "table": {
+        "hits": 6,
+        "unique": 0,
+        "credit": 1.83,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": [
+          "guard",
+          "nested"
+        ]
+      },
+      "drain": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "levels": {
+        "hits": 3,
+        "unique": 3,
+        "credit": 3.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "eta": {
+        "hits": 3,
+        "unique": 3,
+        "credit": 3.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "strict": {
+        "hits": 5,
+        "unique": 0,
+        "credit": 1.67,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": [
+          "guard"
+        ]
+      },
+      "spine": {
+        "hits": 1,
+        "unique": 1,
+        "credit": 1.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "parity": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "arrow": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "right": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "pull": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "nested": {
+        "hits": 15,
+        "unique": 0,
+        "credit": 5.83,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": [
+          "guard"
+        ]
+      },
+      "wordrank": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "guard": {
+        "hits": 26,
+        "unique": 6,
+        "credit": 13.83,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "compose": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "mixed": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 12,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "balance": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "orbit": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "transform": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "stages": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "packets": {
+        "hits": 7,
+        "unique": 7,
+        "credit": 7.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "returns": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "history": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "feedback": {
+        "hits": 3,
+        "unique": 3,
+        "credit": 3.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "forced": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "blocks": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      }
+    },
+    "transfer": {
+      "from": "41",
+      "fresh_solved": 46,
+      "lost": 3,
+      "examples": [
+        "0001010101010110101000000101101110110101010",
+        "00010101010101101010100000010111010110100010",
+        "00010101011001101000000101110100000101000110"
+      ]
+    }
+  },
+  "larger_yes": {
+    "rows": 73,
+    "truth": {
+      "yes": 73
+    },
+    "solved": 69,
+    "minimum": [
+      "balance",
+      "compose",
+      "drain",
+      "mixed",
+      "orbit",
+      "packets",
+      "pull",
+      "returns",
+      "right",
+      "stages",
+      "transform"
+    ],
+    "constraints": [
+      {
+        "winners": [
+          "balance"
+        ],
+        "bits": "000101011000000101100001100000101100011010"
+      },
+      {
+        "winners": [
+          "compose"
+        ],
+        "bits": "00010101011000000111001101000100000011101010"
+      },
+      {
+        "winners": [
+          "drain"
+        ],
+        "bits": "0001011000011000100101100000010110001011010"
+      },
+      {
+        "winners": [
+          "mixed"
+        ],
+        "bits": "00010101010110000101101100001101101010001010"
+      },
+      {
+        "winners": [
+          "orbit"
+        ],
+        "bits": "0001010110000001011100101100010110100011010"
+      },
+      {
+        "winners": [
+          "packets"
+        ],
+        "bits": "000101010110000110000001011011011110101010"
+      },
+      {
+        "winners": [
+          "pull"
+        ],
+        "bits": "00010101010110100000011100110000110110101010"
+      },
+      {
+        "winners": [
+          "returns"
+        ],
+        "bits": "0001010101010110011010000110000011010101010"
+      },
+      {
+        "winners": [
+          "right"
+        ],
+        "bits": "00000101010111000011000010110110101101100010"
+      },
+      {
+        "winners": [
+          "stages"
+        ],
+        "bits": "00010101011000000101100110011100010110101010"
+      },
+      {
+        "winners": [
+          "transform"
+        ],
+        "bits": "00010101010101100000010110110001101010101010"
+      }
+    ],
+    "multiplicity": {
+      "0": 4,
+      "1": 64,
+      "2": 2,
+      "3": 2,
+      "4": 1
+    },
+    "methods": {
+      "countdown": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "hybrid": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "observe": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 71,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "observe_split": {
+        "hits": 1,
+        "unique": 0,
+        "credit": 0.5,
+        "timeouts": 68,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": [
+          "mixed"
+        ]
+      },
+      "concrete": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "dag": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 12,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "wide": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 10,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "force0": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 41,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "force1": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 48,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "force2": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 54,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "odd": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "reversal": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "table": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "drain": {
+        "hits": 11,
+        "unique": 10,
+        "credit": 10.5,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "levels": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 4,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "eta": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "strict": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "spine": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "parity": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "arrow": {
+        "hits": 3,
+        "unique": 0,
+        "credit": 0.92,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": [
+          "compose",
+          "right"
+        ]
+      },
+      "right": {
+        "hits": 6,
+        "unique": 3,
+        "credit": 3.92,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "pull": {
+        "hits": 6,
+        "unique": 5,
+        "credit": 5.25,
+        "timeouts": 2,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "nested": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "wordrank": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "guard": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "compose": {
+        "hits": 6,
+        "unique": 3,
+        "credit": 3.92,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "mixed": {
+        "hits": 6,
+        "unique": 5,
+        "credit": 5.5,
+        "timeouts": 6,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "balance": {
+        "hits": 12,
+        "unique": 12,
+        "credit": 12.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "orbit": {
+        "hits": 6,
+        "unique": 6,
+        "credit": 6.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "transform": {
+        "hits": 3,
+        "unique": 3,
+        "credit": 3.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "stages": {
+        "hits": 3,
+        "unique": 3,
+        "credit": 3.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "packets": {
+        "hits": 6,
+        "unique": 6,
+        "credit": 6.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "returns": {
+        "hits": 9,
+        "unique": 8,
+        "credit": 8.5,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "history": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "feedback": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "forced": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "blocks": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      }
+    },
+    "transfer": {
+      "from": "41",
+      "fresh_solved": 69,
+      "lost": 0,
+      "examples": []
+    }
+  },
+  "pooled_no": {
+    "rows": 184,
+    "truth": {
+      "no": 184
+    },
+    "solved": 183,
+    "minimum": [
+      "dag",
+      "eta",
+      "feedback",
+      "forced",
+      "guard",
+      "levels",
+      "nested",
+      "odd",
+      "packets",
+      "spine",
+      "strict",
+      "wordrank"
+    ],
+    "constraints": [
+      {
+        "winners": [
+          "dag"
+        ],
+        "bits": "00010101010110011010000110101000001100010"
+      },
+      {
+        "winners": [
+          "eta"
+        ],
+        "bits": "00010101011000000001011101110101001101010"
+      },
+      {
+        "winners": [
+          "feedback"
+        ],
+        "bits": "00010101101000010110110000001101100000110"
+      },
+      {
+        "winners": [
+          "forced"
+        ],
+        "bits": "00010110010101100000000101101101110101010"
+      },
+      {
+        "winners": [
+          "guard"
+        ],
+        "bits": "00010101011000000101110110011000110101010"
+      },
+      {
+        "winners": [
+          "levels"
+        ],
+        "bits": "0001010101010110101000000101101110110101010"
+      },
+      {
+        "winners": [
+          "nested"
+        ],
+        "bits": "00010101011000000110000111001111010101010"
+      },
+      {
+        "winners": [
+          "odd"
+        ],
+        "bits": "00010101011010010110000001101101010000010"
+      },
+      {
+        "winners": [
+          "packets"
+        ],
+        "bits": "00010101011000011000000101101101110101010"
+      },
+      {
+        "winners": [
+          "spine"
+        ],
+        "bits": "00010101011000000001010111011101010101010"
+      },
+      {
+        "winners": [
+          "strict"
+        ],
+        "bits": "00010101100000010101101101100110100011010"
+      },
+      {
+        "winners": [
+          "wordrank"
+        ],
+        "bits": "00010101011000011000000111001111010101010"
+      }
+    ],
+    "multiplicity": {
+      "0": 1,
+      "1": 69,
+      "2": 37,
+      "3": 33,
+      "4": 26,
+      "5": 6,
+      "6": 2,
+      "7": 10
+    },
+    "methods": {
+      "countdown": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "hybrid": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 1,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "observe": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 157,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "observe_split": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 121,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "concrete": {
+        "hits": 3,
+        "unique": 0,
+        "credit": 1.5,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": [
+          "dag"
+        ]
+      },
+      "dag": {
+        "hits": 88,
+        "unique": 18,
+        "credit": 41.1,
+        "timeouts": 81,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "wide": {
+        "hits": 10,
+        "unique": 0,
+        "credit": 3.83,
+        "timeouts": 20,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": [
+          "dag"
+        ]
+      },
+      "force0": {
+        "hits": 21,
+        "unique": 0,
+        "credit": 3.93,
+        "timeouts": 140,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "force1": {
+        "hits": 18,
+        "unique": 0,
+        "credit": 3.06,
+        "timeouts": 160,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [
+          "force2"
+        ],
+        "proper_subset_of": [
+          "guard"
+        ]
+      },
+      "force2": {
+        "hits": 18,
+        "unique": 0,
+        "credit": 3.06,
+        "timeouts": 161,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [
+          "force1"
+        ],
+        "proper_subset_of": [
+          "guard"
+        ]
+      },
+      "odd": {
+        "hits": 14,
+        "unique": 1,
+        "credit": 5.83,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "reversal": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "table": {
+        "hits": 55,
+        "unique": 0,
+        "credit": 14.33,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": [
+          "guard",
+          "nested"
+        ]
+      },
+      "drain": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "levels": {
+        "hits": 3,
+        "unique": 3,
+        "credit": 3.0,
+        "timeouts": 1,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "eta": {
+        "hits": 20,
+        "unique": 7,
+        "credit": 11.83,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "strict": {
+        "hits": 10,
+        "unique": 2,
+        "credit": 4.37,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "spine": {
+        "hits": 2,
+        "unique": 2,
+        "credit": 2.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "parity": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "arrow": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "right": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "pull": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "nested": {
+        "hits": 70,
+        "unique": 2,
+        "credit": 21.36,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "wordrank": {
+        "hits": 2,
+        "unique": 1,
+        "credit": 1.33,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "guard": {
+        "hits": 103,
+        "unique": 12,
+        "credit": 41.46,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "compose": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "mixed": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 42,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "balance": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "orbit": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "transform": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "stages": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "packets": {
+        "hits": 11,
+        "unique": 11,
+        "credit": 11.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "returns": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "history": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "feedback": {
+        "hits": 8,
+        "unique": 8,
+        "credit": 8.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "forced": {
+        "hits": 2,
+        "unique": 2,
+        "credit": 2.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "blocks": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      }
+    },
+    "transfer": {
+      "from": "41",
+      "fresh_solved": 46,
+      "lost": 3,
+      "examples": [
+        "0001010101010110101000000101101110110101010",
+        "00010101010101101010100000010111010110100010",
+        "00010101011001101000000101110100000101000110"
+      ]
+    }
+  },
+  "pooled_yes": {
+    "rows": 294,
+    "truth": {
+      "yes": 294
+    },
+    "solved": 281,
+    "minimum": [
+      "balance",
+      "compose",
+      "countdown",
+      "drain",
+      "history",
+      "hybrid",
+      "mixed",
+      "observe_split",
+      "orbit",
+      "packets",
+      "parity",
+      "pull",
+      "returns",
+      "reversal",
+      "right",
+      "stages",
+      "transform"
+    ],
+    "constraints": [
+      {
+        "winners": [
+          "balance"
+        ],
+        "bits": "00010101100000010110000110000010110001010"
+      },
+      {
+        "winners": [
+          "compose"
+        ],
+        "bits": "00010101100000011100001110001100010000010"
+      },
+      {
+        "winners": [
+          "countdown"
+        ],
+        "bits": "00010101011010100001010110100000110001010"
+      },
+      {
+        "winners": [
+          "drain"
+        ],
+        "bits": "00010101011000000101011100011011010101010"
+      },
+      {
+        "winners": [
+          "history"
+        ],
+        "bits": "00010110000101011000000101110101101011010"
+      },
+      {
+        "winners": [
+          "hybrid"
+        ],
+        "bits": "00000101011100000011000111011000011110110"
+      },
+      {
+        "winners": [
+          "mixed"
+        ],
+        "bits": "00010101011000000001011110011010110101010"
+      },
+      {
+        "winners": [
+          "observe_split"
+        ],
+        "bits": "00010101011000000101101100110001110101010"
+      },
+      {
+        "winners": [
+          "orbit"
+        ],
+        "bits": "00010101011000011000000110011101010001010"
+      },
+      {
+        "winners": [
+          "packets"
+        ],
+        "bits": "00010101011000011000000101110101110101010"
+      },
+      {
+        "winners": [
+          "parity"
+        ],
+        "bits": "00010101011000000101100111000110110101010"
+      },
+      {
+        "winners": [
+          "pull"
+        ],
+        "bits": "00010101011000000111000011001110110101010"
+      },
+      {
+        "winners": [
+          "returns"
+        ],
+        "bits": "00010101011000011101000000101101101101010"
+      },
+      {
+        "winners": [
+          "reversal"
+        ],
+        "bits": "00010101010101100000011011010100000101010"
+      },
+      {
+        "winners": [
+          "right"
+        ],
+        "bits": "00010101011000010110100001011011010101010"
+      },
+      {
+        "winners": [
+          "stages"
+        ],
+        "bits": "00010101011000000111001100110001110101010"
+      },
+      {
+        "winners": [
+          "transform"
+        ],
+        "bits": "00010101011000000101101101000000000101010"
+      }
+    ],
+    "multiplicity": {
+      "0": 13,
+      "1": 188,
+      "2": 49,
+      "3": 20,
+      "4": 9,
+      "5": 14,
+      "6": 1
+    },
+    "methods": {
+      "countdown": {
+        "hits": 16,
+        "unique": 16,
+        "credit": 16.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "hybrid": {
+        "hits": 5,
+        "unique": 2,
+        "credit": 2.92,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "observe": {
+        "hits": 46,
+        "unique": 0,
+        "credit": 17.12,
+        "timeouts": 243,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "observe_split": {
+        "hits": 53,
+        "unique": 4,
+        "credit": 21.77,
+        "timeouts": 232,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "concrete": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "dag": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 27,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "wide": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 25,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "force0": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 181,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "force1": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 194,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "force2": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 219,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "odd": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "reversal": {
+        "hits": 1,
+        "unique": 1,
+        "credit": 1.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "table": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "drain": {
+        "hits": 41,
+        "unique": 39,
+        "credit": 39.83,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "levels": {
+        "hits": 25,
+        "unique": 0,
+        "credit": 9.6,
+        "timeouts": 23,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": [
+          "stages"
+        ]
+      },
+      "eta": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "strict": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "spine": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "parity": {
+        "hits": 1,
+        "unique": 1,
+        "credit": 1.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "arrow": {
+        "hits": 12,
+        "unique": 0,
+        "credit": 2.95,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": [
+          "compose",
+          "right"
+        ]
+      },
+      "right": {
+        "hits": 27,
+        "unique": 15,
+        "credit": 17.95,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "pull": {
+        "hits": 10,
+        "unique": 7,
+        "credit": 8.25,
+        "timeouts": 6,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "nested": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "wordrank": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "guard": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "compose": {
+        "hits": 28,
+        "unique": 15,
+        "credit": 18.45,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "mixed": {
+        "hits": 68,
+        "unique": 12,
+        "credit": 31.3,
+        "timeouts": 15,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "balance": {
+        "hits": 26,
+        "unique": 25,
+        "credit": 25.5,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "orbit": {
+        "hits": 15,
+        "unique": 15,
+        "credit": 15.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "transform": {
+        "hits": 23,
+        "unique": 9,
+        "credit": 13.02,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "stages": {
+        "hits": 37,
+        "unique": 4,
+        "credit": 15.85,
+        "timeouts": 1,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "packets": {
+        "hits": 7,
+        "unique": 7,
+        "credit": 7.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "returns": {
+        "hits": 16,
+        "unique": 15,
+        "credit": 15.5,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "history": {
+        "hits": 1,
+        "unique": 1,
+        "credit": 1.0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "feedback": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "forced": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      },
+      "blocks": {
+        "hits": 0,
+        "unique": 0,
+        "credit": 0,
+        "timeouts": 0,
+        "resource": 0,
+        "inapplicable": 0,
+        "equal": [],
+        "proper_subset_of": []
+      }
+    },
+    "transfer": {
+      "from": "41",
+      "fresh_solved": 69,
+      "lost": 0,
+      "examples": []
+    }
+  }
+}
