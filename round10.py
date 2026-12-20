@@ -36,12 +36,12 @@ def proves(g, t, r, k, p):
     return round9.proves(g, t, r, k, p)
 
 
-def rows():
-    with LEDGER.open() as stream:
+def rows(ledger=LEDGER):
+    with ledger.open() as stream:
         return list(csv.DictReader(stream))
 
 
-def verify(records):
+def verify(records, check=proves):
     assert __debug__
     keys = [row["reduct"] for row in records]
     assert keys == sorted(set(keys), key=lambda b: (len(b), b))
@@ -49,7 +49,7 @@ def verify(records):
         g = blc.parse(row["reduct"])
         assert i == int(row["case"]) and tier35.simplify(blc.parse(row["source"])) == g
         assert row["always"] in ("yes", "no")
-        assert proves(
+        assert check(
             g,
             row["always"],
             row["proof"],
@@ -59,14 +59,14 @@ def verify(records):
     print(len(keys), Counter((r["always"], r["proof"]) for r in records), flush=True)
 
 
-def collect(parts):
+def collect(parts, ledger=LEDGER, search=new_rules, check=proves):
     """Treat chunk files as untrusted hints. Only publish replayed proofs."""
-    if LEDGER.exists():
-        raise FileExistsError(LEDGER)
+    if ledger.exists():
+        raise FileExistsError(ledger)
     frontier = {b: (count, src) for _, b, count, _, _, src in list(round5.remaining())[1:]}
     d = {}
     for b in frontier:
-        v = new_rules(blc.parse(b))
+        v = search(blc.parse(b))
         if v:
             d[b] = v
     print("New rules", len(d), flush=True)
@@ -96,16 +96,16 @@ def collect(parts):
         if b in d:
             t, r, k, p = d[b]
             result.append([len(result), b, src, count, t, r, k, " ".join(map(str, p))])
-    verify([dict(zip(round6.HEADER, row, strict=True)) for row in result])
-    write(LEDGER.parent, LEDGER.name, [round6.HEADER, *result])
+    verify([dict(zip(round6.HEADER, row, strict=True)) for row in result], check)
+    write(ledger.parent, ledger.name, [round6.HEADER, *result])
 
 
-def publish(records):
+def publish(records, phase="round10"):
     d = round6.resolved(records)
     current = {b: (count, src) for _, b, count, _, _, src in list(round5.remaining())[1:]}
     assert all(current[r["reduct"]] == (int(r["programs"]), r["source"]) for r in records)
     for n in range(41, 45):
-        round5.update(n, d, "round10")
+        round5.update(n, d, phase)
     write(LEDGER.parent, "remaining44.csv", round5.remaining())
 
 

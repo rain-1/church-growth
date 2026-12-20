@@ -1,5 +1,5 @@
 byte,always,proof,input,programs
-0,open,unresolved,,429
+0,open,unresolved,,348
 1,no,native-shape,0,199987762
 2,no,native-shape,1,15014564
 3,no,native-shape,2,113279
@@ -26,7 +26,7 @@ byte,always,proof,input,programs
 34,yes,dag,2,1353
 35,no,dag-point,2,983
 36,no,dag,3,1955
-37,yes,observations,2,2135
+37,yes,observations,2,2160
 38,yes,automaton,8,58
 39,yes,rank-I,2,41
 40,no,raw-dag,0,652
@@ -67,7 +67,7 @@ byte,always,proof,input,programs
 75,no,later-pump,1,2
 76,no,full-flow,1,43
 77,no,carrier,5,171
-78,yes,levels,2,54
+78,yes,levels,2,71
 79,yes,memory,2,107
 80,yes,pair-map,2,71
 81,no,later-flow,1,3
@@ -136,7 +136,7 @@ byte,always,proof,input,programs
 144,yes,observations,4,4
 145,no,hybrid,2,8
 146,yes,countdown,2,16
-147,no,demand,3,28
+147,no,demand,3,29
 148,no,odd-reversal,3,6
 149,no,hybrid,3,18
 150,no,demand-dag,2,13
@@ -149,3 +149,16 @@ byte,always,proof,input,programs
 157,no,table,2,13
 158,no,table,3,5
 159,yes,orbit,16,1
+160,yes,drain-rank,2,8
+161,yes,drain-strip,2,1
+162,yes,drain-delay,2,1
+163,yes,drain-inverse,2,2
+164,yes,drain-compose,2,2
+165,no,eta-obstruction,3,4
+166,yes,drain-append,2,1
+167,yes,drain-partial,2,5
+168,yes,drain-weight,2,8
+169,no,strict-probe,2,1
+170,no,strict,3,2
+171,yes,drain-wave,2,1
+172,no,strict,2,2

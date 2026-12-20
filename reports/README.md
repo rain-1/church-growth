@@ -108,3 +108,8 @@
 106. [Divergence now, or after one more argument?](106-tables.md) gives a finite application table for changing recursive calls and separates 167 direct divergences from 29 probe rejections.
 107. [The two previous orbits determine the next one](107-return.md) proves the smallest outstanding 41-bit reduct always returns a numeral. The return period can be two, three or four.
 108. [Nineteen more 41-bit expressions](108-round10.md) records 283 newly resolved expressions across the joint census and explains the replay.
+109. [Case 9 and the constant probe](109-case-nine.md) explains why one extra argument guarantees numericality for every positive tower height.
+110. [Two iterators, one depth budget](110-depth.md) proves termination by tracking how an outer iterator consumes an inner tower.
+111. [Two interacting classes force a self-application](111-strict.md) synthesizes function classes to prove 22 weak head divergences and one rejection after a probe.
+112. [Using η to rule out a β-normal form](112-eta.md) identifies 18 expressions that cannot give a Church numeral even after allowing η.
+113. [From case 9 to case 18](113-round11.md) tracks all 359 original cases and records 628 new proofs covering 683 programs.

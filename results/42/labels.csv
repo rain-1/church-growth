@@ -1,5 +1,5 @@
 byte,always,proof,input,programs
-0,open,unresolved,,971
+0,open,unresolved,,879
 1,no,native-shape,0,374159363
 2,no,native-shape,1,27972240
 3,no,native-shape,2,212305
@@ -27,7 +27,7 @@ byte,always,proof,input,programs
 34,yes,cycle,2,25059
 35,yes,dag,2,2546
 36,no,later-flow,2,221
-37,yes,observations,2,3838
+37,yes,observations,2,3859
 38,yes,automaton,8,287
 39,no,dag,3,3434
 40,no,dag-point,3,369
@@ -70,7 +70,7 @@ byte,always,proof,input,programs
 77,no,dag,8,29
 78,yes,late,8,98
 79,yes,pair-map,2,123
-80,yes,levels,2,179
+80,yes,levels,2,212
 81,yes,memory,2,171
 82,no,full-flow,1,99
 83,no,later-flow,1,9
@@ -143,11 +143,11 @@ byte,always,proof,input,programs
 150,no,forget,1,3
 151,no,spine450,0,1
 152,yes,hybrid,4,7
-153,no,demand,3,25
+153,no,demand,3,26
 154,no,demand-probe,3,1
 155,no,hybrid,3,16
 156,no,demand-dag,2,45
-157,no,hybrid,2,7
+157,no,hybrid,2,8
 158,yes,observations,4,6
 159,no,demand-dag,3,28
 160,no,hybrid,4,5
@@ -160,3 +160,9 @@ byte,always,proof,input,programs
 167,no,table,2,23
 168,no,table-probe,2,7
 169,no,table,3,6
+170,yes,drain-rank,2,4
+171,yes,drain-partial,2,5
+172,no,strict,3,8
+173,yes,drain-weight,2,14
+174,no,strict,2,4
+175,no,levels,2,1

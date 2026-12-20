@@ -8,11 +8,19 @@ where Cₙ = λf x.fⁿ x, starting at zero. Only F counts toward the program bu
 
 [First results](reports/README.md) · [Census](results/summary.csv) · [All profiles](results/atlas.csv) · [Sample leaders](results/observed.csv) · [Example programs](results/examples.csv)
 
+## Case 9 always gives a numeral
+
+[One constant argument](reports/109-case-nine.md) makes the difference between failure at five and success at **every positive tower height** for inputs at least two. The program also passes at zero and one.
+
+[Round 11](reports/113-round11.md) resolves **53 of the last 144** expressions on the [original 41-bit list](results/cases41.csv). The first of the 91 still open is case 18. The other new proofs use [decreasing depth](reports/110-depth.md), [interacting classes of strict functions](reports/111-strict.md) and [an obstruction using η](reports/112-eta.md).
+
+Across 41–44 bits the [628 proofs](results/round11.csv) cover 683 programs. [7,420 expressions remain open](results/remaining44.csv). Replay with `python3 round11.py`. These tests check whether the output is always a Church numeral. The [running maximum atlas](#how-high-has-each-program-reached) ranks all such programs through 37 bits.
+
 ## Return times and delayed divergence
 
-[The smallest surviving 41-bit expression](reports/107-return.md) from the previous round always returns a Church numeral. A stack can pass through three nonnumerical states before returning to a numeral. Two consecutive orbit tables determine the entire sequence.
+[The smallest surviving 41-bit expression](reports/107-return.md) from round 9 always returns a Church numeral. A stack can pass through three nonnumerical states before returning to a numeral. Two consecutive orbit tables determine the entire sequence.
 
-[New divergence tables](reports/106-tables.md) prove 167 weak head divergences and 29 rejections requiring a probe. Including the latest sweep results, [round 10](reports/108-round10.md) settles **283 expressions covering 301 programs**. Of the original 359 expressions at 41 bits, **144 remain open**. [Browse all 8,048 open expressions](results/remaining44.csv) or replay the [283 proofs](results/round10.csv) with `python3 round10.py`.
+[New divergence tables](reports/106-tables.md) prove 167 weak head divergences and 29 rejections requiring a probe. Including sweep results, [round 10](reports/108-round10.md) settles **283 expressions covering 301 programs**. Of the original 359 expressions at 41 bits, 144 remained open at that point. Replay the [283 proofs](results/round10.csv) with `python3 round10.py`.
 
 ## Earlier frontier passes
 
@@ -30,7 +38,7 @@ where Cₙ = λf x.fⁿ x, starting at zero. Only F counts toward the program bu
 
 [A 43-bit program](reports/92-122.md) always normalizes. It returns a Church numeral on **0 through 121**, then a nonnumerical result at 122. A close relative agrees on which positive inputs are numerical through 12,601. They first disagree at **12,602**, when a cycle length reaches eight.
 
-[The 41–44 bit scans](reports/90-census44.md) cover 3,109,043,653 more programs. We have 329,282,615 proofs of numericality on every Church input and 2,779,752,266 rejections. **8,772 remain open** across [41](results/41/frontier.csv), [42](results/42/frontier.csv), [43](results/43/frontier.csv) and [44 bits](results/44/frontier.csv). These are strict output tests. The growth order is complete through 37 bits.
+[The 41–44 bit scans](reports/90-census44.md) cover 3,109,043,653 more programs. We have 329,283,229 proofs of numericality on every Church input and 2,779,752,335 rejections. **8,089 remain open** across [41](results/41/frontier.csv), [42](results/42/frontier.csv), [43](results/43/frontier.csv) and [44 bits](results/44/frontier.csv). These are strict output tests. The peak ranking covers all always-numerical programs through 37 bits.
 
 [One lazy divergence proof](reports/93-next-input.md) handles 1,288 programs. [List parity and right ranks](reports/91-list-parity.md) settle 27 older holdouts. To check the 43-bit example run `python3 ranges.py lookup 0001010110011001011000000110110001100011010`.
 

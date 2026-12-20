@@ -34,3 +34,22 @@ def rejects(f):
     if (level(t) or 0) > 0:
         return True
     return app(t) and t[1] == Z and (level(t[0]) or 0) >= 2
+
+
+def eta_obstruction(f):
+    """Only for rejection. Positive levels exclude even eta-expanded numerals."""
+    from symbolic import I, free, lam, replace
+
+    def contract(t):
+        if type(t) == int:
+            return t
+        if app(t):
+            return tuple(map(contract, t))
+        b = contract(t[0])
+        if app(b) and b[1] == 0 and not free(b[0]):
+            return replace(b[0], I)
+        return (b,)
+
+    g = contract(f)
+    # Omit the Z exception in rejects(). I can be eta-expanded to C1.
+    return lam(g) and (level(g[0]) or 0) > 0
