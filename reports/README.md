@@ -158,3 +158,5 @@
 156. [Two tiny programs and a closed algebra of operators](156-staircase.md) adjoins positive powers to prove closure, then uses a second induction on the diagonal.
 157. [31 source programs still open at 41 bits](157-round17.md) reports 1,530 new verdicts across 41–44 bits and separates divergent programs from terminating counterexamples.
 158. [Let a closed-term proof answer a question about a function](158-lookup.md) uses exact Lambweh lookups to prove 665 missing inputs and distinguishes head demand from full demand.
+159. [What does our fastest program do with a two?](159-fast-growers.md) follows the leading programs from repeated self-powers to the 37-bit champion and a faster 41-bit example.
+160. [Four bits beat any fixed seed tree](160-feedback-ladder.md) proves that feedback depth decides the comparison before the seed, across an infinite family of numerical programs.

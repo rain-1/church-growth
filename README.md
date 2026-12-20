@@ -8,6 +8,10 @@ where Cₙ = λf x.fⁿ x, starting at zero. Only F counts toward the program bu
 
 [First results](reports/README.md) · [Census](results/summary.csv) · [All profiles](results/atlas.csv) · [Sample leaders](results/observed.csv) · [Example programs](results/examples.csv)
 
+## How fast can 37 bits grow?
+
+[What does our fastest program do with a two?](reports/159-fast-growers.md) follows the leading tiers through the proved winner at 38 bits. A [41-bit extension](reports/160-feedback-ladder.md) repeats the whole champion. It eventually beats every fixed enlargement of the seed tree at the previous feedback level. Run `python3 feedback_ladder.py` to print the programs.
+
 ## Exact lookup across both projects
 
 [Round 18](reports/158-lookup.md) proves **665 more programs have a missing input**. Of the [3,644 remaining expressions](results/remaining44.csv), 31 come from 41-bit sources. Use the [Lambweh reader](https://github.com/rain-1/lambweh/blob/master/reports/76-lookup.md) to query weak-head halting, full normalization, strict Church output and the running maximum atlas together. With the repositories side by side, run these from Church Growth.
