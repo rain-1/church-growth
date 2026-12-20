@@ -128,3 +128,12 @@
 126. [The exceptional zero really diverges](126-zero.md) completes the domain of the 43-bit program computing nⁿ on positive inputs.
 127. [Why even and odd inputs need different inductions](127-mixed.md) combines a finite orbit on one branch with an invariant on the other.
 128. [From 71 to 48 open expressions](128-round13.md) records 712 new decisions and 136 complete domains.
+129. [Case 81 and the disappearing third argument class](129-actions.md) tracks three columns instead of evaluating the full tower.
+130. [Case 86 and a safe way to use the argument twice](130-stages.md) proves termination for nested definitions and repeated applications on an independent seed.
+131. [Case 83 and the difference between two heights](131-offsets.md) uses one shared parameter and proves an output congruence modulo twelve.
+132. [Counting ignored arguments with an unknown clock](132-balance.md) turns equations on open terms into binder cancellation proofs.
+133. [Two countdowns inside case 262](133-boundary.md) shows how a second stack appears just before the first one empties.
+134. [Case 181 needs only the diagonal](134-two-cycle.md) proves a constant zero result from an odd exponent and a two-cycle.
+135. [Cases 243 and 244 append entire runs](135-runs.md) shows how to consume arguments in pairs even when the run length is odd.
+136. [Moving a repeated argument through a tower](136-transport.md) proves an exact nⁿ law in case 103 and reuses depth bounds in a second loop.
+137. [From 48 to 20 open expressions](137-round14.md) records 235 new proofs covering 246 programs.
