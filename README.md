@@ -8,6 +8,10 @@ where Cₙ = λf x.fⁿ x, starting at zero. Only F counts toward the program bu
 
 [First results](reports/README.md) · [Census](results/summary.csv) · [All profiles](results/atlas.csv) · [Sample leaders](results/observed.csv) · [Example programs](results/examples.csv)
 
+## The seventh pass sweeps the whole remaining frontier
+
+[Round 7](results/round7.csv) re-runs every proof rule over all remaining frontier rows — not just the 41-bit slice — plus [wider moduli and exact mid-range scans](reports/103-wide-mod.md). The first 1,713 expressions (all of 41 and 42 bits, part of 43) are processed: **674 resolved**, 373 numerical and 301 rejections, replayable with `python3 round7.py`. Open programs at 41–44 bits drop from 11,812 to **11,133**: [448 at 41](results/41/frontier.csv), [1,008 at 42](results/42/frontier.csv), [2,795 at 43](results/43/frontier.csv), [6,882 at 44](results/44/frontier.csv). **10,387 expressions remain**, starting with 163 at 41 bits. Run `python3 -m unittest test_round7` for the controls.
+
 ## Four more provers on the 41-bit slice
 
 The sixth pass [decides 195 of the 359 remaining 41-bit expressions](results/round6.csv): **104 always numerical** and **91 rejections**, replayable with `python3 round6.py`. New rules: [a conjunction of inductive observations](reports/99-observations.md), [recursive argument demands](reports/100-demands.md), [odd powers of reversal stacks](reports/101-odd-reversal.md) and [countdown towers with a finite boundary](reports/102-countdown.md). Two 43-bit and three 44-bit programs share resolved reducts.

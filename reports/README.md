@@ -102,3 +102,4 @@
 100. [Divergence from recursively defined argument demands](100-demands.md) proves weak head divergence when each cycle demands an argument that is itself divergent, with an optional probe.
 101. [An odd power of a reversal stack fails the strict reader](101-odd-reversal.md) tracks reversal counts exactly and rejects outputs whose level is positive.
 102. [An initial stack, a long countdown and a finite boundary](102-countdown.md) proves numericality of countdown towers by an exact finite transition table plus a height grade.
+103. [Wider moduli and exact mid-range scans](103-wide-mod.md) re-runs all frontier rules over every remaining row and resolves 674 expressions, mostly at 42 and 43 bits.
