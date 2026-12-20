@@ -153,3 +153,7 @@
 151. [Case 305 exposes the wrong first binder](151-last.md) follows an odd power through four arguments.
 152. [The identity function except at four](152-spike.md) finds a single output of 256 amid an otherwise exact identity function.
 153. [All 359 expressions on the original 41-bit list have verdicts](153-round16.md) records 61 new proofs and separates the two frontiers.
+154. [The proof was smaller before simplification](154-origin.md) transfers weak-head proofs to demanded prefixes and recognizes closed numeral trees.
+155. [A diagonal doubles the argument block](155-blocks.md) proves universal numericality by spending pairs and moving heights.
+156. [Two tiny programs and a closed algebra of operators](156-staircase.md) adjoins positive powers to prove closure, then uses a second induction on the diagonal.
+157. [31 source programs still open at 41 bits](157-round17.md) reports 1,530 new verdicts across 41–44 bits and separates divergent programs from terminating counterexamples.

@@ -1,5 +1,5 @@
 byte,always,proof,input,programs
-0,open,unresolved,,1679
+0,open,unresolved,,1216
 1,no,native-shape,0,696659978
 2,no,native-shape,1,52200702
 3,no,native-shape,2,400132
@@ -178,7 +178,7 @@ byte,always,proof,input,programs
 185,no,hybrid,2,44
 186,no,demand-dag,2,65
 187,no,hybrid,3,52
-188,no,demand,2,22
+188,no,demand,2,24
 189,no,demand-dag,3,30
 190,no,hybrid,5,6
 191,no,hybrid,4,15
@@ -232,3 +232,16 @@ byte,always,proof,input,programs
 239,yes,return-mirror,2,4
 240,yes,return-surplus,2,14
 241,yes,return-consume,2,1
+242,no,source-internal,0,19
+243,no,source-flow,0,73
+244,no,source-algebra,0,48
+245,no,source-weight,0,164
+246,no,source-layers,0,2
+247,no,source-shape,1,36
+248,yes,source-protect,0,1
+249,no,source-shape,0,30
+250,no,source-deep_pump,0,1
+251,no,source-triangular,0,2
+252,no,source-shape,2,3
+253,no,source-reserve,0,2
+254,yes,by-rank,,80

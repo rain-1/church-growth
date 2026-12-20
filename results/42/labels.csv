@@ -1,5 +1,5 @@
 byte,always,proof,input,programs
-0,open,unresolved,,676
+0,open,unresolved,,497
 1,no,native-shape,0,374159363
 2,no,native-shape,1,27972240
 3,no,native-shape,2,212305
@@ -195,3 +195,18 @@ byte,always,proof,input,programs
 202,yes,packet-triple,2,1
 203,no,packet-fixed,2,1
 204,yes,return-mirror,2,1
+205,no,source-weight,0,43
+206,no,source-internal,0,2
+207,no,source-algebra,0,13
+208,no,source-flow,0,18
+209,yes,source-double,2,2
+210,yes,source-fixed,2,1
+211,yes,source-erase,2,1
+212,yes,source-positive,0,56
+213,yes,source-block,2,2
+214,yes,source-staircase,2,2
+215,yes,source-return,2,3
+216,no,source-shape,1,31
+217,no,source-shape,0,3
+218,yes,source-suffix,0,1
+219,yes,source-large,0,1
