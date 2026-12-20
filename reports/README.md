@@ -137,3 +137,9 @@
 135. [Cases 243 and 244 append entire runs](135-runs.md) shows how to consume arguments in pairs even when the run length is odd.
 136. [Moving a repeated argument through a tower](136-transport.md) proves an exact nⁿ law in case 103 and reuses depth bounds in a second loop.
 137. [From 48 to 20 open expressions](137-round14.md) records 235 new proofs covering 246 programs.
+138. [Case 102 resets every three steps](138-three.md) counts the arguments left after expanding a power.
+139. [Case 100 diverges on exactly the odd inputs above one](139-odd.md) finds a parity switch between a numerical reset and a forced return.
+140. [Four coupled diagonals, 512 levels apart](140-coupled.md) synthesizes the induction needed to normalize a family of applications.
+141. [Case 101 needs a normalization proof to reach a loop](141-loop.md) proves weak head divergence at four.
+142. [Two failed numeral tests with a visible lambda](142-fixed.md) distinguishes cases 252 and 253 from genuine weak head divergence.
+143. [Three argument orders reduce the 41-bit list to fifteen](143-round15.md) records 27 new decisions and the extended 44-bit label format.

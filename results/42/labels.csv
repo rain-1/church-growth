@@ -1,5 +1,5 @@
 byte,always,proof,input,programs
-0,open,unresolved,,682
+0,open,unresolved,,679
 1,no,native-shape,0,374159363
 2,no,native-shape,1,27972240
 3,no,native-shape,2,212305
@@ -191,3 +191,6 @@ byte,always,proof,input,programs
 198,yes,actions,8,1
 199,yes,balance-undo,2,1
 200,yes,actions,6,2
+201,yes,packet-four,2,1
+202,yes,packet-triple,2,1
+203,no,packet-fixed,2,1

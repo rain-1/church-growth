@@ -1,0 +1,11 @@
+rank,always,proof,input
+1229516334,no,packet-odd,3
+1229516336,no,packet-triple,3
+1229516342,no,packet-coupled,4
+1368409435,no,packet-odd,3
+1368409437,yes,packet-square,3
+1368409443,no,packet-coupled,4
+1368908977,no,packet-odd,3
+1368908979,yes,packet-triple,2
+1371718612,yes,packet-four,2
+1371718614,yes,packet-triple,2

@@ -109,6 +109,11 @@ def lookup(bits):
         code=src.read(1)[0]
     with (root/'labels.csv').open() as f:
         row=next(t for t in csv.DictReader(f) if int(t['byte'])==code)
+    if row['proof'] == 'by-rank':
+        with (root/'by_rank.csv').open() as f:
+            entry = next(t for t in csv.DictReader(f) if int(t['rank']) == r)
+        assert entry['always'] == row['always']
+        row = entry
     return r,row['always'],row['proof'],row['input']
 
 

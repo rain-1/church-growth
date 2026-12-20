@@ -183,6 +183,10 @@ def update(n, d, phase="round5"):
     codes = {(t, r, k): int(i) for i, t, r, k, _ in table}
     assert codes["open", "unresolved", ""] == 0
     counts = Counter({int(i): int(c) for i, _, _, _, c in table})
+    # Reserve two final labels for proofs indexed by rank. Keep the
+    # verdict available from the byte alone, including for bulk readers.
+    extra = folder / "by_rank.csv"
+    details = list(rows(extra)) if extra.exists() else [["rank", "always", "proof", "input"]]
     changes = {}
     left = [header]
     for row in frontier:
@@ -199,7 +203,11 @@ def update(n, d, phase="round5"):
             if r.startswith("raw-slice-")
             else r
         )
-        code = codes.setdefault((t, label, str(k)), max(codes.values()) + 1)
+        key = (t, label, str(k))
+        if key not in codes and max(codes.values()) >= 253:
+            key = (t, "by-rank", "")
+            details.append([rank, t, r, str(k)])
+        code = codes.setdefault(key, max(codes.values()) + 1)
         changes[int(rank)] = code
         counts[0] -= 1
         counts[code] += 1
@@ -229,7 +237,16 @@ def update(n, d, phase="round5"):
     assert stats.total() == at
     fields, summary = rows(folder / "summary.csv")
     summary[2:5] = [stats[t] for t in ("yes", "no", "open")]
-    summary[-1] = max(int(k) for (t, r, k) in codes if t == "no")
+    summary[-1] = max(
+        [int(k) for t, r, k in codes if t == "no" and k]
+        + [int(k) for _, t, _, k in details[1:] if t == "no"]
+    )
+    if len(details) > 1:
+        details[1:] = sorted(details[1:], key=lambda row: int(row[0]))
+        assert len({int(row[0]) for row in details[1:]}) == len(details) - 1
+        for t in ("yes", "no"):
+            assert sum(row[1] == t for row in details[1:]) == counts[codes.get((t, "by-rank", ""))]
+        write(folder, extra.name, details)
     update_proofs(folder, d, phase)
     tmp.replace(path)
     write(folder, "labels.csv", updated)
