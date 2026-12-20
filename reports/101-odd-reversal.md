@@ -1,27 +1,33 @@
 # An odd power of a reversal stack fails the strict reader
 
-The [finite evaluator](../dag38.py) gained a `rev` node that tracks how many times a reversal R has been applied without expanding the stack: R a b = b a, and applying R twice to the same seed cancels (`reverse` in [dag38.py](../dag38.py)). [odd41.py](../odd41.py) uses the exact level of such a stack to reject programs whose output can never be a Church numeral.
+Use full β-normalization without η, M = Cₙ, Z = C₀ and R = λa b.b a. Write X₀ = S for an odd Church numeral of index at least three, and Xᵢ₊₁ = R Xᵢ. Powers denote iteration. This corrects the explanation of the round 6 test. Its level is a **lower bound**, and two R's on the same side do not cancel.
 
-Use full β-normalization without η, M=Cₙ, Z=C₀ and R=λa b.b a. Define the **level** of a term by
+## The odd return theorem
 
-* level(M)=0;
-* level(h x)=3^k if h is a chain of k level-0 heads ending in R and level(x)=0;
-* level(a b)=level(b) if level(a)=0, and level(a b)=level(a)−1 if level(a)≥2 and level(b)=0;
-* otherwise undefined.
+If T is another such odd numeral, Xᵢ² T reduces to an odd numeral of index at least three for every i ≥ 1.
 
-**Claim.** If F=λx.t is closed and level(t)>0, or t=X Z with level(t[0])≥2 (X the outer variable), then F Cₙ is not a Church numeral for the inputs the search certifies — concretely, the strict reader fails. The level counts surviving binders after the reversal stack has collapsed: each R over a level-0 stack triples the remaining count, and an odd power leaves a positive residue that the two-binder numeral test cannot accept.
+For i = 1, each step applies the current numeral to S. In general R a (R b) reduces to a b. Thus Xⱼ Xⱼ = S S. For T = Cₖ and i ≥ 2 we have
 
-## Why the level is exact
+    Xᵢ T = Xᵢ₋₁^k
+    Xᵢ² T = Xᵢ₋₁^(k−1) (S S).
 
-R reverses an application stack. A stack of k copies of M on top of R applied to a level-0 term produces 3^k applications before the seed is reached; the `rev` node in [dag38.py](../dag38.py) accumulates the count j exactly instead of expanding the tower, and two `rev` nodes with counts j and l cancel by min(j,l). Modes 4–8 of `classify` combine this with the cycle and suffix tests of [notes 95](95-folding.md) and [98](98-suffix.md). The `rejects` test only fires when the level computation is defined, so undefined shapes leave the case open.
+Since k−1 is even, use the result for i−1 repeatedly. This proves the theorem by induction on height. The numeral after each pair may have a different index.
 
-## Limitations
+In particular any positive odd power of Xᵢ applied to T leaves an odd power of Xᵢ₋₁ when i ≥ 2. And every positive power of Xᵢ for i ≥ 1 fails the strict numeral test. Apply it to a fresh f. The head is f with one or more arguments Xᵢ₋₁. A numeral on f must expose a lambda.
 
-The level algebra covers M, R, Z and their applications only. It proves failure of the strict numeral test, not divergence: the same programs may still normalize. The witness input in the ledger is the one the search certified, not necessarily the first failure.
+## The rule
+
+[odd41.py](../odd41.py) works for every odd n ≥ 3. Level zero denotes an odd numeral of index ≥ 3. A positive level d guarantees a positive odd power of Xᵢ for some i ≥ d. An undefined level gives no information.
+
+* M has level zero. Applying one level-zero term to another preserves level zero.
+* A chain of k nested level-zero iterators on R makes at least 3ᵏ layers on a level-zero seed. This follows by multiplication of the positive odd iteration counts.
+* A level-zero iterator on a positive level preserves the lower bound. It multiplies two odd exponents.
+* A level d ≥ 2 on a level-zero argument gives level d−1 by the theorem.
+
+The final Z test also rejects Xᵢ^p Z for i ≥ 2 and odd p. For p = 1 this is I. The next two iterations produce Xᵢ₋₁ and S S. If p ≥ 5, an odd number of steps remains on the numeral S S. Thus for p = 3 or p ≥ 5 a positive-level power survives.
 
 ## Example and check
 
-    00010101010101101010000001101101001101010
-    F = λa.((((((a a) a) λb c.c b) a) (a a)) a)
+Case 7, `00010101010101101010000001101101001101010`, has body Xₕ (M M) M with S = M and h = n^(n^n). Its output at n = 3 still has level at least one. The witness 3 need not be the first failure. This proves nonnumericality, with no inference of divergence.
 
-is rejected by `odd41.rejects(F)`, certified at input 3 in [the ledger](../results/round6.csv); direct evaluation gives numerals at inputs 0 and 1. Six of the 359 expressions were rejected this way. Run `python3 -m unittest test_round6.Examples.test_examples`.
+Run `python3 -m unittest test_round6.Examples.test_examples` and `python3 round6.py`. Six rejections in [round 6](../results/round6.csv) use this rule. The related [finite evaluator](../dag38.py) can use exact paired cancellation when both depths are known. With an unknown prefix it retains only a guaranteed suffix above an opaque seed. [Note 107](107-return.md) extends the return theorem to even inputs.

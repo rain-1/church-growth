@@ -99,9 +99,12 @@
 97. [The smallest surviving expression is now 41 bits](97-frontier.md) resolves 9,329 of the 22,173 distinct holdouts from the four new scans.
 98. [Throw away the first million steps](98-suffix.md) keeps only the last few iterations and resolves 1,597 further cases across the combined search.
 99. [Induction from a conjunction of observations](99-observations.md) proves numericality of a tower from a finite invariant preserved by its step, with independent parity classes.
-100. [Divergence from recursively defined argument demands](100-demands.md) proves weak head divergence when each cycle demands an argument that is itself divergent, with an optional probe.
-101. [An odd power of a reversal stack fails the strict reader](101-odd-reversal.md) tracks reversal counts exactly and rejects outputs whose level is positive.
+100. [Divergence from recursively defined argument demands](100-demands.md) explains how a recursive demand on arguments can force divergence, with an optional probe.
+101. [An odd power of a reversal stack fails the strict reader](101-odd-reversal.md) uses a lower bound on the height of the surviving reversal stack.
 102. [An initial stack, a long countdown and a finite boundary](102-countdown.md) proves numericality of countdown towers by an exact finite transition table plus a height grade.
 103. [Wider moduli and exact mid-range scans](103-wide-mod.md) re-runs all frontier rules over every remaining row and resolves 674 expressions, mostly at 42 and 43 bits.
 104. [The eighth pass continues the sweep](104-round8.md) resolves 1,879 further expressions, mostly at 44 bits, with the same rules.
 105. [The ninth pass](105-round9.md) resolves 177 more at 44 bits, bringing the open frontier to 9,073 programs.
+106. [Divergence now, or after one more argument?](106-tables.md) gives a finite application table for changing recursive calls and separates 167 direct divergences from 29 probe rejections.
+107. [The two previous orbits determine the next one](107-return.md) proves the smallest outstanding 41-bit reduct always returns a numeral. The return period can be two, three or four.
+108. [Nineteen more 41-bit expressions](108-round10.md) records 283 newly resolved expressions across the joint census and explains the replay.

@@ -8,19 +8,21 @@ where Cₙ = λf x.fⁿ x, starting at zero. Only F counts toward the program bu
 
 [First results](reports/README.md) · [Census](results/summary.csv) · [All profiles](results/atlas.csv) · [Sample leaders](results/observed.csv) · [Example programs](results/examples.csv)
 
-## The seventh and eighth passes sweep the whole remaining frontier
+## Return times and delayed divergence
 
-[Rounds 7–9](results/round7.csv) re-run every proof rule over all remaining frontier rows — not just the 41-bit slice — plus [wider moduli and exact mid-range scans](reports/103-wide-mod.md). Together they resolve **2,730 expressions** (1,653 numerical, 1,077 rejections), replayable with `python3 round7.py`, `python3 round8.py` and `python3 round9.py`. Open programs at 41–44 bits drop from 11,812 to **9,073**: [448 at 41](results/41/frontier.csv), [1,008 at 42](results/42/frontier.csv), [2,418 at 43](results/43/frontier.csv), [5,199 at 44](results/44/frontier.csv). **8,331 expressions remain**, starting with 163 at 41 bits. Run `python3 -m unittest test_round7 test_round8 test_round9` for the controls.
+[The smallest surviving 41-bit expression](reports/107-return.md) from the previous round always returns a Church numeral. A stack can pass through three nonnumerical states before returning to a numeral. Two consecutive orbit tables determine the entire sequence.
 
-## Four more provers on the 41-bit slice
+[New divergence tables](reports/106-tables.md) prove 167 weak head divergences and 29 rejections requiring a probe. Including the latest sweep results, [round 10](reports/108-round10.md) settles **283 expressions covering 301 programs**. Of the original 359 expressions at 41 bits, **144 remain open**. [Browse all 8,048 open expressions](results/remaining44.csv) or replay the [283 proofs](results/round10.csv) with `python3 round10.py`.
 
-The sixth pass [decides 195 of the 359 remaining 41-bit expressions](results/round6.csv): **104 always numerical** and **91 rejections**, replayable with `python3 round6.py`. New rules: [a conjunction of inductive observations](reports/99-observations.md), [recursive argument demands](reports/100-demands.md), [odd powers of reversal stacks](reports/101-odd-reversal.md) and [countdown towers with a finite boundary](reports/102-countdown.md). Two 43-bit and three 44-bit programs share resolved reducts.
+## Earlier frontier passes
 
-**11,061 expressions remain open**: [449 programs at 41 bits](results/41/frontier.csv), [1,320 at 42](results/42/frontier.csv), [3,156 at 43](results/43/frontier.csv) and [6,887 at 44](results/44/frontier.csv). Browse them [shortest first](results/remaining44.csv). Run `python3 -m unittest test_round6` for the controls.
+[Rounds 7](results/round7.csv), [8](results/round8.csv) and [9](results/round9.csv) resolved 2,730 additional expressions using [wider moduli and mid-range scans](reports/103-wide-mod.md) alongside the earlier rules. The sweep continued in round 10.
+
+[Round 6](results/round6.csv) decided 195 of 359 expressions at 41 bits. Its methods include [inductive observations](reports/99-observations.md), [recursive argument demands](reports/100-demands.md), [odd powers of reversal stacks](reports/101-odd-reversal.md) and [countdown towers](reports/102-countdown.md).
 
 ## Four proofs of numericality and two failures at four
 
-[The six shortest expressions](reports/97-frontier.md) from the 41–44 bit scans are settled. The new rules resolve **10,917 of 22,173** distinct holdouts, covering 12,576 programs. Browse the [remaining 11,256 expressions, shortest first](results/remaining44.csv) or [replay the new proofs](results/round5.csv) with `python3 round5.py`.
+[The six shortest expressions](reports/97-frontier.md) from the 41–44 bit scans are settled. The new rules resolve **10,917 of 22,173** distinct holdouts, covering 12,576 programs. That left 11,256 expressions at the time. [Replay the round 5 proofs](results/round5.csv) with `python3 round5.py`.
 
 [Throw away the first million steps](reports/98-suffix.md) shows why the last few iterations can settle an entire computation. [Induction on pairs of levels](reports/94-pairs.md) lets two towers have unrelated heights. [Numerals inside loops](reports/95-folding.md) explains two first failures at height 256. [Forgetting an argument](reports/96-forgetting.md) finds loops where even the arguments consumed at every step keep changing.
 
@@ -28,7 +30,7 @@ The sixth pass [decides 195 of the 359 remaining 41-bit expressions](results/rou
 
 [A 43-bit program](reports/92-122.md) always normalizes. It returns a Church numeral on **0 through 121**, then a nonnumerical result at 122. A close relative agrees on which positive inputs are numerical through 12,601. They first disagree at **12,602**, when a cycle length reaches eight.
 
-[The 41–44 bit scans](reports/90-census44.md) cover 3,109,043,653 more programs. We have 329,280,803 proofs of numericality on every Church input and 2,779,750,838 rejections. **12,012 remain open** across [41](results/41/frontier.csv), [42](results/42/frontier.csv), [43](results/43/frontier.csv) and [44 bits](results/44/frontier.csv). These are strict output tests. The growth order is complete through 37 bits.
+[The 41–44 bit scans](reports/90-census44.md) cover 3,109,043,653 more programs. We have 329,282,615 proofs of numericality on every Church input and 2,779,752,266 rejections. **8,772 remain open** across [41](results/41/frontier.csv), [42](results/42/frontier.csv), [43](results/43/frontier.csv) and [44 bits](results/44/frontier.csv). These are strict output tests. The growth order is complete through 37 bits.
 
 [One lazy divergence proof](reports/93-next-input.md) handles 1,288 programs. [List parity and right ranks](reports/91-list-parity.md) settle 27 older holdouts. To check the 43-bit example run `python3 ranges.py lookup 0001010110011001011000000110110001100011010`.
 
