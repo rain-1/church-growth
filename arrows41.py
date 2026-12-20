@@ -26,6 +26,24 @@ class Outside(Exception):
 
 
 R = "R"
+W = "W"
+
+
+def letter(t, env):
+    """λa b. composition of a and numerals on b, or a applied to η(b)."""
+    if not lam(t[0]):
+        return False
+    b = t[0][0]
+    if b == (1, ((1, 0),)):
+        return True
+    seen = False
+    while app(b):
+        h, b = b
+        if h == 1:
+            seen = True
+        elif type(h) != int or h < 2 or env[h - 2] != N:
+            return False
+    return seen and b == 0
 
 
 def bounded(v):
@@ -39,7 +57,7 @@ def bounded(v):
     return False
 
 
-def prove(f, minimum=2, parity=None, right=False, limit=1500):
+def prove(f, minimum=2, parity=None, right=False, limit=1500, words=False):
     fuel = limit
 
     def tick():
@@ -59,6 +77,8 @@ def prove(f, minimum=2, parity=None, right=False, limit=1500):
             return DUP
         if app(t):
             return act(run(t[0], env), run(t[1], env))
+        if words and letter(t, env):
+            return W
         if not free(t[0]):
             return const(run(t[0], (TOP,) + env))
         return ("l", t[0], tuple(v if free(t, i) else TOP for i, v in enumerate(env)))
@@ -80,6 +100,10 @@ def prove(f, minimum=2, parity=None, right=False, limit=1500):
         tick()
         if d == TOP or x == d:
             return True
+        if words and d == W:
+            return x in (N, ID)
+        if words and d == Z and x[0] == "l":
+            return act(x, TOP) == ID
         if d == R:
             if x in (N, ID):
                 return True
@@ -108,6 +132,12 @@ def prove(f, minimum=2, parity=None, right=False, limit=1500):
             return const(x)
         if g == DUP:
             return act(x, x)
+        if words and g == W:
+            if x in (N, Z):
+                return x
+            return W if fits(x, W) else TOP
+        if words and g == N and x == W:
+            return W
         if right and fits(g, R):
             if x in (N, ID, Z):
                 return x
@@ -130,10 +160,12 @@ def prove(f, minimum=2, parity=None, right=False, limit=1500):
         if g[0] == "p":
             y = g[1]
             for i in range(minimum + 1):
-                for d in (x, N, ID, CN, Z, R, P, T, end(T)):
+                for d in (x, N, ID, CN, Z, R, P, T, end(T), W):
+                    if d == W and not words:
+                        continue
                     if d == R and not right:
                         continue
-                    if d not in (N, ID, BUILD, DUP, R) and d[0] not in ("e", "c"):
+                    if d not in (N, ID, BUILD, DUP, R, W) and d[0] not in ("e", "c"):
                         continue
                     if d[0] == "c" and d[1] not in (N, ID):
                         continue

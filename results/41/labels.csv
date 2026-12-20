@@ -1,5 +1,5 @@
 byte,always,proof,input,programs
-0,open,unresolved,,314
+0,open,unresolved,,267
 1,no,native-shape,0,199987762
 2,no,native-shape,1,15014564
 3,no,native-shape,2,113279
@@ -131,12 +131,12 @@ byte,always,proof,input,programs
 139,no,forget,1,1
 140,no,raw-slice,0,3
 141,no,spine450,1,1
-142,yes,hybrid,4,5
+142,yes,hybrid,4,6
 143,no,demand,2,7
 144,yes,observations,4,4
 145,no,hybrid,2,8
 146,yes,countdown,2,16
-147,no,demand,3,29
+147,no,demand,3,30
 148,no,odd-reversal,3,6
 149,no,hybrid,3,18
 150,no,demand-dag,2,13
@@ -170,3 +170,13 @@ byte,always,proof,input,programs
 178,yes,pull-levels,2,2
 179,yes,pull-observe,2,1
 180,yes,parity,2,1
+181,no,guard,1,2
+182,no,guard-probe,0,1
+183,yes,words,2,18
+184,no,guard,2,6
+185,no,guard,4,3
+186,no,guard,3,3
+187,yes,mixed,4,9
+188,no,word-rank,3,1
+189,no,guard-probe,2,1
+190,no,guard,0,1

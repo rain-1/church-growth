@@ -1,5 +1,5 @@
 byte,always,proof,input,programs
-0,open,unresolved,,4163
+0,open,unresolved,,3717
 1,no,native-shape,0,1304931656
 2,no,native-shape,1,97372327
 3,no,native-shape,2,741177
@@ -28,7 +28,7 @@ byte,always,proof,input,programs
 35,no,flow,1,17353
 36,yes,dag,2,12705
 37,no,dag-point,3,1816
-38,yes,observations,2,15776
+38,yes,observations,2,15787
 39,yes,transfer,1,654
 40,no,raw-dag,1,167
 41,yes,raw-dag,2,1843
@@ -182,7 +182,7 @@ byte,always,proof,input,programs
 189,no,spine450,8,1
 190,no,spine450,0,1
 191,no,point-8-12,4,3
-192,no,demand,3,126
+192,no,demand,3,129
 193,no,hybrid,2,83
 194,no,demand-dag,2,106
 195,no,wide-dag,2,14
@@ -190,7 +190,7 @@ byte,always,proof,input,programs
 197,yes,hybrid,4,87
 198,yes,observations,6,15
 199,no,hybrid,4,28
-200,no,demand,2,77
+200,no,demand,2,78
 201,no,wide-dag,4,1
 202,no,hybrid,3,74
 203,yes,observations,4,58
@@ -223,3 +223,15 @@ byte,always,proof,input,programs
 230,yes,arrow,2,102
 231,yes,pull-levels,2,5
 232,no,nested,3,3
+233,no,guard-probe,0,5
+234,no,guard-probe,2,19
+235,no,guard,2,141
+236,no,guard,0,19
+237,no,guard-probe,1,3
+238,no,guard,3,68
+239,yes,mixed,4,102
+240,no,guard,1,10
+241,no,guard,4,6
+242,yes,words,2,51
+243,no,guard-probe,3,4
+244,no,guard,5,3

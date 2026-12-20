@@ -121,3 +121,10 @@
 119. [Moving an iteration across an argument](119-precompose.md) puts three loops within reach of earlier automatic provers.
 120. [An exact growth law with only zero left open](120-zero.md) proves that a 43-bit self-application gives the numeral nⁿ on every positive input.
 121. [Two arguments, two different domains](121-round12.md) records 750 new proofs, including 20 of the 91 surviving 41-bit cases.
+122. [A recursive call can return a lambda and still prove divergence](122-guard.md) resolves case 66 by counting how many arguments force a loop.
+123. [Case 68 and the fixed diagonal](123-diagonals.md) propagates divergence of a single self-application to arbitrarily high towers.
+124. [A genuine alternating domain from a delayed loop](124-domains.md) explains why case 278 diverges at every positive even input and returns numerals everywhere else.
+125. [Self-application has an exact rank in a composition calculus](125-words.md) proves case 104 always normalizes and loses numericality at three.
+126. [The exceptional zero really diverges](126-zero.md) completes the domain of the 43-bit program computing nⁿ on positive inputs.
+127. [Why even and odd inputs need different inductions](127-mixed.md) combines a finite orbit on one branch with an invariant on the other.
+128. [From 71 to 48 open expressions](128-round13.md) records 712 new decisions and 136 complete domains.

@@ -1,5 +1,7 @@
 # An exact growth law with only zero left open
 
+*Update. [Note 126](126-zero.md) proves weak head divergence at zero.*
+
 The 43-bit program at rank 770617622 is
 
     0100011010000001010111001110011100011011010
