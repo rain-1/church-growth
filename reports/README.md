@@ -157,3 +157,4 @@
 155. [A diagonal doubles the argument block](155-blocks.md) proves universal numericality by spending pairs and moving heights.
 156. [Two tiny programs and a closed algebra of operators](156-staircase.md) adjoins positive powers to prove closure, then uses a second induction on the diagonal.
 157. [31 source programs still open at 41 bits](157-round17.md) reports 1,530 new verdicts across 41–44 bits and separates divergent programs from terminating counterexamples.
+158. [Let a closed-term proof answer a question about a function](158-lookup.md) uses exact Lambweh lookups to prove 665 missing inputs and distinguishes head demand from full demand.

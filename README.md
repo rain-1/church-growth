@@ -8,13 +8,21 @@ where Cₙ = λf x.fⁿ x, starting at zero. Only F counts toward the program bu
 
 [First results](reports/README.md) · [Census](results/summary.csv) · [All profiles](results/atlas.csv) · [Sample leaders](results/observed.csv) · [Example programs](results/examples.csv)
 
+## Exact lookup across both projects
+
+[Round 18](reports/158-lookup.md) proves **665 more programs have a missing input**. Of the [3,644 remaining expressions](results/remaining44.csv), 31 come from 41-bit sources. Use the [Lambweh reader](https://github.com/rain-1/lambweh/blob/master/reports/76-lookup.md) to query weak-head halting, full normalization, strict Church output and the running maximum atlas together. With the repositories side by side, run these from Church Growth.
+
+    python3 ../lambweh/build_church.py .
+    python3 ../lambweh/lookup.py --tail 000101100001101000011010
+    python3 round18.py
+
 ## 41-bit source programs · 31 still open
 
 [Round 17](reports/157-round17.md) resolves 182 of the previous 213 programs. Of **242,222,714** programs originally written in 41 bits, **26,386,928** always return Church numerals, **215,835,755** fail on some input and [**31 remain open**](results/41/frontier.csv). The [359 expressions](results/cases41.csv) completed in [round 16](reports/153-round16.md) were measured *after* simplification. Simplification can make programs longer.
 
 [Replaying weak-head proofs](reports/154-origin.md) establishes that 102 of the new 41-bit rejections diverge under full normalization on every input. Six others terminate at the witness with the wrong shape. [Doubling an argument block](reports/155-blocks.md) and [closing an algebra under powers](reports/156-staircase.md) explain the shortest positive cases.
 
-Across sizes 41–44 the [new ledger](results/round17.csv) covers 1,530 source programs. [4,285 distinct expressions](results/remaining44.csv) remain open. Replay with `python3 round17.py`. The [running maximum ordering](reports/75-atlas37.md) is complete through 37 bits.
+Across sizes 41–44 the [round 17 ledger](results/round17.csv) covered 1,530 source programs, leaving 4,285 expressions at that point. Replay with `python3 round17.py`. The [running maximum ordering](reports/75-atlas37.md) is complete through 37 bits.
 
 ## Three argument orders, three outcomes
 
@@ -72,7 +80,7 @@ Across 41–44 bits the [628 proofs](results/round11.csv) cover 683 programs. Th
 
 [A 43-bit program](reports/92-122.md) always normalizes. It returns a Church numeral on **0 through 121**, then a nonnumerical result at 122. A close relative agrees on which positive inputs are numerical through 12,601. They first disagree at **12,602**, when a cycle length reaches eight.
 
-[The 41–44 bit scans](reports/90-census44.md) cover 3,109,043,653 more programs. We have 329,284,863 proofs of numericality on every Church input and 2,779,754,202 rejections. **4,588 remain open** across [41](results/41/frontier.csv), [42](results/42/frontier.csv), [43](results/43/frontier.csv) and [44 bits](results/44/frontier.csv). These are strict output tests. The peak ranking covers all always-numerical programs through 37 bits.
+[The 41–44 bit scans](reports/90-census44.md) cover 3,109,043,653 more programs. We have 329,284,863 proofs of numericality on every Church input and 2,779,754,867 rejections. **3,923 remain open** across [41](results/41/frontier.csv), [42](results/42/frontier.csv), [43](results/43/frontier.csv) and [44 bits](results/44/frontier.csv). These are strict output tests. The peak ranking covers all always-numerical programs through 37 bits.
 
 [One lazy divergence proof](reports/93-next-input.md) handles 1,288 programs. [List parity and right ranks](reports/91-list-parity.md) settle 27 older holdouts. To check the 43-bit example run `python3 ranges.py lookup 0001010110011001011000000110110001100011010`.
 
