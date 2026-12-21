@@ -1,5 +1,7 @@
 # Church Growth
 
+**[368 more programs have missing inputs](reports/166-through50.md)** · Round 19 transfers closed-term results from Lambweh through 50 bits. [20 open sources remain at 41 bits](results/41/frontier.csv) and [3,297 distinct expressions across 41–44 bits](results/remaining44.csv). [Witnesses](results/round19.csv)
+
 **[A 41-bit program above the feedback ladder](reports/162-transformers.md)** · [Tromp AIT source guide and replay](reports/165-ait.md) · [A proof of the Goodstein fold](reports/163-goodstein.md) · [Hydra’s two kinds of halt](reports/164-hydra.md)
 
 **[Church Growth’s automatic provers](reports/provers/README.md)** · Eighteen mathematical guides to totality, exact domains, recurrence extraction and the comparison of running maxima.
@@ -18,15 +20,15 @@ where Cₙ = λf x.fⁿ x, starting at zero. Only F counts toward the program bu
 
 ## Exact lookup across both projects
 
-[Round 18](reports/158-lookup.md) proves **665 more programs have a missing input**. Of the [3,644 remaining expressions](results/remaining44.csv), 31 come from 41-bit sources. Use the [Lambweh reader](https://github.com/rain-1/lambweh/blob/master/reports/76-lookup.md) to query weak-head halting, full normalization, strict Church output and the running maximum atlas together. With the repositories side by side, run these from Church Growth.
+[Round 18](reports/158-lookup.md) proves **665 more programs have a missing input**. That pass left 3,644 expressions including 31 from 41-bit sources. Use the [Lambweh reader](https://github.com/rain-1/lambweh/blob/master/reports/76-lookup.md) to query weak-head halting, full normalization, strict Church output and the running maximum atlas together. With the repositories side by side, run these from Church Growth.
 
     python3 ../lambweh/build_church.py .
     python3 ../lambweh/lookup.py --tail 000101100001101000011010
     python3 round18.py
 
-## 41-bit source programs · 31 still open
+## Round 17 · the previous 41-bit frontier
 
-[Round 17](reports/157-round17.md) resolves 182 of the previous 213 programs. Of **242,222,714** programs originally written in 41 bits, **26,386,928** always return Church numerals, **215,835,755** fail on some input and [**31 remain open**](results/41/frontier.csv). The [359 expressions](results/cases41.csv) completed in [round 16](reports/153-round16.md) were measured *after* simplification. Simplification can make programs longer.
+[Round 17](reports/157-round17.md) resolves 182 of the previous 213 programs. Of **242,222,714** programs originally written in 41 bits, **26,386,928** always return Church numerals, **215,835,755** fail on some input and **31 were still open after that pass**. The [359 expressions](results/cases41.csv) completed in [round 16](reports/153-round16.md) were measured *after* simplification. Simplification can make programs longer.
 
 [Replaying weak-head proofs](reports/154-origin.md) establishes that 102 of the new 41-bit rejections diverge under full normalization on every input. Six others terminate at the witness with the wrong shape. [Doubling an argument block](reports/155-blocks.md) and [closing an algebra under powers](reports/156-staircase.md) explain the shortest positive cases.
 

@@ -167,3 +167,4 @@
 163. [A direct proof of the optimized Goodstein fold](163-goodstein.md) justifies the executable tree recursion, proves totality and explains the exception to literal numeral output at zero.
 164. [Hydra has two kinds of halt](164-hydra.md) separates weak head and full normalization for one terminal pattern and gives an eight-bit repair.
 165. [Reading Tromp’s fast growers as Church programs](165-ait.md) maps all 35 files, gives the import and replay commands, and checks several corrections and boundary cases.
+166. [A larger closed index finds 368 more missing inputs](166-through50.md) uses the 50-bit Lambweh database and η transfer, leaving 20 open programs at 41 bits.
