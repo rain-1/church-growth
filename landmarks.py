@@ -1,4 +1,4 @@
-"""Compare literal Church indices with fast-growing functions. See note 167."""
+"""Compare literal Church outputs with fast-growing functions. Notes 167, 216."""
 
 import argparse
 from dataclasses import dataclass
@@ -6,6 +6,7 @@ from dataclasses import dataclass
 import blc
 import diagonals
 import feedback_ladder
+import swapped_growth
 import tromp_ladder
 
 
@@ -43,11 +44,12 @@ class Bound:
             return "F[omega^omega](n-1) < index < F[omega^omega](n)"
         symbol = self.level + (f"+{self.offset}" if self.offset else "")
         f = f"F[{symbol}]"
-        return f"{f}(n) < index < {f}({f}(n))"
+        measure = "record index" if self.family == "swapped" else "index"
+        return f"{f}(n) < {measure} < {f}({f}(n))"
 
 
 def recognize(term):
-    """Match the three inductive theorems. Input is a parsed closed BLC term."""
+    """Match inductive growth theorems. Input is a parsed closed BLC term."""
     clocks = tromp_ladder.clocks(term)
     if clocks:
         return Bound("transformer", tromp_ladder.strict(clocks),
@@ -58,6 +60,8 @@ def recognize(term):
     clock = diagonals.tree_clock(term)
     if clock:
         return Bound("tree", clock.accepts_zero, "omega", 0)
+    if swapped_growth.recognize(term):
+        return Bound("swapped", True, "omega", 1)
     return None
 
 

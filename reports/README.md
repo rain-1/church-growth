@@ -215,3 +215,6 @@
 211. [A gap that reconstructs its own demand](211-gap.md) proves divergence at four by an induction on forced calls.
 212. [An odd reset clock and the input it cannot hit](212-odd-reset.md) proves two partial results for the same program on odd inputs.
 213. [Strict numericality through 41 bits](213-finish41.md) gives the final counts, all fourteen remaining 41-bit arguments and an archive query.
+214. [How two swapped calls buy an entire hierarchy level](214-even.md) places the even outputs of rank 157839678 between consecutive values of $F_{\omega+1}$.
+215. [A primitive recursive branch hiding next to Ackermann iteration](215-odd.md) gives the exact three-step recurrence and adjacent $F_7$ bounds for odd inputs.
+216. [A lead that changes hands at every input](216-race.md) proves the exact races against the 37-bit champion and the 41-bit transformer, then extends the comparison to application trees.

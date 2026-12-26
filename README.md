@@ -1,5 +1,7 @@
 # Church Growth
 
+**[A lead that changes hands at every input](reports/216-race.md)** · Rank 157839678 wins at two against the 41-bit transformer and loses from three onward. Against the 37-bit champion its running record wins on every even input from two and loses on every odd input from three. [Even inputs climb to $F_{\omega+1}$](reports/214-even.md) · [Odd inputs stay at $F_7$](reports/215-odd.md). Run `python3 swapped_growth.py` for the comparisons.
+
 **[Strict numericality is complete through 41 bits](reports/213-finish41.md)** · **58,559,034** of **526,039,969** closed programs always return a literal Church numeral. [The final 84 proofs](results/strict41-finish.csv) · [54 further decisions at 42–44 bits](reports/199-transfer.md) · [The demanded gap that returns forever](reports/211-gap.md). These are computer-assisted results with handwritten inductions. The [complete growth order](reports/75-atlas37.md) reaches 37 bits.
 
 Use `python3 census41_finish.py --lookup 00010001010110100110101000000101101110110` to query the combined 39–44-bit census. Run `python3 census41_finish.py` to replay the closing pass. Earlier reports and packed ledgers retain their historical counts.
