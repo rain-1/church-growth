@@ -168,3 +168,5 @@
 164. [Hydra has two kinds of halt](164-hydra.md) separates weak head and full normalization for one terminal pattern and gives an eight-bit repair.
 165. [Reading Tromp’s fast growers as Church programs](165-ait.md) maps all 35 files, gives the import and replay commands, and checks several corrections and boundary cases.
 166. [A larger closed index finds 368 more missing inputs](166-through50.md) uses the 50-bit Lambweh database and η transfer, leaving 20 open programs at 41 bits.
+167. [A 41-bit function between consecutive hyper-Ackermann values](167-landmarks.md) bounds three infinite families against the fast-growing hierarchy and puts the first strict program above all fixed rows below $\omega^\omega$ at 39 to 41 bits.
+168. [How late can a one-unit lead change hands?](168-last-loss.md) turns the first missing input into an exact count of losses, proves promised eventual dominance $\Sigma^0_2$-complete and relates the last loss to oracle Busy Beaver.
