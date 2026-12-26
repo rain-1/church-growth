@@ -1,5 +1,9 @@
 # Church Growth
 
+**[170 of the 394 strict questions settled at 42 bits](reports/228-census42.md)** · 156 all-input proofs, 14 counterexamples and 224 still open. The same methods settle 952 more cases at 43 and 44 bits. [Return tables with decreasing calls](reports/223-return-tables.md) · [Divergence by a two-letter invariant](reports/224-relay.md) · [Comparing construction depths](reports/229-depth.md) · [Per-source results](results/strict42.csv). Run `python3 census42.py --lookup 000001000110100101110000001011011010000010` to query a source.
+
+**[Running records through 38 bits](reports/226-records38.md)** · 5,185 of 5,849 growth holdouts placed, [664 still open](results/records38/frontier.csv). The [7,337 laws](results/records38/laws.csv) cover 9,688,048 programs and include corrections to the 37-bit edition. [A clock between two diagonals](reports/225-changing-maps.md) · [Ordering by two inequalities](reports/227-cuts38.md) · [Every crossing and recurring tie](results/records38/incomparable.csv). These are computer-assisted results with handwritten proofs.
+
 **[198 bits to feed a Veblen value back into its own index](reports/220-gamma.md)** · A strict Church program with index above $F_{\Gamma_0}(n)$ from input two. [Forty more bits let the input choose the arity](reports/221-arity.md), giving a lower bound above the small Veblen ordinal diagonal. [Four nodes versus 58 at input one](reports/222-replay.md) · [128 programs](results/gamma.csv). Run `python3 gamma.py` for the sources and `python3 gamma_steps.py` for the ordinal labels. Handwritten proofs with computational checks.
 
 **[171 bits to let the input choose a Veblen row](reports/219-rows.md)** · A strict Church program with output index above $F_{\varphi_\omega(0)}(n)$ for every $n\ge2$. Two 168-bit constructions reach beyond $F_{\varepsilon_{\varepsilon_0}}$ and $F_{\zeta_0}$. [Substitution at fixed points](reports/217-descent.md) · [Why the same operator works at every row](reports/218-lift.md) · [256 programs](results/veblen.csv). Run `python3 veblen.py` for the four examples. These are handwritten lower bounds with finite computational checks.
@@ -8,7 +12,7 @@
 
 **[Strict numericality is complete through 41 bits](reports/213-finish41.md)** · **58,559,034** of **526,039,969** closed programs always return a literal Church numeral. [The final 84 proofs](results/strict41-finish.csv) · [54 further decisions at 42–44 bits](reports/199-transfer.md) · [The demanded gap that returns forever](reports/211-gap.md). These are computer-assisted results with handwritten inductions. The [complete growth order](reports/75-atlas37.md) reaches 37 bits.
 
-Use `python3 census41_finish.py --lookup 00010001010110100110101000000101101110110` to query the combined 39–44-bit census. Run `python3 census41_finish.py` to replay the closing pass. Earlier reports and packed ledgers retain their historical counts.
+Use `python3 census42.py --lookup 00010001010110100110101000000101101110110` to query the combined 39–44-bit census. Run `python3 census41_finish.py` to replay the closing pass at 41. Earlier reports and packed ledgers retain their historical counts.
 
 **[The input builds its own tower of ω](reports/182-epsilon.md)** · 117 bits for the exact $\varepsilon_0$ diagonal. [77 bits beat every fixed row below it, 81 beat the diagonal itself](reports/183-copy.md). Run `python3 epsilon.py` to generate and recognize the programs. These are upper bounds on program size.
 

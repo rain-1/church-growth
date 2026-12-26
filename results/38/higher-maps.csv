@@ -1,0 +1,61 @@
+program,case,start,levels,update,copies,output,class
+00010100011010000001010111010110111010,G475,(x^n),n,h^[h(x)](n),1,(n^h(n)),dominates all primitive recursive functions
+00010101011000000101011101011010101010,G502,(x^n),n,h^[h(x)](x),1,(n^h(n)),dominates all primitive recursive functions
+00010101011000000101101100111010101010,G507,(x^n),n,h^[x](h(x)),1,(n^h(n)),dominates all primitive recursive functions
+00010101011000000101110011101010101010,G509,(x^n),n,(x^h(h(x))),1,(n^h(n)),primitive recursive
+00010101011000000110011100111010101010,G518,(x^n),n,(h(h(x))^x),1,(n^h(n)),primitive recursive
+00010101011000000111001011011010101010,G530,(x^n),n,h(h^[x](x)),1,(n^h(n)),dominates all primitive recursive functions
+00010101011000000111001011101010101010,G531,(x^n),n,h((x^h(x))),1,(n^h(n)),primitive recursive
+00010101011000000111001100111010101010,G533,(x^n),n,h((h(x)^x)),1,(n^h(n)),primitive recursive
+00010101011000000111001110011010101010,G534,(x^n),n,h(h((x^x))),1,(n^h(n)),primitive recursive
+00010101011000011100001011011010101010,G553,(x^n),n,h^[x](x),n,(n^h(n)),dominates all primitive recursive functions
+00010101011000011100001011101010101010,G554,(x^n),n,(x^h(x)),n,(n^h(n)),primitive recursive
+00010101011000011100001100111010101010,G555,(x^n),n,(h(x)^x),n,(n^h(n)),primitive recursive
+00010101011000011100001110011010101010,G556,(x^n),n,h((x^x)),n,(n^h(n)),primitive recursive
+00010101011010000001011100111010101010,G604,(x^n),(n^n),(x^h(h(x))),1,h(n),primitive recursive
+00010101011010000111000010110110101010,G629,(x^n),(n^n),h^[x](x),n,h(n),dominates all primitive recursive functions
+00010101011010000111000010111010101010,G630,(x^n),(n^n),(x^h(x)),n,h(n),primitive recursive
+00010101011010000111000011001110101010,G631,(x^n),(n^n),(h(x)^x),n,h(n),primitive recursive
+00010101011010000111000011100110101010,G632,(x^n),(n^n),h((x^x)),n,h(n),primitive recursive
+00010101100000010101101101110100011010,G652,n,n,(x^h^[x](n)),1,h(n),dominates all primitive recursive functions
+00010101100000010101110101101001101010,G657,(x^(n^n)),n,h^[h(x)](x),1,h(n),dominates all primitive recursive functions
+00010101100000010101111011010100011010,G662,n,n,(x^h^[n](x)),1,h(n),primitive recursive
+00010101100000010110110011101001101010,G692,(x^(n^n)),n,h^[x](h(x)),1,h(n),dominates all primitive recursive functions
+00010101100000010111001101110100011010,G709,n,n,(x^h((n^x))),1,h(n),primitive recursive
+00010101100000010111001110101001101010,G710,(x^(n^n)),n,(x^h(h(x))),1,h(n),primitive recursive
+00010101100000010111001111010100011010,G712,n,n,(x^h((x^n))),1,h(n),primitive recursive
+00010101100000011001011011011100011010,G733,n,n,(h^[x](n)^x),1,h(n),dominates all primitive recursive functions
+00010101100000011001011110110100011010,G737,n,n,(h^[n](x)^x),1,h(n),primitive recursive
+00010101100000011001110011011100011010,G746,n,n,(h((n^x))^x),1,h(n),primitive recursive
+00010101100000011001110011101001101010,G747,(x^(n^n)),n,(h(h(x))^x),1,h(n),primitive recursive
+00010101100000011100101101101001101010,G769,(x^(n^n)),n,h(h^[x](x)),1,h(n),dominates all primitive recursive functions
+00010101100000011100101110101001101010,G771,(x^(n^n)),n,h((x^h(x))),1,h(n),primitive recursive
+00010101100000011100110011101001101010,G774,(x^(n^n)),n,h((h(x)^x)),1,h(n),primitive recursive
+00010101100000011100110011101110001010,G775,x,n,h((h(n)^x)),1,h(n),primitive recursive
+00010101100000011100111001101001101010,G777,(x^(n^n)),n,h(h((x^x))),1,h(n),primitive recursive
+00010101100001110000101101101001101010,G823,(x^(n^n)),n,h^[x](x),n,h(n),dominates all primitive recursive functions
+00010101100001110000101110101001101010,G825,(x^(n^n)),n,(x^h(x)),n,h(n),primitive recursive
+00010101100001110000110011101001101010,G827,(x^(n^n)),n,(h(x)^x),n,h(n),primitive recursive
+00010101100001110000111001101001101010,G830,(x^(n^n)),n,h((x^x)),n,h(n),primitive recursive
+00010110010110000001010111010110101010,G947,(x^n),n,h^[h(x)](x),1,h^[n](n),dominates all primitive recursive functions
+00010110010110000001011011001110101010,G951,(x^n),n,h^[x](h(x)),1,h^[n](n),dominates all primitive recursive functions
+00010110010110000001011100111010101010,G953,(x^n),n,(x^h(h(x))),1,h^[n](n),primitive recursive
+00010110010110000001100111001110101010,G957,(x^n),n,(h(h(x))^x),1,h^[n](n),primitive recursive
+00010110010110000001110010110110101010,G960,(x^n),n,h(h^[x](x)),1,h^[n](n),dominates all primitive recursive functions
+00010110010110000001110010111010101010,G961,(x^n),n,h((x^h(x))),1,h^[n](n),primitive recursive
+00010110010110000001110011001110101010,G962,(x^n),n,h((h(x)^x)),1,h^[n](n),primitive recursive
+00010110010110000001110011100110101010,G963,(x^n),n,h(h((x^x))),1,h^[n](n),primitive recursive
+00010110010110000111000010110110101010,G979,(x^n),n,h^[x](x),n,h^[n](n),dominates all primitive recursive functions
+00010110010110000111000010111010101010,G980,(x^n),n,(x^h(x)),n,h^[n](n),primitive recursive
+00010110010110000111000011001110101010,G981,(x^n),n,(h(x)^x),n,h^[n](n),primitive recursive
+00010110010110000111000011100110101010,G982,(x^n),n,h((x^x)),n,h^[n](n),primitive recursive
+01000110100000010101011011001110101010,G1021,(x^(x^((x^n)^(n^x)))),n,(x^(x^h^[x](h(x)))),1,(n^h(n)),dominates all primitive recursive functions
+01000110100000010101100110110011101010,G1023,(x^((x^n)^((n^x)^x))),(n*n),(x^h^[(x*x)](h(x))),1,h(n),dominates all primitive recursive functions
+01000110100000010101101100101110101010,G1025,(x^(n^((n^(n^n))^(n^n)))),n,(x^h^[x]((x^h(x)))),1,h(n),dominates all primitive recursive functions
+01000110100000010101101100111001101010,G1028,(x^(((x^x)^(n^n))^((n^n)^x))),n,(x^h^[x](h((x^x)))),1,h(n),dominates all primitive recursive functions
+01000110100000010101110010110110101010,G1029,(x^n),n,(x^(x^h(h^[x](x)))),1,(n^(n^(n^h(h^[n](n))))),dominates all primitive recursive functions
+01000110100000010110010110110011101010,G1030,(x^(((x^n)^(n^x))^x)),n,(x^(h^[x](h(x))^x)),1,h^[n](n),dominates all primitive recursive functions
+01000110100000010111001010110110101010,G1033,(x^n),n,(x^h((x^h^[x](x)))),1,(n^((n^(n^(h(n)^n)))^h(n))),dominates all primitive recursive functions
+01000110100000010111001011001101101010,G1034,(x^n),(n*n),(x^h(h^[(x*x)](x))),1,(n^h(h^[(n*n)](n))),dominates all primitive recursive functions
+01000110100000010111001011011001101010,G1036,(x^(n^n)),n,(x^h(h^[x]((x^x)))),1,(n^h(h^[n]((n^n)))),dominates all primitive recursive functions
+01000110100000010111001100101101101010,G1037,(x^n),n,(x^h((h^[x](x)^x))),1,(n^h^[n]((h^[(n*n)](n)^n))),dominates all primitive recursive functions

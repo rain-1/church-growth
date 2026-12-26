@@ -224,3 +224,10 @@
 220. [198 bits to feed a Veblen value back into its own index](220-gamma.md) proves a strict win over the Γ₀ diagonal using one tree node for successors and limits.
 221. [Forty more bits let the input choose the arity](221-arity.md) builds a uniform family of handlers and proves a bound above the small Veblen ordinal diagonal.
 222. [Both programs return one. One follows four nodes, the other 58](222-replay.md) gives the height recurrence, automatic recognition rules and finite replay of 128 programs.
+223. [Let the return table guess, then prove the calls get smaller](223-return-tables.md) gives 149 strict proofs at 42 bits, including 51 by size change.
+224. [Two calls suffice to force a third](224-relay.md) proves five failures on every positive input and derives three exact domains.
+225. [Finding a clock in a changing function](225-changing-maps.md) infers composition counts, self-application recurrences and a diagonal between two earlier leaders.
+226. [Running records through 38 bits](226-records38.md) places 5,185 programs, corrects the earlier order and lists the 664 still open.
+227. [How to insert a recurrence between two known neighbors](227-cuts38.md) gives automatic interval comparisons and the arithmetic behind the hand insertions.
+228. [A census of the 394 strict holdouts at 42 bits](228-census42.md) records 170 decisions and checks transfer to 43 and 44 bits.
+229. [A program that compares its own construction depths](229-depth.md) proves a constant zero by a stronger induction for unequal depths and settles six more 42-bit programs.
