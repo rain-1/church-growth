@@ -1,5 +1,9 @@
 # Church Growth
 
+**[The input builds its own tower of ω](reports/182-epsilon.md)** · 117 bits for the exact $\varepsilon_0$ diagonal. [77 bits beat every fixed row below it, 81 beat the diagonal itself](reports/183-copy.md). Run `python3 epsilon.py` to generate and recognize the programs. These are upper bounds on program size.
+
+**[How many Goodstein steps?](reports/184-goodstein.md)** · An exact length formula and [an 87-bit identity whose uniform weak-head termination escapes Peano arithmetic](reports/185-forcing.md). A separate [47-bit program](reports/186-polymorphic.md) has a [proved lower bound](reports/187-skip.md) and an open $\varepsilon_0$ comparison.
+
 **[A 45-bit strict program beats hyper-Ackermann at matching inputs](reports/173-quadratic.md)** · [Two 58-bit programs straddle the next diagonal](reports/174-third.md) · [One construction for every finite tower of ω](reports/175-towers.md). Generate witnesses with `python3 omega_ladder.py` or supply closed BLC terms to test.
 
 **[Which old holdouts can still win?](reports/181-race.md)** · [New overlay](results/race41.csv) on all 3,555 previously open sources at 41–44 bits. At 41 bits, 14 strict-numeral questions remain. Ten of those still need growth bounds.

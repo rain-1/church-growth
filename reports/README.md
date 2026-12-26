@@ -183,3 +183,9 @@
 179. [A constant table and two clocks hidden by a diagonal](179-clocks.md) proves an all-zero law and exposes two first-order calculations under self-application.
 180. [A tower seeded by its own builder](180-builder.md) proves strict numericality by separating the operators into two levels of action.
 181. [Which old holdouts can still win?](181-race.md) screens 1,907 of 3,555 original open sources for the two growth races and replays the 41-bit arrow proofs with different invariant types.
+182. [A 117-bit program for the exact ε₀ diagonal](182-epsilon.md) uses each iteration to insert a binder and save a completed operator. The input determines the height of the ordinal tower.
+183. [A self-application that builds arbitrarily high towers of ω](183-copy.md) bounds all the accelerated levels at once, giving 77 bits above every fixed row below ε₀ and 81 bits above the matching diagonal.
+184. [Exactly how many Goodstein steps does the tower diagonal count?](184-goodstein.md) proves the borrowing identity, computes the first binary starting value to reach the diagonal and derives a second program by folding ordinal trees.
+185. [An 87-bit identity whose uniform weak-head termination escapes PA](185-forcing.md) turns an output index into a lower bound on lazy β contractions, even when the answer is the original input.
+186. [A 47-bit hierarchy whose operators can safely apply to themselves](186-polymorphic.md) proves numericality for arbitrary application trees using nested tests on the arguments.
+187. [Let one side skip an application](187-skip.md) turns those tests into comparisons, proving a lower bound above every fixed row below $\omega^\omega$ for the 47-bit program.
