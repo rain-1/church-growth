@@ -244,3 +244,8 @@
 240. [A second pass at 42 bits](240-census.md) records 120 new strict decisions, the remaining 94 sources and independent coverage of seven provers at 42–44 bits.
 241. [Row 38 reduces to a question about two neighbours](241-neighbours.md) gives a sufficient stabilization condition and a counterexample to removing the starting condition.
 242. [A finite proof through height 32,768](242-table.md) transfers the table to smaller seeds and proves normalization for four more 43-bit programs.
+243. [Row 38 via a symmetric numericality test](243-algebra.md) replaces a long trajectory by two local tests and gives an alternative allowing two different heights.
+244. [Which odd states can climb?](244-band.md) reconstructs the table from Boolean comparisons and one family of orbits, and proves an ascent restriction.
+245. [A failure has to recover before it can hurt row 38](245-direct.md) shows a counterexample needs a diagonal to recover at an exponentially larger count.
+246. [Can a prover discover which neighbours it needs?](246-stabilize.md) synthesizes stabilization laws and reduces row 38 to positive tests six heights apart.
+247. [A counterexample would need 87 different distances](247-barriers.md) proves 87 conditional inductions, exhibits a failed comparison at distance 528 and checks row 38 through input 46,656.

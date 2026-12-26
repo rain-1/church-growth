@@ -1,6 +1,6 @@
 # Church Growth
 
-**[Row 38 returns numerals through input 32,768](reports/242-table.md)** · [One conjecture about neighbouring heights](reports/241-neighbours.md) would settle strict numericality at every input. Four more 43-bit programs in this family normalize everywhere. Their strictness remains open too.
+**[Row 38 returns numerals through input 46,656](reports/247-barriers.md)** · Any nonnumerical answer would require failed comparisons at 87 distinct distances. [The symbolic prover](reports/246-stabilize.md) discovers sufficient conditions for stabilization. [Two possible heights](reports/243-algebra.md) · [A Boolean graph and one orbit](reports/244-band.md) · [How a failure must recover](reports/245-direct.md) · [The original conjecture](reports/241-neighbours.md) · [Four related 43-bit programs](reports/242-table.md). All five normalize everywhere. Strict numericality remains open.
 
 **[94 strict questions left at 42 bits](reports/240-census.md)** · Seven application provers settled 120 of the 214 remaining programs and 275 more at 43–44 bits. [A first failure at ten](reports/232-diagonal.md) · [An exact rank measured with identity operands](reports/234-obstruction.md) · [Why the two copies must agree](reports/235-correlated.md) · [Row 38 normalizes everywhere](reports/239-feedback.md) · [Every result and matching method](results/strict42-next.csv). Run `python3 census42_next.py --lookup 000101011000000110011001101100011000011010` to query a source.
 

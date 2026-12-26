@@ -25,6 +25,7 @@ class CompactTable(unittest.TestCase):
             subprocess.run(['g++','-std=c++17','-Wall','-Wextra','-O2',src,'-o',exe],check=True)
             result = subprocess.run([exe,str(limit),'--dump'],capture_output=True,text=True,check=True)
             self.assertEqual(result.stderr.count('unresolved 0 '),2)
+            self.assertEqual(result.stderr.count('image checks 7980\n'),2)
             cells = iter(result.stdout.splitlines())
             for bit in (0,1):
                 act = transitions(bit)

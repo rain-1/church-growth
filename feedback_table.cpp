@@ -35,6 +35,7 @@ struct Table {
     int widest = 0;
     int closest = missing;
     int waves = 0;
+    std::uint64_t image_checks = 0;
     std::uint64_t retained = 0;
 
     explicit Table(int bit) : rows(1), parity(bit) {}
@@ -151,6 +152,29 @@ struct Table {
             for (int q=0; q<2; ++q) power(i,m,q);
         }
     }
+
+    // Independent tests of notes 243 and 246 after filling a whole layer.
+    bool graph(int m) {
+        if (m%2==0) return true;
+        int i = m/2;
+        auto R = [&](int a, int b) {
+            return call(2*a,false,2*b,false)==0 && call(2*b,false,2*a,false)==0;
+        };
+        if (i>=2 && R(i-1,i)!=(i%3!=0)) return false;
+        if (i>=3 && R(i-2,i)!=(i%3!=2)) return false;
+        if (i>=7 && i%3!=1 && !R(i-3,i)) return false;
+        if (i>=6 && i%3==0 && !R(i-4,i-1)) return false;
+        if (i>=14) {
+            for (int j=0; j<=i; ++j) {
+                for (int flag=0; flag<2; ++flag) {
+                    int r = call(2*i,true,2*j+1,flag);
+                    if (r!=2*i-1 && r!=2*i-5) return false;
+                    ++image_checks;
+                }
+            }
+        }
+        return true;
+    }
 };
 
 int main(int argc, char **argv) {
@@ -178,6 +202,10 @@ int main(int argc, char **argv) {
                     return 1;
                 }
             }
+            if (!t.graph(m)) {
+                std::cerr << "graph or image test inconclusive at " << m << " parity " << bit << '\n';
+                return 1;
+            }
             t.compress(m);
             if (argc==3)
                 for (int i=1; i<=m; ++i)
@@ -193,7 +221,7 @@ int main(int argc, char **argv) {
                   << " widest " << t.widest << " stored pairs " << t.retained
                   << " exceptions above 159 " << t.waves;
         if (t.waves) std::cerr << " closest gap " << t.closest;
-        std::cerr << '\n';
+        std::cerr << " image checks " << t.image_checks << '\n';
         if (t.unresolved) return 1;
     }
 }
