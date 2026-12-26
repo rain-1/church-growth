@@ -1,6 +1,8 @@
 # Church Growth
 
-**[180 of the 394 strict questions settled at 42 bits](reports/228-census42.md)** · 166 all-input proofs, 14 counterexamples and 214 still open. The same methods settle 955 more cases at 43 and 44 bits. [Return tables with decreasing calls](reports/223-return-tables.md) · [Divergence by a two-letter invariant](reports/224-relay.md) · [Comparing construction depths](reports/229-depth.md) · [How two stacks return one](reports/231-cancel.md) · [Per-source results](results/strict42.csv). Run `python3 census42.py --lookup 000001000110100101110000001011011010000010` to query a source.
+**[94 strict questions left at 42 bits](reports/240-census.md)** · Seven application provers settled 120 of the 214 remaining programs and 275 more at 43–44 bits. [A first failure at ten](reports/232-diagonal.md) · [An exact rank measured with identity operands](reports/234-obstruction.md) · [Why the two copies must agree](reports/235-correlated.md) · [Row 38 normalizes everywhere](reports/239-feedback.md) · [Every result and matching method](results/strict42-next.csv). Run `python3 census42_next.py --lookup 000101011000000110011001101100011000011010` to query a source.
+
+**[The first 180 decisions at 42 bits](reports/228-census42.md)** · [Return tables with decreasing calls](reports/223-return-tables.md) · [Divergence by a two-letter invariant](reports/224-relay.md) · [Comparing construction depths](reports/229-depth.md) · [How two stacks return one](reports/231-cancel.md) · [First pass](results/strict42.csv).
 
 **[Running records through 38 bits](reports/226-records38.md)** · 5,233 of 5,849 growth holdouts placed, [616 still open](results/records38/frontier.csv). The [7,362 laws](results/records38/laws.csv) cover 9,688,096 programs and include corrections to the 37-bit edition. [A clock between two diagonals](reports/225-changing-maps.md) · [Ordering by two inequalities](reports/227-cuts38.md) · [Fixed and changing parameters](reports/230-synchronize.md) · [Every crossing and recurring tie](results/records38/incomparable.csv). These are computer-assisted results with handwritten proofs.
 
@@ -12,7 +14,7 @@
 
 **[Strict numericality is complete through 41 bits](reports/213-finish41.md)** · **58,559,034** of **526,039,969** closed programs always return a literal Church numeral. [The final 84 proofs](results/strict41-finish.csv) · [54 further decisions at 42–44 bits](reports/199-transfer.md) · [The demanded gap that returns forever](reports/211-gap.md). These are computer-assisted results with handwritten inductions. The [complete growth order](reports/75-atlas37.md) reaches 37 bits.
 
-Use `python3 census42.py --lookup 00010001010110100110101000000101101110110` to query the combined 39–44-bit census. Run `python3 census41_finish.py` to replay the closing pass at 41. Earlier reports and packed ledgers retain their historical counts.
+Use `python3 census42_next.py --lookup 00010001010110100110101000000101101110110` to query the combined 39–44-bit census. Run `python3 census41_finish.py` to replay the closing pass at 41. Earlier reports and packed ledgers retain their historical counts.
 
 **[The input builds its own tower of ω](reports/182-epsilon.md)** · 117 bits for the exact $\varepsilon_0$ diagonal. [77 bits beat every fixed row below it, 81 beat the diagonal itself](reports/183-copy.md). Run `python3 epsilon.py` to generate and recognize the programs. These are upper bounds on program size.
 

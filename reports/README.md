@@ -233,3 +233,12 @@
 229. [A program that compares its own construction depths](229-depth.md) proves a constant zero by a stronger induction for unequal depths and settles six more 42-bit programs.
 230. [Hold a power base still for one block](230-synchronize.md) synchronizes two runs, proves the first missing comparison by conjugacy and places 48 more programs.
 231. [How two enormous stacks return one](231-cancel.md) proves five matched reversal cases and finds a self-call erased by its own operator.
+232. [Self-application can cancel a whole level](232-diagonal.md) proves an alternating probe law and finds the first failure of row 98 at ten.
+233. [A counter inside the application stack](233-flow.md) turns delayed arguments into cycles that either preserve a number or take its self-power.
+234. [How many identities before a numeral appears?](234-obstruction.md) gives an exact rank for composition words and three programs numerical precisely at zero, one and two.
+235. [When the proof forgets a value, remember which copies are equal](235-correlated.md) closes rows 20 and 21 by keeping repeated choices consistent.
+236. [How many operands remain?](236-supply.md) proves 36 cases by comparing tower heights, repeated appends and changing arguments.
+237. [Exactly one layer per numerical argument at odd inputs](237-odd.md) gives thirteen counterexamples and a pair of clocks computing a self-power.
+238. [A column closed under all its own arguments](238-columns.md) handles higher-order seeds and two choices of final operand.
+239. [Row 38 always normalizes](239-feedback.md) proves a Boolean law on heights and checks strict output through input 1,024.
+240. [A second pass at 42 bits](240-census.md) records 120 new strict decisions, the remaining 94 sources and independent coverage of seven provers at 42–44 bits.
