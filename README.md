@@ -1,5 +1,7 @@
 # Church Growth
 
+**[The first strict program above every fixed row below $\omega^\omega$ takes 41 bits](reports/172-minimum.md)** · Computer-assisted result relative to the strict census. [Word bounds](reports/169-words.md) · [Height bounds](reports/170-blocks.md) · [Six simultaneous identities and two divergers](reports/171-races.md) · [All 173 cases](results/ordinal40.csv). The smallest strict program beating $F_{\omega^\omega}(n)$ itself remains between 41 and 49 bits.
+
 **[368 more programs have missing inputs](reports/166-through50.md)** · Round 19 transfers closed-term results from Lambweh through 50 bits. [20 open sources remain at 41 bits](results/41/frontier.csv) and [3,297 distinct expressions across 41–44 bits](results/remaining44.csv). [Witnesses](results/round19.csv)
 
 **[A 41-bit program above the feedback ladder](reports/162-transformers.md)** · [Tromp AIT source guide and replay](reports/165-ait.md) · [A proof of the Goodstein fold](reports/163-goodstein.md) · [Hydra’s two kinds of halt](reports/164-hydra.md)

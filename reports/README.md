@@ -170,3 +170,7 @@
 166. [A larger closed index finds 368 more missing inputs](166-through50.md) uses the 50-bit Lambweh database and η transfer, leaving 20 open programs at 41 bits.
 167. [A 41-bit function between consecutive hyper-Ackermann values](167-landmarks.md) bounds three infinite families against the fast-growing hierarchy and puts the first strict program above all fixed rows below $\omega^\omega$ at 39 to 41 bits.
 168. [How late can a one-unit lead change hands?](168-last-loss.md) turns the first missing input into an exact count of losses, proves promised eventual dominance $\Sigma^0_2$-complete and relates the last loss to oracle Busy Beaver.
+169. [How a word can act on its own evaluator](169-words.md) gives a first-order budget lemma and bounds the unshared output of 39.281 by $F_{\omega\cdot 2+1}$.
+170. [When the new argument occurs twice](170-blocks.md) derives a height test and bounds numerical outputs by feeding extra arguments to a block.
+171. [Six simultaneous columns and a diverging race of powers](171-races.md) proves two identity laws, gives a shared weak-head divergence proof at three and derives the remaining structural bounds.
+172. [The smallest program above every fixed row below hyper-Ackermann](172-minimum.md) gives the computer-assisted 41-bit minimum relative to the strict census and a replay for all 173 old frontier entries at 39 and 40 bits.
