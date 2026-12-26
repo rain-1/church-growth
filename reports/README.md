@@ -249,3 +249,7 @@
 245. [A failure has to recover before it can hurt row 38](245-direct.md) shows a counterexample needs a diagonal to recover at an exponentially larger count.
 246. [Can a prover discover which neighbours it needs?](246-stabilize.md) synthesizes stabilization laws and reduces row 38 to positive tests six heights apart.
 247. [A counterexample would need 87 different distances](247-barriers.md) proves 87 conditional inductions, exhibits a failed comparison at distance 528 and checks row 38 through input 46,656.
+248. [How little of the preceding function do we need?](248-probes.md) uses lazy evaluation and induction on selected argument columns to certify 80 programs across 42–44 bits.
+249. [Two stacks that count modulo n + 1](249-stack.md) proves the exact domain of row 113 and 14 positive results at 42 bits.
+250. [A power that escapes every time it is demanded](250-escape.md) gives row 64's exact domain and separates full divergence at three from weak-head divergence at six.
+251. [Third round at 42 bits](251-round3.md) records 26 decisions, 68 remaining questions and 75 further decisions at 43–44 bits.

@@ -19,9 +19,9 @@ FIELDS = census42.FIELDS + ['matches']
 archive = census42.previous
 
 
-def decide(t):
+def decide(t, methods=METHODS):
     answers = []
-    for mod in METHODS:
+    for mod in methods:
         result = mod.prove(t)
         if result is None:
             continue
