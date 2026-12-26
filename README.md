@@ -1,5 +1,7 @@
 # Church Growth
 
+**[171 bits to let the input choose a Veblen row](reports/219-rows.md)** · A strict Church program with output index above $F_{\varphi_\omega(0)}(n)$ for every $n\ge2$. Two 168-bit constructions reach beyond $F_{\varepsilon_{\varepsilon_0}}$ and $F_{\zeta_0}$. [Substitution at fixed points](reports/217-descent.md) · [Why the same operator works at every row](reports/218-lift.md) · [256 programs](results/veblen.csv). Run `python3 veblen.py` for the four examples. These are handwritten lower bounds with finite computational checks.
+
 **[A lead that changes hands at every input](reports/216-race.md)** · Rank 157839678 wins at two against the 41-bit transformer and loses from three onward. Against the 37-bit champion its running record wins on every even input from two and loses on every odd input from three. [Even inputs climb to $F_{\omega+1}$](reports/214-even.md) · [Odd inputs stay at $F_7$](reports/215-odd.md). Run `python3 swapped_growth.py` for the comparisons.
 
 **[Strict numericality is complete through 41 bits](reports/213-finish41.md)** · **58,559,034** of **526,039,969** closed programs always return a literal Church numeral. [The final 84 proofs](results/strict41-finish.csv) · [54 further decisions at 42–44 bits](reports/199-transfer.md) · [The demanded gap that returns forever](reports/211-gap.md). These are computer-assisted results with handwritten inductions. The [complete growth order](reports/75-atlas37.md) reaches 37 bits.

@@ -218,3 +218,6 @@
 214. [How two swapped calls buy an entire hierarchy level](214-even.md) places the even outputs of rank 157839678 between consecutive values of $F_{\omega+1}$.
 215. [A primitive recursive branch hiding next to Ackermann iteration](215-odd.md) gives the exact three-step recurrence and adjacent $F_7$ bounds for odd inputs.
 216. [A lead that changes hands at every input](216-race.md) proves the exact races against the 37-bit champion and the 41-bit transformer, then extends the comparison to application trees.
+217. [Which ordinal descents survive substitution?](217-descent.md) gives safe comparison rules under Veblen functions and extends the higher-type inequality through all finite rows.
+218. [A single lambda term that advances the Veblen row](218-lift.md) uses intersections of tests at limit stages to recover a stage spent in each advance.
+219. [171 bits to let the input choose a Veblen row](219-rows.md) proves four lower bounds through $F_{\varphi_\omega(0)}$ and finds 210 strict programs in a search of 256.
