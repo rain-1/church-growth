@@ -5,13 +5,14 @@ import csv
 import sys
 
 import blc
+import cancel42
 import census41_finish as previous
 import depth42
 import negative42
 import positive42
 
 FIELDS = 'bits row rank program prior strict method rule input'.split()
-METHODS = (positive42, depth42, negative42)
+METHODS = (positive42, depth42, cancel42, negative42)
 
 
 def decide(t):

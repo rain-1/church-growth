@@ -22,14 +22,14 @@ class Frontier(unittest.TestCase):
             saved=list(reader)
         self.assertEqual(len(saved),len({r[3] for r in saved}))
         self.assertEqual(Counter((r[0],r[5]) for r in saved), {
-            ('42','yes'):156,('42','no'):14,('42','open'):224,
-            ('43','yes'):287,('43','no'):5,('43','open'):625,
-            ('44','yes'):636,('44','no'):24,('44','open'):1504})
+            ('42','yes'):166,('42','no'):14,('42','open'):214,
+            ('43','yes'):289,('43','no'):5,('43','open'):623,
+            ('44','yes'):637,('44','no'):24,('44','open'):1503})
         for row in saved:
             self.assertEqual(row[8].isdigit(),row[5]=='no')
             self.assertEqual(bool(row[7]),row[5]!='open')
         counts,ledger=c.audit()
-        self.assertEqual(counts,{'yes':48788653,'no':403785591,'open':224})
+        self.assertEqual(counts,{'yes':48788663,'no':403785591,'open':214})
         self.assertEqual([list(map(str,r)) for r in ledger],saved[:394])
         for r in [ledger[0],ledger[1],next(x for x in ledger if x[7]=='triple-return')]:
             self.assertEqual(c.lookup(r[3])[:2],(r[2],r[5]))
@@ -48,7 +48,7 @@ class Frontier(unittest.TestCase):
                     val=c.negative42.observe(blc.parse(r['program']),n,budget=4096)
                     self.assertNotIsInstance(val,str,(r,n,val))
                     counts[val is not None]+=1
-        self.assertEqual(counts[True]+counts[False],780)
+        self.assertEqual(counts[True]+counts[False],830)
         self.assertGreaterEqual(counts[True],450)
 
 
