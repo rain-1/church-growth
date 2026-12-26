@@ -57,7 +57,11 @@ def bounded(v):
     return False
 
 
-def prove(f, minimum=2, parity=None, right=False, limit=1500, words=False):
+def prove(f, minimum=2, parity=None, right=False, limit=1500, words=False, *, max_order=3):
+    """Limit endomorphism invariants to P (1), T (2), or end(T) (3)."""
+    if max_order not in (1, 2, 3):
+        raise ValueError("max_order must be 1, 2 or 3")
+    arrows = (P, T, end(T))[:max_order]
     fuel = limit
 
     def tick():
@@ -160,7 +164,7 @@ def prove(f, minimum=2, parity=None, right=False, limit=1500, words=False):
         if g[0] == "p":
             y = g[1]
             for i in range(minimum + 1):
-                for d in (x, N, ID, CN, Z, R, P, T, end(T), W):
+                for d in (x, N, ID, CN, Z, R, *arrows, W):
                     if d == W and not words:
                         continue
                     if d == R and not right:

@@ -1,8 +1,12 @@
 # Church Growth
 
-**[The first strict program above every fixed row below $\omega^\omega$ takes 41 bits](reports/172-minimum.md)** · Computer-assisted result relative to the strict census. [Word bounds](reports/169-words.md) · [Height bounds](reports/170-blocks.md) · [Six simultaneous identities and two divergers](reports/171-races.md) · [All 173 cases](results/ordinal40.csv). The smallest strict program beating $F_{\omega^\omega}(n)$ itself remains between 41 and 49 bits.
+**[A 45-bit strict program beats hyper-Ackermann at matching inputs](reports/173-quadratic.md)** · [Two 58-bit programs straddle the next diagonal](reports/174-third.md) · [One construction for every finite tower of ω](reports/175-towers.md). Generate witnesses with `python3 omega_ladder.py` or supply closed BLC terms to test.
 
-**[368 more programs have missing inputs](reports/166-through50.md)** · Round 19 transfers closed-term results from Lambweh through 50 bits. [20 open sources remain at 41 bits](results/41/frontier.csv) and [3,297 distinct expressions across 41–44 bits](results/remaining44.csv). [Witnesses](results/round19.csv)
+**[Which old holdouts can still win?](reports/181-race.md)** · [New overlay](results/race41.csv) on all 3,555 previously open sources at 41–44 bits. At 41 bits, 14 strict-numeral questions remain. Ten of those still need growth bounds.
+
+**[The first strict program above every fixed row below $\omega^\omega$ takes 41 bits](reports/172-minimum.md)** · Computer-assisted result relative to the strict census. [Word bounds](reports/169-words.md) · [Height bounds](reports/170-blocks.md) · [Six simultaneous identities and two divergers](reports/171-races.md) · [All 173 cases](results/ordinal40.csv). The smallest strict program beating $F_{\omega^\omega}(n)$ itself remains between 41 and 45 bits.
+
+**[368 more programs have missing inputs](reports/166-through50.md)** · Round 19 transfers closed-term results from Lambweh through 50 bits. [The original 20 open sources at 41 bits](results/41/frontier.csv) and [3,297 distinct expressions across 41–44 bits](results/remaining44.csv). [Witnesses](results/round19.csv)
 
 **[A 41-bit program above the feedback ladder](reports/162-transformers.md)** · [Tromp AIT source guide and replay](reports/165-ait.md) · [A proof of the Goodstein fold](reports/163-goodstein.md) · [Hydra’s two kinds of halt](reports/164-hydra.md)
 

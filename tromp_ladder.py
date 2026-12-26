@@ -13,7 +13,18 @@ H = ((((((0, 2), 1), 0),),),)
 
 def program(depth=0, seed=0):
     """λn. Q(n) H n C(n) n. Each tree uses only variable 0."""
-    return (((((depth, H), 0), seed), 0),)
+    return product_program((depth,), seed)
+
+
+def product_program(factors, seed=0):
+    """λn. Q1(n) (... (Qk(n) H)) n C(n) n with at least one factor."""
+    factors = tuple(factors)
+    if not factors:
+        raise ValueError("the clock needs at least one factor")
+    op = H
+    for q in reversed(factors):
+        op = q, op
+    return ((((op, 0), seed), 0),)
 
 
 def tree(t):
@@ -27,16 +38,71 @@ def clocks(t):
         return None
     body = t[0]
     args = []
-    for _ in range(4):
+    for _ in range(3):
         if type(body) != tuple or len(body) != 2:
             return None
         body, arg = body
         args.append(arg)
-    if args[0] != 0 or args[2] != 0 or args[3] != H:
+    if args[0] != 0 or args[2] != 0:
         return None
-    q, c = tree(body), tree(args[1])
-    if q is not None and c is not None:
+    c = tree(args[1])
+    if c is None:
+        return None
+    q = product_clock(body, H)
+    if q is not None:
         return q, c
+
+
+def product_clock(body, operator):
+    """Recognize Q1 (... (Qk operator)), returning the clock or None."""
+    q = None
+    while body != operator:
+        if type(body) != tuple or len(body) != 2:
+            return None
+        factor, body = body
+        a = tree(factor)
+        if a is None:
+            return None
+        # A numeral iterating a power multiplies its length. At zero
+        # exactly the conjunction of the implication bits preserves the operator.
+        q = a if q is None else diagonals.TreeClock(
+            q.leaves + a.leaves, q.accepts_zero and a.accepts_zero,
+            ("*", q.index, a.index),
+        )
+    return q
+
+
+def one_h(t):
+    """Note 173. Compare the positive tail only, with no claim about zero."""
+    if type(t) != tuple or len(t) != 1:
+        return None
+
+    def path(u):
+        if u == H:
+            return []
+        if type(u) != tuple or len(u) != 2:
+            return None
+        for direction, child, sibling in (("R", *u), ("L", *u[::-1])):
+            q = tree(sibling)
+            if q is not None:
+                prefix = path(child)
+                if prefix is not None:
+                    return prefix + [(direction, q.leaves)]
+
+    steps = path(t[0])
+    if steps is None:
+        return None
+    r = 0
+    runs = [0, 0, 0]
+    for direction, leaves in steps:
+        if direction == "R":
+            r += 1
+            if r == 3:
+                a, b, _ = runs
+                return "above" if a >= 2 or (a == 1 and b) else "below"
+        else:
+            runs[r] += leaves
+    return "non-numerical"
 
 
 def strict(pair):

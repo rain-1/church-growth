@@ -174,3 +174,12 @@
 170. [When the new argument occurs twice](170-blocks.md) derives a height test and bounds numerical outputs by feeding extra arguments to a block.
 171. [Six simultaneous columns and a diverging race of powers](171-races.md) proves two identity laws, gives a shared weak-head divergence proof at three and derives the remaining structural bounds.
 172. [The smallest program above every fixed row below hyper-Ackermann](172-minimum.md) gives the computer-assisted 41-bit minimum relative to the strict census and a replay for all 173 old frontier entries at 39 and 40 bits.
+173. [Reassociating three terms beats the hyper-Ackermann diagonal in 45 bits](173-quadratic.md) proves the product rule and singles out the only strict win through 48 bits among application trees with one literal H.
+174. [One more argument reaches a third tower of ω](174-third.md) gives two strict 58-bit programs on opposite sides of $F_{\omega^{\omega^\omega}}$.
+175. [One more argument for each tower of ω](175-towers.md) derives a strict program of $(m^2+21m+44)/2$ bits for each finite height m and compares every member of the family to the corresponding diagonal.
+176. [An alternating tower rejects rank 170847530](176-parity.md) finds a nonnumerical normal form at two by an induction up to height 65,536.
+177. [Paying for a loop that replaces a transformer](177-budget.md) gives a sufficient growth bound when a loop can carry second-order operators.
+178. [Three diagonal programs and a constant argument](178-diagonals.md) finds an alternating identity, a weak-head divergence proof and an iterated self-power law.
+179. [A constant table and two clocks hidden by a diagonal](179-clocks.md) proves an all-zero law and exposes two first-order calculations under self-application.
+180. [A tower seeded by its own builder](180-builder.md) proves strict numericality by separating the operators into two levels of action.
+181. [Which old holdouts can still win?](181-race.md) screens 1,907 of 3,555 original open sources for the two growth races and replays the 41-bit arrow proofs with different invariant types.
