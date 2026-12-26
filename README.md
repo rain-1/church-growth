@@ -1,5 +1,7 @@
 # Church Growth
 
+**[198 bits to feed a Veblen value back into its own index](reports/220-gamma.md)** · A strict Church program with index above $F_{\Gamma_0}(n)$ from input two. [Forty more bits let the input choose the arity](reports/221-arity.md), giving a lower bound above the small Veblen ordinal diagonal. [Four nodes versus 58 at input one](reports/222-replay.md) · [128 programs](results/gamma.csv). Run `python3 gamma.py` for the sources and `python3 gamma_steps.py` for the ordinal labels. Handwritten proofs with computational checks.
+
 **[171 bits to let the input choose a Veblen row](reports/219-rows.md)** · A strict Church program with output index above $F_{\varphi_\omega(0)}(n)$ for every $n\ge2$. Two 168-bit constructions reach beyond $F_{\varepsilon_{\varepsilon_0}}$ and $F_{\zeta_0}$. [Substitution at fixed points](reports/217-descent.md) · [Why the same operator works at every row](reports/218-lift.md) · [256 programs](results/veblen.csv). Run `python3 veblen.py` for the four examples. These are handwritten lower bounds with finite computational checks.
 
 **[A lead that changes hands at every input](reports/216-race.md)** · Rank 157839678 wins at two against the 41-bit transformer and loses from three onward. Against the 37-bit champion its running record wins on every even input from two and loses on every odd input from three. [Even inputs climb to $F_{\omega+1}$](reports/214-even.md) · [Odd inputs stay at $F_7$](reports/215-odd.md). Run `python3 swapped_growth.py` for the comparisons.

@@ -221,3 +221,6 @@
 217. [Which ordinal descents survive substitution?](217-descent.md) gives safe comparison rules under Veblen functions and extends the higher-type inequality through all finite rows.
 218. [A single lambda term that advances the Veblen row](218-lift.md) uses intersections of tests at limit stages to recover a stage spent in each advance.
 219. [171 bits to let the input choose a Veblen row](219-rows.md) proves four lower bounds through $F_{\varphi_\omega(0)}$ and finds 210 strict programs in a search of 256.
+220. [198 bits to feed a Veblen value back into its own index](220-gamma.md) proves a strict win over the Γ₀ diagonal using one tree node for successors and limits.
+221. [Forty more bits let the input choose the arity](221-arity.md) builds a uniform family of handlers and proves a bound above the small Veblen ordinal diagonal.
+222. [Both programs return one. One follows four nodes, the other 58](222-replay.md) gives the height recurrence, automatic recognition rules and finite replay of 128 programs.
