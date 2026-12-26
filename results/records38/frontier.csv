@@ -1,6 +1,4 @@
 row,program,kind,case,expression,formulas,obstacle
-96,00010110100101011010000101110101100010,expr,,"(iter(((n^n)-1), n, x0 -> (n^(x0^n)))^(n^n))","(iter(((n^n)-1), n, x0 -> (n^(x0^n)))^(n^n))",bracket
-109,00010110100101100001011000011011101010,expr,,"(iter(n, n, x0 -> iter(x0, x0, x1 -> (n^x1)))^(n^n))","(iter(n, n, x0 -> iter(x0, x0, x1 -> (n^x1)))^(n^n))",race
 112,00010110100101100001011100001101101010,expr,,"(iter(n, n, x0 -> iter(n, x0, x1 -> (x0^x1)))^(n^n))","(iter(n, n, x0 -> iter(n, x0, x1 -> (x0^x1)))^(n^n))",model
 118,00010110100101100110000110010110101010,expr,,"(iter((n*n), n, x0 -> (x0^((x0^x0)*x0)))^(n^n))","(iter((n*n), n, x0 -> (x0^((x0^x0)*x0)))^(n^n))",bracket
 120,00010110100101100110000101101001101010,expr,,"(iter((n*n), n, x0 -> (x0^(x0*(x0^x0))))^(n^n))","(iter((n*n), n, x0 -> (x0^(x0*(x0^x0))))^(n^n))",bracket
@@ -9,16 +7,13 @@ row,program,kind,case,expression,formulas,obstacle
 212,00010110011010010110011000010110101010,expr,,"(iter((n*n), n, x0 -> (x0^(x0^x0)))^(n^(n*n)))","(iter((n*n), n, x0 -> (x0^(x0^x0)))^(n^(n*n)))",bracket
 227,00010001100011001100001011000100110110,expr,,"iter((n-1), iter((n-1), (iter(n, n, x0 -> (n^x0))^iter((n-1), n, x0 -> (n^x0))), x0 -> (n^x0)), x0 -> (n^x0))","iter((n-1), iter((n-1), (iter(n, n, x0 -> (n^x0))^iter((n-1), n, x0 -> (n^x0))), x0 -> (n^x0)), x0 -> (n^x0))",model
 228,00010001100011001100001011000011010110,expr,,"iter((n-1), iter(n, n, x0 -> iter(x0, n, x1 -> (x1^x1))), x0 -> iter(x0, n, x1 -> (x1^x1)))","iter((n-1), iter(n, n, x0 -> iter(x0, n, x1 -> (x1^x1))), x0 -> iter(x0, n, x1 -> (x1^x1)))",model
-231,00010001100011001100001010110110110110,expr,,"iter((n-1), (n^iter(n, n, x0 -> (n^(n^(n^x0))))), x0 -> (n^(n^(n^x0))))","iter((n-1), (n^iter(n, n, x0 -> (n^(n^(n^x0))))), x0 -> (n^(n^(n^x0))))",bracket
 239,00010001011010100001110000101110101110,expr,,"iter((n-1), iter(n, n, x0 -> iter(n, n, x1 -> (n^(x1^x0)))), x0 -> iter(n, n, x1 -> (n^(x1^x0))))","iter((n-1), iter(n, n, x0 -> iter(n, n, x1 -> (n^(x1^x0)))), x0 -> iter(n, n, x1 -> (n^(x1^x0))))",model
 256,00010110000110100000011100101111011010,expr,,"iter(n, (1+n), x0 -> (x0^x0))","iter(n, (1+n), x0 -> (x0^x0))",model
 257,00010110000110100000010111101100111010,expr,,"iter(n, (n+1), x0 -> (x0^x0))","iter(n, (n+1), x0 -> (x0^x0))",model
 265,00010110000110100101100001100111011010,expr,,"iter(n, iter(n, n, x0 -> (n^(n*x0))), x0 -> (x0^x0))","iter(n, iter(n, n, x0 -> (n^(n*x0))), x0 -> (x0^x0))",bracket
 266,00010110000110100101100001110011011010,expr,,"iter(n, iter(n, n, x0 -> (n^(x0*n))), x0 -> (x0^x0))","iter(n, iter(n, n, x0 -> (n^(x0*n))), x0 -> (x0^x0))",bracket
 268,00010110000110100101100001011011011010,expr,,"iter(n, iter(n, n, x0 -> (n^(n^x0))), x0 -> (x0^x0))","iter(n, iter(n, n, x0 -> (n^(n^x0))), x0 -> (x0^x0))",bracket
-357,00010001100111010000101011000110110110,expr,,"(n^(n^iter((n-1), (n^iter(n, n, x0 -> (n^x0))), x0 -> (n^x0))))","(n^(n^iter((n-1), (n^iter(n, n, x0 -> (n^x0))), x0 -> (n^x0))))",bracket
 378,00010110000110110000111000011100111010,expr,,"iter(n, (n*(1+1)), x0 -> (n^x0))","iter(n, (n*(1+1)), x0 -> (n^x0))",bracket
-414,00010001100001110110011000010110110110,expr,,"iter((n-1), (n^iter((n-1), (n^iter(n, n, x0 -> (n^(n^x0)))), x0 -> (n^(n^x0)))), x0 -> (n^(n^x0)))","iter((n-1), (n^iter((n-1), (n^iter(n, n, x0 -> (n^(n^x0)))), x0 -> (n^(n^x0)))), x0 -> (n^(n^x0)))",bracket
 429,00010110000110011010010110000111011010,expr,,"iter(n, (n^n), x0 -> (x0^(x0*x0)))","iter(n, (n^n), x0 -> (x0^(x0*x0)))",bracket
 447,00010101101000011010000000011100111010,expr,,"iter(((n^n)-1), (1+1), x0 -> (x0^x0))","iter(((n^n)-1), (1+1), x0 -> (x0^x0))",model
 478,00010001011010011011001100001100110110,expr,,"(iter(n, n, x0 -> (n^(x0*x0)))^iter((n-1), iter(n, iter(n, n, x0 -> (n^(x0*x0))), x0 -> (n^(x0*x0))), x0 -> (n^(x0*x0))))","(iter(n, n, x0 -> (n^(x0*x0)))^iter((n-1), iter(n, iter(n, n, x0 -> (n^(x0*x0))), x0 -> (n^(x0*x0))), x0 -> (n^(x0*x0))))",model
@@ -28,7 +23,6 @@ row,program,kind,case,expression,formulas,obstacle
 513,00010001011101001101100110000110011010,expr,,"iter((n*n), iter(n, n, x0 -> (x0^(x0*x0))), x0 -> (x0^(x0*x0)))","iter((n*n), iter(n, n, x0 -> (x0^(x0*x0))), x0 -> (x0^(x0*x0)))",bracket
 522,00010110000110011101100101100001101010,expr,,"iter(n, iter(n, n, x0 -> (x0^x0)), x0 -> (n^(n*x0)))","iter(n, iter(n, n, x0 -> (x0^x0)), x0 -> (n^(n*x0)))",bracket
 525,00010110000111001101100101100001101010,expr,,"iter(n, iter(n, n, x0 -> (x0^x0)), x0 -> (n^(x0*n)))","iter(n, iter(n, n, x0 -> (x0^x0)), x0 -> (n^(x0*n)))",bracket
-528,00010110000101101101100001110000110110,expr,,"iter((n-1), iter(n, n, x0 -> (n^x0)), x0 -> (n^(n^x0)))","iter((n-1), iter(n, n, x0 -> (n^x0)), x0 -> (n^(n^x0)))",bracket
 531,00010110000101110101100000011100111010,expr,,"iter(n, (1+1), x0 -> (n^(x0^n)))","iter(n, (1+1), x0 -> (n^(x0^n)))",model
 561,00010001100001100111011000010111010110,expr,,"iter(n, n, x0 -> (iter(n, n, x1 -> (n^(x1^n)))^x0))","iter(n, n, x0 -> (iter(n, n, x1 -> (n^(x1^n)))^x0))",model
 563,00010001100001011011011000010111010110,missing,G57,,"iter(n, n, x0 -> iter((x0-1), iter(n, n, x1 -> (n^(x1^n))), x1 -> (n^(x1^n))))",model
@@ -42,12 +36,10 @@ row,program,kind,case,expression,formulas,obstacle
 652,00010001100001011011000100001100110110,missing,G59,,"iter((iter((n-1), n, x0 -> (n^(x0*x0)))-1), n, x0 -> (n^(x0*x0)))",model
 668,00010001100101101001101100110000110110,expr,,"iter(n, (iter(n, n, x0 -> (n^x0))^iter((n-1), iter(n, n, x0 -> (n^x0)), x0 -> (n^x0))), x0 -> (n^x0))","iter(n, (iter(n, n, x0 -> (n^x0))^iter((n-1), iter(n, n, x0 -> (n^x0)), x0 -> (n^x0))), x0 -> (n^x0))",model
 671,00010001100101100110101100001011011010,expr,,"(iter((iter((n^(n^n)), n, x0 -> (x0^(n^x0)))*(n^(n^n))), n, x0 -> (x0^(n^x0)))^(n^iter((iter((n^(n^n)), n, x0 -> (x0^(n^x0)))*(n^(n^n))), n, x0 -> (x0^(n^x0)))))","(iter((iter((n^(n^n)), n, x0 -> (x0^(n^x0)))*(n^(n^n))), n, x0 -> (x0^(n^x0)))^(n^iter((iter((n^(n^n)), n, x0 -> (x0^(n^x0)))*(n^(n^n))), n, x0 -> (x0^(n^x0)))))",model
-673,00010001100101011010101100110000110110,expr,,"iter(n, iter((iter((n-1), iter(n, n, x0 -> (n^x0)), x0 -> (n^x0))*n), n, x0 -> (n^x0)), x0 -> (n^x0))","iter(n, iter((iter((n-1), iter(n, n, x0 -> (n^x0)), x0 -> (n^x0))*n), n, x0 -> (n^x0)), x0 -> (n^x0))",model
 674,00010001100101100000110100110000110110,missing,G61,,"iter((n-1), iter((n*iter((n-2), n, x0 -> (n^x0))), n, x0 -> (n^x0)), x0 -> (n^x0))",model
 678,00010001011010011001101100110000110110,expr,,"(iter(n, iter(n, n, x0 -> (n^x0)), x0 -> (n^x0))^iter((n-1), iter(n, n, x0 -> (n^x0)), x0 -> (n^x0)))","(iter(n, iter(n, n, x0 -> (n^x0)), x0 -> (n^x0))^iter((n-1), iter(n, n, x0 -> (n^x0)), x0 -> (n^x0)))",model
 683,00010001011001101001101100001011011010,expr,,"iter((iter((n^(n^n)), n, x0 -> (x0^(n^x0)))*(n^(n^n))), (n^(n^n)), x0 -> (x0^(n^x0)))","iter((iter((n^(n^n)), n, x0 -> (x0^(n^x0)))*(n^(n^n))), (n^(n^n)), x0 -> (x0^(n^x0)))",model
 684,00010001011001101001101100110000110110,expr,,"(iter(n, n, x0 -> (n^x0))^iter(n, iter((n-1), iter(n, n, x0 -> (n^x0)), x0 -> (n^x0)), x0 -> (n^x0)))","(iter(n, n, x0 -> (n^x0))^iter(n, iter((n-1), iter(n, n, x0 -> (n^x0)), x0 -> (n^x0)), x0 -> (n^x0)))",model
-685,00010001010110101001101100110000110110,expr,,"iter((iter((n-1), iter(n, n, x0 -> (n^x0)), x0 -> (n^x0))*n), iter(n, n, x0 -> (n^x0)), x0 -> (n^x0))","iter((iter((n-1), iter(n, n, x0 -> (n^x0)), x0 -> (n^x0))*n), iter(n, n, x0 -> (n^x0)), x0 -> (n^x0))",model
 686,00010001011000001100110100110000110110,missing,G63,,"(iter((n-1), iter(n, n, x0 -> (n^x0)), x0 -> (n^x0))^iter((n-2), n, x0 -> (n^x0)))",model
 700,00010110010110100001101100001110011010,expr,,"iter(((n*(n^n))-1), (n^(n*n)), x0 -> (n^x0))","iter(((n*(n^n))-1), (n^(n*n)), x0 -> (n^x0))",bracket
 709,00010101101001100001101100001110011010,expr,,"iter((((n^n)*n)-1), (n^(n*n)), x0 -> (n^x0))","iter((((n^n)*n)-1), (n^(n*n)), x0 -> (n^x0))",bracket
@@ -172,8 +164,6 @@ row,program,kind,case,expression,formulas,obstacle
 2098,00010110000101011000011011011001101010,expr,,"iter(n, n, x0 -> (x0^(x0*iter(x0, n, x1 -> (x0^x1)))))","iter(n, n, x0 -> (x0^(x0*iter(x0, n, x1 -> (x0^x1)))))",race
 2099,00010110000101011100001101011001101010,expr,,"iter(n, n, x0 -> (x0^(x0*iter(n, n, x1 -> (x1^x1)))))","iter(n, n, x0 -> (x0^(x0*iter(n, n, x1 -> (x1^x1)))))",model
 2105,00010110000101011100001101101001101010,expr,,"iter(n, n, x0 -> (x0^(x0*iter(n, x0, x1 -> (x0^x1)))))","iter(n, n, x0 -> (x0^(x0*iter(n, x0, x1 -> (x0^x1)))))",model
-2118,00010110000101110000110011011100011010,expr,,"iter(n, n, x0 -> iter((n-1), x0, x1 -> (n^(x1*x1))))","iter(n, n, x0 -> iter((n-1), x0, x1 -> (n^(x1*x1))))",bracket
-2120,00010110000101110000110011110100011010,expr,,"iter(n, n, x0 -> iter((n-1), x0, x1 -> (x1^(n*x1))))","iter(n, n, x0 -> iter((n-1), x0, x1 -> (x1^(n*x1))))",bracket
 2122,00010110000101110000101101011100011010,expr,,"iter(n, n, x0 -> iter((n-1), (n^x0), x1 -> (n^(x1^x1))))","iter(n, n, x0 -> iter((n-1), (n^x0), x1 -> (n^(x1^x1))))",bracket
 2123,00010110000101110000101111010100011010,expr,,"iter(n, n, x0 -> iter((n-1), x0, x1 -> (x1^(x1^n))))","iter(n, n, x0 -> iter((n-1), x0, x1 -> (x1^(x1^n))))",bracket
 2133,00010110000101110000110011101110001010,expr,,"iter(n, n, x0 -> iter((n-1), (n^x0), x1 -> (n^(x0*x1))))","iter(n, n, x0 -> iter((n-1), (n^x0), x1 -> (n^(x0*x1))))",bracket
@@ -189,7 +179,6 @@ row,program,kind,case,expression,formulas,obstacle
 2307,00010110000101011000011011000111011010,missing,G159,,"iter(n, n, x0 -> (n^iter((x0-1), n, x1 -> (x0^x1))))",race
 2308,00010110000101011000011011001101011010,expr,,"iter(n, n, x0 -> (n^iter(x0, (x0^x0), x1 -> (x0^x1))))","iter(n, n, x0 -> (n^iter(x0, (x0^x0), x1 -> (x0^x1))))",race
 2309,00010110000101011100001101001101011010,expr,,"iter(n, n, x0 -> (n^iter(n, (x0^x0), x1 -> (x1^x1))))","iter(n, n, x0 -> (n^iter(n, (x0^x0), x1 -> (x1^x1))))",bracket
-2312,00010110000101011000011011100011011010,missing,G160,,"iter(n, n, x0 -> (n^iter((x0-1), x0, x1 -> (n^x1))))",race
 2313,00010110000101011000011001101011011010,expr,,"iter(n, n, x0 -> (n^iter(x0, n, x1 -> (x1^(x1*x1)))))","iter(n, n, x0 -> (n^iter(x0, n, x1 -> (x1^(x1*x1)))))",race
 2359,00010110000101011100001100110101011010,expr,,"iter(n, n, x0 -> (n^iter(n, x0, x1 -> (x1^(x1*x1)))))","iter(n, n, x0 -> (n^iter(n, x0, x1 -> (x1^(x1*x1)))))",bracket
 2360,00010110000101011100001011010101011010,expr,,"iter(n, n, x0 -> (n^iter(n, x0, x1 -> (x1^(x1^x1)))))","iter(n, n, x0 -> (n^iter(n, x0, x1 -> (x1^(x1^x1)))))",bracket
@@ -200,53 +189,32 @@ row,program,kind,case,expression,formulas,obstacle
 2478,00010110000101100101110000110101101010,expr,,"iter(n, n, x0 -> (x0^(iter(n, n, x1 -> (x1^x1))^x0)))","iter(n, n, x0 -> (x0^(iter(n, n, x1 -> (x1^x1))^x0)))",model
 2484,00010110000101100101110000110110101010,expr,,"iter(n, n, x0 -> (x0^(iter(n, x0, x1 -> (x0^x1))^x0)))","iter(n, n, x0 -> (x0^(iter(n, x0, x1 -> (x0^x1))^x0)))",model
 2489,00010110000101110000001111001110101010,expr,,"iter(n, n, x0 -> iter(n, x0, x1 -> (x0*x1)))","iter(n, n, x0 -> iter(n, x0, x1 -> (x0*x1)))",model
-2490,00010110000101110000110011001101101010,expr,,"iter(n, n, x0 -> iter(n, x0, x1 -> (x0^((x1*x1)*x1))))","iter(n, n, x0 -> iter(n, x0, x1 -> (x0^((x1*x1)*x1))))",bracket
-2491,00010110000101110000110011001110101010,expr,,"iter(n, n, x0 -> iter(n, x0, x1 -> (x1^((x0*x1)*x1))))","iter(n, n, x0 -> iter(n, x0, x1 -> (x1^((x0*x1)*x1))))",bracket
 2492,00010110000101110000110011100110101010,expr,,"iter(n, n, x0 -> iter(n, x0, x1 -> (x1^((x1*x0)*x1))))","iter(n, n, x0 -> iter(n, x0, x1 -> (x1^((x1*x0)*x1))))",bracket
-2493,00010110000101110000110010110101101010,expr,,"iter(n, n, x0 -> iter(n, x0, x1 -> (x0^((x1^x1)*x1))))","iter(n, n, x0 -> iter(n, x0, x1 -> (x0^((x1^x1)*x1))))",bracket
 2494,00010110000101110000110010110110101010,expr,,"iter(n, n, x0 -> iter(n, x0, x1 -> (x1^((x0^x1)*x1))))","iter(n, n, x0 -> iter(n, x0, x1 -> (x1^((x0^x1)*x1))))",bracket
 2495,00010110000101110000110010111010101010,expr,,"iter(n, n, x0 -> iter(n, x0, x1 -> (x1^((x1^x0)*x1))))","iter(n, n, x0 -> iter(n, x0, x1 -> (x1^((x1^x0)*x1))))",model
 2496,00010110000101110000111001100110101010,expr,,"iter(n, n, x0 -> iter(n, x0, x1 -> (x1^((x1*x1)*x0))))","iter(n, n, x0 -> iter(n, x0, x1 -> (x1^((x1*x1)*x0))))",bracket
-2497,00010110000101110000111001011010101010,expr,,"iter(n, n, x0 -> iter(n, x0, x1 -> (x1^((x1^x1)*x0))))","iter(n, n, x0 -> iter(n, x0, x1 -> (x1^((x1^x1)*x0))))",bracket
 2498,00010110000101110000101101001101101010,expr,,"iter(n, n, x0 -> iter(n, x0, x1 -> (x0^(x1*(x1^x1)))))","iter(n, n, x0 -> iter(n, x0, x1 -> (x0^(x1*(x1^x1)))))",bracket
 2499,00010110000101110000101101001110101010,expr,,"iter(n, n, x0 -> iter(n, x0, x1 -> (x1^(x0*(x1^x1)))))","iter(n, n, x0 -> iter(n, x0, x1 -> (x1^(x0*(x1^x1)))))",bracket
 2500,00010110000101110000101101100110101010,expr,,"iter(n, n, x0 -> iter(n, x0, x1 -> (x1^(x1*(x0^x1)))))","iter(n, n, x0 -> iter(n, x0, x1 -> (x1^(x1*(x0^x1)))))",bracket
 2501,00010110000101110000101110100110101010,expr,,"iter(n, n, x0 -> iter(n, x0, x1 -> (x1^(x1*(x1^x0)))))","iter(n, n, x0 -> iter(n, x0, x1 -> (x1^(x1*(x1^x0)))))",model
-2502,00010110000101110000101100110101101010,expr,,"iter(n, n, x0 -> iter(n, x0, x1 -> (x0^(x1^(x1*x1)))))","iter(n, n, x0 -> iter(n, x0, x1 -> (x0^(x1^(x1*x1)))))",bracket
-2503,00010110000101110000101011010101101010,expr,,"iter(n, n, x0 -> iter(n, x0, x1 -> (x0^(x1^(x1^x1)))))","iter(n, n, x0 -> iter(n, x0, x1 -> (x0^(x1^(x1^x1)))))",bracket
-2504,00010110000101110000101100110110101010,expr,,"iter(n, n, x0 -> iter(n, x0, x1 -> (x1^(x0^(x1*x1)))))","iter(n, n, x0 -> iter(n, x0, x1 -> (x1^(x0^(x1*x1)))))",bracket
-2505,00010110000101110000101100111010101010,expr,,"iter(n, n, x0 -> iter(n, x0, x1 -> (x1^(x1^(x0*x1)))))","iter(n, n, x0 -> iter(n, x0, x1 -> (x1^(x1^(x0*x1)))))",bracket
 2506,00010110000101110000101110011010101010,expr,,"iter(n, n, x0 -> iter(n, x0, x1 -> (x1^(x1^(x1*x0)))))","iter(n, n, x0 -> iter(n, x0, x1 -> (x1^(x1^(x1*x0)))))",bracket
-2507,00010110000101110000101011010110101010,expr,,"iter(n, n, x0 -> iter(n, x0, x1 -> (x1^(x0^(x1^x1)))))","iter(n, n, x0 -> iter(n, x0, x1 -> (x1^(x0^(x1^x1)))))",bracket
-2508,00010110000101110000101011011010101010,expr,,"iter(n, n, x0 -> iter(n, x0, x1 -> (x1^(x1^(x0^x1)))))","iter(n, n, x0 -> iter(n, x0, x1 -> (x1^(x1^(x0^x1)))))",bracket
 2509,00010110000101110000101011101010101010,expr,,"iter(n, n, x0 -> iter(n, x0, x1 -> (x1^(x1^(x1^x0)))))","iter(n, n, x0 -> iter(n, x0, x1 -> (x1^(x1^(x1^x0)))))",model
 2544,00010110000101110010111000011010101010,expr,,"iter(n, n, x0 -> (x0^(iter(n, x0, x1 -> (x1^x1))^n)))","iter(n, n, x0 -> (x0^(iter(n, x0, x1 -> (x1^x1))^n)))",model
 2577,00010110000101011101000010110101101010,expr,,"iter(n, n, x0 -> iter((x0^n), x0, x1 -> (x0^(x1^x1))))","iter(n, n, x0 -> iter((x0^n), x0, x1 -> (x0^(x1^x1))))",race
 2578,00010110000101011101000010110110101010,expr,,"iter(n, n, x0 -> iter((x0^n), x0, x1 -> (x1^(x0^x1))))","iter(n, n, x0 -> iter((x0^n), x0, x1 -> (x1^(x0^x1))))",race
 2579,00010110000101011101000010111010101010,expr,,"iter(n, n, x0 -> iter((x0^n), x0, x1 -> (x1^(x1^x0))))","iter(n, n, x0 -> iter((x0^n), x0, x1 -> (x1^(x1^x0))))",race
-2622,00010110000101011000011011001101101010,expr,,"iter(n, n, x0 -> (x0^iter(x0, (n^x0), x1 -> (x0^x1))))","iter(n, n, x0 -> (x0^iter(x0, (n^x0), x1 -> (x0^x1))))",race
-2623,00010110000101011000011011001110101010,expr,,"iter(n, n, x0 -> (x0^iter(x0, (x0^n), x1 -> (x0^x1))))","iter(n, n, x0 -> (x0^iter(x0, (x0^n), x1 -> (x0^x1))))",race
 2624,00010110000101011100001101001101101010,expr,,"iter(n, n, x0 -> (x0^iter(n, (n^x0), x1 -> (x1^x1))))","iter(n, n, x0 -> (x0^iter(n, (n^x0), x1 -> (x1^x1))))",bracket
-2634,00010110000101011100001101100011101010,expr,,"iter(n, n, x0 -> (x0^iter((n-1), n, x1 -> (x0^x1))))","iter(n, n, x0 -> (x0^iter((n-1), n, x1 -> (x0^x1))))",bracket
-2635,00010110000101011100001101100000101010,missing,G163,,"iter(n, n, x0 -> (x0^iter((n-2), x0, x1 -> (x0^x1))))",model
 2636,00010110000101011100001101100110101010,expr,,"iter(n, n, x0 -> (x0^iter(n, (x0^x0), x1 -> (x0^x1))))","iter(n, n, x0 -> (x0^iter(n, (x0^x0), x1 -> (x0^x1))))",bracket
 2639,00010110000101011100001101110001101010,expr,,"iter(n, n, x0 -> (x0^iter((n-1), x0, x1 -> (n^x1))))","iter(n, n, x0 -> (x0^iter((n-1), x0, x1 -> (n^x1))))",bracket
-2657,00010110000101010110100001101101101010,expr,,"iter(n, n, x0 -> (x0^iter((x0^x0), n, x1 -> (x0^x1))))","iter(n, n, x0 -> (x0^iter((x0^x0), n, x1 -> (x0^x1))))",race
 2671,00010110000101010110000110110101101010,expr,,"iter(n, n, x0 -> (x0^(n^iter(x0, x0, x1 -> (x0^x1)))))","iter(n, n, x0 -> (x0^(n^iter(x0, x0, x1 -> (x0^x1)))))",race
 2672,00010110000101010111000011010101101010,expr,,"iter(n, n, x0 -> (x0^(n^iter(n, x0, x1 -> (x1^x1)))))","iter(n, n, x0 -> (x0^(n^iter(n, x0, x1 -> (x1^x1)))))",model
 2673,00010110000101010111001110110101101010,expr,,"iter(n, n, x0 -> (x0^(n^(x0^(n^(n*n))))))","iter(n, n, x0 -> (x0^(n^(x0^(n^(n*n))))))",bracket
 2676,00010110000101011000011001110110101010,expr,,"iter(n, n, x0 -> (x0^iter(x0, x0, x1 -> (x0^(x0*x1)))))","iter(n, n, x0 -> (x0^iter(x0, x0, x1 -> (x0^(x0*x1)))))",race
 2678,00010110000101011000011100110110101010,expr,,"iter(n, n, x0 -> (x0^iter(x0, x0, x1 -> (x0^(x1*x0)))))","iter(n, n, x0 -> (x0^iter(x0, x0, x1 -> (x0^(x1*x0)))))",race
-2682,00010110000101011000010110110110101010,expr,,"iter(n, n, x0 -> (x0^iter(x0, x0, x1 -> (x0^(x0^x1)))))","iter(n, n, x0 -> (x0^iter(x0, x0, x1 -> (x0^(x0^x1)))))",race
 2693,00010110000101011100001100110110101010,expr,,"iter(n, n, x0 -> (x0^iter(n, x0, x1 -> (x0^(x1*x1)))))","iter(n, n, x0 -> (x0^iter(n, x0, x1 -> (x0^(x1*x1)))))",bracket
 2694,00010110000101011100001100111010101010,expr,,"iter(n, n, x0 -> (x0^iter(n, x0, x1 -> (x1^(x0*x1)))))","iter(n, n, x0 -> (x0^iter(n, x0, x1 -> (x1^(x0*x1)))))",bracket
 2695,00010110000101011100001110011010101010,expr,,"iter(n, n, x0 -> (x0^iter(n, x0, x1 -> (x1^(x1*x0)))))","iter(n, n, x0 -> (x0^iter(n, x0, x1 -> (x1^(x1*x0)))))",bracket
 2698,00010110000101011100001011101010101010,expr,,"iter(n, n, x0 -> (x0^iter(n, x0, x1 -> (x1^(x1^x0)))))","iter(n, n, x0 -> (x0^iter(n, x0, x1 -> (x1^(x1^x0)))))",model
-2700,00010110000101011100111000011010101010,expr,,"iter(n, n, x0 -> (x0^iter((n*n), x0, x1 -> (x1^x1))))","iter(n, n, x0 -> (x0^iter((n*n), x0, x1 -> (x1^x1))))",bracket
-2706,00010110000101010110110000110110101010,expr,,"iter(n, n, x0 -> (x0^iter((n^x0), x0, x1 -> (x0^x1))))","iter(n, n, x0 -> (x0^iter((n^x0), x0, x1 -> (x0^x1))))",race
-2707,00010110000101010111010000110110101010,expr,,"iter(n, n, x0 -> (x0^iter((x0^n), x0, x1 -> (x0^x1))))","iter(n, n, x0 -> (x0^iter((x0^n), x0, x1 -> (x0^x1))))",race
-2709,00010110000101010111011000011010101010,expr,,"iter(n, n, x0 -> (x0^iter((n^n), x0, x1 -> (x1^x1))))","iter(n, n, x0 -> (x0^iter((n^n), x0, x1 -> (x1^x1))))",bracket
-2713,00010110000101010110000110110110101010,expr,,"iter(n, n, x0 -> (x0^(x0^iter(x0, n, x1 -> (x0^x1)))))","iter(n, n, x0 -> (x0^(x0^iter(x0, n, x1 -> (x0^x1)))))",race
 2714,00010110000101010111000011010110101010,expr,,"iter(n, n, x0 -> (x0^(x0^iter(n, n, x1 -> (x1^x1)))))","iter(n, n, x0 -> (x0^(x0^iter(n, n, x1 -> (x1^x1)))))",model
 2720,00010110000101010111000011011010101010,expr,,"iter(n, n, x0 -> (x0^(x0^iter(n, x0, x1 -> (x0^x1)))))","iter(n, n, x0 -> (x0^(x0^iter(n, x0, x1 -> (x0^x1)))))",model
 2741,00010110011000011001011100001101011010,expr,,"iter((n*n), n, x0 -> (iter(n, n, x1 -> (x1^x1))^x0))","iter((n*n), n, x0 -> (iter(n, n, x1 -> (x1^x1))^x0))",model
@@ -257,16 +225,9 @@ row,program,kind,case,expression,formulas,obstacle
 2774,00010110011000010110110011100111011010,expr,,"iter((n*n), n, x0 -> (n^((n*n)*(n^x0))))","iter((n*n), n, x0 -> (n^((n*n)*(n^x0))))",bracket
 2799,00010110011000010111000011010011011010,expr,,"iter((n*n), n, x0 -> iter(n, (n^x0), x1 -> (x1^x1)))","iter((n*n), n, x0 -> iter(n, (n^x0), x1 -> (x1^x1)))",bracket
 2800,00010110011000010111000011010011101010,expr,,"iter((n*n), n, x0 -> iter(n, (x0^n), x1 -> (x1^x1)))","iter((n*n), n, x0 -> iter(n, (x0^n), x1 -> (x1^x1)))",bracket
-2811,00010110011000010111000011011100011010,expr,,"iter((n*n), n, x0 -> iter((n-1), x0, x1 -> (n^x1)))","iter((n*n), n, x0 -> iter((n-1), x0, x1 -> (n^x1)))",bracket
 2844,00010110011000010101110000110101011010,expr,,"iter((n*n), n, x0 -> (n^iter(n, x0, x1 -> (x1^x1))))","iter((n*n), n, x0 -> (n^iter(n, x0, x1 -> (x1^x1))))",bracket
-2865,00010110011000010111000011001101101010,expr,,"iter((n*n), n, x0 -> iter(n, x0, x1 -> (x0^(x1*x1))))","iter((n*n), n, x0 -> iter(n, x0, x1 -> (x0^(x1*x1))))",bracket
-2866,00010110011000010111000011001110101010,expr,,"iter((n*n), n, x0 -> iter(n, x0, x1 -> (x1^(x0*x1))))","iter((n*n), n, x0 -> iter(n, x0, x1 -> (x1^(x0*x1))))",bracket
 2867,00010110011000010111000011100110101010,expr,,"iter((n*n), n, x0 -> iter(n, x0, x1 -> (x1^(x1*x0))))","iter((n*n), n, x0 -> iter(n, x0, x1 -> (x1^(x1*x0))))",bracket
-2868,00010110011000010111000010110101101010,expr,,"iter((n*n), n, x0 -> iter(n, x0, x1 -> (x0^(x1^x1))))","iter((n*n), n, x0 -> iter(n, x0, x1 -> (x0^(x1^x1))))",bracket
-2869,00010110011000010111000010110110101010,expr,,"iter((n*n), n, x0 -> iter(n, x0, x1 -> (x1^(x0^x1))))","iter((n*n), n, x0 -> iter(n, x0, x1 -> (x1^(x0^x1))))",bracket
 2870,00010110011000010111000010111010101010,expr,,"iter((n*n), n, x0 -> iter(n, x0, x1 -> (x1^(x1^x0))))","iter((n*n), n, x0 -> iter(n, x0, x1 -> (x1^(x1^x0))))",model
-2881,00010110011000010101100001101101101010,expr,,"iter((n*n), n, x0 -> (x0^iter(x0, n, x1 -> (x0^x1))))","iter((n*n), n, x0 -> (x0^iter(x0, n, x1 -> (x0^x1))))",race
-2885,00010110011000010101110000110110101010,expr,,"iter((n*n), n, x0 -> (x0^iter(n, x0, x1 -> (x0^x1))))","iter((n*n), n, x0 -> (x0^iter(n, x0, x1 -> (x0^x1))))",bracket
 2899,00010110011001100001011000011011011010,expr,,"iter((n*(n*n)), n, x0 -> iter(x0, n, x1 -> (x0^x1)))","iter((n*(n*n)), n, x0 -> iter(x0, n, x1 -> (x0^x1)))",race
 2900,00010110011001100001011000011011101010,expr,,"iter((n*(n*n)), n, x0 -> iter(x0, x0, x1 -> (n^x1)))","iter((n*(n*n)), n, x0 -> iter(x0, x0, x1 -> (n^x1)))",race
 2903,00010110011001100001011100001101101010,expr,,"iter((n*(n*n)), n, x0 -> iter(n, x0, x1 -> (x0^x1)))","iter((n*(n*n)), n, x0 -> iter(n, x0, x1 -> (x0^x1)))",model
@@ -293,11 +254,7 @@ row,program,kind,case,expression,formulas,obstacle
 3426,00010110010110000101110000110110101010,expr,,"(n^(iter(n, n, x0 -> iter(n, x0, x1 -> (x0^x1)))^n))","(n^(iter(n, n, x0 -> iter(n, x0, x1 -> (x0^x1)))^n))",model
 3547,00010101101000010110110010111011011010,expr,,"iter((n^n), n, x0 -> (n^((n^n)*(n^x0))))","iter((n^n), n, x0 -> (n^((n^n)*(n^x0))))",bracket
 3549,00010101101000010111011001011011011010,expr,,"iter((n^n), n, x0 -> (n^((n^x0)*(n^n))))","iter((n^n), n, x0 -> (n^((n^x0)*(n^n))))",bracket
-3600,00010101101000010111000011001101101010,expr,,"iter((n^n), n, x0 -> iter(n, x0, x1 -> (x0^(x1*x1))))","iter((n^n), n, x0 -> iter(n, x0, x1 -> (x0^(x1*x1))))",bracket
-3601,00010101101000010111000011001110101010,expr,,"iter((n^n), n, x0 -> iter(n, x0, x1 -> (x1^(x0*x1))))","iter((n^n), n, x0 -> iter(n, x0, x1 -> (x1^(x0*x1))))",bracket
 3602,00010101101000010111000011100110101010,expr,,"iter((n^n), n, x0 -> iter(n, x0, x1 -> (x1^(x1*x0))))","iter((n^n), n, x0 -> iter(n, x0, x1 -> (x1^(x1*x0))))",bracket
-3603,00010101101000010111000010110101101010,expr,,"iter((n^n), n, x0 -> iter(n, x0, x1 -> (x0^(x1^x1))))","iter((n^n), n, x0 -> iter(n, x0, x1 -> (x0^(x1^x1))))",bracket
-3604,00010101101000010111000010110110101010,expr,,"iter((n^n), n, x0 -> iter(n, x0, x1 -> (x1^(x0^x1))))","iter((n^n), n, x0 -> iter(n, x0, x1 -> (x1^(x0^x1))))",bracket
 3605,00010101101000010111000010111010101010,expr,,"iter((n^n), n, x0 -> iter(n, x0, x1 -> (x1^(x1^x0))))","iter((n^n), n, x0 -> iter(n, x0, x1 -> (x1^(x1^x0))))",model
 3612,00010101101001100001100001110011101010,expr,,"iter(((n^n)*n), n, x0 -> ((x0*x0)^x0))","iter(((n^n)*n), n, x0 -> ((x0*x0)^x0))",bracket
 3622,00010101101001100001011000011011011010,expr,,"iter(((n^n)*n), n, x0 -> iter(x0, n, x1 -> (x0^x1)))","iter(((n^n)*n), n, x0 -> iter(x0, n, x1 -> (x0^x1)))",race
@@ -312,8 +269,6 @@ row,program,kind,case,expression,formulas,obstacle
 3729,00010100011010011000010110011011011010,expr,,"(n^iter((n-1), (n^iter(n, iter(n, n, x0 -> (n^(n^(x0*x0)))), x0 -> (n^(n^(x0*x0))))), x0 -> (n^(n^(x0*x0)))))","(n^iter((n-1), (n^iter(n, iter(n, n, x0 -> (n^(n^(x0*x0)))), x0 -> (n^(n^(x0*x0))))), x0 -> (n^(n^(x0*x0)))))",bracket
 3730,00010100011010011000010101101101011010,expr,,"(n^iter((n-1), iter((iter(n, n, x0 -> (n^(x0^(n^x0))))*n), n, x0 -> (n^(x0^(n^x0)))), x0 -> (n^(x0^(n^x0)))))","(n^iter((n-1), iter((iter(n, n, x0 -> (n^(x0^(n^x0))))*n), n, x0 -> (n^(x0^(n^x0)))), x0 -> (n^(x0^(n^x0)))))",model
 3732,00010100011010011001100001110011011010,expr,,"(n^iter(((n*n)-1), (iter((n*n), n, x0 -> (n^(x0*n)))^n), x0 -> (n^(x0*n))))","(n^iter(((n*n)-1), (iter((n*n), n, x0 -> (n^(x0*n)))^n), x0 -> (n^(x0*n))))",bracket
-3734,00010100011010011001100001011011011010,expr,,"(n^iter(((n*n)-1), (n^iter((n*n), n, x0 -> (n^(n^x0)))), x0 -> (n^(n^x0))))","(n^iter(((n*n)-1), (n^iter((n*n), n, x0 -> (n^(n^x0)))), x0 -> (n^(n^x0))))",bracket
-3748,00010100011010010110100001011011011010,expr,,"(n^iter(((n^n)-1), (n^iter((n^n), n, x0 -> (n^(n^x0)))), x0 -> (n^(n^x0))))","(n^iter(((n^n)-1), (n^iter((n^n), n, x0 -> (n^(n^x0)))), x0 -> (n^(n^x0))))",bracket
 3779,00010101100110100001011100001101101010,expr,,"iter((n^(n*n)), n, x0 -> iter(n, x0, x1 -> (x0^x1)))","iter((n^(n*n)), n, x0 -> iter(n, x0, x1 -> (x0^x1)))",model
 3816,00010101011010100001011100001101101010,expr,,"iter((n^(n^n)), n, x0 -> iter(n, x0, x1 -> (x0^x1)))","iter((n^(n^n)), n, x0 -> iter(n, x0, x1 -> (x0^x1)))",model
 3831,00010101011010100110010110000110101010,expr,,"(n^(iter(n, n, x0 -> (x0^x0))^(n*(n^(n^n)))))","(n^(iter(n, n, x0 -> (x0^x0))^(n*(n^(n^n)))))",bracket
@@ -346,9 +301,7 @@ row,program,kind,case,expression,formulas,obstacle
 4081,00010100010110011101010000110011011010,expr,,"iter(iter(n, iter(n, n, x0 -> (n^(x0*x0))), x0 -> (n^(x0*x0))), n, x0 -> (n^(x0*x0)))","iter(iter(n, iter(n, n, x0 -> (n^(x0*x0))), x0 -> (n^(x0*x0))), n, x0 -> (n^(x0*x0)))",clock
 4083,00010100010111001101010011000011011010,expr,,"iter(((iter((n-1), iter(n, n, x0 -> (n^x0)), x0 -> (n^x0))^n)*n), n, x0 -> (n^x0))","iter(((iter((n-1), iter(n, n, x0 -> (n^x0)), x0 -> (n^x0))^n)*n), n, x0 -> (n^x0))",model
 4084,00010100010101101011010000101101101010,expr,,"iter(iter((n^(n^n)), n, x0 -> (x0^(n^x0))), n, x0 -> (x0^(n^x0)))","iter(iter((n^(n^n)), n, x0 -> (x0^(n^x0))), n, x0 -> (x0^(n^x0)))",clock
-4085,00010100010101101011010011000011011010,expr,,"iter(((n^iter((n-1), iter(n, n, x0 -> (n^x0)), x0 -> (n^x0)))*n), n, x0 -> (n^x0))","iter(((n^iter((n-1), iter(n, n, x0 -> (n^x0)), x0 -> (n^x0)))*n), n, x0 -> (n^x0))",model
 4086,00010100010101101101010011000011011010,expr,,"(n^iter(((iter(n, n, x0 -> (n^x0))*n)-1), iter(n, n, x0 -> (n^x0)), x0 -> (n^x0)))","(n^iter(((iter(n, n, x0 -> (n^x0))*n)-1), iter(n, n, x0 -> (n^x0)), x0 -> (n^x0)))",model
-4087,00010100010101110101010011000011011010,expr,,"iter((iter(((n*n)-1), iter(n, n, x0 -> (n^x0)), x0 -> (n^x0))*n), n, x0 -> (n^x0))","iter((iter(((n*n)-1), iter(n, n, x0 -> (n^x0)), x0 -> (n^x0))*n), n, x0 -> (n^x0))",clock
 4106,00010101011000011011010000101101011010,expr,,"iter(iter(n, n, x0 -> (n^x0)), n, x0 -> (n^(x0^x0)))","iter(iter(n, n, x0 -> (n^x0)), n, x0 -> (n^(x0^x0)))",clock
 4107,00010101011000011011010000101101101010,expr,,"iter(iter(n, n, x0 -> (n^x0)), n, x0 -> (x0^(n^x0)))","iter(iter(n, n, x0 -> (n^x0)), n, x0 -> (x0^(n^x0)))",clock
 4108,00010101011000011011010000101110101010,expr,,"iter(iter(n, n, x0 -> (n^x0)), n, x0 -> (x0^(x0^n)))","iter(iter(n, n, x0 -> (n^x0)), n, x0 -> (x0^(x0^n)))",clock
@@ -359,7 +312,6 @@ row,program,kind,case,expression,formulas,obstacle
 4119,00010100010101101101101001100001101010,expr,,"iter(((n^iter(n, n, x0 -> (x0^x0)))*n), n, x0 -> (x0^x0))","iter(((n^iter(n, n, x0 -> (x0^x0)))*n), n, x0 -> (x0^x0))",model
 4126,00010101100001100111011001100001101010,expr,,"(n^iter((n-1), iter(n, (n^n), x0 -> (x0^x0)), x0 -> (n^(n*x0))))","(n^iter((n-1), iter(n, (n^n), x0 -> (x0^x0)), x0 -> (n^(n*x0))))",bracket
 4130,00010101100001110011011001100001101010,expr,,"(n^iter((n-1), (iter(n, n, x0 -> (x0^x0))^n), x0 -> (n^(x0*n))))","(n^iter((n-1), (iter(n, n, x0 -> (x0^x0))^n), x0 -> (n^(x0*n))))",bracket
-4135,00010101100001011011011001100001101010,expr,,"(n^iter((n-1), (n^iter(n, n, x0 -> (x0^x0))), x0 -> (n^(n^x0))))","(n^iter((n-1), (n^iter(n, n, x0 -> (x0^x0))), x0 -> (n^(n^x0))))",bracket
 4137,00010101100001011101011001100001101010,expr,,"(n^iter((n-1), iter((n*n), n, x0 -> (x0^x0)), x0 -> (n^(x0^n))))","(n^iter((n-1), iter((n*n), n, x0 -> (x0^x0)), x0 -> (n^(x0^n))))",bracket
 4240,00010100010101110100000101000011011010,missing,G80,,"iter(iter((n-2), n, x0 -> (n^x0)), n, x0 -> (n^x0))",clock
 4244,00010101011000011011000001000011011010,missing,G80,,"iter(iter((n-2), n, x0 -> (n^x0)), n, x0 -> (n^x0))",clock

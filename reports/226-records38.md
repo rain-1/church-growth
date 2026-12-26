@@ -1,27 +1,27 @@
-# Running records through 38 bits, with 664 programs still to place
+# Running records through 38 bits, with 616 programs still to place
 
-The new [atlas](../results/records38/laws.csv) places **5,185 of the 5,849** outstanding 38-bit programs. Its highest new entry is [G629](225-changing-maps.md), eighth among placed laws. Seven older laws beat it at every sufficiently large budget. The [separate ceiling proof](84-ceiling38.md) protects the 37-bit champion even against the unplaced programs. It does not settle the rest of the order.
+The new [atlas](../results/records38/laws.csv) places **5,233 of the 5,849** outstanding 38-bit programs. Its highest new entry is [G629](225-changing-maps.md), eighth among placed laws. Seven older laws beat it at every sufficiently large budget. The [separate ceiling proof](84-ceiling38.md) protects the 37-bit champion even against the unplaced programs. It does not settle the rest of the order.
 
 | Population | Placed | Open |
 |---|---:|---:|
 | Through 37 bits | 5,305,195 | 0 |
-| Exactly 38 bits | 4,382,853 | 664 |
-| Combined | 9,688,048 | 664 |
+| Exactly 38 bits | 4,382,901 | 616 |
+| Combined | 9,688,096 | 616 |
 
 The [38-bit census](83-census38.md) established strict numericality independently. For every $n\ge0$, fully β-normalize $P\,C_n$ up to renaming without η. A literal $C_x=\lambda f z.f^{[x]}z$ costs $5x+6$ unshared BLC bits. Write $R_P(N)$ for the maximum cost on inputs zero through N. All order claims below concern sufficiently large N. We have no uniform numerical threshold for the comparisons.
 
-The [starting list](../results/38/frontier.csv) excluded 4,377,668 sources already matched to a law. The [resolutions](../results/records38/resolutions.csv) and [remaining list](../results/records38/frontier.csv) partition the rest by one-based data row. Of those remaining, 365 originally had expressions, 299 lacked a formula and none came from the profile group. We now have inequalities on [267 unresolved branches](../results/records38/intervals.csv), 256 with both bounds. These are bounds on individual outputs for the indicated residues. They may precede the calculation of a running maximum.
+The [starting list](../results/38/frontier.csv) excluded 4,377,668 sources already matched to a law. The [resolutions](../results/records38/resolutions.csv) and [remaining list](../results/records38/frontier.csv) partition the rest by one-based data row. Of those remaining, 319 originally had expressions, 297 lacked a formula and none came from the profile group. We now have inequalities on [223 unresolved branches](../results/records38/intervals.csv), 212 with both bounds. These are bounds on individual outputs for the indicated residues. They may precede the calculation of a running maximum.
 
 ## Three different ways to count
 
-There are **7,337 laws** of eventual equality, **7,318 strata** after forgetting the order of recurring peaks and **7,228 layers** by longest strict chain. The distinction matters even with running records.
+There are **7,362 laws** of eventual equality, **7,343 strata** after forgetting the order of recurring peaks and **7,253 layers** by longest strict chain. The distinction matters even with running records.
 
 1. For a periodic law of period d, each branch here is eventually increasing or constant on its residue. For unbounded records, the last d inputs suffice once the finite prefix has been overtaken. For bounded records keep the greatest actual prefix or tail value. See [the prefix rule](54-records.md) and [the new cases](225-changing-maps.md). The formulas use increasing positive power operations and iterations with increasing clocks or the explicit parity arguments below. A notation like `k@-2` applies branch k with **every** input parameter evaluated at N−2.
 2. Scan backward from the present within one period. Skip a branch if a more recent branch already has at least its undelayed key. Indeed the older formula at its own input loses to that newer formula evaluated at the same input, and that formula only increases. For the survivors use the shifted comparisons below. Repeat the resulting period to twelve coordinates, starting at residue zero. Twelve works for these data. It is not a proposed universal bound.
 3. Two programs are equal in the atlas when their record vectors coincide. A beats B strictly eventually exactly when it wins on **all twelve** coordinates. For browsing, sort the coordinates of each law from largest to smallest and order those tuples lexicographically. Equal tuples form one stratum. Break that tie by the original vector for a unique ID. Strict wins survive this sorting, since coordinatewise strict dominance implies strict dominance of corresponding order statistics. The converse fails.
 4. In [`dominance`](../records38.py) each law starts with a bit set for every earlier ID. In each column sort by value, intersect each mask with the set of laws in strictly smaller blocks, then admit the current equal block. After twelve intersections the bits are exactly the strict predecessors. Store each layer as a bit set too. The new layer is one plus the highest layer intersecting the predecessor mask, with empty maximum zero. This recurrence computes longest chain length by induction in ID order.
 
-Of the 26,912,116 unordered pairs, **26,910,125** are strictly ordered, **1,869** trade wins and **122** tie on some residues with just one intermittent winner. [Masks](../results/records38/incomparable.csv) give every exception. The mask `BABABABABABA` means B wins at large even budgets and A at large odd ones.
+Of the 27,095,841 unordered pairs, **27,093,848** are strictly ordered, **1,871** trade wins and **122** tie on some residues with just one intermittent winner. [Masks](../results/records38/incomparable.csv) give every exception. The mask `BABABABABABA` means B wins at large even budgets and A at large odd ones.
 
 ## Four changes to the earlier ledger
 
@@ -71,7 +71,7 @@ Run from the repository root with assertions enabled.
 ```sh
 python3 higher38.py
 python3 records38.py
-python3 -m unittest test_higher38 test_records38
+python3 -m unittest test_higher38 test_records38 test_synchronize38
 ```
 
-The [branch formulas](../results/records38/branches.csv) and [comparison edges](../results/records38/certificates.csv) use the [insertion procedures and additional cuts](227-cuts38.md). Stream `for program, record in records38.members()` after `import records38` to recover each membership without a second copy of the large archives. The tests recount the stream by law and bit size, replay the masks, check the partition and compare the bit-set algorithm to direct pairwise calculations on a subsample. The older phase procedure also returned 16,285 signs among nearby formulas with no contradictory sign. That is a diagnostic on overlapping models. It does not independently prove their applicability. These are computer-assisted mathematical results with hand comparisons and inherited premises, without Lean verification.
+The [branch formulas](../results/records38/branches.csv) and [comparison edges](../results/records38/certificates.csv) use the [insertion procedures and additional cuts](227-cuts38.md) and [synchronized loops](230-synchronize.md). Stream `for program, record in records38.members()` after `import records38` to recover each membership without a second copy of the large archives. The tests recount the stream by law and bit size, replay the masks, check the partition and compare the bit-set algorithm to direct pairwise calculations on a subsample. The older phase procedure also returned 16,350 signs among nearby formulas with no contradictory sign. That is a diagnostic on overlapping models. It does not independently prove their applicability. These are computer-assisted mathematical results with hand comparisons and inherited premises, without Lean verification.

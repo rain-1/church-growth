@@ -219,6 +219,8 @@ class Chain:
         self.fuse()
         import cuts38
         cuts38.apply(self,FR,SRC/"frontier.csv",S)
+        import synchronize38
+        synchronize38.install(self,index,S)
         return self
 
     def report(self):

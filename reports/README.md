@@ -227,7 +227,9 @@
 223. [Let the return table guess, then prove the calls get smaller](223-return-tables.md) gives 149 strict proofs at 42 bits, including 51 by size change.
 224. [Two calls suffice to force a third](224-relay.md) proves five failures on every positive input and derives three exact domains.
 225. [Finding a clock in a changing function](225-changing-maps.md) infers composition counts, self-application recurrences and a diagonal between two earlier leaders.
-226. [Running records through 38 bits](226-records38.md) places 5,185 programs, corrects the earlier order and lists the 664 still open.
+226. [Running records through 38 bits](226-records38.md) places 5,233 programs, corrects the earlier order and lists the 616 still open.
 227. [How to insert a recurrence between two known neighbors](227-cuts38.md) gives automatic interval comparisons and the arithmetic behind the hand insertions.
-228. [A census of the 394 strict holdouts at 42 bits](228-census42.md) records 170 decisions and checks transfer to 43 and 44 bits.
+228. [A census of the 394 strict holdouts at 42 bits](228-census42.md) records 180 decisions and checks transfer to 43 and 44 bits.
 229. [A program that compares its own construction depths](229-depth.md) proves a constant zero by a stronger induction for unequal depths and settles six more 42-bit programs.
+230. [Hold a power base still for one block](230-synchronize.md) synchronizes two runs, proves the first missing comparison by conjugacy and places 48 more programs.
+231. [How two enormous stacks return one](231-cancel.md) proves five matched reversal cases and finds a self-call erased by its own operator.

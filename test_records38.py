@@ -15,7 +15,7 @@ class ExtendedAtlas(unittest.TestCase):
     def test_partition(self):
         placed={int(i):b for i,b,*_ in read(OUT/'resolutions.csv')}
         pending={int(i):b for i,b,*_ in read(OUT/'frontier.csv')}
-        self.assertEqual((len(placed),len(pending)),(5185,664))
+        self.assertEqual((len(placed),len(pending)),(5233,616))
         self.assertFalse(placed.keys() & pending.keys())
         self.assertEqual(placed|pending,{j:v[0] for j,v in FR.items()})
         labels=dict(read(OUT/'branches.csv'))
@@ -33,13 +33,13 @@ class ExtendedAtlas(unittest.TestCase):
         counts=Counter()
         for b,j in r.members():
             counts[j,len(b)==38]+=1
-        self.assertEqual(counts.total(),9688712-664)
+        self.assertEqual(counts.total(),9688712-616)
         for j,_,_,u,v,*_ in read(OUT/'laws.csv'):
             self.assertEqual((counts[int(j),False],counts[int(j),True]),(int(u),int(v)))
 
     def test_vectors(self):
         laws=list(read(OUT/'laws.csv'))
-        self.assertEqual(len(laws),7337)
+        self.assertEqual(len(laws),7362)
         keys=[r.vector(r.decode(a[7])) for a in laws]
         self.assertEqual(len(set(keys)),len(laws))
         wins,depth,masks=r.dominance(keys)
