@@ -189,3 +189,29 @@
 185. [An 87-bit identity whose uniform weak-head termination escapes PA](185-forcing.md) turns an output index into a lower bound on lazy β contractions, even when the answer is the original input.
 186. [A 47-bit hierarchy whose operators can safely apply to themselves](186-polymorphic.md) proves numericality for arbitrary application trees using nested tests on the arguments.
 187. [Let one side skip an application](187-skip.md) turns those tests into comparisons, proving a lower bound above every fixed row below $\omega^\omega$ for the 47-bit program.
+188. [Two descending stacks and two Boolean squares](188-columns.md) uses the number of pending arguments to bound the height left at exit.
+189. [A huge numeral can be a new stack height](189-restarts.md) finds six failures at three or five by restarting an odd power.
+190. [Two clocks and a three-cycle at seven](190-clocks.md) proves a diagonal numerical and detects a wrong binder count using residues.
+191. [Repeated arguments and a modulus of sixty](191-marked.md) tracks marked inputs and two seeds in a finite table.
+192. [Two applications return to a numeral](192-double.md) closes three alternating families and checks the prefix of eighteen earlier tail proofs.
+193. [Three failures with finite normal forms](193-rotations.md) exhibits the extra arguments and binders in three 40-bit programs.
+194. [One extra level is affordable](194-reversals.md) allows an arbitrary application tree on a repeated argument.
+195. [Finite colours for arbitrarily tall application towers](195-clock-colours.md) checks two periodic tables for a family of clocks.
+196. [An odd tower gives a counterexample at three](196-builder.md) turns a finite derivation into a one-binder obstruction.
+197. [Iterating a map that preserves every depth](197-depth.md) proves numericality without assigning a single depth to the iterator.
+198. [Ruling out every numeral by erasure](198-erasure.md) excludes every input while leaving normalization of the residual open.
+199. [Which proofs travel to longer programs?](199-transfer.md) measures direct ordinal matches and 54 new decisions at 42–44 bits.
+200. [An exponent large enough to erase a height](200-saturation.md) uses the same input to bound the height and supply the repetition count.
+201. [A numerical interlude between two nonnumerical towers](201-return.md) skips an enormous index on the way to a refutation at two.
+202. [Four offsets control an unbounded square](202-strip.md) proves two infinite strips by checking 18 and 12 base entries.
+203. [A finite induction on a moving pair of heights](203-reversal.md) closes ten reversal programs with 852 induction rows.
+204. [Six appends erase the unknown height](204-reset.md) proves a simultaneous reset lemma in the residue class eight modulo twelve.
+205. [An odd power walks down by one or jumps to zero](205-odd.md) settles the odd tail of case 540 and gives ten shorter descents.
+206. [The last numeral disappears](206-vanishing.md) finds a permanent head redex after arithmetic and a second loop with an invariant product.
+207. [A rotation whose circumference is an enormous numeral](207-rotation.md) refutes numericality at six by following a symbolic turn.
+208. [Two classes force the next pair forever](208-spiral.md) uses a grammar of head calls to prove the exact domain is zero and one.
+209. [A finite test for an unbounded square of applications](209-swapped.md) compresses two gaps to verify the whole even quadrant.
+210. [A loop through arbitrarily delayed copies](210-loop.md) proves a second domain of exactly zero and one.
+211. [A gap that reconstructs its own demand](211-gap.md) proves divergence at four by an induction on forced calls.
+212. [An odd reset clock and the input it cannot hit](212-odd-reset.md) proves two partial results for the same program on odd inputs.
+213. [Strict numericality through 41 bits](213-finish41.md) gives the final counts, all fourteen remaining 41-bit arguments and an archive query.

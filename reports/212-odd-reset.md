@@ -1,0 +1,165 @@
+# An odd reset clock and the input it cannot hit
+
+This is a partial result for 41-bit rank 170992298,
+`00010001010110100110101000000101101110110`. It concerns full
+β-normalization on **odd** `n ≥ 3`. Put
+
+```
+M = C_n       q = n^n
+T a b = b M a
+Y_0 = M       Y_(i+1) = T Y_i
+W_0 = T       W_(i+1) = T W_i.
+```
+
+Write brackets for composition powers. The source reduces on input M to
+
+```
+T T (T T) T = W_1 W_1 T = (T^[q] T) T = W_q T
+            = Y_1 W_(q−1) = W_(q−2)^[q] M.
+```
+
+Consider what happens at the first two W stages.
+For every integer `v ≥ 1` we prove
+
+* `W_1^[n^v] M` is a numeral or an odd positive power of some `Y_i`,
+  `i ≥ 1`. In particular it avoids the intermediate state `T^[r]` in the
+  computation described below.
+* **Every** positive iterate of `W_2` on M has a full β-normal form.
+
+Neither claim assumes the answer is always a numeral.
+
+## A local application law
+
+Level zero consists of Church numerals of index a positive power of n.
+Level j above zero consists of `Y_j^[p]` for any odd `p ≥ 1`.
+Call the numeral index or composition exponent its weight. These are
+descriptions of terms, and the laws exhibit valid new descriptions by β.
+
+On input at level j, application of `Y_i` for `i ≥ 1` has the following
+output level and strictly increases the weight.
+
+```
+j ≤ 1                                    i−1
+j ≥ 2 and i ≤ 2                          j−2
+j ≥ 2 and i ≥ 3 and |i−j| ≤ 3            j mod 2
+```
+
+We make **no claim** about distant large levels. For the last row the
+output weight is at least `min(i,j)` as well. A further consequence is
+
+```
+Y_j^[p] M lies at level j−1, of weight s odd, s ≥ q and s > p.
+```
+
+Here are details to justify the simultaneous induction. For a numeral
+`C_u` the output is `C_(n^u) Y_(i−1)`, giving the first rule and strict
+increase. For `j ≥ 1` use
+
+```
+Y_i (Y_j^[p]) = (Y_j^[p] M) Y_(i−1).
+```
+
+Induct on the maximum m of the indices. First prove applications with
+`i=m, j<m` using earlier consequences for `Y_j^[p] M`. Then prove the
+consequence for `j=m`. Finally handle all applications with `j=m, i≤m`.
+In the middle step one copy on M has weight at least q. Subsequent
+pairs send level `m−1` back to itself via a level at most one by the
+rows just proved. For `m=1` the level stays zero throughout. Each copy
+strictly increases weight, giving the consequence.
+
+For the applications, if `j=1` the displayed right side is a numeral
+of weight `s>p` applied to `Y_(i−1)`, giving level `i−1` and weight at
+least s. Otherwise it is `Y_(j−1)^[s] Y_(i−1)`. Every operator here has
+index below m. If `i≤2` the first step reaches level `j−2` and every
+further pair returns there. For `i≥3` and `j=2,3` the starting level
+is at most five, and the operator `Y_1` or `Y_2` counts down by twos
+until it settles at zero or one respectively. For `i≥3,j≥4` within
+the stated strip the first step reaches a low level, zero or one.
+The next reaches `j−2` and the next `j mod 2`. Further pairs repeat
+these last two levels. In all cases `s≥q≥27` is odd, and all calls
+are within the proved rows. In particular when `i≤2` and j is large,
+the large operator first meets a low level and thereafter only nearby
+or low levels. The s strict increases give weight greater than p.
+In the last row, if `i,j≥4`, the first step already has weight at
+least `min(i−1,j−1)` by induction. Smaller indices are covered by
+`s≥27`. This proves the extra weight bound.
+
+## The resets
+
+Use `W_1 x = x M T`. Starting at a numerical state `C_u` put `r=n^u`.
+The next two states are
+
+```
+T^[r],      Y_r T = Y_1 Y_(r−1) = Y_(r−2)^[q] M.
+```
+
+The latter has level `r−3` and weight greater than r. Indeed the second
+of those q applications uses the neighboring-level rule, hence has
+weight at least `r−3`, and there are `q−2` strict increases left.
+
+On even level `h≥4` with input `Y_h^[p]`, the next state is
+`Y_(h−1)^[s] T` with `s>p` odd. The first copy yields
+`Y_1 Y_(h−2)`, of level `h−4`. At `h≥6` the next copy reaches zero by
+the strip of width three. An odd number of further copies gives level
+`h−2`. At `h=4` the first copy is already at zero and the remaining
+even number ends there. In both cases the last `s−1` strict increases
+give weight at least `s>p`.
+
+Thus the next numerical state occurs exactly after
+`2 + (r−7)/2 + 1 = (r−1)/2` steps in this calculation. Its index is
+greater than r. This also specifies how to replay the calculation on
+paper. At `n=3` it starts with the levels
+
+```
+N, T^[27], 24, 22, 20, 18, 16, 14, 12, 10, 8, 6, 4, N.
+```
+
+Reset times are `H_k = Σ_(i<k) (r_i−1)/2` for a strictly increasing
+sequence of powers of n, starting at `r_0=q`. The special state occurs
+only at times `H_k+1`. For `k≥1` and `R=r_(k−1)`,
+
+```
+R < 2(H_k+1) = 2 + Σ_(i<k) (r_i−1) < 2R.
+```
+
+For the upper bound the earlier powers sum to less than `R/(n−1)`
+and `R≥27`. No `2n^v` lies in this interval. At `k=0` the exceptional
+time is one, also excluded. This proves the first assertion.
+
+## One more stage
+
+Let A be generated by the level-zero numerals and by positive powers
+of `T a` with `a∈A`. For this paragraph take every composition count
+to be `n^e` for `e≥0`. All positive exponents generated in the preceding
+calculation are indeed powers of n. Numeral on numeral raises a power
+of n to an integer power, numeral on a block multiplies the count, and
+the application rules above otherwise iterate those operations.
+
+A is closed under application. Give a block one more height than its
+parameter. At maximum height d, first apply a height-d block to lower
+b. One copy yields `b M a` with all ingredients lower, and all further
+copies stay lower. On a height-d operand b, the expression `b M` is
+lower by the preceding case, so `b M a` is lower for any positive
+block of height at most d. Numerals use exponentiation or multiplication
+of counts as above. Every such word normalizes, since a block applied
+to a fresh variable yields a neutral and each successive copy preserves
+neutrality with normalizable arguments.
+
+Consider now A together with the terms `W_1^[n^v]` for `v≥1`. Every
+member x has `x M∈A` by closure or the reset theorem. Thus
+
+```
+W_2 x = (x M) W_1
+```
+
+belongs to this same union. A numerical `x M` gives an allowed power.
+For a block, its first copy gives `(T a) W_1 = W_1 M a = T^[q] a`
+in A, and the rest stay in A. Powers of `W_1` also normalize, by the
+same fresh-variable argument with the closed normalizable parameter T.
+This proves the second assertion.
+
+The induction does not yet extend to arbitrary W heights. In particular
+the time-one exception matters. Bare `W_2 W_1 = T^[q] W_1 = W_(q+1)`
+can jump above the starting height. We have no odd-input verdict here
+for the whole 41-bit program. Its separate even-input counterexample
+suffices for the strict numericality question.

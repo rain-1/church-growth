@@ -1,12 +1,16 @@
 # Church Growth
 
+**[Strict numericality is complete through 41 bits](reports/213-finish41.md)** · **58,559,034** of **526,039,969** closed programs always return a literal Church numeral. [The final 84 proofs](results/strict41-finish.csv) · [54 further decisions at 42–44 bits](reports/199-transfer.md) · [The demanded gap that returns forever](reports/211-gap.md). These are computer-assisted results with handwritten inductions. The [complete growth order](reports/75-atlas37.md) reaches 37 bits.
+
+Use `python3 census41_finish.py --lookup 00010001010110100110101000000101101110110` to query the combined 39–44-bit census. Run `python3 census41_finish.py` to replay the closing pass. Earlier reports and packed ledgers retain their historical counts.
+
 **[The input builds its own tower of ω](reports/182-epsilon.md)** · 117 bits for the exact $\varepsilon_0$ diagonal. [77 bits beat every fixed row below it, 81 beat the diagonal itself](reports/183-copy.md). Run `python3 epsilon.py` to generate and recognize the programs. These are upper bounds on program size.
 
 **[How many Goodstein steps?](reports/184-goodstein.md)** · An exact length formula and [an 87-bit identity whose uniform weak-head termination escapes Peano arithmetic](reports/185-forcing.md). A separate [47-bit program](reports/186-polymorphic.md) has a [proved lower bound](reports/187-skip.md) and an open $\varepsilon_0$ comparison.
 
 **[A 45-bit strict program beats hyper-Ackermann at matching inputs](reports/173-quadratic.md)** · [Two 58-bit programs straddle the next diagonal](reports/174-third.md) · [One construction for every finite tower of ω](reports/175-towers.md). Generate witnesses with `python3 omega_ladder.py` or supply closed BLC terms to test.
 
-**[Which old holdouts can still win?](reports/181-race.md)** · [New overlay](results/race41.csv) on all 3,555 previously open sources at 41–44 bits. At 41 bits, 14 strict-numeral questions remain. Ten of those still need growth bounds.
+**[Which old holdouts can still win?](reports/181-race.md)** · [New overlay](results/race41.csv) on all 3,555 previously open sources at 41–44 bits. That pass left 14 strict-numeral questions at 41 bits, [now settled](reports/213-finish41.md).
 
 **[The first strict program above every fixed row below $\omega^\omega$ takes 41 bits](reports/172-minimum.md)** · Computer-assisted result relative to the strict census. [Word bounds](reports/169-words.md) · [Height bounds](reports/170-blocks.md) · [Six simultaneous identities and two divergers](reports/171-races.md) · [All 173 cases](results/ordinal40.csv). The smallest strict program beating $F_{\omega^\omega}(n)$ itself remains between 41 and 45 bits.
 
@@ -100,7 +104,7 @@ Across 41–44 bits the [628 proofs](results/round11.csv) cover 683 programs. Th
 
 [A 43-bit program](reports/92-122.md) always normalizes. It returns a Church numeral on **0 through 121**, then a nonnumerical result at 122. A close relative agrees on which positive inputs are numerical through 12,601. They first disagree at **12,602**, when a cycle length reaches eight.
 
-[The 41–44 bit scans](reports/90-census44.md) cover 3,109,043,653 more programs. We have 329,284,863 proofs of numericality on every Church input and 2,779,754,867 rejections. **3,923 remain open** across [41](results/41/frontier.csv), [42](results/42/frontier.csv), [43](results/43/frontier.csv) and [44 bits](results/44/frontier.csv). These are strict output tests. The peak ranking covers all always-numerical programs through 37 bits.
+[The 41–44 bit scans](reports/90-census44.md) cover 3,109,043,653 more programs. We have 329,284,863 proofs of numericality on every Church input and 2,779,754,867 rejections. That pass left **3,923 open** across [41](results/41/frontier.csv), [42](results/42/frontier.csv), [43](results/43/frontier.csv) and [44 bits](results/44/frontier.csv). These are strict output tests. The peak ranking covers all always-numerical programs through 37 bits.
 
 [One lazy divergence proof](reports/93-next-input.md) handles 1,288 programs. [List parity and right ranks](reports/91-list-parity.md) settle 27 older holdouts. To check the 43-bit example run `python3 ranges.py lookup 0001010110011001011000000110110001100011010`.
 
@@ -112,7 +116,7 @@ Across 41–44 bits the [628 proofs](results/round11.csv) cover 683 programs. Th
 
 [A 39-bit program](reports/86-least-nondivisor.md) returns Church numerals on inputs 0 through 37, then gives an extra binder at 38. It always normalizes. The full success criterion depends on the smallest integer ≥2 that does not divide n−2.
 
-[The 39- and 40-bit scans](reports/85-stacks-and-probes.md) cover 201,005,449 programs. The strict numeral question is still open for [29 programs at 39 bits](results/39/frontier.csv) and [144 at 40 bits](results/40/frontier.csv). Run `python3 ranges.py lookup 000101011001011000000110110001100011010` to look up the example. The full growth ranking through 37 bits remains unchanged.
+[The 39- and 40-bit scans](reports/85-stacks-and-probes.md) cover 201,005,449 programs. That scan left the strict numeral question open for [29 programs at 39 bits](results/39/frontier.csv) and [144 at 40 bits](results/40/frontier.csv). Run `python3 ranges.py lookup 000101011001011000000110110001100011010` to look up the example. The full growth ranking through 37 bits remains unchanged.
 
 ## The 37-bit champion survives 38 bits
 
