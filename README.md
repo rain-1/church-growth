@@ -1,5 +1,7 @@
 # Church Growth
 
+**[Row 38 returns numerals through input 32,768](reports/242-table.md)** · [One conjecture about neighbouring heights](reports/241-neighbours.md) would settle strict numericality at every input. Four more 43-bit programs in this family normalize everywhere. Their strictness remains open too.
+
 **[94 strict questions left at 42 bits](reports/240-census.md)** · Seven application provers settled 120 of the 214 remaining programs and 275 more at 43–44 bits. [A first failure at ten](reports/232-diagonal.md) · [An exact rank measured with identity operands](reports/234-obstruction.md) · [Why the two copies must agree](reports/235-correlated.md) · [Row 38 normalizes everywhere](reports/239-feedback.md) · [Every result and matching method](results/strict42-next.csv). Run `python3 census42_next.py --lookup 000101011000000110011001101100011000011010` to query a source.
 
 **[The first 180 decisions at 42 bits](reports/228-census42.md)** · [Return tables with decreasing calls](reports/223-return-tables.md) · [Divergence by a two-letter invariant](reports/224-relay.md) · [Comparing construction depths](reports/229-depth.md) · [How two stacks return one](reports/231-cancel.md) · [First pass](results/strict42.csv).

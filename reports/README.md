@@ -242,3 +242,5 @@
 238. [A column closed under all its own arguments](238-columns.md) handles higher-order seeds and two choices of final operand.
 239. [Row 38 always normalizes](239-feedback.md) proves a Boolean law on heights and checks strict output through input 1,024.
 240. [A second pass at 42 bits](240-census.md) records 120 new strict decisions, the remaining 94 sources and independent coverage of seven provers at 42–44 bits.
+241. [Row 38 reduces to a question about two neighbours](241-neighbours.md) gives a sufficient stabilization condition and a counterexample to removing the starting condition.
+242. [A finite proof through height 32,768](242-table.md) transfers the table to smaller seeds and proves normalization for four more 43-bit programs.
