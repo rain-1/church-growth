@@ -253,3 +253,10 @@
 249. [Two stacks that count modulo n + 1](249-stack.md) proves the exact domain of row 113 and 14 positive results at 42 bits.
 250. [A power that escapes every time it is demanded](250-escape.md) gives row 64's exact domain and separates full divergence at three from weak-head divergence at six.
 251. [Third round at 42 bits](251-round3.md) records 26 decisions, 68 remaining questions and 75 further decisions at 43–44 bits.
+252. [Which side of the application was repeated?](252-pairing.md) proves the exact numerical domain of row 314 and universal success for row 316 by pairing powers.
+253. [How a tower can supply its own descent](253-descent.md) uses nested staircases and a three-position cycle to resolve eight programs at 42 bits.
+254. [An unbounded stack becomes a four-value table](254-collapse.md) proves a sharp five-level cutoff by reducing an unbounded recurrence to finite arithmetic.
+255. [Inferring what a self-application preserves](255-maps.md) finds a depth bound shared by two different self-applications and an invariant for a third copy.
+256. [Two fresh variables and a clock with 12 ticks](256-residue.md) checks output shape without constructing huge numerals and certifies seven late gaps.
+257. [A constant that consumes a level](257-constant.md) proves a simultaneous descent and a constant diagonal for rows 329 and 336.
+258. [Fourth round at 42 bits](258-round4.md) records 22 decisions, 46 remaining questions and 81 further decisions at 43–44 bits.
