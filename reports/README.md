@@ -260,3 +260,8 @@
 256. [Two fresh variables and a clock with 12 ticks](256-residue.md) checks output shape without constructing huge numerals and certifies seven late gaps.
 257. [A constant that consumes a level](257-constant.md) proves a simultaneous descent and a constant diagonal for rows 329 and 336.
 258. [Fourth round at 42 bits](258-round4.md) records 22 decisions, 46 remaining questions and 81 further decisions at 43–44 bits.
+259. [Four colours suffice where exact heights got stuck](259-colours.md) synthesizes a finite relation on tower applications and checks its induction for rows 108 and 266.
+260. [The danger of returning a numeral too early](260-restarts.md) proves the exact domains of rows 124, 126 and 128, a three-state cycle and an even-word theorem.
+261. [How two different towers erase a whole argument](261-long.md) derives a height table for long powers and proves universal numericality for rows 127 and 130.
+262. [Checking a whole system of moving levels](262-levels.md) checks simultaneous inductions, eliminates a builder in argument position and explains row 310's failures at 7, 13, 19 and beyond.
+263. [Fifth round at 42 bits](263-round5.md) records 13 decisions, 33 remaining questions and 34 further decisions at 43–44 bits.

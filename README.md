@@ -1,6 +1,8 @@
 # Church Growth
 
-**[46 strict questions left at 42 bits](reports/258-round4.md)** · Round four settled 22 programs here and 81 at 43–44 bits. [Seven late failures followed by immediate recovery](reports/256-residue.md) · [Why row 314 fails and 316 succeeds](reports/252-pairing.md) · [An unbounded stack disappears in five levels](reports/254-collapse.md) · [Round four ledger](results/strict42-round4.csv). For the combined 39–44-bit lookup run `python3 census42_round4.py --lookup 000101010110000000010111001110111010101010`.
+**[33 strict questions left at 42 bits](reports/263-round5.md)** · Round five settled 13 programs here and 34 at 43–44 bits. [Returning a numeral too early](reports/260-restarts.md) · [Four colours for unbounded heights](reports/259-colours.md) · [Why row 310 fails at 7, 13, 19, …](reports/262-levels.md) · [Round five ledger](results/strict42-round5.csv). Run `python3 census42_round5.py --lookup 000101010101101000000101101100011000101010` for the combined 39–44-bit lookup.
+
+**[Round four at 42 bits](reports/258-round4.md)** · 22 decisions here and 81 at 43–44 bits. [Seven late failures followed by immediate recovery](reports/256-residue.md) · [Why row 314 fails and 316 succeeds](reports/252-pairing.md) · [An unbounded stack disappears in five levels](reports/254-collapse.md) · [Round four ledger](results/strict42-round4.csv).
 
 **[Round three at 42 bits](reports/251-round3.md)** · 26 decisions here and 75 at 43–44 bits. [Row 64 diverges on positive multiples of three](reports/250-escape.md) · [Row 113 first fails at five](reports/249-stack.md) · [Induction on a few arguments](reports/248-probes.md) · [Round three ledger](results/strict42-round3.csv).
 
@@ -20,7 +22,7 @@
 
 **[Strict numericality is complete through 41 bits](reports/213-finish41.md)** · **58,559,034** of **526,039,969** closed programs always return a literal Church numeral. [The final 84 proofs](results/strict41-finish.csv) · [54 further decisions at 42–44 bits](reports/199-transfer.md) · [The demanded gap that returns forever](reports/211-gap.md). These are computer-assisted results with handwritten inductions. The [complete growth order](reports/75-atlas37.md) reaches 37 bits.
 
-Use `python3 census42_round4.py --lookup 00010001010110100110101000000101101110110` to query the combined 39–44-bit census. Run `python3 census41_finish.py` to replay the closing pass at 41. Earlier reports and packed ledgers retain their historical counts.
+Use `python3 census42_round5.py --lookup 00010001010110100110101000000101101110110` to query the combined 39–44-bit census. Run `python3 census41_finish.py` to replay the closing pass at 41. Earlier reports and packed ledgers retain their historical counts.
 
 **[The input builds its own tower of ω](reports/182-epsilon.md)** · 117 bits for the exact $\varepsilon_0$ diagonal. [77 bits beat every fixed row below it, 81 beat the diagonal itself](reports/183-copy.md). Run `python3 epsilon.py` to generate and recognize the programs. These are upper bounds on program size.
 
