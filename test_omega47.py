@@ -45,13 +45,13 @@ class Bounds(unittest.TestCase):
     def test_stack_comparisons(self):
         p = om.recognize(polymorphic.program())
         q = om.recognize(polymorphic.program((0, 0)))
-        self.assertIsNone(p.below_epsilon_program(epsilon.program("copy")))
+        self.assertTrue(p.below_epsilon_program(epsilon.program("copy")))
         self.assertIsNone(p.below_epsilon_program(epsilon.program("original", ((0, 0),))))
         self.assertIsNone(p.below_epsilon_program(epsilon.force(epsilon.program("copy", (0, 0)))))
         for family in epsilon.FAMILIES:
             other = epsilon.program(family, (0, 0))
             self.assertTrue(p.below_epsilon_program(other))
-            self.assertIsNone(q.below_epsilon_program(other))
+            self.assertTrue(q.below_epsilon_program(other))
         self.assertTrue(q.below_epsilon_program(epsilon.program("copy", ((0, 0),))))
 
     def test_clocks(self):

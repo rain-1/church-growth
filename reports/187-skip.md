@@ -1,5 +1,7 @@
 # Let one side skip an application
 
+> **Later result.** [The word evaluator](311-words.md) and [the matching lower bound](312-double.md) place the 47-bit program below the hyper-Ackermann diagonal. The original argument below is preserved.
+
 [Note 186](186-polymorphic.md) proves that a family of self-applications returns numerals. Here is a quantitative refinement. The key is to compare two computations while allowing an extra application on the large side only.
 
 Fix $n\ge2$ and $M=C_n$. Write $X_0=M$, $X_{i+1} a y=y\,X_i\,X_i\,a\,y$. Use full β-normalization without η and let s be numerical successor. For every $i\ge1$,

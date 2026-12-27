@@ -1,4 +1,4 @@
-"""Compare literal Church outputs with fast-growing functions. Notes 167, 216."""
+"""Compare literal Church outputs with fast-growing functions. Notes 167, 216 and 312–313."""
 
 import argparse
 from dataclasses import dataclass
@@ -6,6 +6,7 @@ from dataclasses import dataclass
 import blc
 import diagonals
 import feedback_ladder
+import omega47
 import swapped_growth
 import tromp_ladder
 
@@ -54,6 +55,9 @@ def recognize(term):
     if clocks:
         return Bound("transformer", tromp_ladder.strict(clocks),
                      "omega^omega", -1 if clocks[0].leaves == 1 else 0)
+    copy = omega47.recognize(term)
+    if copy:
+        return Bound("self-copy", copy.strict, "omega^omega", -1 if copy.clock.leaves == 1 else 0)
     feedback = feedback_ladder.recognize(term)
     if feedback:
         return Bound("feedback", True, "omega", feedback[0])

@@ -1,5 +1,7 @@
 # 308. Spending the current answer on the next iteration
 
+> **Later result.** [The word evaluator](311-words.md) and [the matching lower bound](312-double.md) place the 47-bit program below the hyper-Ackermann diagonal. The original argument below is preserved.
+
 How much difference does one extra copy of g make?
 
 ~~~text

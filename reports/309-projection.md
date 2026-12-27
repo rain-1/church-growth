@@ -1,5 +1,7 @@
 # 309. An ordinal ceiling on the self-copying operator
 
+> **Later result.** [The word evaluator](311-words.md) and [the matching lower bound](312-double.md) place the 47-bit program below the hyper-Ackermann diagonal. The original argument below is preserved.
+
 The 47-bit program from [note 186](186-polymorphic.md) generates operators that can take themselves as arguments. We can bound the result by allowing **two more levels of ordinal exponentiation per generated operator**. One level pays for the length of a word of operators. The other pays for the type at which we test it.
 
 Use full β-normalization without η. Write $M=C_n=\lambda f x.f^{[n]}x$, $X_0=M$, $X_{i+1} a y=y X_i X_i a y$ and $p_i(n)=\operatorname{index}(X_i M M)$. In the [hierarchy of note 175](175-towers.md), let $T(\xi)=\omega^\xi$, $T_j$ its j-fold composition, $\tau_j=T_j(1)$ and $E(n)=F_{\tau_n}(n)$. For **every** $n\ge16$ and $i\ge2$,

@@ -1,4 +1,4 @@
-"""A two-sided growth test for self-copying towers. Notes 308 and 309.
+"""Self-copying towers. Notes 311–313 sharpen the bounds of notes 308 and 309.
 
 Clocks are symbolic. The finite audit executes ordinal inequalities, never
 the enormous Church outputs. CNFs are decreasing tuples of exponents with
@@ -11,7 +11,7 @@ from functools import cache
 import blc
 from diagonals import TreeClock
 import epsilon
-import polymorphic
+import tromp_ladder
 from symbolic import app, lam
 from tromp_ladder import product_clock
 
@@ -105,17 +105,50 @@ def show(expr):
 @dataclass(frozen=True)
 class Bounds:
     clock: TreeClock
+    copies: int = 2
+
+    @property
+    def strict(self):
+        return not self.clock.accepts_zero or self.copies % 2 == 0
 
     def below_epsilon_program(self, other):
         """Sufficient eventual comparison of records, returning None on a miss."""
         p = epsilon.recognize(other)
-        if p and not p.forced and p.strict and p.clock.compare(self.clock) > 0:
+        if self.strict and p and not p.forced and p.strict:
             return True
         return None
 
     def describe(self):
-        return (f"strict, k = {show(self.clock.index)}, n >= 16\n"
-                "  F[omega^(k-1) + (n-1)](n^n) < index < F[tau(2k+1)](n)")
+        side = "below" if self.clock.leaves == 1 else "above"
+        domain = "strict" if self.strict else "I at zero"
+        if self.copies == 2:
+            interval = "G(x) = F[omega^(k-1) * 2](x), G(n) < index < G(2n+1)"
+        else:
+            t = self.copies-2
+            interval = (f"H(x) = F[omega^(k-1) * 3](x), "
+                        f"H^[{t}](n) < index < H^[{t}](3n+1)")
+        return (f"{domain}, {self.copies} copies, k = {show(self.clock.index)}, "
+                f"n >= {max(16, self.copies)}\n"
+                f"  {interval}\n"
+                f"  eventually {side} F[omega^omega](n)")
+
+
+def program(copies=2, factors=(0,)):
+    """lambda m. Q1 (...(Qk H_c)) m m m with H_c g a y = y g ... g a y."""
+    if type(copies) is not int or copies < 2:
+        raise ValueError("at least two copies required")
+    body = 0
+    for _ in range(copies):
+        body = body, 2
+    op = ((body, 1), 0)
+    for _ in range(3):
+        op = (op,)
+    clock = op
+    for q in reversed(tuple(factors)):
+        clock = q, clock
+    if product_clock(clock, op) is None:
+        raise ValueError("nonempty list of numeral trees required")
+    return ((((clock, 0), 0), 0),)
 
 
 def recognize(t):
@@ -127,20 +160,73 @@ def recognize(t):
         if not app(body) or body[1] != 0:
             return None
         body = body[0]
-    q = product_clock(body, polymorphic.H)
-    if q is None:
+    op = body
+    while app(op):
+        op = op[1]
+    core = op
+    for _ in range(3):
+        if not lam(core):
+            return None
+        core = core[0]
+    for arg in (0, 1):
+        if not app(core) or core[1] != arg:
+            return None
+        core = core[0]
+    copies = 0
+    while app(core) and core[1] == 2:
+        copies += 1
+        core = core[0]
+    if core != 0 or copies < 2:
         return None
-    return Bounds(q)
+    q = product_clock(body, op)
+    return Bounds(q, copies) if q else None
+
+
+def compare(left, right):
+    """Eventual running-record sign for strict programs in the two ladders.
+
+    At equal clock more copies of g win, then the single-g tree seed.
+    A strict unforced epsilon stack wins against either ladder. At least
+    one operand must be a ladder. Return None outside the supported cases.
+    """
+    def entry(term):
+        bound = recognize(term)
+        if bound and bound.strict:
+            return bound.clock, bound.copies, None
+        pair = tromp_ladder.clocks(term)
+        if pair and tromp_ladder.strict(pair):
+            return pair[0], 1, pair[1]
+        return None
+
+    a, b = entry(left), entry(right)
+    if a and b:
+        order = a[0].compare(b[0])
+        if order:
+            return order
+        if a[1] != b[1]:
+            return 1 if a[1] > b[1] else -1
+        return 0 if a[1] > 1 else a[2].compare(b[2])
+    if a or b:
+        stack = epsilon.recognize(right if a else left)
+        if stack and stack.strict and not stack.forced:
+            return -1 if a else 1
+    return None
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--audit", type=int, default=12, metavar="HEIGHT")
+    parser.add_argument("--compare", nargs=2, metavar=("LEFT", "RIGHT"),
+                        help="compare two BLC programs by eventual running maximum")
     parser.add_argument("terms", nargs="*", help="closed BLC programs")
     args = parser.parse_args()
+    if args.compare:
+        sign = compare(*map(blc.parse, args.compare))
+        print({1: "left wins", -1: "right wins", 0: "eventual tie", None: "unknown"}[sign])
+        return
     if args.audit:
-        print("Checked projection stages:", audit(args.audit))
-    examples = (polymorphic.program(fs) for fs in ((0,), (0, 0), ((0, 0),)))
+        print("Checked projection stages (note 309):", audit(args.audit))
+    examples = (program(2), program(3), program(4), program(2, (0, 0)))
     for bits in args.terms or list(map(blc.encode, examples)):
         p = recognize(blc.parse(bits))
         print(len(bits), bits)
@@ -148,11 +234,8 @@ def main():
             print("  unsupported")
             continue
         print(" ", p.describe())
-        for fs in ((0,), (0, 0), ((0, 0),)):
-            rival = epsilon.program("copy", fs)
-            if p.below_epsilon_program(rival):
-                print("  eventually beaten by", blc.encode(rival))
-                break
+        if p.strict:
+            print("  eventually beaten by the 77-bit stack", blc.encode(epsilon.program("copy")))
 
 
 if __name__ == "__main__":

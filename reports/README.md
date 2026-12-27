@@ -312,3 +312,6 @@
 308. [Spending the current answer on the next iteration](308-feedback.md) proves that the 47-bit self-copying operator eventually beats the 41-bit winner by recovering a growing number of successor rows.
 309. [An ordinal ceiling on the self-copying operator](309-projection.md) bounds the same program below a tower of height $2n+1$ and compares an infinite family with the variable-height stack generators.
 310. [When a computed answer becomes a loop count](310-neighbors.md) proves 227 nearby programs strict and slower, and rules out 11,654 two-argument variants by a binder obstruction.
+311. [The last letter of the 47-bit program](311-words.md) reduces self-application to a word algorithm with a polynomial ordinal descent and settles the loss to the matching hyper-Ackermann diagonal.
+312. [The second copy doubles the leading coefficient](312-double.md) traps the index between two evaluations of the same row and orders the programs at 41, 47 and 45 bits.
+313. [The fourth copy does something different](313-copies.md) proves the triple coefficient at 53 bits and the exact number of iterations of that row bought by further copies.
