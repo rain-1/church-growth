@@ -32,21 +32,40 @@ def power(x, y):
 
 
 def lower(x, start):
-    if type(x) == int:
-        return min(6, x)
-    if x == 'n':
-        return min(6, start)
-    if type(x) == tuple and x[0] in ('+', '*', '^', '-'):
-        op, a, b = x
-        i, j = lower(a, start), lower(b, start)
-        if op == '-':
-            return max(1, i - b)
-        return min(6, {'+':i+j, '*':i*j, '^':i**j}[op])
-    return 1
+    # Repeated squaring can produce an exponentially large unfolded tree.
+    # x keeps every reachable node alive throughout this identity-based scan.
+    seen = {}
+
+    def visit(t):
+        if type(t) == int:
+            return min(6, t)
+        if t == 'n':
+            return min(6, start)
+        if type(t) != tuple or t[0] not in ('+', '*', '^', '-'):
+            return 1
+        key = id(t)
+        if key not in seen:
+            op, a, b = t
+            i, j = visit(a), visit(b)
+            seen[key] = (max(1, i - b) if op == '-' else
+                         min(6, {'+':i+j, '*':i*j, '^':i**j}[op]))
+        return seen[key]
+
+    return visit(x)
 
 
 def contains(v, x):
-    return v == x or (type(x) == tuple and any(contains(v, y) for y in x))
+    # Hashing the tuple itself would also unfold the entire expression.
+    seen = set()
+    todo = [x]
+    while todo:
+        t = todo.pop()
+        if v == t:
+            return True
+        if type(t) == tuple and id(t) not in seen:
+            seen.add(id(t))
+            todo.extend(t)
+    return False
 
 
 def iteration(k, seed, v, body):

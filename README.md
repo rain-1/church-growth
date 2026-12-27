@@ -1,6 +1,14 @@
 # Church Growth
 
-**[The fastest total program through 34 bits](reports/293-total.md)** · [One extra bit](reports/297-fixed.md) changes the 33-bit reset into a program that normalizes everywhere. Both score exactly at multiples of six. The divergent version still beats every total competitor through 34 bits. The comparison covers **7,199,335** programs and leaves [five partial rivals](reports/293-total.md#five-comparisons-remain) unranked.
+**[The unrestricted winner through 34 bits](reports/302-census.md)** · All five earlier mysteries are solved. They have four numerical answers between them. The 33-bit divergent reset D and 34-bit total reset B take the first two places among **7,199,335** programs. Allowing divergence saves [exactly one bit at $F_{\omega\cdot2}$ and at least two at $F_{\omega^2+\omega}$](reports/302-census.md#how-many-bits-does-divergence-buy).
+
+[The five profiles](results/partial37/prior.csv) · [Powers miss the reset times](reports/303-odd.md) · [One numerical answer each](reports/304-period.md) · [A stack that cannot empty](reports/305-coupled.md)
+
+**[Four extra bits, five ways to spend them](reports/306-reset.md)** · Two 37-bit clocks cross $F_{\omega^2+\omega+1}$. A 36-bit delay beats D at two cutoffs in six. Run `python3 reset37.py` to order a whole family of divergent resets. The new sweep covers **37,540,573** programs at 35–37 bits with **1,307** unresolved comparisons. The winners at these sizes remain open.
+
+[Comparison summary](results/partial37/summary.csv) · [Open programs](results/partial37/open.csv) · [Possible total rivals](results/partial37/total.csv) · [28 cases at 35 bits](results/partial37/next35.csv) · [149 new bounds with two provers](reports/307-probes.md) · [Replay](reports/302-census.md#reproduction-and-scope)
+
+**[The fastest total program through 34 bits](reports/293-total.md)** · [One extra bit](reports/297-fixed.md) changes the 33-bit reset into a program that normalizes everywhere. Both score exactly at multiples of six. The divergent version still beats every total competitor through 34 bits. The original comparison isolated [five partial rivals](reports/293-total.md#five-comparisons-remain), now settled in [note 302](reports/302-census.md).
 
 [Replay the comparison](reports/293-total.md#replay) · [Proof ledgers](results/partial34) · [18 divergence cycles](reports/296-subterm.md) · [The even-input theorem](reports/298-strip.md) · [Bounds for loops that build maps](reports/300-clocks.md)
 

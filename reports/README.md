@@ -303,3 +303,9 @@
 299. [Three orders of the same four letters](299-neighbours.md) finds two nested alternations and a program whose only numerical answer is one.
 300. [Why a clock as large as $n^n$ can be cheap](300-clocks.md) sharpens 59 earlier bounds by asking where the iteration count came from.
 301. [A common obstruction on the odd inputs](301-return.md) identifies a family of subterms that would rule out a numerical answer in two different holdouts.
+302. [The unrestricted winner through 34 bits](302-census.md) settles the last five rivals and screens all 37,540,573 programs of sizes 35–37.
+303. [Powers miss the reset times](303-odd.md) uses geometric spacing twice, then two exceptional distances to force a divergent return.
+304. [One numerical answer each](304-period.md) proves the exact six-residue domains of two self-applications and a triangular cancellation law.
+305. [Even and odd clocks in the coupled reset](305-coupled.md) gives a widening table on even inputs and a succession of terminating phases that cannot end on odd inputs.
+306. [Four extra bits, five ways to spend them](306-reset.md) bounds one moving reset from above, orders arbitrary tree clocks and proves two recurring changes of lead.
+307. [A numeral can safely square itself](307-probes.md) compares finite action vectors with safe test contexts on 1,554 hard programs.
