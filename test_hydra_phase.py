@@ -51,7 +51,7 @@ class Frontier(unittest.TestCase):
                          [blc.encode(t) for t in hf.frontier()])
 
     def test_first_run(self):
-        self.assertEqual(hf.prefix(src.program(3, 2, "square")), 2)
+        self.assertEqual(hf.prefix(src.program(3, 2, "square")), hf.MAX_HEIGHT)
         self.assertIsNone(hf.prefix(src.program(3, 3)))
         self.assertIsNone(hf.prefix((0,)))
         for m in range(5, 8):
@@ -59,13 +59,14 @@ class Frontier(unittest.TestCase):
             for body in src.trees(m, src.operator(3, 2)):
                 t = (body,)
                 p = src.recognize(t)
-                if p.numerical_tail is None:
+                if p.state[0] == 4 and p.state[2]:
+                    self.assertIs(p.numerical_tail, True)
                     k = hf.first_run(t)
                     got[k] += 1
                     self.assertEqual(min(k, 2), p.state[2])
             bits = 41+4*m
             self.assertEqual(got, hf.counts(bits)-hf.counts(bits-4))
-        with (ROOT / 'results/hydra-programs.csv').open() as f:
+        with (ROOT / 'results/hydra-programs-317.csv').open() as f:
             total = sum(int(r['open'])+int(r['fails_zero_tail_open'])
                         for r in csv.DictReader(f) if (r['depth'], r['copies']) == ('3','2'))
         self.assertEqual(sum(hf.counts().values()), total)

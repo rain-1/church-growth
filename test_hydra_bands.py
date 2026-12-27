@@ -49,7 +49,7 @@ class Uniform(unittest.TestCase):
         self.assertTrue(self.p.valid())
         self.assertFalse(bands.Bands(9).valid())
         with self.assertRaises(ValueError):
-            hf.certificate(9)
+            hf.certificate(1.5)
         with self.assertRaises(ValueError):
             bands.certify_eight((1, 0, 1, 1, 1))
         stats = Counter()
@@ -60,7 +60,7 @@ class Uniform(unittest.TestCase):
             for _ in range(32):
                 t, s = self.step(t, s, m[(len(hs.head(t))-3) % 5], stats)
         for prog in hf.frontier():
-            self.assertEqual(hf.prefix(prog), 8)
+            self.assertEqual(hf.prefix(prog), float("inf"))
             t = hf.core(prog, 8)
             s = self.p.annotated(t)
             for _ in range(40):
@@ -95,9 +95,9 @@ class Uniform(unittest.TestCase):
     def test_first_iterators(self):
         # Build all five initial forests with three leaves.
         op = src.operator(3, 2)
-        for forest, bound in [
-            (((0, (0, 0)),), 1), ((((0, 0), 0),), 1),
-            (((0, 0), 0), 2), ((0, (0, 0)), 2), ((0, 0, 0), 2),
+        for forest in [
+            ((0, (0, 0)),), (((0, 0), 0),),
+            ((0, 0), 0), (0, (0, 0)), (0, 0, 0),
         ]:
             t = op
             for sibling in forest:
@@ -106,7 +106,7 @@ class Uniform(unittest.TestCase):
                 t = t, 0
             self.assertEqual(hf.first_run((t,)), 3)
             self.assertEqual(len(hf.initial_forest((t,))), len(forest))
-            self.assertEqual(hf.prefix((t,)), bound)
+            self.assertEqual(hf.prefix((t,)), float("inf"))
         counts = hf.counts(by_parts=True)
         self.assertEqual(counts[3, 2]+counts[3, 3], 453948)
         self.assertEqual(sum(counts.values()), sum(hf.counts().values()))

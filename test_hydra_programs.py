@@ -79,7 +79,7 @@ class Moves(unittest.TestCase):
     def test_positive_step_against_beta(self):
         # A head X_2 unfolds once, leaving X_1 and X_0 as free variables.
         for d in range(1, 6):
-            for c in (d, d+1):
+            for c in range(max(1, d-1), d+2):
                 old = (named_operator(d, c), 1)
                 raw = hs.leaf(2)
                 for i in range(d):
@@ -169,7 +169,7 @@ class Sources(unittest.TestCase):
         self.assertIsNone(hp.recognize(((hp.operator(3, 3), hp.operator(3, 3)),)))
         for c, clock, bits, answer, lower in [
                 (1, "linear", 54, "I_at_zero", ""),
-                (2, "linear", 61, "fails_zero_tail_open", ""),
+                (2, "linear", 61, "I_at_zero", ""),
                 (3, "linear", 68, "I_at_zero", "above_58_minus"),
                 (3, "square", 72, "I_at_zero", "above_third_diagonal"),
                 (3, "power", 72, "strict", "above_third_diagonal"),
@@ -179,7 +179,7 @@ class Sources(unittest.TestCase):
             self.assertEqual((len(blc.encode(t)), proof.result, proof.lower), (bits, answer, lower))
 
     def test_small_trees(self):
-        for d, c in ((3, 1), (3, 2), (3, 3), (4, 2)):
+        for d, c in ((3, 1), (3, 2), (3, 3), (4, 2), (4, 3)):
             h = hp.operator(d, c)
             for m, (size, counts) in enumerate(hp.census(d, c, len(blc.encode(h))+26)):
                 observed = Counter()
@@ -203,8 +203,10 @@ class Sources(unittest.TestCase):
             for row in csv.DictReader(f):
                 totals.update({k: int(row[k]) for k in hp.COLUMNS})
         self.assertEqual(sum(totals[k] for k in hp.COLUMNS[:5]), 938793689)
-        self.assertEqual(totals["strict"], 108271803)
-        self.assertEqual(totals["open"], 2153236)
+        self.assertEqual(totals["strict"], 110375825)
+        self.assertEqual(totals["I_at_zero"], 218038424)
+        self.assertEqual(totals["fails_zero_tail_open"], 76909)
+        self.assertEqual(totals["open"], 49214)
         self.assertEqual(hp.audit(72)["strict_above_third_diagonal"], 1)
 
 

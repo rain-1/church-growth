@@ -76,7 +76,7 @@ class Seven(unittest.TestCase):
     def test_frontier(self):
         self.assertIs(hf.certificate(7), self.proof)
         with self.assertRaises(ValueError):
-            hf.certificate(hf.MAX_HEIGHT+1)
+            hf.certificate(-1)
         with self.assertRaises(ValueError):
             self.proof.annotated(hs.initial(8, 3))
         with self.assertRaises(ValueError):

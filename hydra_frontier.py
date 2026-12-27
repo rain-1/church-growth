@@ -1,10 +1,10 @@
-"""Frontier certificates and comparisons for H_{3,2}. Notes 319–321, 327 and 332–339."""
+"""Frontier certificates and comparisons for H_{3,2}. Notes 319–321, 327 and 332–341."""
 import argparse
 from collections import Counter
 import csv
 from pathlib import Path
 from functools import cache
-from math import comb
+from math import comb, inf
 
 import blc
 import hydra_phase as hp
@@ -14,9 +14,11 @@ import hydra_reserve as hr
 import hydra_six
 import hydra_seven
 import hydra_bands
+import hydra_paths
 
 
-MAX_HEIGHT = 8
+MAX_HEIGHT = inf
+ARCHIVE_HEIGHT = 8
 
 
 def frontier():
@@ -25,7 +27,8 @@ def frontier():
         for body in src.trees(m, op):
             term = body,
             p = src.recognize(term)
-            if p.result == "open" or m == 5 and p.numerical_tail is None:
+            # Preserve the six original examples after their classification.
+            if p.state[0] == 4 and p.state[2] and (m == 5 or p.strict):
                 yield term
 
 
@@ -64,8 +67,11 @@ def starts(height):
 
 @cache
 def certificate(height):
-    if not 1 <= height <= MAX_HEIGHT:
-        raise ValueError("outside the audited range")
+    """Original proofs through eight, then the all-height path proof."""
+    if type(height) is not int or height < 1:
+        raise ValueError("positive integer height required")
+    if height > ARCHIVE_HEIGHT:
+        return hydra_paths.Paths(height)
     if height == 8:
         return hydra_bands.certificate()
     if height == 7:
@@ -84,18 +90,11 @@ def certificate(height):
 
 
 def prefix(term):
+    """All positive inputs for saturated H_{3,2} sources, None otherwise."""
     p = src.recognize(term)
-    if not p or (p.depth, p.copies) != (3, 2) or p.numerical_tail is not None:
-        return None
-    parts = initial_forest(term)
-    k = sum(parts)
-    # Three leaves at two produce 8 if split across several iterators.
-    # Both single trees of three leaves produce 16.
-    if not all(certificate(h) and certificate(h).valid() for h in range(1, MAX_HEIGHT+1)):
-        raise ArithmeticError("missing bounded-height proof")
-    if k == 1:
-        return MAX_HEIGHT
-    return 2 if k == 2 or (k == 3 and len(parts) > 1) else 1
+    if p and (p.depth, p.copies) == (3, 2) and p.numerical_tail:
+        return inf
+    return None
 
 
 def counts(limit=100, *, by_parts=False):
@@ -208,7 +207,7 @@ def save(path):
 
 
 def check():
-    for h in range(1, MAX_HEIGHT+1):
+    for h in range(1, ARCHIVE_HEIGHT+1):
         p = certificate(h)
         if p:
             if not p.valid():
@@ -216,11 +215,13 @@ def check():
             print(h, type(p).__name__, len(p.ranks), "ranks up to", max(p.ranks.values()))
         else:
             print(h, "unknown")
+    if not certificate(9).valid():
+        raise ArithmeticError("invalid path costs")
+    print("All heights by directional path costs (note 340)")
     for t in frontier():
-        print(blc.encode(t), src.recognize(t).state[1], "positive through", prefix(t))
+        print(blc.encode(t), src.recognize(t).result, "all positive inputs")
     print("by initial leaves", sorted(counts().items()))
-    parts = counts(by_parts=True)
-    print("new height-eight cases at input two", parts[3, 2]+parts[3, 3])
+    print("positive domains resolved", sum(counts().values()))
 
 
 if __name__ == "__main__":
@@ -236,6 +237,6 @@ if __name__ == "__main__":
         t = blc.parse(bits)
         limit = prefix(t)
         if limit is None:
-            print(bits, "outside the open two-copy class")
+            print(bits, "outside the saturated two-copy class")
         else:
-            print(bits, "at zero", src.recognize(t).state[1], "positive through", limit)
+            print(bits, "at zero", src.recognize(t).state[1], "all positive inputs")

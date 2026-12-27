@@ -87,7 +87,7 @@ class Inheritance(unittest.TestCase):
         self.trace(hs.initial(6, 3), lambda r, i: 6, 45, stats)
         self.assertEqual(stats["steps"], 249)
         with self.assertRaises(ValueError):
-            frontier.certificate(frontier.MAX_HEIGHT+1)
+            frontier.certificate(0)
         with self.assertRaises(ValueError):
             self.proof.annotated(hs.initial(7, 3))
 

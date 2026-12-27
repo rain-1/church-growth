@@ -1,4 +1,4 @@
-"""Classify single occurrences of the copying operators (notes 315–317).
+"""Classify single occurrences of the copying operators (notes 315–317 and 340–341).
 
 Use --census N for exact counts by size and --audit N for direct checks
 of the hydra family with depth >= 3, copies >= depth through N bits.
@@ -79,7 +79,7 @@ class Proof:
     def numerical_tail(self):
         if self.state[0] <= self.depth:
             return False
-        if self.state[2] == 0 or self.copies == 1 or self.copies >= self.depth:
+        if self.state[2] == 0 or self.copies == 1 or self.copies >= self.depth-1:
             return True
         return None
 

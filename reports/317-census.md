@@ -1,5 +1,7 @@
 # 317. A census of one copying operator through 100 bits
 
+> **Later result.** [Note 341](341-nine.md) settles the cases with one fewer copy than arguments. The ledger linked below preserves the original classification. Running the current classifier produces the [updated ledger](../results/hydra-programs.csv).
+
 > **Update.** [Note 321](321-domains.md) corrects the fourth 65-bit body below from the original transcription, proves the first four positive inputs for all six examples and connects their positive domains. The census counts are unchanged.
 
 Fix $d\ge3$ and $c\ge1$. Write
@@ -59,7 +61,7 @@ The two possible pure values are Z and I for false and true, and application is 
 
 For $d=3,c\ge3$ the first R argument has index at least n on $n\ge2$. After the next three R steps the tree embeds the uniform tree for $X_t C_n C_n C_n$ in [note 316](316-projection.md). Delete the extra subtrees arising from L applications, and use the larger-index clause for the numerals and the seed B. A copied positive label always retains its seed, so corresponding label-one expansions insert ordered zero indices. Any further R or L raises a positive index by an ordinary power, preserving the lower bound on this tail.
 
-The last four columns in the [ledger](../results/hydra-programs.csv) count sufficient comparisons. They overlap the verdict columns. One m leaf among the initial L steps gives $t=n$ and the win over the lower 58-bit benchmark. Two or more give $t\ge n^2$ and the win over the matching third diagonal, which itself exceeds the lower 58-bit benchmark. The columns count these cases **separately**. In the second group 289,794 programs are strict. No optimality claim follows from a zero in a sufficient comparison column.
+The last four columns in the [ledger](../results/hydra-programs-317.csv) count sufficient comparisons. They overlap the verdict columns. One m leaf among the initial L steps gives $t=n$ and the win over the lower 58-bit benchmark. Two or more give $t\ge n^2$ and the win over the matching third diagonal, which itself exceeds the lower 58-bit benchmark. The columns count these cases **separately**. In the second group 289,794 programs are strict. No optimality claim follows from a zero in a sufficient comparison column.
 
 ## Counting and replay
 

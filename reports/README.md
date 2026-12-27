@@ -338,6 +338,8 @@
 334. [Six positive inputs and a 36,311-digit lower bound on a width](334-six.md) extends the proof to the five 65-bit relatives, gives a numerical output bound and advances the proved prefix for 2,684,605 programs.
 335. [A reserve for a price three edges away](335-reserves.md) adds a third protected phase and two overlapping families of payments. A retained suffix carries a buried six past a change of ancestry.
 336. [Input seven terminates](336-seven.md) settles the 61-bit program and its five 65-bit relatives at seven. The 88-rank proof handles all repetition supports. A lower bound on the width of one waiting family has 695,982 digits.
-337. [The exact local exception set at every height](337-priorities.md) matches the moving lower bound with an explicit priority formula. Global payment of those exceptions remains open beyond seven.
+337. [The exact local exception set at every height](337-priorities.md) matches the moving lower bound with an explicit priority formula. Note 340 goes beyond this local model using the whole tree.
 338. [All thresholds at once](338-bands.md) replaces the height-specific payments with a recursive reserve at every sibling family. A single formula supplies the local prices.
 339. [Input eight terminates](339-eight.md) uses five bounds on later calls to prove the gap test. A small tree attains the last bound, and a one-label change breaks the invariant in a larger class.
+340. [One fewer copy, at every height](340-paths.md) proves the 61-bit program normalizes on every Church input. A directional cost on paths through the whole tree pays for copies at every arity d with d−1 copies.
+341. [Input nine, the displaced counterexample and 6,087,049 positive domains](341-nine.md) locates the fork on the actual run, explains why its paint matters, and counts the newly strict programs. The next open case in the grammar has 76 bits.

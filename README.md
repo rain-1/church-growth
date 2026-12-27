@@ -1,6 +1,10 @@
 # Church Growth
 
-**[Input eight terminates](reports/339-eight.md)** · A [uniform hierarchy of reserves](reports/338-bands.md) gives a second proof at seven and reaches eight. The proof covers all six cores. One lower bound on the number of waiting children has 15,151,344 digits. [Prover](hydra_bands.py) · [Tight example and limit](reports/339-eight.md#a-tight-example-and-a-limitation) · Run `python3 hydra_bands.py`. Input nine remains open.
+**[The 61-bit program terminates on every input](reports/340-paths.md)** · A path going up one edge costs 4, two edges cost 5 and three cost 6. With down steps costing 3 each, this proves termination at **every height**. The rule generalizes to arity d with d−1 copies. All five 65-bit relatives are strict Church functions. [Compiler](hydra_paths.py) · Run `python3 hydra_paths.py`.
+
+**[Where the counterexample occurs at nine](reports/341-nine.md)** · The original depth is impossible. The same fork occurs nine levels deeper, carrying more credit. The theorem settles 6,087,049 positive domains through 100 bits in the marked grammar. Of the 126,123 still open, the first has 76 bits. [Current counts](results/hydra-programs.csv) · [Earlier counts](results/hydra-programs-317.csv) · Run `python3 hydra_nine.py` and `python3 hydra_frontier.py`.
+
+**[Input eight terminates](reports/339-eight.md)** · A [uniform hierarchy of reserves](reports/338-bands.md) gives a second proof at seven and reaches eight. The proof covers all six cores. One lower bound on the number of waiting children has 15,151,344 digits. [Prover](hydra_bands.py) · [Tight example and limit](reports/339-eight.md#a-tight-example-and-a-limitation) · Run `python3 hydra_bands.py`. The [all-height proof](reports/340-paths.md) also handles nine.
 
 **[Input seven terminates](reports/336-seven.md)** · The 61-bit two-copy program and its five 65-bit relatives return positive Church numerals through seven. [Two overlapping reserves](reports/335-reserves.md) protect labels three edges away. A lower bound on the number of waiting children in one frame has 695,982 digits. [Checker](hydra_seven.py) · [4,894-entry table](results/hydra-seven.csv) · Run `python3 hydra_seven.py`.
 
@@ -30,7 +34,7 @@
 
 **[The 68-bit hydra normalizes on every positive input](reports/315-hydras.md)** · A direct termination proof for a modified Buchholz game yields a [certificate compiler](hydra_stack.py) for arbitrary arity. [Keeping two layers of the tree](reports/316-projection.md) proves lower bounds for the 68-bit term and a strict 72-bit variant. Their position relative to $\varepsilon_0$ remains open here.
 
-**[One operator through 100 bits](reports/317-census.md)** · [Counts by size](results/hydra-programs.csv) for 938,793,689 programs in the marked-tree grammar. The first open positive tail has 61 bits. The first five open strict cases have 65 bits. Use `python3 hydra_programs.py` with a BLC argument to check a program.
+**[One operator through 100 bits](reports/317-census.md)** · [Counts by size](results/hydra-programs.csv) for 938,793,689 programs in the marked-tree grammar. The [updated census](reports/341-nine.md) moves the first open case from 61 to 76 bits. Use `python3 hydra_programs.py` with a BLC argument to check a program.
 
 **[The 47-bit program between consecutive arguments](reports/314-cut.md)** · Fix $G(x)=F_{\omega^{n-1}\cdot2}(x)$ at input n. Its output index lies strictly between $G(2n-1)$ and $G(2n)$ for $n\ge16$. [An exact evaluator on words](reports/311-words.md) and [a comparison with the 41-bit winner and the 45-bit quadratic](reports/312-double.md) put it below the matching hyper-Ackermann diagonal.
 
