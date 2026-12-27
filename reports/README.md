@@ -323,3 +323,5 @@
 319. [A copy moves exactly five levels](319-phase.md) synthesizes priorities from depth residues, proving heights through three for the two-copy operator.
 320. [Let a copied sibling change rank](320-window.md) proves an ordered hydra lemma and checks a 67-priority certificate for height four.
 321. [Six programs with almost the same first failure](321-domains.md) puts the five 65-bit cutoffs within one input of the 61-bit cutoff and reduces 6,082,374 positive-totality questions to one.
+322. [Six incompatible demands in one tree](322-forcing.md) forces every comparison in the height-five obstruction into one pending pattern on any terminating run. Longer histories fail through seven ancestors.
+323. [A short stack proves what arbitrarily long windows miss](323-frames.md) counts exact moves with unit seeds and constructs a terminating counterexample to every fixed ancestor memory.

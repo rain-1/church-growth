@@ -1,5 +1,9 @@
 # Church Growth
 
+**[Input five and the six incompatible demands](reports/322-forcing.md)** · If the 61-bit program finishes, one tree must contain all six pending configurations. Even seven ancestors fail to give consistent priorities. Input five remains open. Run `python3 hydra_forcing.py` to check the witnesses.
+
+**[Why a short stack can beat arbitrarily long histories](reports/323-frames.md)** · With Church-one seeds, residual argument trees prove termination at every height and give an [exact step counter](hydra_unit.py). Even among these terminating trees, every fixed ancestor window has a counterexample. Run `python3 -m unittest test_hydra_forcing` for direct trace comparisons.
+
 **[Six programs with almost the same first failure](reports/321-domains.md)** · The 61-bit two-copy program and all five 65-bit relatives return numerals at inputs 1 through 4. Their positive domains are initial segments, with first failures at most one input apart if finite. All 6,082,374 open programs with this operator in the 100-bit grammar share a positive-totality question. Input five remains open.
 
 **[How the fourth input falls](reports/320-window.md)** · [Depth modulo five](reports/319-phase.md) handles the first three. The ordered hydra proof allows a copied sibling to change rank. Run `python3 hydra_frontier.py` for the six terms and `python3 -m unittest test_hydra_phase` to replay the [certificate](results/hydra-window4.csv).
