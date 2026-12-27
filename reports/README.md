@@ -309,3 +309,6 @@
 305. [Even and odd clocks in the coupled reset](305-coupled.md) gives a widening table on even inputs and a succession of terminating phases that cannot end on odd inputs.
 306. [Four extra bits, five ways to spend them](306-reset.md) bounds one moving reset from above, orders arbitrary tree clocks and proves two recurring changes of lead.
 307. [A numeral can safely square itself](307-probes.md) compares finite action vectors with safe test contexts on 1,554 hard programs.
+308. [Spending the current answer on the next iteration](308-feedback.md) proves that the 47-bit self-copying operator eventually beats the 41-bit winner by recovering a growing number of successor rows.
+309. [An ordinal ceiling on the self-copying operator](309-projection.md) bounds the same program below a tower of height $2n+1$ and compares an infinite family with the variable-height stack generators.
+310. [When a computed answer becomes a loop count](310-neighbors.md) proves 227 nearby programs strict and slower, and rules out 11,654 two-argument variants by a binder obstruction.

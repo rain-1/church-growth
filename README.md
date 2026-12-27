@@ -1,5 +1,9 @@
 # Church Growth
 
+**[The 47-bit program beats the 41-bit winner](reports/308-feedback.md)** · Using the current answer as the next loop count recovers $n-1$ successor rows. A new [upper bound by a tower of height $2n+1$](reports/309-projection.md) puts it below the 81-bit quadratic stack. The comparison with the matching $\varepsilon_0$ diagonal is open.
+
+[227 strict competitors proved slower](reports/310-neighbors.md) · [Neighborhood through 49 bits](results/omega47/neighbors.csv) · Run `python3 omega47.py --audit 50` for the comparisons and a finite ordinal check.
+
 **[The unrestricted winner through 34 bits](reports/302-census.md)** · All five earlier mysteries are solved. They have four numerical answers between them. The 33-bit divergent reset D and 34-bit total reset B take the first two places among **7,199,335** programs. Allowing divergence saves [exactly one bit at $F_{\omega\cdot2}$ and at least two at $F_{\omega^2+\omega}$](reports/302-census.md#how-many-bits-does-divergence-buy).
 
 [The five profiles](results/partial37/prior.csv) · [Powers miss the reset times](reports/303-odd.md) · [One numerical answer each](reports/304-period.md) · [A stack that cannot empty](reports/305-coupled.md)
