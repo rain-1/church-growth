@@ -1,8 +1,8 @@
-"""Height six and a reserve that survives activation. See notes 330-331.
+"""Height six and a reserve that survives activation. See notes 330-333.
 
 Absolute proof phases here are (depth-3) mod 5. Each phase-4 node has a
-two-node representation. Other letters use one node. Paint on the outer
-node pays for activation, and the inner node protects the children.
+two-node representation. The stacked variant also doubles phase 0.
+The outer paint pays for activation. The inner node protects the children.
 """
 from collections import Counter
 from dataclasses import dataclass
@@ -73,22 +73,26 @@ def phase(depth):
     return (depth-3) % 5
 
 
-def path_in(raw, q):
+def doubled(p, stacked):
+    return p == 4 or (stacked and p == 0)
+
+
+def path_in(raw, q, stacked=False):
     """Path of the outer node representing a raw occurrence."""
     out = ()
     for depth, i in enumerate(q):
-        if phase(depth) == 4:
+        if doubled(phase(depth), stacked):
             out += (0,)
         out += (i,)
         raw = raw[1][i]
     return out
 
 
-def inner(raw, q):
-    return path_in(raw, q) + ((0,) if phase(len(q)) == 4 else ())
+def inner(raw, q, stacked=False):
+    return path_in(raw, q, stacked) + ((0,) if doubled(phase(len(q)), stacked) else ())
 
 
-def decorate(raw, ranks):
+def decorate(raw, ranks, stacked=False):
     """Least intrinsic requirements before adding inherited reserves."""
     def visit(t, word, d):
         a, f = t
@@ -102,17 +106,19 @@ def decorate(raw, ranks):
         one = max(own, max((u[0] for u in sub), default=0))
         low = max(own, under)
         children = tuple(u[2] for u in sub)
-        marked = (low, ((under, children),)) if p == 4 else (low, children)
+        marked = (low, ((under, children),)) if doubled(p, stacked) else (low, children)
         return own, one, marked
     return visit(raw, (0, 0, 0), 0)[2]
 
 
-def reserve(p, a, parent, quiet=False):
+def reserve(p, a, parent, quiet=False, stacked=False):
     if p == 4 and quiet:
         return 0
     if p == 4 and a == 1:
         return max(0, parent-2)
     if p == 0 and a:
+        if stacked:
+            return max(0, parent-6+a)
         return max(0, parent//SCALE*SCALE - SCALE + a)
     if p == 4 and a == 2:
         return parent
@@ -172,18 +178,18 @@ def may_repeat(raw, boundary, proof):
     return visit((a, earlier), path[:-1], 3-boundary)
 
 
-def fit(raw, low, supplied=None, *, quiet=False):
+def fit(raw, low, supplied=None, *, quiet=False, stacked=False):
     """Construct an initial paint or validate a supplied one including slack."""
     def visit(t, u, s, p, parent):
         a, f = t
-        value = max(u[0], reserve(p, a, parent, quiet))
+        value = max(u[0], reserve(p, a, parent, quiet, stacked))
         if s is not None:
             if type(s[0]) is not int or s[0] < value:
                 raise ValueError(("outer paint", p, a, s[0], value))
             value = s[0]
-        gate = p == 4
+        gate = doubled(p, stacked)
         if gate:
-            if not quiet and a == 1 and s is not None and not s[1]:
+            if p == 4 and not quiet and a == 1 and s is not None and not s[1]:
                 if value < parent-1 or peak(u) >= value:
                     raise ValueError("invalid dormant subtree")
                 return value, ()
@@ -196,8 +202,8 @@ def fit(raw, low, supplied=None, *, quiet=False):
                 if type(s[0]) is not int or s[0] < u[0]:
                     raise ValueError(("inner paint", s[0], u[0]))
             inside = max(u[0], value) if s is None else s[0]
-            if inside < value and (a != 1 or quiet or value < parent-1
-                                   or old_outer >= value):
+            if (p == 4 and inside < value and
+                    (a != 1 or quiet or value < parent-1 or old_outer >= value)):
                 raise ValueError(("missing cover", a, inside, value, parent))
         else:
             inside = value
@@ -264,24 +270,30 @@ class Proof:
     ranks: dict
     quiet: bool = False
     eager: bool = True
+    stacked: bool = False
+    carry: bool = False
 
     def __post_init__(self):
+        if self.carry and (not self.stacked or self.quiet or self.eager):
+            raise ValueError("carrying credit needs both guards and no regeneration")
         object.__setattr__(self, "ranks", MappingProxyType(dict(self.ranks)))
         verify(self.ranks)
 
     def annotated(self, raw):
-        return fit(raw, decorate(raw, self.ranks), quiet=self.quiet)
+        low = decorate(raw, self.ranks, self.stacked)
+        return fit(raw, low, quiet=self.quiet, stacked=self.stacked)
 
     def advance(self, raw, paint, n, stats=None):
         """Supply the CURRENT head's repetition count. Reuse the output paint."""
-        low = decorate(raw, self.ranks)
-        fit(raw, low, paint, quiet=self.quiet)
+        stacked = self.stacked
+        low = decorate(raw, self.ranks, stacked)
+        fit(raw, low, paint, quiet=self.quiet, stacked=stacked)
         if type(n) is not int or n < 1:
             raise ValueError("expected positive copy count")
         if self.quiet and n > 1 and not may_repeat(raw, 4, self):
             raise ValueError("unsafe phase-4 repetition in quiet mode")
         target, _ = hs.raw_step(raw, 3, 2, n)
-        needed = decorate(target, self.ranks)
+        needed = decorate(target, self.ranks, stacked)
         p = hs.head(raw)
         a = hs.at(raw, p)[0]
         r = phase(len(p))
@@ -290,7 +302,7 @@ class Proof:
             waiting = hs.at(raw, p[:-3])[1][:-1]
             if any(u[0] for _, f in waiting for u in f):
                 raise ValueError("unsafe waiting family in quiet mode")
-        tip = path_in(raw, p)
+        tip = path_in(raw, p, stacked)
         b = hs.at(low, tip)[0]
         current, actions = paint, []
         stats = Counter() if stats is None else stats
@@ -322,20 +334,20 @@ class Proof:
             q = p[:depth]
             if phase(depth) != 4:
                 continue
-            pos = path_in(raw, q)
+            pos = path_in(raw, q, stacked)
             if hs.at(current, pos)[1]:
                 continue
             stats["wake"] += 1
             shape = hs.at(low, pos)
             rebuild(current, pos, shape, emit, keep_last, strip, set_value,
                     lambda: current)
-        if r == 4:
+        if doubled(r, stacked):
             emit("prune", tip+(0,))
         if not b:
             set_value(tip, 0)
             if len(p) == 1:
                 emit("prune", tip)
-            elif r == 0:
+            elif doubled((r-1) % 5, stacked):
                 # Repeat the inner node twice, turn the second into a
                 # zero, then repeat the outer node with its retained copy.
                 emit("zero", tip, 2)
@@ -347,7 +359,18 @@ class Proof:
             else:
                 emit("zero", tip, n)
         else:
-            budget = reserve(r, a-1, hs.at(current, tip[:-1])[0], self.quiet)
+            if self.carry and r in (2, 4):
+                # Spend all paint available through the two recent raw
+                # ancestors. Include BOTH nodes of a doubled ancestor.
+                start = len(path_in(raw, p[:-2], stacked))
+                credit = min(hs.at(current, tip[:i])[0]
+                             for i in range(start, len(tip)+1))
+                if credit < b:
+                    raise ArithmeticError("missing intrinsic head credit")
+                if credit > b:
+                    stats["spend", r] += 1
+                b = credit
+            budget = reserve(r, a-1, hs.at(current, tip[:-1])[0], self.quiet, stacked)
             split = budget >= b
             if split and not (r in (0, 4) and a >= 2):
                 raise ArithmeticError("unexpected inherited reserve")
@@ -368,11 +391,11 @@ class Proof:
                 strip(q)
                 return q
 
-            if split and r == 4 and len(hs.at(raw, p[:-3])[1]) == 1:
+            if split and r == 4 and not self.carry and len(hs.at(raw, p[:-3])[1]) == 1:
                 # Both phase-4 paints stay high. The old W is bare.
                 stats["bare"] += 1
-                chain(4)
-                fit(target, needed, current, quiet=self.quiet)
+                chain(5 if stacked else 4)
+                fit(target, needed, current, quiet=self.quiet, stacked=stacked)
                 return target, current, actions
             if split and r == 4 and self.eager:
                 # The deeper prices of the copied branch can be small
@@ -382,9 +405,17 @@ class Proof:
                     stats["preempt"] += 1
                     rebuild(current, tip, shape, emit, keep_last, strip,
                             set_value, lambda: current)
-                    fit(target, needed, current, quiet=self.quiet)
+                    fit(target, needed, current, quiet=self.quiet, stacked=stacked)
                     return target, current, actions
-            if split:
+            # Slide the inexpensive node down to the inside of L2
+            # whenever its two-level debt fits, regardless of deeper prices.
+            deep = (stacked and split and r == 4 and
+                    hs.at(needed, inner(target, p+(0,), stacked))[0] < b)
+            if deep:
+                tip = chain(4)
+                set_value(tip, b)
+                stats["slide"] += 1
+            elif split:
                 tip = chain(2)
                 set_value(tip, b)
                 stats["split", r] += 1
@@ -394,12 +425,12 @@ class Proof:
             # Use the old inner node of W as the anchor. All intervening
             # nodes are protected by the three-layer minimum.
             v = hs.base(current, tip)
-            w = inner(raw, p[:-3])
+            w = inner(raw, p[:-3], stacked)
             if len(w) < len(v):
                 raise ArithmeticError("missing access to third ancestor")
             gap = len(w)-len(v)
             changes, sleep = [], []
-            dest = inner(target, p+(0, 0))
+            dest = inner(target, p+(0, 0), stacked)
 
             def bring_up(node, q):
                 if node[0] < b-1:
@@ -426,7 +457,7 @@ class Proof:
                         want = SCALE*self.ranks[0, (a-1, label, 1, 1)]
                         if want > min(inside, child[0]):
                             high = peak(hs.at(needed, dest+(j,)))
-                            if high >= sibling[0]:
+                            if self.carry or high >= sibling[0]:
                                 raise Blocked(b, sibling[0], inside, child[0], want, high)
                             sleep.append(dest+(j, 0))
                             stats["sleep"] += 1
@@ -454,20 +485,26 @@ class Proof:
             # New chain nodes, and possibly a guard over the root of W.
             # Keep the inner W itself at its constructor-supplied paint.
             for path0 in (p, p+(0,), p+(0, 0)):
-                pos = path_in(target, path0)
-                ipos = inner(target, path0)
+                pos = path_in(target, path0, stacked)
+                ipos = inner(target, path0, stacked)
                 if pos == dest:
                     break
                 j = phase(len(path0))
                 x = hs.at(target, path0)[0]
                 parent = hs.at(current, pos[:-1])[0]
-                val = max(hs.at(needed, pos)[0], reserve(j, x, parent, self.quiet))
+                val = max(hs.at(needed, pos)[0], reserve(j, x, parent, self.quiet, stacked))
+                if self.carry and r in (0, 2) and len(path0) <= len(p)+1:
+                    # Keep the unspent part of the call for its successors.
+                    val = max(val, b-1)
                 if split and r == 4 and path0 == p:
                     val = parent-1
                 set_value(pos, val)
                 if pos != ipos and ipos != dest:
-                    set_value(ipos, b-1 if split and r == 4 else val)
-        fit(target, needed, current, quiet=self.quiet)
+                    # A split puts the small inner node under L1, or
+                    # under L2 when we could slide it down one level.
+                    low_inside = split and path0 == (p+(0,) if deep else p)
+                    set_value(ipos, b-1 if low_inside else val)
+        fit(target, needed, current, quiet=self.quiet, stacked=stacked)
         return target, current, actions
 
 
@@ -480,7 +517,8 @@ def certify_six(indices):
     """Certificate for the initial 0006 path with fixed phase indices.
 
     The structural proof of note 331 uses a unit index at any one phase.
-    None is inconclusive. The general replay can still be tried in that case.
+    None is inconclusive for that historical method. For the unrestricted
+    proof use hydra_six.certificate().
     """
     frames.check_indices(indices)
     if 1 in indices:
@@ -544,9 +582,9 @@ def main():
         raise ArithmeticError("could not reconstruct the table")
     masks = list(product((1, 2), repeat=5))
     unknown = [m for m in masks if certify_six(m) is None]
-    print("proved supports", len(masks)-len(unknown), "of", len(masks))
-    print("unknown (2 means repetition allowed)", unknown)
-    print("D at six:", "open" if certify_six((6,)*5) is None else "proved")
+    print("note 331 alone proves", len(masks)-len(unknown), "of", len(masks))
+    print("outside note 331 (2 means repetition allowed)", unknown)
+    print("For all supports including D at six, run python3 hydra_six.py")
     print("forced on termination (depth, boundary)", crossings())
     print("regeneration example (deferred)", dict(demo()))
     print("regeneration example (eager)", dict(demo(True)))
