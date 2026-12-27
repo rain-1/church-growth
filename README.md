@@ -1,5 +1,9 @@
 # Church Growth
 
+**[Six programs with almost the same first failure](reports/321-domains.md)** · The 61-bit two-copy program and all five 65-bit relatives return numerals at inputs 1 through 4. Their positive domains are initial segments, with first failures at most one input apart if finite. All 6,082,374 open programs with this operator in the 100-bit grammar share a positive-totality question. Input five remains open.
+
+**[How the fourth input falls](reports/320-window.md)** · [Depth modulo five](reports/319-phase.md) handles the first three. The ordered hydra proof allows a copied sibling to change rank. Run `python3 hydra_frontier.py` for the six terms and `python3 -m unittest test_hydra_phase` to replay the [certificate](results/hydra-window4.csv).
+
 **[The 87-bit restart beats the 81-bit stacks](reports/318-restart.md)** · Run the entire 77-bit function n times, using the last answer as the next input. Four more bits cross $F_{\varepsilon_0+1}(n)$. The same proof gives strict 51/55-bit programs around $F_{\omega^\omega+1}$ and 64/68-bit programs around the successor of the third diagonal. Run `python3 successor_growth.py` for the BLC and comparisons.
 
 **[The 68-bit hydra normalizes on every positive input](reports/315-hydras.md)** · A direct termination proof for a modified Buchholz game yields a [certificate compiler](hydra_stack.py) for arbitrary arity. [Keeping two layers of the tree](reports/316-projection.md) proves lower bounds for the 68-bit term and a strict 72-bit variant. Their position relative to $\varepsilon_0$ remains open here.

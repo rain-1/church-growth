@@ -110,6 +110,27 @@ def move(t, action):
         parent = at(t, p[:-1])
         updated = splice(parent, p[-1:], ())
         return splice(t, p[:-1], (updated,)*k)
+    if op == "raise_nest":
+        # Note 320. In the copy only, raise roots of earlier siblings
+        # of the active path. All changes must stay below the leaf.
+        count, changes = k
+        if p != head(t) or type(count) is not int or count < 1:
+            raise ValueError("nest at the rightmost leaf with positive count")
+        v = base(t, p)
+        context = a-1, at(t, v)[1]
+        path = p[len(v):]
+        for q, value in changes:
+            if not (0 < len(q) <= len(path) and q[:-1] == path[:len(q)-1]
+                    and 0 <= q[-1] < path[len(q)-1]):
+                raise ValueError("expected an earlier sibling in the copy")
+            prev, forest = at(context, q)
+            if type(value) is not int or not prev < value < a:
+                raise ValueError("raise strictly below the head")
+            context = splice(context, q, ((value, forest),))
+        branch = leaf(0)
+        for _ in range(count):
+            branch = splice(context, path, (branch,))
+        return splice(t, p, (branch,))
     if op == "nest" and k >= 1:
         v = base(t, p)
         context = a-1, at(t, v)[1]
@@ -134,6 +155,11 @@ def certificate(t, depth, copies, n):
     if old[0] != 0:
         raise ValueError("unsaturated input tree")
     target = paint(raw_step(t, depth, copies, n)[0], depth)
+    return descent(old, target, depth, copies, n)
+
+
+def descent(old, target, depth, copies, n, *, promote=False):
+    """Construct moves between supplied paintings, including note 319 priorities."""
     p = head(old)
     if not at(old, p)[0]:
         return [("prune", p, 0) if len(p) == 1 else ("zero", p, n)]
@@ -156,7 +182,18 @@ def certificate(t, depth, copies, n):
         while len(at(current, path)[1]) > 1:
             emit("prune", path+(0,))
 
-    emit("nest", p, surplus+1)
+    changes = []
+    if promote:
+        w = p[:-depth]
+        residual = at(old, w)[1][:-1]
+        new_w = at(target, p+(0,)*copies)
+        for j, (src, dst) in enumerate(zip(residual, new_w[1], strict=True)):
+            if src[0] < dst[0]:
+                changes.append((w[len(base(old, p)):] + (j,), dst[0]))
+    if changes:
+        emit("raise_nest", p, (surplus+1, tuple(changes)))
+    else:
+        emit("nest", p, surplus+1)
     here = p
     for _ in range(surplus):
         for _ in range(r-1):

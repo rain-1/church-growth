@@ -320,3 +320,6 @@
 316. [Keep two layers of the calculation](316-projection.md) turns a count of outer numeral applications into an iteration of an arbitrary operator, beating two 58-bit benchmarks.
 317. [A census of one copying operator through 100 bits](317-census.md) counts 938,793,689 marked application trees and isolates the first five open strict cases at 65 bits.
 318. [Ten bits to feed back the whole answer](318-restart.md) places the 87- and 91-bit programs on opposite sides of the successor of the epsilon diagonal.
+319. [A copy moves exactly five levels](319-phase.md) synthesizes priorities from depth residues, proving heights through three for the two-copy operator.
+320. [Let a copied sibling change rank](320-window.md) proves an ordered hydra lemma and checks a 67-priority certificate for height four.
+321. [Six programs with almost the same first failure](321-domains.md) puts the five 65-bit cutoffs within one input of the 61-bit cutoff and reduces 6,082,374 positive-totality questions to one.

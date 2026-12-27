@@ -1,5 +1,7 @@
 # 317. A census of one copying operator through 100 bits
 
+> **Update.** [Note 321](321-domains.md) corrects the fourth 65-bit body below from the original transcription, proves the first four positive inputs for all six examples and connects their positive domains. The census counts are unchanged.
+
 Fix $d\ge3$ and $c\ge1$. Write
 
 $$
@@ -30,7 +32,7 @@ The first open positive tail occurs at 61 bits. Its zero output is I. The first 
 m (m H m m m) m
 m H m m (m m) m
 m (m H m) m m m
-m H m (m m) m m
+m H (m m) m m m
 m H m m m m m
 ~~~
 
