@@ -346,3 +346,7 @@
 342. [A leaf that can read its third argument](342-projection.md) turns saved outer applications into repetitions of an arbitrary operator. It corrects the count in note 316.
 343. [A Veblen slot is a row of twos](343-slots.md) compiles every fundamental-sequence step below the small Veblen ordinal into a projection of the two-copy hydra.
 344. [How fast does the 61-bit hydra grow?](344-growth.md) extracts the small Veblen diagonal and its iterates from input seven onward. The comparison covers 6,082,374 programs in the marked grammar.
+345. [When a Veblen position is itself an ordinal](345-klammer.md) defines the sequence of bases, the large Veblen ordinal and its successors in the construction. It handles fixed points that coincide with positions.
+346. [What survives when a three fires?](346-trigger.md) compiles computations of positions and entries separately. A surviving label turns a returning value into a new position, uniformly at every level.
+347. [The 61-bit hydra reaches the large Veblen ordinal at six](347-levels.md) extracts level $n-5$ from D. Another 3,397,769 sources in the same grammar have enough height for at least level $n^2-5$.
+348. [A descent that cannot skip the old record](348-barriers.md) gives strict same-input comparisons against the previous benchmark and between consecutive new levels from argument three.

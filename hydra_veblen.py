@@ -81,6 +81,8 @@ def singleton(b):
 
 class Compiler(Play):
     prefix = ()
+    notation = g
+    unit = UNIT
 
     def layout(self, d, node):
         if d == 1:
@@ -99,7 +101,7 @@ class Compiler(Play):
         u = node.items[-1]
         rest = node.items[:-1]
         if u.atom:
-            if u != UNIT:
+            if u != self.unit:
                 raise ValueError("not a final one")
         else:
             self.trim(d + 1, (1, u.raw[1][:-1]))
@@ -113,14 +115,15 @@ class Compiler(Play):
 
     def visit(self, d, node):
         """One step in the content. The node's trailing spare is absent."""
-        if self.get(d) != (1, self.layout(d, node)[1][:-1]):
+        a, children = self.layout(d, node)
+        if self.get(d) != (a, children[:-1]):
             raise ValueError("wrong active code")
-        if node.body[-1:] == g.ONE:
+        if node.body[-1:] == self.notation.ONE:
             return self.predecessor(d, node, d == 1)
         item = node.items[-1]
         rest = node.items[:-1]
         self.fan(d + 2)
-        if not item.atom or (item.body and item.body[-1:] != g.ONE):
+        if not item.atom or (item.body and item.body[-1:] != self.notation.ONE):
             # Descend a parenthesis or a limit final argument.
             child = self.visit(d + 1, item)
             self.repeat(d + 2)
@@ -137,7 +140,7 @@ class Compiler(Play):
         header = atom.headers[-1]
         higher = atom.headers[:-1]
         m = header.slot
-        succ = header.value[-1:] == g.ONE
+        succ = header.value[-1:] == self.notation.ONE
         turns = self.x if succ else 1
         self.counts["slot_successor" if succ else "slot_limit"] += 1
         levels = []
@@ -190,13 +193,13 @@ class Compiler(Play):
         self.trim(1, (1, self.layout(1, node)[1][:-1]))
         self.counts["ordinal_step"] += 1
         result = self.visit(1, node)
-        if node.value[-1:] == g.ONE:
+        if node.value[-1:] == self.notation.ONE:
             if self.get(1) != append(self.layout(1, result), *((M,) * self.x)):
                 raise ValueError("missing iteration")
         else:
             self.trim(1, self.layout(1, result))
-        target = g.step(node.value, self.x)
-        if result.value != target or g.compare(target, node.value) >= 0:
+        target = self.notation.step(node.value, self.x)
+        if result.value != target or self.notation.compare(target, node.value) >= 0:
             raise ValueError("wrong ordinal transition")
         return result
 

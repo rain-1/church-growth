@@ -1,5 +1,7 @@
 # Church Growth
 
+**[The 61-bit hydra reaches the large Veblen ordinal at six](reports/347-levels.md)** · A high label turns a returned tree into a new ordinal position. Each extra input makes another level available. [Ordinal arithmetic](reports/345-klammer.md) · [Compiler proof](reports/346-trigger.md) · [Strict comparison with the previous bound](reports/348-barriers.md) · [Census](results/hydra-klammer.csv) · Run `python3 hydra_klammer.py`.
+
 **[How fast does the 61-bit hydra grow?](reports/344-growth.md)** · From input seven it beats the exact $\varepsilon_0$ diagonal, the 81-bit quadratic-clock program and the small Veblen diagonal. [One marked root](reports/342-projection.md) supplies the repetitions. [A row of twos](reports/343-slots.md) encodes which Veblen slot is active. The lower bound covers [6,082,374 sources](results/hydra-veblen.csv) through 100 bits. [Compiler](hydra_veblen.py) · [Checks](test_hydra_veblen.py)
 
 **[The 61-bit program terminates on every input](reports/340-paths.md)** · A path going up one edge costs 4, two edges cost 5 and three cost 6. With down steps costing 3 each, this proves termination at **every height**. The rule generalizes to arity d with d−1 copies. All five 65-bit relatives are strict Church functions. [Compiler](hydra_paths.py) · Run `python3 hydra_paths.py`.

@@ -1,4 +1,4 @@
-"""Classify single occurrences of the copying operators (notes 315–317 and 340–344).
+"""Classify single occurrences of the copying operators (notes 315–317 and 340–347).
 
 Use --census N for exact counts by size and --audit N for direct checks
 of the hydra family with depth >= 3, copies >= depth through N bits.
@@ -97,6 +97,13 @@ class Proof:
             return "open" if self.strict is None else "fails_zero_tail_open"
         return "strict" if self.strict else "I_at_zero"
 
+    def klammer_level(self, n):
+        """Largest level guaranteed by the capped initial clock, report 347."""
+        if self.lower != "above_small_veblen" or n < 4:
+            return None
+        height = n ** self.state[2]
+        return height - 5 if height >= 5 else None
+
     @property
     def lower(self):
         if (self.depth, self.copies) == (3, 2) and self.numerical_tail and self.state[2]:
@@ -157,7 +164,7 @@ def plain(leaves):
     return tuple(r)
 
 
-def census(depth, copies, limit):
+def census(depth, copies, limit, *, lower=None):
     """Count terms by the unique path from H to the root, without listing them."""
     base = 2+len(blc.encode(operator(depth, copies)))
     states = []
@@ -176,10 +183,11 @@ def census(depth, copies, limit):
         for state, mult in acc.items():
             p = Proof(depth, copies, state)
             row[p.result] += mult
-            if p.lower:
-                row[p.lower] += mult
+            label = p.lower if lower is None else lower(p)
+            if label:
+                row[label] += mult
                 if p.strict:
-                    row["strict_"+p.lower] += mult
+                    row["strict_"+label] += mult
         yield base+4*m, row
 
 
