@@ -1,7 +1,7 @@
 """Exact word action for the 47-bit hierarchy, with optional saturation.
 
 Letters are nonnegative operator levels in right-associated order.
-A(u,v) counts copies of u[-1] to prepend to v. See notes 311–313.
+A(u,v) counts copies of u[-1] to prepend to v. See notes 311–314.
 """
 import argparse
 from collections import Counter
@@ -169,6 +169,34 @@ def audit(levels=4, length=3, counts=(1, 2, 9), *, copies=2):
     return tally
 
 
+def audit_cut(n, j, count):
+    """Check the six priced calls of note 314 with a sample intermediate length.
+
+    Exponents are arbitrary finite integers. We do not compute X_j itself.
+    Vary count independently of n and j to stress large intermediate words.
+    """
+    if n < 16 or j < 3 or count < 1:
+        raise ValueError("the doubled cut requires n >= 16, j >= 3, count >= 1")
+    top = (j,)*(n+1), (0,)
+    # The first two calls return 1 and n exactly.
+    if action(n, *transition(*top, "first")) != 1 or action(n, *transition(*top, "second", 1)) != n:
+        raise ArithmeticError("unexpected startup count")
+    third = transition(*top, "coefficient", n)
+    branch = (j,) + (j-1,)*(2*n-1) + (j-2,)*(2*n)
+    if rank(*third) != branch:
+        raise ArithmeticError("second fundamental sequence mismatch")
+    gamma = branch[:-1]
+    if not gamma+(0,) < branch or max(Counter(gamma+(0,)).values()) >= 2*n:
+        raise ArithmeticError("bad coefficient at 2n")
+    calls = [transition(*third, kind, count)
+             for kind in ("first", "second", "coefficient", "finish")]
+    calls.extend((transition(*top, "finish", count), ((j,)*count+(0,), (0,))))
+    for child in calls:
+        if not bound_index(*child) < gamma:
+            raise ArithmeticError(("cut failed", n, j, child))
+    return len(calls)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--audit", action="store_true")
@@ -177,6 +205,9 @@ if __name__ == "__main__":
         for copies in (2, 3):
             checks = audit(copies=copies)
             print(copies, "copies:", sum(checks.values()), "descending calls", dict(checks))
+        total = sum(audit_cut(n, j, a) for n in (16, 17, 40, 100)
+                    for j in (3, 4, n-1, n+1, 1000) for a in (1, 2, n, 2*n, 1000))
+        print("Doubled row cut:", total, "priced calls below the separating ordinal")
     for u in ((0,), (0, 0), (1, 0), (1, 1), (2, 0)):
         v = (0,)
         t = action(2, u, v, cap=1000)

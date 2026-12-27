@@ -1,5 +1,7 @@
 # 312. The second copy doubles the leading coefficient
 
+> **Sharper two-copy result.** [Note 314](314-cut.md) narrows the interval to $G_j(2n-1)<p_{j+1}(n)<G_j(2n)$ for $j\ge3$, $n\ge16$ and $G_j=F_{\omega^j\cdot2}$.
+
 Consider two strict Church programs. They differ by one variable occurrence and its application node.
 
 ~~~text

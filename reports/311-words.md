@@ -1,5 +1,7 @@
 # 311. The last letter of the 47-bit program
 
+> **Sharper two-copy result.** [Note 314](314-cut.md) narrows the interval to $G_j(2n-1)<p_{j+1}(n)<G_j(2n)$ for $j\ge3$, $n\ge16$ and $G_j=F_{\omega^j\cdot2}$.
+
 The self-application in [note 186](186-polymorphic.md) admits an exact first-order evaluator. It answers a question left open by [the tower bound](309-projection.md). **The 47-bit program eventually loses to the hyper-Ackermann diagonal**, hence also to the ordinary $\varepsilon_0$ diagonal. The quadratic clock in the 81-bit comparison is no longer needed.
 
 ~~~text

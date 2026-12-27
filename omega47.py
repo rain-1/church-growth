@@ -1,4 +1,4 @@
-"""Self-copying towers. Notes 311–313 sharpen the bounds of notes 308 and 309.
+"""Self-copying towers. Notes 311–314 sharpen the bounds of notes 308 and 309.
 
 Clocks are symbolic. The finite audit executes ordinal inequalities, never
 the enormous Church outputs. CNFs are decreasing tuples of exponents with
@@ -111,6 +111,16 @@ class Bounds:
     def strict(self):
         return not self.clock.accepts_zero or self.copies % 2 == 0
 
+    def compare_doubled_row(self, n, x):
+        """Sign of the index at n versus F[omega^(clock(n)-1) * 2](x).
+
+        Fix the ordinal at program input n even when x differs. Note 314.
+        The cut applies to the positive tail without testing input zero.
+        """
+        if self.copies != 2 or type(n) is not int or type(x) is not int or n < 16 or x < 2:
+            return None
+        return 1 if x < 2*n else -1
+
     def below_epsilon_program(self, other):
         """Sufficient eventual comparison of records, returning None on a miss."""
         p = epsilon.recognize(other)
@@ -122,7 +132,7 @@ class Bounds:
         side = "below" if self.clock.leaves == 1 else "above"
         domain = "strict" if self.strict else "I at zero"
         if self.copies == 2:
-            interval = "G(x) = F[omega^(k-1) * 2](x), G(n) < index < G(2n+1)"
+            interval = "G(x) = F[omega^(k-1) * 2](x), G(2n-1) < index < G(2n)"
         else:
             t = self.copies-2
             interval = (f"H(x) = F[omega^(k-1) * 3](x), "

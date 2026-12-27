@@ -1,5 +1,7 @@
 # 313. The fourth copy does something different
 
+> **Sharper two-copy result.** [Note 314](314-cut.md) narrows the interval to $G_j(2n-1)<p_{j+1}(n)<G_j(2n)$ for $j\ge3$, $n\ge16$ and $G_j=F_{\omega^j\cdot2}$.
+
 Take the [47-bit program](312-double.md) and keep adding copies of g. Does the coefficient keep increasing? There is a change of behaviour at the fourth copy.
 
 Use $M=C_n=\lambda f x.f^{[n]}x$, full β-normalization without η and literal numeral indices. Fix a positive integer c. Define

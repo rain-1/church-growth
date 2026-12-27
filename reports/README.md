@@ -315,3 +315,4 @@
 311. [The last letter of the 47-bit program](311-words.md) reduces self-application to a word algorithm with a polynomial ordinal descent and settles the loss to the matching hyper-Ackermann diagonal.
 312. [The second copy doubles the leading coefficient](312-double.md) traps the index between two evaluations of the same row and orders the programs at 41, 47 and 45 bits.
 313. [The fourth copy does something different](313-copies.md) proves the triple coefficient at 53 bits and the exact number of iterations of that row bought by further copies.
+314. [The first input that beats the 47-bit term is exactly 2n](314-cut.md) proves a double transfer of lower bounds and opens six calls to put the result between consecutive arguments of the doubled row.

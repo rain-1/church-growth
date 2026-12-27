@@ -107,6 +107,22 @@ class Comparison(unittest.TestCase):
         self.assertIsNone(omega47.compare(double(), epsilon.force(epsilon.program())))
         self.assertIsNone(omega47.compare(double(), (0,)))
 
+    def test_consecutive_arguments(self):
+        for factors in [(0,), (0, 0), ((0, 0),)]:
+            p = omega47.recognize(omega47.program(2, factors))
+            self.assertIn("G(2n-1) < index < G(2n)", p.describe())
+            self.assertIsNone(p.compare_doubled_row(15, 30))
+            for n in (16, 17, 41, 10**50):
+                for x in (2, n, 2*n-1, 2*n, 2*n+1):
+                    self.assertEqual(p.compare_doubled_row(n, x), 1 if x < 2*n else -1)
+        self.assertIsNone(omega47.recognize(omega47.program(3)).compare_doubled_row(16, 30))
+        for n in (16, 23, 50):
+            for j in (3, 4, n-1, 500):
+                for count in (1, 2*n, 1000):
+                    self.assertEqual(w.audit_cut(n, j, count), 6)
+        with self.assertRaises(ValueError):
+            w.audit_cut(16, 2, 1)
+
     def test_place(self):
         for fs, sign in (((0,), -1), ((0, 0), 1), (((0, 0),), 1)):
             t = polymorphic.program(fs)

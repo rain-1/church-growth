@@ -1,6 +1,6 @@
 # Church Growth
 
-**[The 47-bit program lies between the 41-bit winner and the 45-bit quadratic](reports/312-double.md)** · For $G(x)=F_{\omega^{n-1}\cdot2}(x)$ its index lies strictly between $G(n)$ and $G(2n+1)$ for $n\ge16$. [An exact evaluator on words](reports/311-words.md) settles the comparison with $F_{\omega^\omega}$.
+**[The 47-bit program between consecutive arguments](reports/314-cut.md)** · Fix $G(x)=F_{\omega^{n-1}\cdot2}(x)$ at input n. Its output index lies strictly between $G(2n-1)$ and $G(2n)$ for $n\ge16$. [An exact evaluator on words](reports/311-words.md) and [a comparison with the 41-bit winner and the 45-bit quadratic](reports/312-double.md) put it below the matching hyper-Ackermann diagonal.
 
 **[The fourth copy does something different](reports/313-copies.md)** · Three copies raise the ordinal coefficient to three. Every further copy buys another iteration of the same row. No fixed number of copies beats one extra level. Run `python3 omega47.py` for the comparisons and `python3 word47.py --audit` for the descent checks.
 
