@@ -1,6 +1,6 @@
 # Church Growth
 
-**[Input five terminates](reports/327-reserve.md)** · The 61-bit two-copy program and its five 65-bit relatives return positive Church numerals through five. The proof keeps a reserve on children that can wake up in a new context. [Output bound and consequences for 2,684,605 programs](reports/328-five.md) · [744-row table](results/hydra-reserve5.csv) · [Checker](hydra_reserve.py). Run `python3 hydra_reserve.py`. Input six remains open.
+**[Input five terminates](reports/327-reserve.md)** · The 61-bit two-copy program and its five 65-bit relatives return positive Church numerals through five. The proof keeps a reserve on children that can wake up in a new context. [Output bound and consequences for 2,684,605 programs](reports/328-five.md) · [744-row table](results/hydra-reserve5.csv) · [Checker](hydra_reserve.py). Run `python3 hydra_reserve.py`. Input six remains open. [Why the label-1 rule fails at six](reports/329-lift.md) gives a linear lower bound on the number of exceptional labels for this method.
 
 **[A 2,189-digit sibling count on input five](reports/326-wave.md)** · The actual 61-bit calculation reaches a parent with exactly $12{,}500\cdot5^{3125}$ earlier children and then copies all of them. Run `python3 hydra_wave.py` for the two checkpoints. The [new proof](reports/327-reserve.md) shows that the run ends.
 

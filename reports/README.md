@@ -330,3 +330,4 @@
 326. [A 2,189-digit sibling count](326-wave.md) computes an unconditional checkpoint on input five, after a 2,188-digit number of raw moves.
 327. [Input five terminates](327-reserve.md) proves the two-copy hydra theorem for all trees in the height-five bounds. A reserve for reactivated children breaks the old cycle.
 328. [What follows now that five terminates](328-five.md) gives an unconditional output bound, settles the simultaneous pattern and extends the proved prefix for 2,684,605 programs.
+329. [The number of labels that need a reserve](329-lift.md) shifts the obstruction to every input n from five onwards. A three-ancestor priority proof in this system must make exceptions at every label from 1 to n−4.
