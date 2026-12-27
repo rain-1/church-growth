@@ -33,16 +33,16 @@ def _feed(term):
         return "feed-orbit"
 
 
-def prove(term, budget=1800):
-    """Match one syntax tree. Beta and eta reducts can be tried separately."""
+def prove(term, budget=1800, *, maps=True):
+    """Set maps=False to forbid all iteration with a map as the invariant."""
     if rule := _feed(term):
         return rule
     for family in ("marked", "right", "shell"):
-        if _attempt(term, family, budget):
+        if _attempt(term, family, budget, maps):
             return family
 
 
-def _attempt(term, family, budget):
+def _attempt(term, family, budget, allow_maps=True):
     def tick():
         nonlocal budget
         budget -= 1
@@ -159,7 +159,7 @@ def _attempt(term, family, budget):
         if a[0] == "power":
             op = a[1]
             for i in range(3):
-                for tag in ((N, W, AN, AW) if maps else (N, W)):
+                for tag in ((N, W, AN, AW) if maps and allow_maps else (N, W)):
                     # A map may be an input or a temporary in the step for a
                     # map loop. No further iteration updating a map is allowed.
                     inner = maps and tag not in (AN, AW)

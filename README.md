@@ -1,8 +1,12 @@
 # Church Growth
 
+**[The fastest total program through 34 bits](reports/293-total.md)** · [One extra bit](reports/297-fixed.md) changes the 33-bit reset into a program that normalizes everywhere. Both score exactly at multiples of six. The divergent version still beats every total competitor through 34 bits. The comparison covers **7,199,335** programs and leaves [five partial rivals](reports/293-total.md#five-comparisons-remain) unranked.
+
+[Replay the comparison](reports/293-total.md#replay) · [Proof ledgers](results/partial34) · [18 divergence cycles](reports/296-subterm.md) · [The even-input theorem](reports/298-strip.md) · [Bounds for loops that build maps](reports/300-clocks.md)
+
 **[Divergence first pays at 33 bits](reports/283-minimum.md)** · Under the running numerical maximum, this is the smallest program budget where a genuinely divergent function can eventually beat every total competitor within budget. The [witness](reports/278-reset.md) scores every sixth input and diverges at every odd input from three. The comparison covers 3,910,730 closed programs through 33 bits. It uses mathematical proofs with executable checks.
 
-[Why shorter programs lose](reports/284-small.md) · [Growth bounds from application rules](reports/285-word-budget.md) · [Comparison ledgers](results/partial33) · [Six other partial programs still to compare](reports/292-rivals.md)
+[Why shorter programs lose](reports/284-small.md) · [Growth bounds from application rules](reports/285-word-budget.md) · [Comparison ledgers](results/partial33) · [The original six partial rivals](reports/292-rivals.md)
 
 **[Two leaders trade places forever at 29 bits](reports/275-partial.md)** · Allow any number of gaps and keep the largest literal Church numeral returned so far. The [first Ackermann jump](reports/276-budget.md) moves from 33 to 29 bits. Of 353,623 programs through 29 bits, [two](reports/280-exchange.md) take turns in first place according to the cutoff modulo 12. Both normalize everywhere. A [33-bit program with genuine divergence](reports/278-reset.md) scores only at multiples of six and still beats the strict winner through 38 bits.
 

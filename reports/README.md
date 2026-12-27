@@ -294,3 +294,12 @@
 290. [Three ways to move a captured argument](290-shift.md) proves two grammar obstructions and a word bound with independent input clocks.
 291. [A weighted word hidden in a swap](291-swap.md) turns a gap of 2,052 into an infinite sequence of positive gaps, proving divergence from input four.
 292. [Six partial rivals survive the first comparison](292-rivals.md) extends demand tables to a whole tail and discovers an increasing-power argument that covers 22 programs.
+293. [The fastest total program through 34 bits](293-total.md) compares 7,199,335 sources and isolates five unrestricted rivals.
+294. [A wrapper can be free in one dimension](294-words.md) prices unused arguments separately from word height and finds triangular cancellation in self-application.
+295. [How many arguments does it take to force a larger square?](295-layers.md) proves exclusions on an infinite tail despite changing exponents and extra arguments.
+296. [A repeating subterm in a computation that keeps changing](296-subterm.md) finds 18 replayable cycles in non-erasing programs, including two earlier holdouts.
+297. [One extra bit makes the reset total](297-fixed.md) proves an exact numerical domain and bounds the new winner between iterates of the second diagonal.
+298. [A strip wide enough for every even input](298-strip.md) proves weak-head divergence for two programs by replacing a finite table with a uniform induction.
+299. [Three orders of the same four letters](299-neighbours.md) finds two nested alternations and a program whose only numerical answer is one.
+300. [Why a clock as large as $n^n$ can be cheap](300-clocks.md) sharpens 59 earlier bounds by asking where the iteration count came from.
+301. [A common obstruction on the odd inputs](301-return.md) identifies a family of subterms that would rule out a numerical answer in two different holdouts.
