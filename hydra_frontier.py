@@ -1,4 +1,4 @@
-"""Frontier certificates and comparisons for H_{3,2}. Notes 319–321, 327 and 332–336."""
+"""Frontier certificates and comparisons for H_{3,2}. Notes 319–321, 327 and 332–339."""
 import argparse
 from collections import Counter
 import csv
@@ -13,9 +13,10 @@ import hydra_stack as hs
 import hydra_reserve as hr
 import hydra_six
 import hydra_seven
+import hydra_bands
 
 
-MAX_HEIGHT = 7
+MAX_HEIGHT = 8
 
 
 def frontier():
@@ -28,29 +29,28 @@ def frontier():
                 yield term
 
 
-def first_run(term):
-    """Initial L leaf count along the marked path of a recognized program."""
+def initial_forest(term):
+    """Leaf counts of the input-only trees in the first L run, from H up."""
     def walk(t):
         if t == 0:
-            return False, 1
+            return 1, None
         if len(t) == 1:  # H
-            return True, 0
-        left, i = walk(t[0])
-        right, j = walk(t[1])
-        if left:
-            return left, i
-        if right:
-            # Add this sibling only if H is still on the all-right path
-            # from the bottom. A previous R has already ended the run.
-            return True, j+i if in_run(t[1]) else j
-        return False, i+j
+            return 0, ((), True)
+        i, left = walk(t[0])
+        j, right = walk(t[1])
+        if left is not None:
+            return 0, (left[0], False)
+        if right is not None:
+            parts, active = right
+            return 0, (parts+(i,) if active else parts, active)
+        return i+j, None
 
-    def in_run(t):
-        while isinstance(t, tuple) and len(t) == 2:
-            t = t[1]
-        return t != 0
+    return walk(term[0])[1][0]
 
-    return walk(term[0])[1]
+
+def first_run(term):
+    """Initial L leaf count along the marked path of a recognized program."""
+    return sum(initial_forest(term))
 
 
 def starts(height):
@@ -66,6 +66,8 @@ def starts(height):
 def certificate(height):
     if not 1 <= height <= MAX_HEIGHT:
         raise ValueError("outside the audited range")
+    if height == 8:
+        return hydra_bands.certificate()
     if height == 7:
         return hydra_seven.certificate()
     if height == 6:
@@ -85,15 +87,18 @@ def prefix(term):
     p = src.recognize(term)
     if not p or (p.depth, p.copies) != (3, 2) or p.numerical_tail is not None:
         return None
-    k = first_run(term)
-    # A product with two leaves has count 2^2 = 2*2 at input two.
-    # All products with >=3 leaves already have count >=8 there.
+    parts = initial_forest(term)
+    k = sum(parts)
+    # Three leaves at two produce 8 if split across several iterators.
+    # Both single trees of three leaves produce 16.
     if not all(certificate(h) and certificate(h).valid() for h in range(1, MAX_HEIGHT+1)):
         raise ArithmeticError("missing bounded-height proof")
-    return MAX_HEIGHT if k == 1 else 2 if k == 2 else 1
+    if k == 1:
+        return MAX_HEIGHT
+    return 2 if k == 2 or (k == 3 and len(parts) > 1) else 1
 
 
-def counts(limit=100):
+def counts(limit=100, *, by_parts=False):
     """Marked-path decomposition by initial L leaf count and total leaves."""
     base = 2 + len(blc.encode(src.operator(3, 2)))
     out = Counter()
@@ -104,7 +109,7 @@ def counts(limit=100):
             for j in range(1, k+1):
                 for i in range(4, m-k+1):
                     choices = 2**(i-1)-sum(comb(i-1,h) for h in range(3))
-                    out[k] += choices * forests(k,j) * forests(m-k,i)
+                    out[(k, j) if by_parts else k] += choices * forests(k,j) * forests(m-k,i)
     return out
 
 
@@ -214,6 +219,8 @@ def check():
     for t in frontier():
         print(blc.encode(t), src.recognize(t).state[1], "positive through", prefix(t))
     print("by initial leaves", sorted(counts().items()))
+    parts = counts(by_parts=True)
+    print("new height-eight cases at input two", parts[3, 2]+parts[3, 3])
 
 
 if __name__ == "__main__":

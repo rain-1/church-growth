@@ -1,6 +1,8 @@
 # Church Growth
 
-**[Input seven terminates](reports/336-seven.md)** · The 61-bit two-copy program and its five 65-bit relatives return positive Church numerals through seven. [Two overlapping reserves](reports/335-reserves.md) protect labels three edges away. A lower bound on the number of waiting children in one frame has 695,982 digits. [Checker](hydra_seven.py) · [4,894-entry table](results/hydra-seven.csv) · Run `python3 hydra_seven.py`. Input eight remains open.
+**[Input eight terminates](reports/339-eight.md)** · A [uniform hierarchy of reserves](reports/338-bands.md) gives a second proof at seven and reaches eight. The proof covers all six cores. One lower bound on the number of waiting children has 15,151,344 digits. [Prover](hydra_bands.py) · [Tight example and limit](reports/339-eight.md#a-tight-example-and-a-limitation) · Run `python3 hydra_bands.py`. Input nine remains open.
+
+**[Input seven terminates](reports/336-seven.md)** · The 61-bit two-copy program and its five 65-bit relatives return positive Church numerals through seven. [Two overlapping reserves](reports/335-reserves.md) protect labels three edges away. A lower bound on the number of waiting children in one frame has 695,982 digits. [Checker](hydra_seven.py) · [4,894-entry table](results/hydra-seven.csv) · Run `python3 hydra_seven.py`.
 
 **[The exact local exception set at every height](reports/337-priorities.md)** · At height h the three-ancestor comparison problem requires exactly the labels 1 through h−4 to be eligible for a grandchild price increase. A formula matches the earlier lower bound. Run `python3 hydra_tokens.py`. Proving the increases affordable is a separate induction.
 

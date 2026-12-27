@@ -76,14 +76,14 @@ class Seven(unittest.TestCase):
     def test_frontier(self):
         self.assertIs(hf.certificate(7), self.proof)
         with self.assertRaises(ValueError):
-            hf.certificate(8)
+            hf.certificate(hf.MAX_HEIGHT+1)
         with self.assertRaises(ValueError):
             self.proof.annotated(hs.initial(8, 3))
         with self.assertRaises(ValueError):
             seven.certify_seven((1, 1, 0, 1, 1))
         stats = Counter()
         for prog in hf.frontier():
-            self.assertEqual(hf.prefix(prog), 7)
+            self.assertGreaterEqual(hf.prefix(prog), 7)
             t = hf.core(prog, 7)
             s = self.proof.annotated(t)
             for _ in range(36):
