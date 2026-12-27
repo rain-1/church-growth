@@ -328,3 +328,5 @@
 324. [What a child returns to its parent](324-returns.md) derives an exact four-frame recurrence and proves termination at every height with repetitions in three depth classes.
 325. [One boundary left at height five](325-boundary.md) allows four classes and pure copies in the fifth. The original input must eventually copy an impure residual at that boundary.
 326. [A 2,189-digit sibling count](326-wave.md) computes an unconditional checkpoint on input five, after a 2,188-digit number of raw moves.
+327. [Input five terminates](327-reserve.md) proves the two-copy hydra theorem for all trees in the height-five bounds. A reserve for reactivated children breaks the old cycle.
+328. [What follows now that five terminates](328-five.md) gives an unconditional output bound, settles the simultaneous pattern and extends the proved prefix for 2,684,605 programs.

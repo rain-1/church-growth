@@ -1,14 +1,16 @@
 # Church Growth
 
-**[A 2,189-digit sibling count on input five](reports/326-wave.md)** · The actual 61-bit calculation reaches a parent with exactly $12{,}500\cdot5^{3125}$ earlier children and then copies all of them. Run `python3 hydra_wave.py` for the two checkpoints. Whether the run ends remains open.
+**[Input five terminates](reports/327-reserve.md)** · The 61-bit two-copy program and its five 65-bit relatives return positive Church numerals through five. The proof keeps a reserve on children that can wake up in a new context. [Output bound and consequences for 2,684,605 programs](reports/328-five.md) · [744-row table](results/hydra-reserve5.csv) · [Checker](hydra_reserve.py). Run `python3 hydra_reserve.py`. Input six remains open.
+
+**[A 2,189-digit sibling count on input five](reports/326-wave.md)** · The actual 61-bit calculation reaches a parent with exactly $12{,}500\cdot5^{3125}$ earlier children and then copies all of them. Run `python3 hydra_wave.py` for the two checkpoints. The [new proof](reports/327-reserve.md) shows that the run ends.
 
 **[What a child returns to its parent](reports/324-returns.md)** · An exact recurrence and nested multiset orders handle three copying phases at all heights and [four at height five](reports/325-boundary.md). With all five phases enabled, we prove the run must eventually copy a residual containing positive labels at the remaining boundary. Run `python3 hydra_frames.py` and `python3 -m unittest test_hydra_frames`.
 
-**[Input five and the six incompatible demands](reports/322-forcing.md)** · If the 61-bit program finishes, one tree must contain all six pending configurations. Even seven ancestors fail to give consistent priorities. Input five remains open. Run `python3 hydra_forcing.py` to check the witnesses.
+**[Input five and the six incompatible demands](reports/322-forcing.md)** · One tree in the 61-bit calculation must contain all six pending configurations. Even seven ancestors fail under the old comparison rules. Run `python3 hydra_forcing.py` to check the witnesses.
 
 **[Why a short stack can beat arbitrarily long histories](reports/323-frames.md)** · With Church-one seeds, residual argument trees prove termination at every height and give an [exact step counter](hydra_unit.py). Even among these terminating trees, every fixed ancestor window has a counterexample. Run `python3 -m unittest test_hydra_forcing` for direct trace comparisons.
 
-**[Six programs with almost the same first failure](reports/321-domains.md)** · The 61-bit two-copy program and all five 65-bit relatives return numerals at inputs 1 through 4. Their positive domains are initial segments, with first failures at most one input apart if finite. All 6,082,374 open programs with this operator in the 100-bit grammar share a positive-totality question. Input five remains open.
+**[Six programs with almost the same first failure](reports/321-domains.md)** · The 61-bit two-copy program and all five 65-bit relatives return numerals at inputs 1 through 5. Their positive domains are initial segments, with first failures at most one input apart if finite. All 6,082,374 open programs with this operator in the 100-bit grammar share a positive-totality question.
 
 **[How the fourth input falls](reports/320-window.md)** · [Depth modulo five](reports/319-phase.md) handles the first three. The ordered hydra proof allows a copied sibling to change rank. Run `python3 hydra_frontier.py` for the six terms and `python3 -m unittest test_hydra_phase` to replay the [certificate](results/hydra-window4.csv).
 

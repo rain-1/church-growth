@@ -34,8 +34,8 @@ class Frontier(unittest.TestCase):
         for i, t in enumerate(actual):
             self.assertEqual(nf((t, numeral(0))), (0,) if i == 0 else numeral(0))
             self.assertEqual(nf((t, numeral(1))), numeral(1))
-            self.assertEqual(hf.prefix(t), 4)
-            for n in range(1, 5):
+            self.assertEqual(hf.prefix(t), 5)
+            for n in range(1, 6):
                 p = hf.certificate(n)
                 raw = hf.core(t, n)
                 self.assertEqual(p.annotated(raw)[0], 0)
@@ -120,7 +120,8 @@ class Certificates(unittest.TestCase):
                                     [(a,b,0) for _,a,b in raises]))
 
     def test_five_obstruction(self):
-        self.assertIsNone(hf.certificate(5))
+        self.assertIsNone(hp.infer_windows(hf.starts(5)))
+        self.assertTrue(hf.certificate(5).valid())
         cycle = [(4,(0,0,0,1)), (4,(2,0,0,1)), (1,(0,0,0,2)),
                  (2,(0,0,1,1)), (2,(1,0,1,1)), (4,(1,0,0,1))]
         edges = set(hp.constraints(hp.close_windows(hf.starts(5))))

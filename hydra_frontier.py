@@ -1,4 +1,4 @@
-"""Frontier certificates and comparisons for H_{3,2}. Notes 319–321."""
+"""Frontier certificates and comparisons for H_{3,2}. Notes 319–321 and 327."""
 import argparse
 from collections import Counter
 import csv
@@ -10,6 +10,7 @@ import blc
 import hydra_phase as hp
 import hydra_programs as src
 import hydra_stack as hs
+import hydra_reserve as hr
 
 
 def frontier():
@@ -60,6 +61,11 @@ def starts(height):
 def certificate(height):
     if not 1 <= height <= 5:
         raise ValueError("outside the audited range")
+    if height == 5:
+        proof = hr.Proof(5, hr.load())
+        if not proof.valid():
+            raise ArithmeticError("invalid height-five certificate")
+        return proof
     p = hp.infer(3, 2, [(3, height)])
     if p is None:
         p = hp.infer_windows(starts(height))
@@ -73,9 +79,9 @@ def prefix(term):
     k = first_run(term)
     # A product with two leaves has count 2^2 = 2*2 at input two.
     # All products with >=3 leaves already have count >=8 there.
-    if not all(certificate(h) and certificate(h).valid() for h in range(1, 5)):
+    if not all(certificate(h) and certificate(h).valid() for h in range(1, 6)):
         raise ArithmeticError("missing bounded-height proof")
-    return 4 if k == 1 else 2 if k == 2 else 1
+    return 5 if k == 1 else 2 if k == 2 else 1
 
 
 def counts(limit=100):
