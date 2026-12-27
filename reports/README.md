@@ -316,3 +316,7 @@
 312. [The second copy doubles the leading coefficient](312-double.md) traps the index between two evaluations of the same row and orders the programs at 41, 47 and 45 bits.
 313. [The fourth copy does something different](313-copies.md) proves the triple coefficient at 53 bits and the exact number of iterations of that row bought by further copies.
 314. [The first input that beats the 47-bit term is exactly 2n](314-cut.md) proves a double transfer of lower bounds and opens six calls to put the result between consecutive arguments of the doubled row.
+315. [A hydra certificate for the 68-bit program](315-hydras.md) proves positive numericality for a family of copying operators by compiling reductions into a terminating tree game.
+316. [Keep two layers of the calculation](316-projection.md) turns a count of outer numeral applications into an iteration of an arbitrary operator, beating two 58-bit benchmarks.
+317. [A census of one copying operator through 100 bits](317-census.md) counts 938,793,689 marked application trees and isolates the first five open strict cases at 65 bits.
+318. [Ten bits to feed back the whole answer](318-restart.md) places the 87- and 91-bit programs on opposite sides of the successor of the epsilon diagonal.

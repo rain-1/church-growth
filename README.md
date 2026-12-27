@@ -1,5 +1,11 @@
 # Church Growth
 
+**[The 87-bit restart beats the 81-bit stacks](reports/318-restart.md)** · Run the entire 77-bit function n times, using the last answer as the next input. Four more bits cross $F_{\varepsilon_0+1}(n)$. The same proof gives strict 51/55-bit programs around $F_{\omega^\omega+1}$ and 64/68-bit programs around the successor of the third diagonal. Run `python3 successor_growth.py` for the BLC and comparisons.
+
+**[The 68-bit hydra normalizes on every positive input](reports/315-hydras.md)** · A direct termination proof for a modified Buchholz game yields a [certificate compiler](hydra_stack.py) for arbitrary arity. [Keeping two layers of the tree](reports/316-projection.md) proves lower bounds for the 68-bit term and a strict 72-bit variant. Their position relative to $\varepsilon_0$ remains open here.
+
+**[One operator through 100 bits](reports/317-census.md)** · [Counts by size](results/hydra-programs.csv) for 938,793,689 programs in the marked-tree grammar. The first open positive tail has 61 bits. The first five open strict cases have 65 bits. Use `python3 hydra_programs.py` with a BLC argument to check a program.
+
 **[The 47-bit program between consecutive arguments](reports/314-cut.md)** · Fix $G(x)=F_{\omega^{n-1}\cdot2}(x)$ at input n. Its output index lies strictly between $G(2n-1)$ and $G(2n)$ for $n\ge16$. [An exact evaluator on words](reports/311-words.md) and [a comparison with the 41-bit winner and the 45-bit quadratic](reports/312-double.md) put it below the matching hyper-Ackermann diagonal.
 
 **[The fourth copy does something different](reports/313-copies.md)** · Three copies raise the ordinal coefficient to three. Every further copy buys another iteration of the same row. No fixed number of copies beats one extra level. Run `python3 omega47.py` for the comparisons and `python3 word47.py --audit` for the descent checks.
