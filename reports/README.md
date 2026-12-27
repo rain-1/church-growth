@@ -271,3 +271,8 @@
 267. [The eventual winner through 41 bits and eleven questions at 42](267-record-race.md) audits the archived proofs, isolates the possible challengers and measures transfer at 43–44 bits.
 268. [Three challengers eliminated by weak-head divergence](268-record-divergence.md) proves demanded loops and a growing sequence of forced calls in rows 76, 183 and 285.
 269. [A self-call that erases itself, and a power with three states](269-erasure.md) proves strictness for rows 347 and 335 and an exact three-power formula for 347.
+270. [Which call must the evaluator make next?](270-power-demand.md) discovers forced cycles among unfinished computations after proving just the finite calls they need.
+271. [Two enormous clocks stop at the same small obstruction](271-clock.md) gives exact domains for five programs and proves Ackermannian growth on the odd branch of row 332.
+272. [How large is the last answer before the loop?](272-last-value.md) derives the exact index at two for rows 338 and 342, bounds it between successive iterations of a hierarchy row and checks its last 120 digits.
+273. [A terminating tower whose first wrong answer comes at five](273-operand.md) proves all-input normalization for row 44.1963 and certifies its first shape failure.
+274. [Eight remaining candidates at 42 bits](274-demand-race.md) joins ten new decisions at 42–44 bits to the existing strict and growth ledgers.

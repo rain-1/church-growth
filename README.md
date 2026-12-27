@@ -1,8 +1,12 @@
 # Church Growth
 
-**[The eventual winner through 41 bits](reports/267-record-race.md)** · Rank 212276627 eventually beats every other running record among **58,559,034** strict programs through 41 bits, relative to the published census and handwritten proofs. At 42 bits [eleven possible challengers](results/record-pending.csv) remain. [Three weak-head divergences](reports/268-record-divergence.md) and [two numericality proofs](reports/269-erasure.md) leave **28 strict questions** at that size. The other 17 already have growth bounds if strict.
+**[Eight possible challengers at 42 bits](reports/274-demand-race.md)** · [Two clocks compute the same partial function](reports/271-clock.md). Their [last successful output](reports/272-last-value.md) exceeds $F_6(2)$ in Church index. A related program grows at Ackermannian scale on odd inputs and diverges at every even input from six. [Automatic cycle proofs](reports/270-power-demand.md) · [A terminating tower with the wrong shape at five](reports/273-operand.md) · [All ten decisions at 42–44 bits](results/demand-race.csv).
 
-Run `python3 record_race.py` to check the comparison or `python3 record_race.py --lookup 010001101000000100011000110010110110011010` for updated strict status at 39–44 bits. [Size change and growth](reports/264-size-change.md) · [Blocks acting on maps](reports/265-marked.md) · [Passing the history](reports/266-history-bound.md) · [Detailed ledger](results/record-race.csv) · [Transfer to longer programs](results/record-transfer.csv).
+Run `python3 demand_race.py --lookup 000101010110011000000101011011010110101010` for current strict status at 39–44 bits. Of **25 open strict questions at 42 bits**, 17 already have upper bounds if strict. [The remaining eight candidates](results/demand-pending.csv) still need a growth comparison or a counterexample.
+
+**[The eventual winner through 41 bits](reports/267-record-race.md)** · Rank 212276627 eventually beats every other running record among **58,559,034** strict programs through 41 bits, relative to the published census and handwritten proofs. [Three weak-head divergences](reports/268-record-divergence.md) · [Two numericality proofs](reports/269-erasure.md).
+
+Run `python3 record_race.py` to replay the original comparison. [Size change and growth](reports/264-size-change.md) · [Blocks acting on maps](reports/265-marked.md) · [Passing the history](reports/266-history-bound.md) · [Detailed ledger](results/record-race.csv) · [Transfer to longer programs](results/record-transfer.csv).
 
 **[Round five at 42 bits](reports/263-round5.md)** · This pass settled 13 programs here and 34 at 43–44 bits. [Returning a numeral too early](reports/260-restarts.md) · [Four colours for unbounded heights](reports/259-colours.md) · [Why row 310 fails at 7, 13, 19, …](reports/262-levels.md) · [Round five ledger](results/strict42-round5.csv).
 
@@ -26,7 +30,7 @@ Run `python3 record_race.py` to check the comparison or `python3 record_race.py 
 
 **[Strict numericality is complete through 41 bits](reports/213-finish41.md)** · **58,559,034** of **526,039,969** closed programs always return a literal Church numeral. [The final 84 proofs](results/strict41-finish.csv) · [54 further decisions at 42–44 bits](reports/199-transfer.md) · [The demanded gap that returns forever](reports/211-gap.md). These are computer-assisted results with handwritten inductions. The [complete growth order](reports/75-atlas37.md) reaches 37 bits.
 
-Use `python3 record_race.py --lookup 00010001010110100110101000000101101110110` to query the combined 39–44-bit census. Run `python3 census41_finish.py` to replay the closing pass at 41. Earlier reports and packed ledgers retain their historical counts.
+Use `python3 demand_race.py --lookup 00010001010110100110101000000101101110110` to query the combined 39–44-bit census. Run `python3 census41_finish.py` to replay the closing pass at 41. Earlier reports and packed ledgers retain their historical counts.
 
 **[The input builds its own tower of ω](reports/182-epsilon.md)** · 117 bits for the exact $\varepsilon_0$ diagonal. [77 bits beat every fixed row below it, 81 beat the diagonal itself](reports/183-copy.md). Run `python3 epsilon.py` to generate and recognize the programs. These are upper bounds on program size.
 
