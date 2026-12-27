@@ -80,14 +80,14 @@ class Inheritance(unittest.TestCase):
         self.assertIs(frontier.certificate(6), self.proof)
         stats = Counter()
         for prog in frontier.frontier():
-            self.assertEqual(frontier.prefix(prog), 6)
+            self.assertGreaterEqual(frontier.prefix(prog), 6)
             # Structural controls at common index 6, including the
             # doubled-seed shape. These runs test the raw structure.
             self.trace(frontier.core(prog, 6), lambda r, i: 6, 34, stats)
         self.trace(hs.initial(6, 3), lambda r, i: 6, 45, stats)
         self.assertEqual(stats["steps"], 249)
         with self.assertRaises(ValueError):
-            frontier.certificate(7)
+            frontier.certificate(frontier.MAX_HEIGHT+1)
         with self.assertRaises(ValueError):
             self.proof.annotated(hs.initial(7, 3))
 

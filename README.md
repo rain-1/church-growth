@@ -1,6 +1,10 @@
 # Church Growth
 
-**[Input six terminates](reports/333-termination.md)** · The 61-bit two-copy program returns a positive Church numeral at six. A reserve passed between siblings lets the proof [keep arbitrarily expensive deep branches](reports/332-credit.md). All 32 repetition supports are covered. [Checker](hydra_six.py) · [2,154-row table](results/hydra-six.csv) · Run `python3 hydra_six.py`. Input seven remains open.
+**[Input seven terminates](reports/336-seven.md)** · The 61-bit two-copy program and its five 65-bit relatives return positive Church numerals through seven. [Two overlapping reserves](reports/335-reserves.md) protect labels three edges away. A lower bound on the number of waiting children in one frame has 695,982 digits. [Checker](hydra_seven.py) · [4,894-entry table](results/hydra-seven.csv) · Run `python3 hydra_seven.py`. Input eight remains open.
+
+**[The exact local exception set at every height](reports/337-priorities.md)** · At height h the three-ancestor comparison problem requires exactly the labels 1 through h−4 to be eligible for a grandchild price increase. A formula matches the earlier lower bound. Run `python3 hydra_tokens.py`. Proving the increases affordable is a separate induction.
+
+**[Input six terminates](reports/333-termination.md)** · The 61-bit two-copy program returns a positive Church numeral at six. A reserve passed between siblings lets the proof [keep arbitrarily expensive deep branches](reports/332-credit.md). All 32 repetition supports are covered. [Checker](hydra_six.py) · [2,154-row table](results/hydra-six.csv) · Run `python3 hydra_six.py`.
 
 **[How large is the result at six?](reports/334-six.md)** · A lower bound on the number of waiting children alone has 36,311 digits. The numeral theorem also covers the five 65-bit relatives and extends the positive prefix for 2,684,605 programs in the marked grammar. Run `python3 hydra_frontier.py`.
 

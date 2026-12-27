@@ -34,7 +34,7 @@ class Frontier(unittest.TestCase):
         for i, t in enumerate(actual):
             self.assertEqual(nf((t, numeral(0))), (0,) if i == 0 else numeral(0))
             self.assertEqual(nf((t, numeral(1))), numeral(1))
-            self.assertEqual(hf.prefix(t), 6)
+            self.assertEqual(hf.prefix(t), hf.MAX_HEIGHT)
             for n in range(1, 6):
                 p = hf.certificate(n)
                 raw = hf.core(t, n)

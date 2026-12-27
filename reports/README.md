@@ -336,3 +336,6 @@
 332. [Move the smaller reserve down one edge](332-credit.md) keeps the entire deep subtree by using consecutive pairs of game nodes. Only one row of prices determines when this is possible.
 333. [Input six terminates](333-termination.md) proves the 61-bit program returns a positive literal numeral at six. Older siblings finance future calls, and a 59-rank table covers all 32 repetition supports.
 334. [Six positive inputs and a 36,311-digit lower bound on a width](334-six.md) extends the proof to the five 65-bit relatives, gives a numerical output bound and advances the proved prefix for 2,684,605 programs.
+335. [A reserve for a price three edges away](335-reserves.md) adds a third protected phase and two overlapping families of payments. A retained suffix carries a buried six past a change of ancestry.
+336. [Input seven terminates](336-seven.md) settles the 61-bit program and its five 65-bit relatives at seven. The 88-rank proof handles all repetition supports. A lower bound on the width of one waiting family has 695,982 digits.
+337. [The exact local exception set at every height](337-priorities.md) matches the moving lower bound with an explicit priority formula. Global payment of those exceptions remains open beyond seven.

@@ -64,6 +64,11 @@ def synthesize(nodes, allow=marked, *, extra=()):
     """Assign the greatest remaining priority to a maximal feasible layer."""
     nodes = set(nodes)
     rows = tuple(constraints(nodes, allow)) + tuple(extra)
+    return greatest_layers(nodes, rows)
+
+
+def greatest_layers(nodes, rows):
+    """Solve reusable rows (new, weak, strict), allowing auxiliary nodes."""
     remaining = set(nodes)
     layer = {}
     i = 0
