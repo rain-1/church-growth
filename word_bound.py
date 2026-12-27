@@ -14,6 +14,15 @@ AW, AN = "word-map", "num-map"
 
 def prove(term, budget=1600):
     """Bound the whole normal form on n>=2. No literal output claim."""
+    return _prove(term, budget, False)
+
+
+def conditional(term, budget=2400):
+    """Fixed-row bound on numerical answers only. See report 265."""
+    return _prove(term, budget, True)
+
+
+def _prove(term, budget, marked):
     peel = 2  # Each abstract power guarantees at least two steps.
 
     def tick():
@@ -49,6 +58,24 @@ def prove(term, budget=1600):
                 return True
         return False
 
+    def mark(t, env):
+        # A static expression may contain any previously certified block.
+        # Mark 2 at the root is a composition of static operators.
+        if t == 0:
+            return 2
+        if not free(t):
+            if fits(run(t, (None,) + env), W):
+                return 0
+            raise Outside
+        if not app(t):
+            raise Outside
+        left, right = (mark(u, env) for u in t)
+        if right == 2:
+            if left:
+                raise Outside
+            return 2
+        return 1
+
     @cache
     def fits(v, target):
         tick()
@@ -60,6 +87,11 @@ def prove(term, budget=1600):
             if v[0] in ("const", "power"):
                 return fits(v[1], W)
             if v[0] == "abs":
+                if marked:
+                    try:
+                        return mark(v[1], v[2]) in (1, 2)
+                    except Outside:
+                        return False
                 return line(v[1], v[2])
         if target in (AW, AN):
             base = W if target == AW else N
@@ -100,7 +132,15 @@ def prove(term, budget=1600):
         raise Outside
 
     try:
-        return fits(act(run(term, ()), N), W)
+        out = act(run(term, ()), N)
+        if not marked:
+            return fits(out, W)
+        # If out is C_k, k>=2, this probe gives C_(n^k).
+        for _ in range(2):
+            if fits(out, W):
+                return True
+            out = act(out, N)
+        return fits(out, W)
     except (Outside, RecursionError):
         return False
     finally:

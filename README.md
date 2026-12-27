@@ -1,6 +1,10 @@
 # Church Growth
 
-**[33 strict questions left at 42 bits](reports/263-round5.md)** · Round five settled 13 programs here and 34 at 43–44 bits. [Returning a numeral too early](reports/260-restarts.md) · [Four colours for unbounded heights](reports/259-colours.md) · [Why row 310 fails at 7, 13, 19, …](reports/262-levels.md) · [Round five ledger](results/strict42-round5.csv). Run `python3 census42_round5.py --lookup 000101010101101000000101101100011000101010` for the combined 39–44-bit lookup.
+**[The eventual winner through 41 bits](reports/267-record-race.md)** · Rank 212276627 eventually beats every other running record among **58,559,034** strict programs through 41 bits, relative to the published census and handwritten proofs. At 42 bits [eleven possible challengers](results/record-pending.csv) remain. [Three weak-head divergences](reports/268-record-divergence.md) and [two numericality proofs](reports/269-erasure.md) leave **28 strict questions** at that size. The other 17 already have growth bounds if strict.
+
+Run `python3 record_race.py` to check the comparison or `python3 record_race.py --lookup 010001101000000100011000110010110110011010` for updated strict status at 39–44 bits. [Size change and growth](reports/264-size-change.md) · [Blocks acting on maps](reports/265-marked.md) · [Passing the history](reports/266-history-bound.md) · [Detailed ledger](results/record-race.csv) · [Transfer to longer programs](results/record-transfer.csv).
+
+**[Round five at 42 bits](reports/263-round5.md)** · This pass settled 13 programs here and 34 at 43–44 bits. [Returning a numeral too early](reports/260-restarts.md) · [Four colours for unbounded heights](reports/259-colours.md) · [Why row 310 fails at 7, 13, 19, …](reports/262-levels.md) · [Round five ledger](results/strict42-round5.csv).
 
 **[Round four at 42 bits](reports/258-round4.md)** · 22 decisions here and 81 at 43–44 bits. [Seven late failures followed by immediate recovery](reports/256-residue.md) · [Why row 314 fails and 316 succeeds](reports/252-pairing.md) · [An unbounded stack disappears in five levels](reports/254-collapse.md) · [Round four ledger](results/strict42-round4.csv).
 
@@ -22,7 +26,7 @@
 
 **[Strict numericality is complete through 41 bits](reports/213-finish41.md)** · **58,559,034** of **526,039,969** closed programs always return a literal Church numeral. [The final 84 proofs](results/strict41-finish.csv) · [54 further decisions at 42–44 bits](reports/199-transfer.md) · [The demanded gap that returns forever](reports/211-gap.md). These are computer-assisted results with handwritten inductions. The [complete growth order](reports/75-atlas37.md) reaches 37 bits.
 
-Use `python3 census42_round5.py --lookup 00010001010110100110101000000101101110110` to query the combined 39–44-bit census. Run `python3 census41_finish.py` to replay the closing pass at 41. Earlier reports and packed ledgers retain their historical counts.
+Use `python3 record_race.py --lookup 00010001010110100110101000000101101110110` to query the combined 39–44-bit census. Run `python3 census41_finish.py` to replay the closing pass at 41. Earlier reports and packed ledgers retain their historical counts.
 
 **[The input builds its own tower of ω](reports/182-epsilon.md)** · 117 bits for the exact $\varepsilon_0$ diagonal. [77 bits beat every fixed row below it, 81 beat the diagonal itself](reports/183-copy.md). Run `python3 epsilon.py` to generate and recognize the programs. These are upper bounds on program size.
 

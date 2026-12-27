@@ -265,3 +265,9 @@
 261. [How two different towers erase a whole argument](261-long.md) derives a height table for long powers and proves universal numericality for rows 127 and 130.
 262. [Checking a whole system of moving levels](262-levels.md) checks simultaneous inductions, eliminates a builder in argument position and explains row 310's failures at 7, 13, 19 and beyond.
 263. [Fifth round at 42 bits](263-round5.md) records 13 decisions, 33 remaining questions and 34 further decisions at 43–44 bits.
+264. [How two unbounded heights give a fixed growth bound](264-size-change.md) turns a size-change proof into three nested loops by counting planes, lines and points.
+265. [A block can take a whole evaluator as its argument](265-marked.md) combines argument duplication with first-order maps and indirect numerical readout.
+266. [A growing history with only three application routines per level](266-history-bound.md) bounds 42-bit rows 319, 322 and 331 without deciding their literal shape.
+267. [The eventual winner through 41 bits and eleven questions at 42](267-record-race.md) audits the archived proofs, isolates the possible challengers and measures transfer at 43–44 bits.
+268. [Three challengers eliminated by weak-head divergence](268-record-divergence.md) proves demanded loops and a growing sequence of forced calls in rows 76, 183 and 285.
+269. [A self-call that erases itself, and a power with three states](269-erasure.md) proves strictness for rows 347 and 335 and an exact three-power formula for 347.
