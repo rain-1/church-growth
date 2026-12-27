@@ -331,3 +331,5 @@
 327. [Input five terminates](327-reserve.md) proves the two-copy hydra theorem for all trees in the height-five bounds. A reserve for reactivated children breaks the old cycle.
 328. [What follows now that five terminates](328-five.md) gives an unconditional output bound, settles the simultaneous pattern and extends the proved prefix for 2,684,605 programs.
 329. [The number of labels that need a reserve](329-lift.md) shifts the obstruction to every input n from five onwards. A three-ancestor priority proof in this system must make exceptions at every label from 1 to n−4.
+330. [Two reserves for a reactivated parent](330-guard.md) splits a phase-4 node into two game nodes and shows how to rebuild arbitrary finite branches from a single leaf. A 2,154-row table reduces height six to one kind of collision.
+331. [Five boundaries that input six must cross](331-six.md) proves termination for 31 of 32 repetition supports at height six. Eleven observations and a separate argument for an infinite run show that the actual input must cross all five boundaries. Its termination remains open.

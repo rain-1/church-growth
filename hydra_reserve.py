@@ -33,7 +33,7 @@ def marked(p, a):
     return p == 4 and a == 1
 
 
-def constraints(nodes):
+def constraints(nodes, allow=marked):
     """Yield (new, weak, strict), meaning new <= max(weak, strict - 1).
 
     A missing alternative has no force. Match old children by one raw
@@ -57,13 +57,13 @@ def constraints(nodes):
         r = (p+4) % 5
         for source in grand[r, w]:
             f, g = source[1][-2:]
-            yield (r, (l, w, f, g)), source, key if marked(r, g) else None
+            yield (r, (l, w, f, g)), source, key if allow(r, g) else None
 
 
-def synthesize(nodes):
+def synthesize(nodes, allow=marked, *, extra=()):
     """Assign the greatest remaining priority to a maximal feasible layer."""
     nodes = set(nodes)
-    rows = tuple(constraints(nodes))
+    rows = tuple(constraints(nodes, allow)) + tuple(extra)
     remaining = set(nodes)
     layer = {}
     i = 0
@@ -150,7 +150,7 @@ def load(path=TABLE):
 
 
 def game_step(tree, action):
-    """The *ordinary* moves of note 327. No special moves are needed in replays."""
+    """Ordinary rules of notes 327 and 330. No special moves in replays."""
     op, path, value = action
     tip = hs.head(tree)
     if op == "prune":
@@ -161,7 +161,7 @@ def game_step(tree, action):
         if type(value) is not int:
             raise ValueError("expected an integer parameter")
         return hs.move(tree, action)
-    if op != "reserve" or path != tip:
+    if op not in ("reserve", "subtree") or path != tip:
         raise ValueError("expected a rightmost nested move")
     b = hs.at(tree, tip)[0]
     v = hs.base(tree, tip)
@@ -176,10 +176,10 @@ def game_step(tree, action):
         cut = next((i for i in range(min(len(q), len(route)))
                     if q[i] != route[i]), None)
         if (cut is None or q[cut] >= route[cut] or
-                len(q) > cut+2 or q in seen):
-            raise ValueError("change must be to a sibling or its child")
+                (op == "reserve" and len(q) > cut+2) or q in seen):
+            raise ValueError("invalid copied sibling change")
         seen.add(q)
-        if len(q) == cut+2 and hs.at(old, q[:-1])[0] >= b:
+        if len(q) > cut+1 and hs.at(old, q[:cut+1])[0] >= b:
             raise ValueError("sibling already protected")
         a, children = hs.at(ctx, q)
         if type(target) is not int or not a < target < b:
