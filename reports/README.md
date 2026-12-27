@@ -343,3 +343,6 @@
 339. [Input eight terminates](339-eight.md) uses five bounds on later calls to prove the gap test. A small tree attains the last bound, and a one-label change breaks the invariant in a larger class.
 340. [One fewer copy, at every height](340-paths.md) proves the 61-bit program normalizes on every Church input. A directional cost on paths through the whole tree pays for copies at every arity d with d−1 copies.
 341. [Input nine, the displaced counterexample and 6,087,049 positive domains](341-nine.md) locates the fork on the actual run, explains why its paint matters, and counts the newly strict programs. The next open case in the grammar has 76 bits.
+342. [A leaf that can read its third argument](342-projection.md) turns saved outer applications into repetitions of an arbitrary operator. It corrects the count in note 316.
+343. [A Veblen slot is a row of twos](343-slots.md) compiles every fundamental-sequence step below the small Veblen ordinal into a projection of the two-copy hydra.
+344. [How fast does the 61-bit hydra grow?](344-growth.md) extracts the small Veblen diagonal and its iterates from input seven onward. The comparison covers 6,082,374 programs in the marked grammar.

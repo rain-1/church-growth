@@ -169,7 +169,7 @@ class Sources(unittest.TestCase):
         self.assertIsNone(hp.recognize(((hp.operator(3, 3), hp.operator(3, 3)),)))
         for c, clock, bits, answer, lower in [
                 (1, "linear", 54, "I_at_zero", ""),
-                (2, "linear", 61, "I_at_zero", ""),
+                (2, "linear", 61, "I_at_zero", "above_small_veblen"),
                 (3, "linear", 68, "I_at_zero", "above_58_minus"),
                 (3, "square", 72, "I_at_zero", "above_third_diagonal"),
                 (3, "power", 72, "strict", "above_third_diagonal"),

@@ -33,10 +33,10 @@ $$
 \mu(V)=n^{n^{\nu(V)}},\quad
 \nu(M)=n^n,\quad
 \nu(V M)=n^{\nu(V)},\quad
-\nu(M V)=\nu(V)+1.
+\nu(M V)\ge\nu(V)+1.
 $$
 
-For the third identity, applying the entire numeral to M sends its index z to $n^z$. For the fourth, M is the first head set aside.
+For the third identity, applying the entire numeral to M sends its index z to $n^z$. **Correction.** The fourth relation was originally printed as equality. The added M is inside the three observing arguments. At $n=2,V=M$ the left side is 16 and the right side is 5. The [extra zero lemma in note 342](342-projection.md#correction-to-the-count-in-note-316) proves the inequality, which suffices for the successor comparison below.
 
 A tree embeds a smaller tree if labels may be decreased and child subtrees deleted to obtain the smaller one. All retained edges and their left-to-right order are kept. This relation is preserved by forming applications. On saturated trees the larger tree has at least as many outer zero applications.
 

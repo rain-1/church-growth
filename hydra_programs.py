@@ -1,4 +1,4 @@
-"""Classify single occurrences of the copying operators (notes 315–317 and 340–341).
+"""Classify single occurrences of the copying operators (notes 315–317 and 340–344).
 
 Use --census N for exact counts by size and --audit N for direct checks
 of the hydra family with depth >= 3, copies >= depth through N bits.
@@ -99,6 +99,8 @@ class Proof:
 
     @property
     def lower(self):
+        if (self.depth, self.copies) == (3, 2) and self.numerical_tail and self.state[2]:
+            return "above_small_veblen"
         if self.depth == 3 and self.copies >= 3 and self.numerical_tail:
             return ("", "above_58_minus", "above_third_diagonal")[self.state[2]]
         return ""
@@ -192,6 +194,8 @@ def families(limit, *, hydras_only=False):
 
 
 OUT = Path("results/hydra-programs.csv")
+# Preserve the original ledger schema. New growth columns for H_{3,2}
+# are exported separately by hydra_veblen.py.
 COLUMNS = ("shape", "strict", "I_at_zero", "open", "fails_zero_tail_open",
            "above_58_minus", "above_third_diagonal",
            "strict_above_58_minus", "strict_above_third_diagonal")

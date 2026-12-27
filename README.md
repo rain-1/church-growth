@@ -1,5 +1,7 @@
 # Church Growth
 
+**[How fast does the 61-bit hydra grow?](reports/344-growth.md)** · From input seven it beats the exact $\varepsilon_0$ diagonal, the 81-bit quadratic-clock program and the small Veblen diagonal. [One marked root](reports/342-projection.md) supplies the repetitions. [A row of twos](reports/343-slots.md) encodes which Veblen slot is active. The lower bound covers [6,082,374 sources](results/hydra-veblen.csv) through 100 bits. [Compiler](hydra_veblen.py) · [Checks](test_hydra_veblen.py)
+
 **[The 61-bit program terminates on every input](reports/340-paths.md)** · A path going up one edge costs 4, two edges cost 5 and three cost 6. With down steps costing 3 each, this proves termination at **every height**. The rule generalizes to arity d with d−1 copies. All five 65-bit relatives are strict Church functions. [Compiler](hydra_paths.py) · Run `python3 hydra_paths.py`.
 
 **[Where the counterexample occurs at nine](reports/341-nine.md)** · The original depth is impossible. The same fork occurs nine levels deeper, carrying more credit. The theorem settles 6,087,049 positive domains through 100 bits in the marked grammar. Of the 126,123 still open, the first has 76 bits. [Current counts](results/hydra-programs.csv) · [Earlier counts](results/hydra-programs-317.csv) · Run `python3 hydra_nine.py` and `python3 hydra_frontier.py`.
