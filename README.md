@@ -1,5 +1,9 @@
 # Church Growth
 
+**[Two leaders trade places forever at 29 bits](reports/275-partial.md)** · Allow any number of gaps and keep the largest literal Church numeral returned so far. The [first Ackermann jump](reports/276-budget.md) moves from 33 to 29 bits. Of 353,623 programs through 29 bits, [two](reports/280-exchange.md) take turns in first place according to the cutoff modulo 12. Both normalize everywhere. A [33-bit program with genuine divergence](reports/278-reset.md) scores only at multiples of six and still beats the strict winner through 38 bits.
+
+Run `python3 partial29.py --cutoff 26` for the two-way comparison from 24. [Coverage](results/partial29/coverage.csv) · [Proof ledger](results/partial29/bounds.csv) · [Numerical tails](results/partial29/tails.csv) · [Recurring hits and misses](results/partial29/masks.csv). The original strict results below keep their original scoring rules.
+
 **[Eight possible challengers at 42 bits](reports/274-demand-race.md)** · [Two clocks compute the same partial function](reports/271-clock.md). Their [last successful output](reports/272-last-value.md) exceeds $F_6(2)$ in Church index. A related program grows at Ackermannian scale on odd inputs and diverges at every even input from six. [Automatic cycle proofs](reports/270-power-demand.md) · [A terminating tower with the wrong shape at five](reports/273-operand.md) · [All ten decisions at 42–44 bits](results/demand-race.csv).
 
 Run `python3 demand_race.py --lookup 000101010110011000000101011011010110101010` for current strict status at 39–44 bits. Of **25 open strict questions at 42 bits**, 17 already have upper bounds if strict. [The remaining eight candidates](results/demand-pending.csv) still need a growth comparison or a counterexample.

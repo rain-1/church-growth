@@ -276,3 +276,11 @@
 272. [How large is the last answer before the loop?](272-last-value.md) derives the exact index at two for rows 338 and 342, bounds it between successive iterations of a hierarchy row and checks its last 120 digits.
 273. [A terminating tower whose first wrong answer comes at five](273-operand.md) proves all-input normalization for row 44.1963 and certifies its first shape failure.
 274. [Eight remaining candidates at 42 bits](274-demand-race.md) joins ten new decisions at 42–44 bits to the existing strict and growth ledgers.
+275. [Two programs share the lead forever at 29 bits](275-partial.md) scores numerical answers with arbitrary gaps, classifies tail patterns through 26 bits and identifies the two maximal records through 29.
+276. [Why every shorter record has a primitive recursive bound](276-budget.md) extracts growth bounds from normalization proofs and accounts for all 353,623 programs through 29 bits.
+277. [Four bits for a correct zero](277-feedback.md) extends the feedback comparison to programs that miss zero and proves a hierarchy bound at every level.
+278. [A 33-bit partial function above the 37-bit strict winner](278-reset.md) returns numbers precisely on multiples of six and exceeds the ω² + ω row even across the five intervening holes.
+279. [An Ackermann record with every even input missing](279-odd-powers.md) turns a two-level application table into a lower bound that covers each missed input.
+280. [Two 29-bit numerical records overtake one another forever](280-exchange.md) traps each successful reversal answer between consecutive feedback answers and proves the precise pattern modulo twelve.
+281. [Twelve 29-bit programs and the price of an extra application](281-six.md) derives their exact numerical domains and compares both diagonal iterations.
+282. [A conserved rank rules out seven feedback programs](282-ranks.md) uses left depths of leaves to eliminate whole families and compares twenty 33-bit siblings.

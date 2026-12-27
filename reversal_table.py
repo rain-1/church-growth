@@ -20,7 +20,8 @@ def pack(x):
     return x if x < 12 else 12 + x % 12
 
 
-# A flat height is a nonnegative int. A moving height is i + 3t, t >= 0.
+# A flat height is a nonnegative int. A moving height is i + stride*t,
+# t >= 0. Most proofs use stride three. Note 280 also uses six.
 def moving(i):
     require(i > 0)
     return (i,)
@@ -37,9 +38,11 @@ def slide(i, delta):
 class Reversals:
     """Fix the base numeral class n. X_0 is M, X_{i+1} b = b X_i."""
 
-    def __init__(self, n, cut=24):
+    def __init__(self, n, cut=24, *, stride=3):
+        require(stride in (3, 6))
         self.n = n
         self.cut = cut
+        self.stride = stride
         self.agenda = set()
         self.checked = set()
         self.concrete = lru_cache(maxsize=30000)(self.concrete)
@@ -86,7 +89,7 @@ class Reversals:
         if all(type(i) is int for i,_ in batch):
             return self.concrete(a,b)
         m = max(i[0] for i,_ in batch if type(i) is tuple)
-        h = self.cut + (m-self.cut) % 3
+        h = self.cut + (m-self.cut) % self.stride
         d = h-m
         row = tuple((slide(i,d),k) for i,k in batch)
         require(all(shift(i)<=h for i,k in row))
@@ -94,20 +97,20 @@ class Reversals:
         def sample(offset):
             return self.concrete(*((shift(i,offset),k) for i,k in row))
         i,k = sample(0)
-        j,l = sample(3)
-        require(k==l and j in (i,i+3))
+        j,l = sample(self.stride)
+        require(k==l and j in (i,i+self.stride))
         if i==j:
             p = i,k
         else:
             p = moving(i-d),k
-        for offset in range(-d,0,3):
+        for offset in range(-d,0,self.stride):
             require(sample(offset)==(shift(p[0],offset+d),k))
         return p
 
     def verify(self):
         if self.n in (8,20):
             # Auxiliary conclusions used to prove the six-append lemma.
-            for j in range(1,self.cut+3):
+            for j in range(1,self.cut+self.stride):
                 i = j if j<self.cut else moving(j)
                 if j%3==0:
                     require(self.predict((i,16),self.X(i)) == (0,16))
@@ -120,7 +123,7 @@ class Reversals:
                 continue
             self.checked.add(row)
             require(len(self.checked)<5000)
-            a,b = [(slide(i,3),k) for i,k in row]
+            a,b = [(slide(i,self.stride),k) for i,k in row]
             v = self.unfold(a,b,self.predict)
             require(v==self.predict(a,b))
         return len(self.checked)
