@@ -1,5 +1,9 @@
 # Church Growth
 
+**[A 2,189-digit sibling count on input five](reports/326-wave.md)** · The actual 61-bit calculation reaches a parent with exactly $12{,}500\cdot5^{3125}$ earlier children and then copies all of them. Run `python3 hydra_wave.py` for the two checkpoints. Whether the run ends remains open.
+
+**[What a child returns to its parent](reports/324-returns.md)** · An exact recurrence and nested multiset orders handle three copying phases at all heights and [four at height five](reports/325-boundary.md). With all five phases enabled, we prove the run must eventually copy a residual containing positive labels at the remaining boundary. Run `python3 hydra_frames.py` and `python3 -m unittest test_hydra_frames`.
+
 **[Input five and the six incompatible demands](reports/322-forcing.md)** · If the 61-bit program finishes, one tree must contain all six pending configurations. Even seven ancestors fail to give consistent priorities. Input five remains open. Run `python3 hydra_forcing.py` to check the witnesses.
 
 **[Why a short stack can beat arbitrarily long histories](reports/323-frames.md)** · With Church-one seeds, residual argument trees prove termination at every height and give an [exact step counter](hydra_unit.py). Even among these terminating trees, every fixed ancestor window has a counterexample. Run `python3 -m unittest test_hydra_forcing` for direct trace comparisons.

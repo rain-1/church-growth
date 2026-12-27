@@ -325,3 +325,6 @@
 321. [Six programs with almost the same first failure](321-domains.md) puts the five 65-bit cutoffs within one input of the 61-bit cutoff and reduces 6,082,374 positive-totality questions to one.
 322. [Six incompatible demands in one tree](322-forcing.md) forces every comparison in the height-five obstruction into one pending pattern on any terminating run. Longer histories fail through seven ancestors.
 323. [A short stack proves what arbitrarily long windows miss](323-frames.md) counts exact moves with unit seeds and constructs a terminating counterexample to every fixed ancestor memory.
+324. [What a child returns to its parent](324-returns.md) derives an exact four-frame recurrence and proves termination at every height with repetitions in three depth classes.
+325. [One boundary left at height five](325-boundary.md) allows four classes and pure copies in the fifth. The original input must eventually copy an impure residual at that boundary.
+326. [A 2,189-digit sibling count](326-wave.md) computes an unconditional checkpoint on input five, after a 2,188-digit number of raw moves.
