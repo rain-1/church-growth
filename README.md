@@ -1,5 +1,9 @@
 # Church Growth
 
+**[Divergence first pays at 33 bits](reports/283-minimum.md)** · Under the running numerical maximum, this is the smallest program budget where a genuinely divergent function can eventually beat every total competitor within budget. The [witness](reports/278-reset.md) scores every sixth input and diverges at every odd input from three. The comparison covers 3,910,730 closed programs through 33 bits. It uses mathematical proofs with executable checks.
+
+[Why shorter programs lose](reports/284-small.md) · [Growth bounds from application rules](reports/285-word-budget.md) · [Comparison ledgers](results/partial33) · [Six other partial programs still to compare](reports/292-rivals.md)
+
 **[Two leaders trade places forever at 29 bits](reports/275-partial.md)** · Allow any number of gaps and keep the largest literal Church numeral returned so far. The [first Ackermann jump](reports/276-budget.md) moves from 33 to 29 bits. Of 353,623 programs through 29 bits, [two](reports/280-exchange.md) take turns in first place according to the cutoff modulo 12. Both normalize everywhere. A [33-bit program with genuine divergence](reports/278-reset.md) scores only at multiples of six and still beats the strict winner through 38 bits.
 
 Run `python3 partial29.py --cutoff 26` for the two-way comparison from 24. [Coverage](results/partial29/coverage.csv) · [Proof ledger](results/partial29/bounds.csv) · [Numerical tails](results/partial29/tails.csv) · [Recurring hits and misses](results/partial29/masks.csv). The original strict results below keep their original scoring rules.

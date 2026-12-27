@@ -284,3 +284,13 @@
 280. [Two 29-bit numerical records overtake one another forever](280-exchange.md) traps each successful reversal answer between consecutive feedback answers and proves the precise pattern modulo twelve.
 281. [Twelve 29-bit programs and the price of an extra application](281-six.md) derives their exact numerical domains and compares both diagonal iterations.
 282. [A conserved rank rules out seven feedback programs](282-ranks.md) uses left depths of leaves to eliminate whole families and compares twenty 33-bit siblings.
+283. [Divergence first pays at 33 bits](283-minimum.md) proves the minimum against every total competitor under the running numerical maximum.
+284. [Why genuine divergence cannot win through 32 bits](284-small.md) revisits all 697 cofinite or unresolved domains and proves 28 more programs total.
+285. [A growth budget for three application algebras](285-word-budget.md) separates loops on data from loops that build maps, giving a fixed ordinal bound.
+286. [Three unused binders and two infinite demand cycles](286-reject.md) combines symbolic inputs, full readback and counted powers to find divergence proofs.
+287. [When the remaining arguments are all the same function](287-append.md) follows a stack of copies of its own constructor and bounds the surviving computations.
+288. [Squaring a stack of appenders forces an old divergence](288-square.md) recovers a stack of height 256 at the bottom of a descent.
+289. [Three diagonals hiding inside a self-application](289-period-three.md) finds an exact size law and a numerical record stuck at one forever.
+290. [Three ways to move a captured argument](290-shift.md) proves two grammar obstructions and a word bound with independent input clocks.
+291. [A weighted word hidden in a swap](291-swap.md) turns a gap of 2,052 into an infinite sequence of positive gaps, proving divergence from input four.
+292. [Six partial rivals survive the first comparison](292-rivals.md) extends demand tables to a whole tail and discovers an increasing-power argument that covers 22 programs.
