@@ -407,5 +407,14 @@
 394. [Hiding the kernel behind closed redexes](394-compression.md) proves a necessary condition on any 49- or 50-bit improvement by analyzing 161,880 possible ancestors.
 395. [Four largest outputs in a family of 3,276 terms](395-linear.md) lets a 29-bit operator pass arbitrarily constructed operands to its second argument. Melo wins.
 396. [From twenty million sources to 58 comparison questions](396-residual.md) bounds output size from a termination certificate and groups the surviving literal-two candidates by β-conversion.
+397. [A numeral census and a stream of self-applications](397-runtime.md) settles every 49-bit source containing a literal Church three or larger and probes 27,085 programs for numerals built at run time.
+398. [Doubling a hidden index forever](398-lower.md) resolves 18 questions, including a tower with twice a tower's height plus one.
+399. [Nineteen failures and one numeral under a binder](399-middle.md) finds a lone normalizer in a family of twenty self-applications.
+400. [A three-cycle hidden inside a power of two](400-orbits.md) tracks the parity of the logarithm to bound four large normal forms.
+401. [Proving every positive power fails on every other power](401-powers.md) derives five weak-head divergences using correlated actions on six tests.
+402. [When the parent returns as a larger power](402-parents.md) proves divergence of eleven programs, including a whole two-index family.
+403. [A unique 49-bit winner among 21,600,213 programs](403-boundary.md) settles the last 58 comparison questions and combines the two exhaustive numeral censuses.
+404. [Following the 43 programs that build a numeral at run time](404-runtime-hits.md) bounds a word of length $25\cdot2^{510}$ and extends the collision argument. One question remains.
+405. [A one-round test for the last runtime case](405-demand.md) reduces weak-head divergence to a stack inequality and checks 52,790,772 forced β-steps.
 
 [Review the 61- and 82-bit witnesses](../REVIEW-61-82.md) · [Review both BBλ submissions](../SUBMISSIONS.md) · [83-bit note](../REVIEW-83.md) · [87-bit note](../REVIEW-87.md) · [Audit of the main results and proof transcripts](audit87/README.md)
