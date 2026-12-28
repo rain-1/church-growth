@@ -389,5 +389,6 @@
 376. [Three candidates below 87 bits](376-short.md) compares 169,489 numerical sources in a hydra and feedback grammar. Two 83-bit spellings tie for first through 83 bits. Reports 377 and 378 settle the two comparisons left open here.
 377. [One extra level pays for every repetition](377-trade.md) proves the 83-bit twins beat the 84-bit challenger. A reusable padding argument gives a strict comparison at all positive heights and an explicit gap starting from the challenger's full output length.
 378. [How much is a third copy worth?](378-cross.md) orders all three finalists in Lean and completes the maximum question through 86 bits in the grammar of 376. The 86-bit program lies strictly between the two-copy starts of heights two and three at base two.
+379. [A strict bound pays for the odd call](379-feedback.md) proves in Lean that the 83-bit answer has more than $2^{2^N}$ bits when the wiki’s 82-bit answer has N bits. The same proof bounds any finite iteration of its inner function.
 
-[Review the 87-bit submission](../REVIEW-87.md) · [Audit of the main results and proof transcripts](audit87/README.md)
+[Review both BBλ submissions](../SUBMISSIONS.md) · [83-bit note](../REVIEW-83.md) · [87-bit note](../REVIEW-87.md) · [Audit of the main results and proof transcripts](audit87/README.md)

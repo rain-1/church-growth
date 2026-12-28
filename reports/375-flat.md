@@ -1,5 +1,7 @@
 # 375. Four fewer bits and a hierarchy written sideways
 
+> **Update.** [379](379-feedback.md) formalizes the comparison of the 83-bit height-four program with the actual 82-bit entry, including a quantitative gap. The original discussion below also considers other placements.
+
 The [87-bit program](374-fourth.md) uses three copies of its variable to build the clock $C_{16}$. What survives if there is room for only two?
 
 **Result.** Two 83-bit programs give exactly the same normal form. Both beat the 82-bit feedback program of [350](350-audit.md). Another two 83-bit programs achieve the same lower bound even though the number of copies of the hydra operator on their starting spine is only two. The key is to let the **number of waiting siblings** specify the index of a fast-growing function. A second call reads what the first one wrote.

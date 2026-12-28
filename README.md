@@ -1,5 +1,7 @@
 # Church Growth
 
+**[Two BBλ submissions for review](SUBMISSIONS.md)** · Lean verifies that [83 bits beats the listed 82-bit program](REVIEW-83.md) and [87 beats Patcail’s 90](REVIEW-87.md). The [joint theorem](OrdinalBridge/Bridge/Submissions.lean) gives all four completed normal forms. [Why a strict bound pays for odd clocks](reports/379-feedback.md) · [Core replay](reports/audit379/core.txt) · [Bridge replay](reports/audit379/bridge.txt)
+
 **[How much is a third copy worth?](reports/378-cross.md)** · The two 83-bit sources tie for the maximum among 169,489 numerical sources in our hydra and feedback grammar through 86 bits. At height two, a third copy helps at every base from two up. At base two, another height level helps even more. [Lean comparison of all three finalists](Church/Cross.lean#L265-L275) · [Fixed-height theorem](Church/Third.lean) · [Census](results/short-hydras-count.csv)
 
 **[One extra level pays for every repetition](reports/377-trade.md)** · Both 83-bit programs beat the 84-bit challenger. For either fixed copy count (two or three), direct programs at positive heights and bases from 2 through $2^{128}$ are ordered by height first and base second. [Lean proof](Church/Trade.lean) · [Quantitative gap](Church/TradeGap.lean) · [Automatic comparator](hydra_trade.py)

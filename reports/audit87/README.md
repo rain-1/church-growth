@@ -8,6 +8,8 @@ We found no discrepancy between the proposed 87-bit source, the full β-normaliz
 
 Three parallel AI-assisted reviews covered the witness, the ordinal argument and the community conventions. The separate parser was written for this audit. Nanoda is an external proof checker operating on the same formal proof. Independent human review and a second formalization remain welcome.
 
+[The later four-program replay](../audit379/bridge.txt#L247-L274) includes both submissions and formalizes the 82-bit comparison via the 83-bit program. The table below describes the earlier revision.
+
 ## What was checked
 
 Let $C_n=\lambda f x.f^{[n]}x$, $B_i=D_0D_i0$, $E(i)=F^B_{B_i}(i)$ and p denote an output numeral's index. All rows use [these branches](../352-branches.md). The [six literal programs](../355-lean.md#what-was-checked) are encoded in [Records.literals](../../Church/Records.lean). The four functions take an extra Church input outside the program budget. Both closed witnesses include the seed in their budget.

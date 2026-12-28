@@ -1,5 +1,7 @@
 # 350. An independent replay of the 87 bits
 
+> **Update.** [379](379-feedback.md) gives a Lean proof that the 87-bit program beats the 82-bit entry via the 83-bit program. [374](374-fourth.md) covers the separate comparison with 90. The audit below records the earlier handwritten argument.
+
 **Result.** With full β-normalization, no η, and unshared BLC output size, the following closed term gives a larger normal form than the 82-bit program in the [BBλ table](https://wiki.bbchallenge.org/wiki/Lambda_Calculus#Champions). The comparison uses the actual programs. A new implementation checks the finite part of the proof.
 
 ~~~text

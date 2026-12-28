@@ -9,6 +9,8 @@ This is a Lake project inside [Church Growth](../README.md). It imports the pare
 - [360. The PA consequence](../reports/360-pa.md) and [360a. The one-unit shift](../reports/360a-shift.md) distinguish the checked comparisons from the external metatheorem about PA.
 - [374. The fourth call can use the other normal form's size](../reports/374-fourth.md) proves the 87-bit versus 90-bit comparison unconditionally in Lean and bounds a family of seed-two launches.
 
+[379. A strict bound pays for the odd call](../reports/379-feedback.md) proves the 83-bit versus 82-bit comparison in the parent project. [Submissions](Bridge/Submissions.lean) uses confluence and combines the two comparisons. [Updated replay](../reports/audit379/bridge.txt)
+
 ## Reproduce
 
 From the repository root with the pinned Lean toolchain available, run
