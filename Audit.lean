@@ -71,3 +71,11 @@ open Church
 #print axioms Placement.chain
 #print axioms Flat.Sources.bb83
 #print axioms Flat.Sources.order83
+#print axioms Trade.simulate
+#print axioms Trade.trade
+#print axioms Trade.two
+#print axioms Trade.three
+#print axioms Trade.lex
+#print axioms Trade.twins
+#print axioms TradeGap.spend
+#print axioms TradeGap.beyond

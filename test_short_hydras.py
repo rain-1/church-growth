@@ -1,4 +1,4 @@
-"""Cross-check the bounded census of reports 375 and 376."""
+"""Cross-check the bounded census of reports 375–377."""
 import csv
 from collections import Counter
 from math import comb
@@ -7,6 +7,7 @@ import re
 import unittest
 
 import blc
+from hydra_trade import Direct, capacity, compare
 import short_hydras as sh
 
 ROOT = Path(__file__).parent
@@ -58,7 +59,7 @@ class Short(unittest.TestCase):
         self.assertEqual(len(ledger), len(actual))
         self.assertEqual(actual, expected)
         for bits, target in [(83, (313545, 118676, 118674, 2, 0)),
-                             (86, (463094, 169489, 169485, 2, 2))]:
+                             (86, (463094, 169489, 169486, 2, 1))]:
             self.assertEqual(tuple(sum(int(r[k]) for r in ledger if int(r['bits']) <= bits)
                                    for k in ['total', 'numeral', 'below', 'equal', 'open']), target)
 
@@ -73,7 +74,7 @@ class Short(unittest.TestCase):
         self.assertCountEqual(re.findall(r'"([01]{80,})"', lean),
                               [r['blc'] for r in table if r['proof'].startswith('flat-')])
         self.assertEqual([(r['bits'], r['proof']) for r in table if r['vs83'] == 'open'],
-                         [('84', 'flat-ternary'), ('86', 'three-copies')])
+                         [('86', 'three-copies')])
         by_path = {r['proof']: r['body'] for r in table if r['proof'] in
                    ('flat-first', 'flat-second', 'pair', 'seed', 'slot-3')}
         self.assertEqual(by_path, {
@@ -92,6 +93,23 @@ class Short(unittest.TestCase):
         for key, table in fresh.items():
             self.assertCountEqual([tuple(sorted(r.items())) for r in table],
                                   [tuple(sorted(r.items())) for r in read(key)])
+
+    def test_trade(self):
+        for bound in (2, 3, 10, 2**128-1, 2**128, 2**128+1, 2**5000):
+            self.assertEqual(capacity(2, bound), min(bound, 2**128))
+            self.assertEqual(capacity(3, bound), bound)
+        a = Direct(2, 4, 2)
+        b = Direct(2, 3, 3)
+        self.assertEqual(compare(a, b), 1)
+        self.assertEqual(compare(b, a), -1)
+        self.assertEqual(compare(a, a), 0)
+        self.assertEqual(compare(a, Direct(2, 4, 8)), -1)
+        self.assertIsNone(compare(a, Direct(3, 2, 2)))
+        self.assertIsNone(compare(a, Direct(2, 3, 2**128+1)))
+        self.assertEqual(compare(a, Direct(2, 2, 2**128+1)), 1)
+        self.assertEqual(compare(Direct(3, 2, 2), Direct(3, 1, 2**128)), 1)
+        with self.assertRaises(ValueError):
+            compare(a, Direct(2, 0, 3))
 
     def test_malformed(self):
         h = sh.operator(3, 2)

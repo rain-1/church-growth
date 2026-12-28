@@ -387,5 +387,6 @@
 374. [The fourth call can use the other normal form’s size](374-fourth.md) proves that premise in Lean and gives an output gap for every three-copy seed-two clock of height at most ten.
 375. [Four fewer bits and a hierarchy written sideways](375-flat.md) proves a lower bound for four 83-bit sources and an 84-bit source in Lean. Moving an iterator earlier gives a strict ordering at every positive height.
 376. [Three candidates below 87 bits](376-short.md) compares 169,489 numerical sources in a hydra and feedback grammar. Two 83-bit spellings tie for first through 83 bits, with comparisons against one 84-bit and one 86-bit program open.
+377. [One extra level pays for every repetition](377-trade.md) proves the 83-bit twins beat the 84-bit challenger. A reusable padding argument gives a strict comparison at all positive heights and an explicit gap starting from the challenger's full output length.
 
 [Review the 87-bit submission](../REVIEW-87.md) · [Audit of the main results and proof transcripts](audit87/README.md)

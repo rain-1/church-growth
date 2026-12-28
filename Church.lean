@@ -3,3 +3,4 @@ import Church.Height
 import Church.Bonus
 import Church.Weight
 import Church.Placement
+import Church.TradeGap

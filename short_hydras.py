@@ -1,4 +1,4 @@
-"""Closed Church hydras through 86 bits. See reports/375-flat.md.
+"""Closed Church hydras through 86 bits. See reports 375–377.
 
 python3 short_hydras.py --output results
 Paths are read outwards from the single distinguished leaf. The census
@@ -13,6 +13,7 @@ from math import comb
 from pathlib import Path
 
 import blc
+from hydra_trade import Direct, compare
 from hydra_programs import operator, recognize
 
 
@@ -112,7 +113,7 @@ def parse_source(bits, op, n):
 
 
 def route(d, c, n, kind, path, h):
-    """Relation of a saturated source to the 83-bit twins, report 376.
+    """Relation of a saturated source to the 83-bit twins, reports 376–377.
 
     Limited to this grammar and budget. Any new exceptional shape must
     be justified before the coverage claim can be extended.
@@ -126,27 +127,29 @@ def route(d, c, n, kind, path, h):
     if d == 3 and kind == 'hydra':
         if h == 1:
             return 'below', 'typed'
-        if c == 3 and n == h == 2:
-            return 'open', 'three-copies'
-        if c == 2 and n == h == 3:
-            return 'open', 'flat-ternary'
-        if c == 2 and n == 2:
-            if h == 4:
+        _, tail = split(path, n)
+        if tail == (('R', 0),)*4 and h < 65537:
+            order = compare(Direct(c, h, n), Direct(2, 4, 2))
+            if order is None:
+                return 'open', 'three-copies'
+            if order == 0:
                 return 'equal', 'flat-clock'
-            if h == 2:
-                if all(t == 0 for _, t in path):
-                    word = ''.join(side for side, _ in path)
-                    return 'below', {
-                        'LRRRR': 'linear',
-                        'LRLRRR': 'flat-first',
-                        'LRRLRR': 'flat-second',
-                        'LRRRLR': 'pair',
-                        'LRRRRL': 'outer',
-                        'LRRRRR': 'extra',
-                    }[word]
-                if [s for s, _ in path] == list('LRRRR'):
-                    return 'below', ('seed', 'slot-1', 'slot-2', 'slot-3')[
-                        next(i for i, (_, t) in enumerate(path[1:]) if t != 0)]
+            if order < 0:
+                return 'below', 'linear' if h == n == 2 else 'flat-trade'
+            raise AssertionError('new larger source')
+        if c == 2 and n == h == 2:
+            if all(t == 0 for _, t in path):
+                word = ''.join(side for side, _ in path)
+                return 'below', {
+                    'LRLRRR': 'flat-first',
+                    'LRRLRR': 'flat-second',
+                    'LRRRLR': 'pair',
+                    'LRRRRL': 'outer',
+                    'LRRRRR': 'extra',
+                }[word]
+            if [s for s, _ in path] == list('LRRRR'):
+                return 'below', ('seed', 'slot-1', 'slot-2', 'slot-3')[
+                    next(i for i, (_, t) in enumerate(path[1:]) if t != 0)]
     if (d, c, n, kind, path) == (3, 2, 2, 'feedback', (('R', 0),)):
         return 'below', 'linear'
     raise AssertionError((d, c, n, kind, path, h))

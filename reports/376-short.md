@@ -1,5 +1,7 @@
 # 376. Three candidates below 87 bits
 
+> **Update.** [377](377-trade.md) proves in Lean that the 83-bit twins beat the 84-bit challenger. The linked tables now reflect this comparison. The following report preserves the original two open cases.
+
 We can vary the **whole application tree** around the operator from [the paper](../paper/README.md). We can also put a unary program at the marked position and let the rest of the tree feed its outputs back as inputs. This includes the earlier 82-bit example.
 
 **Result for this grammar.** Among 118,676 numeral-producing sources through 83 bits, just two attain the maximum. Both reduce to the same height-four computation. Through 86 bits there are 169,489 numerical sources. Of these, 169,485 are strictly below the twins. Two further comparisons remain open.

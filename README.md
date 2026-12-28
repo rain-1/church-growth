@@ -1,6 +1,8 @@
 # Church Growth
 
-**[Four fewer bits](reports/375-flat.md)** · Lean verifies an [83-bit lower bound and strict ordering of partial applications](Church/Placement.lean). A [search below 87 bits](reports/376-short.md) narrows 169,489 numerical sources to three candidates within a specified grammar. The census comparison is handwritten. [Source ledger](results/short-hydras-source.csv) · [Reproduce](short_hydras.py)
+**[One extra level pays for every repetition](reports/377-trade.md)** · Both 83-bit programs beat the 84-bit challenger. For either fixed copy count (two or three), direct programs at positive heights and bases from 2 through $2^{128}$ are ordered by height first and base second. [Lean proof](Church/Trade.lean) · [Quantitative gap](Church/TradeGap.lean) · [Automatic comparator](hydra_trade.py)
+
+**[Four fewer bits](reports/375-flat.md)** · Lean verifies an [83-bit lower bound and strict ordering of partial applications](Church/Placement.lean). A [search below 87 bits](reports/376-short.md) identified three candidate computations among 169,489 numerical sources in its grammar. Only the comparison with the 86-bit program remains open. The census comparison is handwritten. [Source ledger](results/short-hydras-source.csv) · [Reproduce](short_hydras.py)
 
 **[The fourth call](output/pdf/fourth-call.pdf)** · A 16-page working paper on the verified separation between the 87-bit term and Patcail’s 90-bit hydra, with worked diagrams, a guide to the Lean proofs and the connection to four functions on Church numerals. [Source and build instructions](paper/README.md)
 
