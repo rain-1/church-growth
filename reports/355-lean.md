@@ -1,5 +1,7 @@
 # 355. Lean proofs of the six Church growth bounds
 
+> **Update.** [Report 357](357-buchholz.md) supplies the ordinal interpretation and Bachmann–Howard comparison left open here. [Report 358](358-uniform.md) proves a uniform numerical comparison for these sequences. The original account follows.
+
 **The 87-bit term has a full β-normal form. Its bit length is at least**
 
 $$

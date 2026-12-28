@@ -361,3 +361,6 @@
      [355a. Strict pruning](355a-strict.md) prices every removed subtree.
      [355b. A depth test](355b-depth.md) proves a family of termination results by logical relations.
 356. [Three local numbers suffice for the two-copy hydra](356-reserves.md) replaces the global path calculation at arity three with a local invariant and removes sibling raises.
+357. [The second row is Bachmann–Howard](357-buchholz.md) constructs Buchholz's collapsing functions in Lean and identifies all positive finite levels, including the 87- and 94-bit witnesses.
+     [357a. How to round a collapse argument](357a-rounding.md) proves the notation order covers every ordinal below $\psi_0(\Omega_\omega)$.
+358. [The smaller notation pays for the comparison](358-uniform.md) gives a uniform pointwise comparison rule and proves the 61-bit function eventually beats every fixed row below that endpoint.
