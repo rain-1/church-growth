@@ -138,3 +138,10 @@ import Bridge
 #print axioms Bridge.Review.compare_tree
 #print axioms Bridge.Review.compare181
 #print axioms Bridge.Review.compare_clock
+
+#check Bridge.Review.all_answers83vs82
+#check Bridge.Review.all_answers87vs83
+#check Bridge.Review.submissions
+#print axioms Bridge.Review.all_answers83vs82
+#print axioms Bridge.Review.all_answers87vs83
+#print axioms Bridge.Review.submissions

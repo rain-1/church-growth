@@ -107,4 +107,7 @@ lake env leanexport Bridge -- \
   Bridge.Review.compare_tree \
   Bridge.Review.compare181 \
   Bridge.Review.compare_clock \
+  Bridge.Review.all_answers83vs82 \
+  Bridge.Review.all_answers87vs83 \
+  Bridge.Review.submissions \
   | lake env nanoda_bin ../nanoda.json

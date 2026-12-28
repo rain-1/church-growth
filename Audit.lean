@@ -87,3 +87,18 @@ open Church
 #print axioms Cross.twins
 #print axioms Third.common
 #print axioms Third.improves
+
+#check Church.Flat.Sources.bb83
+#check Church.Feedback.upper
+#check Church.Feedback.feedback
+#check Church.Feedback.whole_family
+#check Church.Feedback.bound82
+#check Church.Feedback.gap83
+#check Church.Feedback.review83vs82
+#print axioms Church.Flat.Sources.bb83
+#print axioms Church.Feedback.upper
+#print axioms Church.Feedback.feedback
+#print axioms Church.Feedback.whole_family
+#print axioms Church.Feedback.bound82
+#print axioms Church.Feedback.gap83
+#print axioms Church.Feedback.review83vs82

@@ -21,4 +21,11 @@ lake env leanexport Church -- \
   Church.Buchholz.diagonal_cofinal \
   Church.Three.direct \
   Church.Records.review87 \
+  Church.Flat.Sources.bb83 \
+  Church.Feedback.upper \
+  Church.Feedback.feedback \
+  Church.Feedback.whole_family \
+  Church.Feedback.bound82 \
+  Church.Feedback.gap83 \
+  Church.Feedback.review83vs82 \
   | lake env nanoda_bin nanoda.json
