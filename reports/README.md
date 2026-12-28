@@ -380,3 +380,4 @@
 369. [The three-copy swap enters on the other parity](369-copies.md) extends the loop to arbitrarily many copies, settles two more input-two cases and isolates the odd entrance at 68 bits.
 370. [One permutation, two opposite behaviors at base one](370-unit.md) gives an exact five-symbol algorithm for all bare quartets and an independent-height separation.
 371. [Why pairs of equal letters disappear at the 68-bit frontier](371-pairs.md) proves numericality for a nested family of applications and reduces the next obstruction to an odd homogeneous word.
+372. [Equal cycle types, different exponential heights](372-tiers.md) places all 113 countdown programs in four elementary levels, with exact recurrences for rotations and returns.
