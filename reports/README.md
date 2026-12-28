@@ -426,4 +426,12 @@
 413. [From a termination proof to a bound on the answer](413-bridge.md) uses simple types and factored call tables to compare normal forms and reconciles two archives.
 414. [Four labels suffice, and three cannot work](414-roots.md) proves a sharp minimum for a runtime clock and brings the combined total to 121 answers on Lambweh’s archived frontier.
 
+415. [Seven launches and two recurrences](415-delay.md) proves weak-head divergence by subtraction or addition of delay counts.
+416. [Hiding a successor under more and more lambdas](416-relay2.md) finds a relay and a syntactic test for arguments required for normalization.
+417. [Two copies of a clock hidden in a word](417-square.md) proves a suffix invariant for any positive number of copies and resolves six probes.
+418. [Two counters, a repeated subterm and a learned table](418-self.md) gives three full-divergence tests and an eight-state table.
+419. [All 326 runtime feedback programs classified](419-portfolio.md) records the final 23 proofs and tests their reach on 9,204 archived questions.
+420. [How row 148 builds a queue of delayed operators](420-queue.md) derives two prefix rules by exact β-reduction.
+421. [Thirty-four copies are enough forever](421-cursor.md) proves weak-head divergence for row 148 with a [Lean proof of the cursor invariant](../Church/Cursor.lean).
+
 [Review the 61- and 82-bit witnesses](../REVIEW-61-82.md) · [Review both BBλ submissions](../SUBMISSIONS.md) · [83-bit note](../REVIEW-83.md) · [87-bit note](../REVIEW-87.md) · [Audit of the main results and proof transcripts](audit87/README.md)
