@@ -1,5 +1,7 @@
 # 373. Trading a copy for a taller clock
 
+> **Lean update.** [Report 374](374-fourth.md) proves the missing rank certificate and a stronger gap using the other program's full output size. The original account follows.
+
 **A comparison for review.** Under full β-normalization without η, the 87-bit term below has a strictly larger unshared BLC normal form than [Patcail's 90-bit entry](https://wiki.bbchallenge.org/w/index.php?title=Lambda_Calculus&oldid=13469#Champions). The argument combines a **handwritten rank assignment** with a checked comparison of natural numbers. The [87-bit lower bound](../REVIEW-87.md) is fully proved in Lean independently of this argument.
 
 ## The two programs

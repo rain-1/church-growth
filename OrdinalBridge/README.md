@@ -7,6 +7,7 @@ This is a Lake project inside [Church Growth](../README.md). It imports the pare
 - [358. The smaller notation pays for the comparison](../reports/358-uniform.md) gives a uniform numerical comparison theorem and the explicit threshold for the 61-bit program.
 - [359. Bounding the hydra](../reports/359-upper.md), [359a. Two 65-bit programs](../reports/359a-race.md) and [359b. Linear rescaling](../reports/359b-linear.md) separate the mathematical rank construction from the Lean implications of a controlled descent.
 - [360. The PA consequence](../reports/360-pa.md) and [360a. The one-unit shift](../reports/360a-shift.md) distinguish the checked comparisons from the external metatheorem about PA.
+- [374. The fourth call can use the other normal form's size](../reports/374-fourth.md) proves the 87-bit versus 90-bit comparison unconditionally in Lean and bounds a family of seed-two launches.
 
 ## Reproduce
 
@@ -22,7 +23,7 @@ lake env leanchecker Bridge
 
 Lake can build dependencies from source. The cache step saves time. To include a second type checker, run `./replay.sh` here after fetching the cache. It repeats the checks and pipes the selected declarations and their dependencies from Lean's `leanexport` to `nanoda_bin` using [the parent configuration](../nanoda.json). That configuration rejects axioms outside `propext`, `Classical.choice` and `Quot.sound`.
 
-The [submission replay](../reports/audit87/README.md) checked 85 axiom lists, replayed the module with `leanchecker` and passed Nanoda on 11,371 declarations including dependencies. The previous run checked 78 axiom lists and 11,356 declarations. See the [audit](Audit.lean), [export list](replay.sh) and [transcript](../reports/audit87/bridge.txt).
+The [comparison replay](../reports/audit87/comparison.txt) checked 101 axiom lists and passed both leanchecker and Nanoda. Nanoda checked 11,729 declarations including dependencies. The [earlier replay](../reports/audit87/bridge.txt) checked 85 axiom lists and 11,371 declarations before the ranking proof. See the [audit](Audit.lean) and [export list](replay.sh).
 
 ## Proof map
 
@@ -36,7 +37,10 @@ The [submission replay](../reports/audit87/README.md) checked 85 axiom lists, re
 | [Benchmarks](Bridge/Benchmarks.lean) | `level` for all positive finite levels and simultaneous numerical bounds on the actual λ-programs. |
 | [Uniform](Bridge/Uniform.lean), [Dominance](Bridge/Dominance.lean), [Beyond](Bridge/Beyond.lean) | `BH_strict_all`, `beyond61` and the four simultaneous bounds. |
 | [Control](Bridge/Control.lean), [Race](Bridge/Race.lean) | `ceiling61`, `linear_prefix`, `compare_clocks` and `square_vs_linear` take a rank chain as a hypothesis. `beat_at` checks the power-clock lower bound unconditionally. |
-| [Review](Bridge/Review.lean) | `all_answers87` bounds every reachable normal form. The 90-bit launch and answer are unconditional. Only `compare90` requires the [handwritten rank construction](../reports/373-ninety.md). |
+| [Review](Bridge/Review.lean), [Ranking](Bridge/Ranking.lean) | The premise of `compare90` is proved by `rank90`. The joint theorem `review87vs90` checks both literal terms and the strict comparison. |
+| [Play](Bridge/Play.lean), [Logical](Bridge/Logical.lean), [Spacer](Bridge/Spacer.lean), [Keeps](Bridge/Keeps.lean) | One raw move becomes a nonempty physical descent with at most fivefold growth. The simulation can ignore extra waiting branches. |
+| [RankOps](Bridge/RankOps.lean), [Visible](Bridge/Visible.lean), [Legal](Bridge/Legal.lean), [Descent](Bridge/Descent.lean) | Operations on principal lists, visible maxima, legality, quadratic comparison cost and strict rank descent. |
+| [Gap](Bridge/Gap.lean), [ForestBound](Bridge/ForestBound.lean) | `gap_bits` uses the full 90-bit output length as a request. `compare_tree`, `compare181` and `compare_clock` apply the argument to more programs. |
 | [Cantor](Bridge/Cantor.lean), [Shift](Bridge/Shift.lean), [Peano](Bridge/Peano.lean) | `first` identifies $B_1$ with $\varepsilon_0$. `shift` translates the iteration and branch conventions. `below_epsilon` gives uniform bounds for all later inputs. |
 | [Confluence](Bridge/Confluence.lean), [Length](Bridge/Length.lean), [Speed](Bridge/Speed.lean) | Unique normal forms, the depth bound per contraction and `no_selector` for arbitrary successful traces. |
 

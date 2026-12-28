@@ -1,6 +1,6 @@
 # An 87-bit lower bound for BBλ
 
-**For independent review** · [Pinned proof](https://github.com/rain-1/church-growth/tree/33c0bb1c1560868d9f7b99a67294d19f0b8584c5) · [Theorem and axiom output](reports/audit87/core.txt#L95-L106) · [Audit of the main results](reports/audit87/README.md)
+**For independent review** · [Pinned proof](https://github.com/rain-1/church-growth/tree/801f17c381d5f66a025171dc96781440347a1729) · [Theorem and axiom output](reports/audit87/core.txt#L95-L106) · [Audit of the main results](reports/audit87/README.md)
 
 The [Busy Beaver Wiki table](https://wiki.bbchallenge.org/w/index.php?title=Lambda_Calculus&oldid=13469#Champions) lists programs at 82 and 90 bits. We propose the following witness at **exactly 87 bits**. The claim is a lower bound. Priority and optimality are open.
 
@@ -46,7 +46,7 @@ A fresh checkout, Python 3 and the pinned Lean toolchain suffice for this part. 
 ~~~sh
 git clone https://github.com/rain-1/church-growth.git
 cd church-growth
-git checkout --detach 33c0bb1c1560868d9f7b99a67294d19f0b8584c5
+git checkout --detach 801f17c381d5f66a025171dc96781440347a1729
 python3 -BO cg_independent87.py .
 lake build
 lake env lean Audit.lean
@@ -57,8 +57,16 @@ lake env leanchecker Church
 2. Inspect [Beta.lean](Church/Beta.lean) for the meaning of encoding, substitution, reduction and normality. In [Church.Records.review87](Church/Records.lean#L45-L63) the literal, closure, exact size, reduction to a closed normal numeral and bound all concern **the same witness**. The theorem has no hypotheses. The nearby `bb87` packages it as a lower bound.
 3. For an independent type checker run `bash replay-lean.sh` with Nanoda available. The [audit](reports/audit87/README.md) includes logs and the optional [Mathlib replay](OrdinalBridge/README.md). [Bridge.Review.all_answers87](OrdinalBridge/Bridge/Review.lean) also checks the bound for any reachable full normal form by confluence.
 
-## Separate comparisons and questions for reviewers
+## A checked comparison with the 90-bit entry
 
-[Report 350](reports/350-audit.md#comparing-the-actual-82-bit-entry) gives a handwritten comparison to the 82-bit entry. [Report 373](reports/373-ninety.md) argues that this 87-bit program also produces a larger normal form than Patcail's 90-bit program. That second argument still uses a handwritten tree ranking. [The Lean statement](reports/audit87/bridge.txt#L196-L201) displays the premise `Rank90`. Neither comparison is needed for the submission.
+[Report 374](reports/374-fourth.md) removes the remaining rank hypothesis from [the earlier comparison](reports/373-ninety.md). Write $N_{87},N_{90}$ for the two unshared normal-form lengths in bits. With the same f as above,
+
+$$
+ N_{87}>2^{f(N_{90})}.
+$$
+
+[One statement](OrdinalBridge/Bridge/Ranking.lean#L78-L89) includes both literals, exact sizes, existence of normal forms and the strict inequality. [The stronger gap](OrdinalBridge/Bridge/Gap.lean#L76-L91) uses the entire normal-form length of Patcail's 90-bit term as a request in the proof of the 87-bit bound. [The printed results](reports/audit87/comparison.txt#L223-L270) include the more general comparison through height 10. Run the [ordinal replay](OrdinalBridge/README.md#reproduce) to check these results.
+
+[Report 350](reports/350-audit.md#comparing-the-actual-82-bit-entry) gives a separate handwritten comparison to the 82-bit entry. The 87-bit lower bound needs neither comparison.
 
 We welcome independent decoding, a fresh proof replay, pointers to earlier uses of this exact witness, and advice on the best table notation for the branch rule. The submission makes no claim about beating the 94-bit program, TREE values or a world record. The work and this internal audit used AI assistance. External human review is invited.

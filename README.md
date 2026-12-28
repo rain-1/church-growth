@@ -1,6 +1,8 @@
 # Church Growth
 
-**[An 87-bit BBλ lower bound for independent review](REVIEW-87.md)** · [One Lean theorem](Church/Records.lean#L45-L63) ties the exact bits to the full normal form and the numerical bound. [Audit and replay logs](reports/audit87/README.md) · [A separate comparison with Patcail's 90-bit term](reports/373-ninety.md) uses a handwritten tree ranking. The 87-bit proof stands on its own.
+**[Lean proves that 87 bits beats Patcail's 90-bit program](reports/374-fourth.md)** · If the latter normal form has N bits, the former has more than $2^{f(N)}$ bits for the [specified row](reports/352-branches.md) at $B_{11}$. [Both literal programs in one theorem](OrdinalBridge/Bridge/Ranking.lean#L78-L89) · [The gap](OrdinalBridge/Bridge/Gap.lean#L76-L91) · [Comparison through height 10](OrdinalBridge/Bridge/ForestBound.lean) · [Printed proof statements](reports/audit87/comparison.txt#L223-L270)
+
+**[An 87-bit BBλ lower bound for independent review](REVIEW-87.md)** · [One Lean theorem](Church/Records.lean#L45-L63) ties the exact bits to the full normal form and the numerical bound. [Audit and replay logs](reports/audit87/README.md)
 
 **[The 61-bit swap diverges on every positive even input](reports/368-swap.md)** · A forced weak-head loop explains the difference from the original 61-bit program. [The 68-bit swap](reports/369-copies.md) enters on the opposite parity and remains open. [A finite decision table](reports/370-unit.md) settles the independent base-one case. [Pairs of equal letters](reports/371-pairs.md) settle a nested computation inside the 68-bit swap. These are handwritten results. [Checker](hydra_swap.py) · [Swapped programs](results/hydra-swaps.csv)
 

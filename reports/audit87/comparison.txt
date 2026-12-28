@@ -1,0 +1,293 @@
+✔ [2097/2181] Built Bridge.Play (361ms)
+✔ [2099/2181] Built Bridge.Ordinals (492ms)
+✔ [2101/2181] Built Bridge.Uniform (494ms)
+✔ [2103/2181] Built Bridge.Confluence (793ms)
+✔ [2105/2181] Built Bridge.Dominance (537ms)
+✔ [2107/2181] Built Bridge.Logical (752ms)
+✔ [2109/2181] Built Bridge.Spacer (854ms)
+✔ [2111/2181] Built Bridge.Length (568ms)
+✔ [2113/2181] Built Bridge.RankOps (921ms)
+✔ [2115/2181] Built Bridge.Base (970ms)
+✔ [2117/2181] Built Bridge.Visible (260ms)
+✔ [2119/2181] Built Bridge.Hull (856ms)
+✔ [2121/2181] Built Bridge.Descent (586ms)
+✔ [2123/2181] Built Bridge.Epsilon (1.0s)
+✔ [2125/2181] Built Bridge.Legal (796ms)
+✔ [2127/2181] Built Bridge.Meaning (1.2s)
+✔ [2129/2181] Built Bridge.Keeps (439ms)
+✔ [2131/2181] Built Bridge.Control (1.8s)
+✔ [2133/2181] Built Bridge.Small (845ms)
+✔ [2135/2181] Built Bridge.Occurrence (826ms)
+✔ [2137/2181] Built Bridge.Review (850ms)
+✔ [2139/2181] Built Bridge.Collapse (776ms)
+✔ [2141/2181] Built Bridge.Race (1.1s)
+✔ [2143/2181] Built Bridge.Ranking (779ms)
+✔ [2145/2181] Built Bridge.Support (768ms)
+✔ [2147/2181] Built Bridge.Pull (792ms)
+✔ [2149/2181] Built Bridge.Principal (772ms)
+✔ [2151/2181] Built Bridge.Gap (864ms)
+✔ [2153/2181] Built Bridge.Surj (793ms)
+✔ [2155/2181] Built Bridge.Approach (761ms)
+✔ [2157/2181] Built Bridge.Round (841ms)
+✔ [2159/2181] Built Bridge.ForestBound (803ms)
+✔ [2161/2181] Built Bridge.Exact (733ms)
+✔ [2163/2181] Built Bridge.Benchmarks (993ms)
+✔ [2165/2181] Built Bridge.Rows (748ms)
+✔ [2167/2181] Built Bridge.Endpoint (683ms)
+✔ [2169/2181] Built Bridge.Cantor (758ms)
+✔ [2171/2181] Built Bridge.Beyond (822ms)
+✔ [2173/2181] Built Bridge.Shift (756ms)
+✔ [2175/2181] Built Bridge.Peano (846ms)
+✔ [2177/2181] Built Bridge.Speed (766ms)
+✔ [2179/2181] Built Bridge (630ms)
+Build completed successfully (2181 jobs).
+Bridge.comparison :
+  Bridge.ψ (some 0) (Ordinal.epsilon (Bridge.Ω 1 + 1)) = Bridge.B 2 ∧
+    Bridge.B 2 < Bridge.B 11 ∧
+      Bridge.B 11 < Bridge.B 12 ∧ Bridge.B 12 < Bridge.topCollapse ∧ Bridge.topCollapse = ⨆ n, Bridge.B (n + 1)
+Bridge.level (k : ℕ) : Bridge.B (k + 2) = Bridge.ψ (some 0) (Ordinal.epsilon (Bridge.Ω (k + 1) + 1))
+Bridge.notationIso : (fun a b => ↑a < ↑b) ≃r fun x y => ↑x < ↑y
+Bridge.row_limit (x : ↑Bridge.Index) (h : Order.IsSuccLimit ↑x) : Bridge.LimitRule x
+Bridge.BH_strict_all {x : ↑Bridge.Index} (h : Bridge.BH < ↑x) {n : ℕ} (hn : 2 ≤ n) :
+  Bridge.row Bridge.atBH n < Bridge.row x n
+Bridge.program61_BH {n : ℕ} (h : 7 ≤ n) :
+  ∃ p, Church.Results.FunctionBound (Church.Beta.linear 2) 61 n p (n - 5) ∧ Bridge.row Bridge.atBH n < p
+Bridge.beyond61 (x : ↑Bridge.Index) {n : ℕ} (hn : max 7 (sizeOf ↑(Bridge.notationIso.symm x) + 5) ≤ n) :
+  ∃ p, Church.Results.FunctionBound (Church.Beta.linear 2) 61 n p (n - 5) ∧ Bridge.row x n < p
+Bridge.envelope69 {n : ℕ} (hn : 3 ≤ n) :
+  ∃ p,
+    Church.Results.FunctionBound (Church.Beta.square 2) 69 n p n ∧
+      Bridge.BH < Bridge.B n ∧ Bridge.row ⟨Bridge.B n, ⋯⟩ n < p ∧ Bridge.Covers n p n
+Bridge.record_rows :
+  Bridge.B 11 = Bridge.ψ (some 0) (Ordinal.epsilon (Bridge.Ω 10 + 1)) ∧
+    Bridge.B 12 = Bridge.ψ (some 0) (Ordinal.epsilon (Bridge.Ω 11 + 1))
+Bridge.above87 :
+  ∃ p,
+    Church.Results.ClosedBound (Church.Beta.candidate 2) 87 p 11 ∧
+      Bridge.BH < Bridge.B 11 ∧ ∀ (j : ℕ), 2 ≤ j → j ≤ 11 → Church.Results.ClosedBound (Church.Beta.candidate 2) 87 p j
+Bridge.above94 :
+  ∃ p,
+    Church.Results.ClosedBound (Church.Beta.candidate 3) 94 p 12 ∧
+      Bridge.BH < Bridge.B 12 ∧ ∀ (j : ℕ), 2 ≤ j → j ≤ 12 → Church.Results.ClosedBound (Church.Beta.candidate 3) 94 p j
+'Bridge.equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.hi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.exposed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.exact_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.notationIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.notationIso_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.E_eq_epsilon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.psi_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.level_iSup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.psi_address_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.BH_iSup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.BH_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.row_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.row_successor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.row_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.row_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.BH_strict_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.tower_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.at_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.program61_BH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.envelope61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.beyond61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.record_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.envelope65' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.envelope68' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.envelope69' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.records_BH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.above61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.above65' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.above68' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.above69' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.above87' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.above94' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Records.literals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Buchholz.uniform_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Buchholz.F_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge.Control.ceiling61 {a : Church.Buchholz.CountableOT} {n k : ℕ} (hn : 7 ≤ n) (h : Bridge.Control.Chain n a 11 k)
+  (top : ↑a < ↑(Church.Readout.tower (Bridge.Control.K n))) (m : ℕ) (mk : m ≤ k) :
+  n ^ n ^ m < Church.Buchholz.CountableOT.endpoint (Bridge.Control.K n)
+Bridge.Peano.below_epsilon {x : Bridge.O} (h : x < Ordinal.epsilon 0) :
+  ∃ a,
+    Bridge.concrete.value ↑a = x ∧
+      Bridge.Peano.Plain ↑a ∧
+        ∀ n ≥ max 7 (Church.Buchholz.cost ↑a),
+          ∀ t ≥ n, ∃ p, Church.Results.FunctionBound (Church.Beta.linear 2) 61 t p (t - 5) ∧ Bridge.Peano.BW a n < p
+Bridge.Peano.length_gt {t k l : ℕ} {u : Church.Beta.T} (ht : 7 ≤ t) (r : Church.Run t 2 (Church.start t) k)
+  (path : Church.Beta.Path ((Church.Beta.linear 2).app (Church.Beta.C t)) u l) (normal : Church.Beta.Normal u) :
+  t ^ k < l
+Bridge.Peano.no_selector (g : ℕ → ℕ) (bounded : ∃ a, Bridge.Peano.Plain ↑a ∧ ∃ N, ∀ n ≥ N, g n ≤ Bridge.Peano.BW a n) :
+  ¬∀ (n : ℕ),
+      ∃ t ≥ n, ∃ u, Church.Beta.Path ((Church.Beta.linear 2).app (Church.Beta.C t)) u (g n) ∧ Church.Beta.Normal u
+'Bridge.Control.ceiling61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Control.Chain.duration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Control.Chain.readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Peano.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Peano.plain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Peano.cons_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Peano.BW_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Peano.BW_successor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Peano.BW_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Peano.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Peano.saves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Peano.saves_BW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Peano.dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Peano.below_epsilon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Beta.Red.confluent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Beta.Red.normal_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Beta.Red.path' depends on axioms: [Classical.choice]
+'Church.Beta.Path.bound61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Peano.length_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Peano.slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Peano.no_selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge.Control.compare_clocks {n : ℕ} (hn : 7 ≤ n) :
+  ∃ p,
+    Church.Beta.HasAnswer (Bridge.Control.powerClock.app (Church.Beta.C n)) p ∧
+      ∀ (t : ℕ),
+        1 ≤ t →
+          t ≤ n →
+            ∀ {a : Church.Buchholz.CountableOT} {k m : ℕ},
+              Bridge.Control.Chain t a 11 k →
+                ↑a < ↑(Church.Readout.tower (Bridge.Control.K (n * n))) →
+                  m ≤ k →
+                    (Church.Run t 2 (Church.start t) m →
+                        Church.Beta.HasAnswer ((Church.Beta.linear 2).app (Church.Beta.C t)) (t ^ t ^ m) ∧
+                          t ^ t ^ m < p ∧
+                            Church.Beta.HasAnswer ((Church.Beta.extra (Church.Beta.linear 2)).app (Church.Beta.C t))
+                                (t ^ t ^ t ^ m) ∧
+                              t ^ t ^ t ^ m < p) ∧
+                      (Church.Run t 2 (Church.start (t ^ 2)) m →
+                        Church.Beta.HasAnswer ((Church.Beta.square 2).app (Church.Beta.C t)) (t ^ t ^ t ^ m) ∧
+                          t ^ t ^ t ^ m < p)
+'Bridge.Control.ceiling_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Control.ceiling_towers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Control.Chain.towers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Control.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Control.power_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Control.power_launch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Control.power_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Control.answer_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Control.power_strict_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Control.power_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Control.beat_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Control.beyond_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Control.compare_clocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge.Control.linear_prefix {a : Church.Buchholz.CountableOT} {n k t v : ℕ} (hn : 7 ≤ n) (ht : 1 ≤ t) (tv : t ≤ v)
+  (vn : v ≤ n) (h : Bridge.Control.Chain (2 * v) a (5 * v + 1) k)
+  (cheap : Church.Buchholz.cost ↑a + 1 ≤ Bridge.Control.L n) (top : ↑a < ↑(Church.Readout.tower (Bridge.Control.L n)))
+  (m : ℕ) (mk : m ≤ k) :
+  t ^ t ^ m < Church.Buchholz.CountableOT.endpoint (Bridge.Control.L n) ∧
+    t ^ t ^ t ^ m < Church.Buchholz.CountableOT.endpoint (Bridge.Control.L n)
+Bridge.Control.square_vs_linear {n : ℕ} (hn : 11 ≤ n) :
+  ∃ p,
+    Church.Beta.HasAnswer ((Church.Beta.square 2).app (Church.Beta.C n)) p ∧
+      ∀ (t : ℕ),
+        1 ≤ t →
+          t ≤ n →
+            ∀ {a : Church.Buchholz.CountableOT} {k m : ℕ},
+              Bridge.Control.Chain (2 * t) a (5 * t + 1) k →
+                Church.Buchholz.cost ↑a + 1 ≤ Bridge.Control.L n →
+                  ↑a < ↑(Church.Readout.tower (Bridge.Control.L n)) →
+                    m ≤ k →
+                      Church.Run t 2 (Church.start t) m →
+                        Church.Beta.HasAnswer ((Church.Beta.linear 2).app (Church.Beta.C t)) (t ^ t ^ m) ∧
+                          t ^ t ^ m < p ∧
+                            Church.Beta.HasAnswer ((Church.Beta.extra (Church.Beta.linear 2)).app (Church.Beta.C t))
+                                (t ^ t ^ t ^ m) ∧
+                              t ^ t ^ t ^ m < p
+'Bridge.Control.Chain.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Control.linear_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Control.square_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Control.square_vs_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge.Review.compare90 (rank : Bridge.Review.Rank90) :
+  ∃ p q,
+    Church.Beta.HasAnswer (Church.Beta.candidate 2) p ∧
+      Church.Beta.HasAnswer Bridge.Review.pat90 q ∧
+        Church.Beta.bits (Church.Beta.C q) < Church.Beta.bits (Church.Beta.C p)
+'Bridge.Control.Chain.below87' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Review.all_answers87' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Review.literal90' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Review.source90' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Review.launch90' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Review.answer90' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Review.compare90' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge.TreeRank.rank_run {t : Church.T} {m : ℕ} (sat : Church.Sat 0 t) (s : Bridge.TreeRank.Safe (Church.Paint.paint t))
+  (run : Church.Run 2 3 t m) :
+  ∃ a k,
+    Bridge.Control.Chain 2 a (Bridge.TreeRank.mass (Church.Paint.paint t)) k ∧ ↑a < ↑(Church.Readout.tower 11) ∧ m ≤ k
+Bridge.Review.rank90 : Bridge.Review.Rank90
+Bridge.Review.beats90 :
+  ∃ p q,
+    Church.Beta.HasAnswer (Church.Beta.candidate 2) p ∧
+      Church.Beta.HasAnswer Bridge.Review.pat90 q ∧
+        Church.Beta.bits (Church.Beta.C q) < Church.Beta.bits (Church.Beta.C p)
+Bridge.Review.review87vs90 :
+  Church.Beta.encode (Church.Beta.candidate 2) =
+      List.map (fun ch => ch == '1')
+        "010001010101010101101010000000000101010101101111011110111011010101010100000011100111010".toList ∧
+    Church.Beta.encode Bridge.Review.pat90 =
+        List.map (fun ch => ch == '1')
+          "010001010101010110100000000001010101010110111101111011110111011010101010100000011100111010".toList ∧
+      Church.Beta.Closed (Church.Beta.candidate 2) ∧
+        Church.Beta.bits (Church.Beta.candidate 2) = 87 ∧
+          Church.Beta.Closed Bridge.Review.pat90 ∧
+            Church.Beta.bits Bridge.Review.pat90 = 90 ∧
+              ∃ p q,
+                Church.Beta.HasAnswer (Church.Beta.candidate 2) p ∧
+                  Church.Beta.HasAnswer Bridge.Review.pat90 q ∧
+                    Church.Beta.bits (Church.Beta.C q) < Church.Beta.bits (Church.Beta.C p)
+Bridge.Review.all_answers90 {u v : Church.Beta.T} (r : Church.Beta.Red (Church.Beta.candidate 2) u)
+  (s : Church.Beta.Red Bridge.Review.pat90 v) (hu : Church.Beta.Normal u) (hv : Church.Beta.Normal v) :
+  Church.Beta.bits v < Church.Beta.bits u
+Bridge.Review.gap90 :
+  ∃ p q,
+    Church.Beta.HasAnswer (Church.Beta.candidate 2) p ∧
+      Church.Beta.HasAnswer Bridge.Review.pat90 q ∧
+        ∀ (x : ℕ), 2 ≤ x → x ≤ Church.Beta.bits (Church.Beta.C q) → 2 ^ (Church.Readout.tower 11).F x ≤ p
+Bridge.Review.gap_bits {u v : Church.Beta.T} (r : Church.Beta.Red (Church.Beta.candidate 2) u)
+  (s : Church.Beta.Red Bridge.Review.pat90 v) (hu : Church.Beta.Normal u) (hv : Church.Beta.Normal v) :
+  2 ^ (Church.Readout.tower 11).F (Church.Beta.bits v) < Church.Beta.bits u
+Bridge.Review.compare_tree {t : Church.T} (sat : Church.Sat 0 t) (labels : Bridge.TreeRank.Safe t)
+  (budget :
+    2 * Bridge.TreeRank.mass t * Bridge.TreeRank.mass t + 4 ≤
+      Church.Buchholz.CountableOT.iter (Church.Readout.tower 11).F 2 4) :
+  Bridge.Review.Outgrown (Church.den 2 3 t)
+Bridge.Review.compare181 {t : Church.T} (sat : Church.Sat 0 t) (labels : Bridge.TreeRank.Safe t)
+  (small : Bridge.TreeRank.mass t ≤ 181) : Bridge.Review.Outgrown (Church.den 2 3 t)
+Bridge.Review.compare_clock {h : ℕ} {u : Church.Beta.T} (small : h ≤ 10)
+  (clock : Church.Beta.Red u (Church.Beta.launch 3 h 2)) : Bridge.Review.Outgrown u
+def Bridge.Review.Outgrown : Church.Beta.T → Prop :=
+fun u =>
+  ∃ p q,
+    Church.Beta.HasAnswer (Church.Beta.candidate 2) p ∧
+      Church.Beta.HasAnswer u q ∧
+        Church.Beta.bits (Church.Beta.C q) < Church.Beta.bits (Church.Beta.C p) ∧
+          ∀ (x : ℕ), 2 ≤ x → x ≤ Church.Beta.bits (Church.Beta.C q) → 2 ^ (Church.Readout.tower 11).F x ≤ p
+'Bridge.TreeRank.simulate_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.TreeRank.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.TreeRank.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.TreeRank.cost_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.TreeRank.rank_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Review.rank90' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Review.beats90' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Review.review87vs90' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Review.all_answers90' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Review.size90' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Review.request87' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Review.gap90' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Review.gap_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Review.compare_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Review.compare181' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.Review.compare_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 11729 declarations with no errors

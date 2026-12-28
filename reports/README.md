@@ -382,5 +382,6 @@
 371. [Why pairs of equal letters disappear at the 68-bit frontier](371-pairs.md) proves numericality for a nested family of applications and reduces the next obstruction to an odd homogeneous word.
 372. [Equal cycle types, different exponential heights](372-tiers.md) places all 113 countdown programs in four elementary levels, with exact recurrences for rotations and returns.
 373. [Trading a copy for a taller clock](373-ninety.md) compares the 87-bit and 90-bit programs, isolating the handwritten rank argument as one explicit Lean premise.
+374. [The fourth call can use the other normal form’s size](374-fourth.md) proves that premise in Lean and gives an output gap for every three-copy seed-two clock of height at most ten.
 
 [Review the 87-bit submission](../REVIEW-87.md) · [Audit of the main results and proof transcripts](audit87/README.md)
