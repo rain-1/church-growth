@@ -390,5 +390,10 @@
 377. [One extra level pays for every repetition](377-trade.md) proves the 83-bit twins beat the 84-bit challenger. A reusable padding argument gives a strict comparison at all positive heights and an explicit gap starting from the challenger's full output length.
 378. [How much is a third copy worth?](378-cross.md) orders all three finalists in Lean and completes the maximum question through 86 bits in the grammar of 376. The 86-bit program lies strictly between the two-copy starts of heights two and three at base two.
 379. [A strict bound pays for the odd call](379-feedback.md) proves in Lean that the 83-bit answer has more than $2^{2^N}$ bits when the wiki’s 82-bit answer has N bits. The same proof bounds any finite iteration of its inner function.
+380. [What the extra copy buys at 79 bits](380-below.md) gives a handwritten ordering of four programs from 79 through 82 bits and an exact recurrence for the two-copy height-two case.
+381. [Four exponentiations per level](381-one.md) proves the size gaps between the 80-, 81- and 82-bit one-copy programs in Lean. Feedback makes the number of exponentiations itself a tower.
+382. [Three calls beat 77 bits. Sixteen still lose to 76.](382-interleave.md) places the 79-bit program strictly between the two wiki terms, with a handwritten interleaving theorem and an exact ordering of 13 shorter sources.
+383. [Three feedback rounds in the same 61 bits](383-triple.md) improves the full normal-form length of w218 by more than three exponentiations. Lean checks both literal terms and the final tree.
+384. [Four doublings in 82 bits](384-shared.md) beats the wiki’s 82-bit answer by more than two exponentiations. Lean verifies the comparison and weak-head divergence after a single reassociation.
 
-[Review both BBλ submissions](../SUBMISSIONS.md) · [83-bit note](../REVIEW-83.md) · [87-bit note](../REVIEW-87.md) · [Audit of the main results and proof transcripts](audit87/README.md)
+[Review the 61- and 82-bit witnesses](../REVIEW-61-82.md) · [Review both BBλ submissions](../SUBMISSIONS.md) · [83-bit note](../REVIEW-83.md) · [87-bit note](../REVIEW-87.md) · [Audit of the main results and proof transcripts](audit87/README.md)

@@ -2,6 +2,8 @@
 
 **For John Tromp, Patcail and the Busy Beaver community**
 
+See also [the 61- and 82-bit proposals](REVIEW-61-82.md). The 83-bit witness also beats the newer 82-bit construction.
+
 We propose closed witnesses of **83 and 87 bits** for the [BBλ table](https://wiki.bbchallenge.org/wiki/Lambda_Calculus#Champions). The 83-bit witness beats the listed 82-bit program. The 87-bit witness beats Patcail’s 90-bit program with three fewer source bits. Both comparisons use the programs’ actual full normal forms. We welcome independent checks and references to earlier or stronger constructions.
 
 [83-bit note](REVIEW-83.md) · [87-bit note](REVIEW-87.md) · [Proof revision](https://github.com/rain-1/church-growth/tree/971496f2642b8072999293610067772ee1a36d14) · [All four outputs in one Lean theorem](OrdinalBridge/Bridge/Submissions.lean#L32-L41)

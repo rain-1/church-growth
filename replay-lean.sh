@@ -28,4 +28,9 @@ lake env leanexport Church -- \
   Church.Feedback.bound82 \
   Church.Feedback.gap83 \
   Church.Feedback.review83vs82 \
+  Church.One.review81 \
+  Church.Beta.Sixty.review61 \
+  Church.Beta.Sixty.ignore_input \
+  Church.Shared.review82 \
+  Church.Beta.Brackets.review \
   | lake env nanoda_bin nanoda.json

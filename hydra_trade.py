@@ -1,7 +1,7 @@
-"""Compare direct A_{3,c}(height, base) computations. See reports 377–378.
+"""Compare direct A_{3,c}(height, base) computations. See reports 377–378, 381–382.
 
 python3 hydra_trade.py 2 4 2 2 3 3
-The input is two triples of (copies, height, base). Only c=2,3 have
+The input is two triples of (copies, height, base). Only c=1,2,3 have
 unconditional termination here. The two sides may use different copy counts.
 """
 import argparse
@@ -43,6 +43,29 @@ def compare(left: Direct, right: Direct):
         if (any(type(i) is not int for i in term) or term.copies < 1
                 or term.height < 1 or term.base < 2):
             raise ValueError('need positive copies, positive height and base >= 2')
+    # Report 382 (handwritten). At height 3, seed n gives Y_n(n).
+    # Thus A_1(3,4) < W_4 <= W_16 = A_2(2,2) < A_1(4,2).
+    # Use monotonicity on either side of these two fixed thresholds.
+    if left.copies != right.copies and {left.copies, right.copies} == {1, 2}:
+        one, two = (left, right) if left.copies == 1 else (right, left)
+        if one.height <= 3 and one.base <= 4 and two.height >= 2:
+            return 1 if two == left else -1
+        if one.height >= 4 and compare(two, Direct(2, 2, 2)) in (-1, 0):
+            return 1 if one == left else -1
+        return None
+    if left.copies == right.copies == 1:
+        # One.scale handles larger heights, Trade.larger handles a larger base.
+        if left.height >= 4 and right.height <= 3 and right.base <= 4:
+            return 1
+        if right.height >= 4 and left.height <= 3 and left.base <= 4:
+            return -1
+        if left == right:
+            return 0
+        if left.height >= right.height and left.base >= right.base:
+            return 1
+        if right.height >= left.height and right.base >= left.base:
+            return -1
+        return None
     if left.copies not in (2, 3) or right.copies not in (2, 3):
         return None
     if left.copies != right.copies:

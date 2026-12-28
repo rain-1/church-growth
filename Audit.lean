@@ -102,3 +102,14 @@ open Church
 #print axioms Church.Feedback.bound82
 #print axioms Church.Feedback.gap83
 #print axioms Church.Feedback.review83vs82
+
+#check Church.One.review81
+#print axioms Church.One.review81
+#check Church.Beta.Sixty.review61
+#print axioms Church.Beta.Sixty.review61
+#check Church.Beta.Sixty.ignore_input
+#print axioms Church.Beta.Sixty.ignore_input
+#check Church.Shared.review82
+#print axioms Church.Shared.review82
+#check Church.Beta.Brackets.review
+#print axioms Church.Beta.Brackets.review

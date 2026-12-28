@@ -98,6 +98,27 @@ class Short(unittest.TestCase):
             self.assertCountEqual([tuple(sorted(r.items())) for r in table],
                                   [tuple(sorted(r.items())) for r in read(key)])
 
+    def test_one_copy(self):
+        for small, big in [(Direct(1, 16, 2), Direct(1, 27, 3)),
+                           (Direct(1, 1, 2), Direct(1, 2**5000, 2)),
+                           (Direct(1, 2, 3), Direct(1, 2, 4))]:
+            self.assertEqual(compare(small, big), -1)
+            self.assertEqual(compare(big, small), 1)
+            self.assertEqual(compare(big, big), 0)
+        self.assertIsNone(compare(Direct(1, 27, 3), Direct(1, 16, 100)))
+        self.assertIsNone(compare(Direct(1, 27, 3), Direct(2, 27, 3)))
+
+    def test_interleaving(self):
+        programs = [Direct(1, 3, 3), Direct(1, 3, 4), Direct(2, 2, 2),
+                    Direct(1, 4, 2), Direct(1, 16, 2), Direct(1, 27, 3)]
+        for i, small in enumerate(programs):
+            for big in programs[i+1:]:
+                self.assertEqual(compare(small, big), -1)
+                self.assertEqual(compare(big, small), 1)
+        self.assertIsNone(compare(Direct(1, 3, 5), Direct(2, 2, 2)))
+        self.assertIsNone(compare(Direct(1, 4, 2), Direct(2, 2, 3)))
+        self.assertIsNone(compare(Direct(1, 4, 2), Direct(1, 3, 5)))
+
     def test_trade(self):
         for bound in (2, 3, 10, 2**128-1, 2**128, 2**128+1, 2**5000):
             self.assertEqual(capacity(2, bound), min(bound, 2**128))

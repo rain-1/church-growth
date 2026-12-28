@@ -1,5 +1,7 @@
 # Church Growth
 
+**[Same-budget improvements at 61 and 82 bits](REVIEW-61-82.md)** · Lean verifies that [three rounds at 61 bits](reports/383-triple.md) beat w218 by more than three exponentiations. [Four doublings at 82 bits](reports/384-shared.md) beat the listed 82-bit program by more than two. One change of parentheses turns the latter witness into a weak-head diverger. [Printed theorems and replay](reports/audit384/core.txt#L143-L221) · [The 81-bit gap](reports/381-one.md) · [Why 76 beats 79](reports/382-interleave.md)
+
 **[Two BBλ submissions for review](SUBMISSIONS.md)** · Lean verifies that [83 bits beats the listed 82-bit program](REVIEW-83.md) and [87 beats Patcail’s 90](REVIEW-87.md). The [joint theorem](OrdinalBridge/Bridge/Submissions.lean) gives all four completed normal forms. [Why a strict bound pays for odd clocks](reports/379-feedback.md) · [Core replay](reports/audit379/core.txt) · [Bridge replay](reports/audit379/bridge.txt)
 
 **[How much is a third copy worth?](reports/378-cross.md)** · The two 83-bit sources tie for the maximum among 169,489 numerical sources in our hydra and feedback grammar through 86 bits. At height two, a third copy helps at every base from two up. At base two, another height level helps even more. [Lean comparison of all three finalists](Church/Cross.lean#L265-L275) · [Fixed-height theorem](Church/Third.lean) · [Census](results/short-hydras-count.csv)
