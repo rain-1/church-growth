@@ -75,3 +75,5 @@ diff -u results/hits49.tsv /tmp/hits49.tsv
 [The driver](../hits49.py) verifies the absence of literal numerals, checks the generic decisions and matches the handwritten cases to source templates. The finite readouts use 30,000 interned nodes, raised to 300,000 for row 8. The proofs about arbitrary words and classes are handwritten.
 
 Row 14 is `0100010110101000000101110100101110000111100011010`. Its opening $H H H$ with $H a b=a b(a R_a b)$ and $R_a c=a(\lambda z.c)$ synthesizes M through $R_H$. Unlike the five placements above, the constant function can discard a waiting argument. [392](392-latent.md) gives the initial reductions. [405](405-demand.md) derives an exact stack test and a finite lower bound. No verdict is inferred from exhausting the probe. The snapshot and the probe budget both restrict this list, independently of the exhaustive result in [403](403-boundary.md).
+
+> **Follow-up.** [The relay proof](407-relay.md) settles case A by weak-head divergence. See also [the automatic entrance test](408-aha.md) and [its converse](409-converse.md).

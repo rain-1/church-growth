@@ -414,7 +414,16 @@
 401. [Proving every positive power fails on every other power](401-powers.md) derives five weak-head divergences using correlated actions on six tests.
 402. [When the parent returns as a larger power](402-parents.md) proves divergence of eleven programs, including a whole two-index family.
 403. [A unique 49-bit winner among 21,600,213 programs](403-boundary.md) settles the last 58 comparison questions and combines the two exhaustive numeral censuses.
-404. [Following the 43 programs that build a numeral at run time](404-runtime-hits.md) bounds a word of length $25\cdot2^{510}$ and extends the collision argument. One question remains.
+404. [Following the 43 programs that build a numeral at run time](404-runtime-hits.md) bounds a word of length $25\cdot2^{510}$ and extends the collision argument. The last question is answered in 407.
 405. [A one-round test for the last runtime case](405-demand.md) reduces weak-head divergence to a stack inequality and checks 52,790,772 forced β-steps.
+406. [Testing higher-order operators at run time](406-feedback.md) finds 326 new probes, including a cubic clock and a squared seed.
+407. [The relay deletes one letter and squares the rest](407-relay.md) proves the final numeral builder diverges at weak head after a 341-contraction entrance proof.
+408. [Finding the word on the unmodified head trace](408-aha.md) discovers the same obstruction after 6,184 forced steps.
+409. [An exact boundary for all strict operands](409-converse.md) counts the normal forms of counterexamples to every rejected word.
+410. [Seventeen small tables for full divergence](410-tables.md) derives an intersection rule for non-erasing terms and tests transfer outside the discovery family.
+411. [Can the clock reach back into the self-application?](411-wrapper.md) proves Melo wins uniquely among 5,107 linear programs and enumerates all 455,033 wrappers.
+412. [A double-square clock defeats its own launch](412-clock.md) proves full divergence even though a captured operator can perform $2n^2$ iterations.
+413. [From a termination proof to a bound on the answer](413-bridge.md) uses simple types and factored call tables to compare normal forms and reconciles two archives.
+414. [Four labels suffice, and three cannot work](414-roots.md) proves a sharp minimum for a runtime clock and brings the combined total to 121 answers on Lambweh’s archived frontier.
 
 [Review the 61- and 82-bit witnesses](../REVIEW-61-82.md) · [Review both BBλ submissions](../SUBMISSIONS.md) · [83-bit note](../REVIEW-83.md) · [87-bit note](../REVIEW-87.md) · [Audit of the main results and proof transcripts](audit87/README.md)

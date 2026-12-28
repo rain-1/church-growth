@@ -49,3 +49,5 @@ Run `python3 -BO stack49.py`. The [implementation](../stack49.py) starts from th
 | 12,000,000 | 52,790,772 | 264,218 | 264,220 | 6 |
 
 The final head still has at least two arguments. This gives a **strict lower bound of 52,790,772 β-steps** on any weak-head completion. The last observed return to height two occurs at round ten. The largest observed one-round decrease is two. Extending either observation to every round needs proof. A useful next target is a bound on the number of relays that can successively wrap one particular stack entry before that entry reaches the head.
+
+> **Follow-up.** [The relay proof](407-relay.md) settles case A by weak-head divergence. See also [the automatic entrance test](408-aha.md) and [its converse](409-converse.md).

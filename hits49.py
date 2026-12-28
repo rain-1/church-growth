@@ -1,4 +1,4 @@
-"""Reconcile the 43 runtime hits without a literal numeral >=2. Report 404."""
+"""Reconcile the 43 runtime hits without a literal numeral >=2. Reports 404 and 407."""
 import csv
 import subprocess
 import sys
@@ -92,8 +92,12 @@ def main(lambweh):
         require(0 < bits < 2**60, "size")
         out[i] = "below", "shared", bits
     require(set(rows)-out.keys() == set(families()) | {14}, "residuals")
-    require(rows[14] == A, "case A")
-    out[14] = "open", "-", "-"
+    from contextlib import redirect_stdout
+    import relay49
+    require(rows[14] == A == relay49.BITS, "case A")
+    with redirect_stdout(sys.stderr):
+        relay49.replay()
+    out[14] = "diverges", "407-relay", "-"
     for i, t in families().items():
         require(terms[i] == t, ("template", i))
         if i == 2:
@@ -109,7 +113,7 @@ def main(lambweh):
                     "collision" if i >= 35 else "word")
             out[i] = "diverges", rule, "-"
     counts = Counter(r[0] for r in out.values())
-    require(counts == {"below": 22, "diverges": 20, "open": 1}, "totals")
+    require(counts == {"below": 22, "diverges": 21}, "totals")
     print(counts, file=sys.stderr)
     print("row", "blc", "detected", "full", "method", "exact_bits_if_used", sep="\t")
     for i, b in rows.items():
