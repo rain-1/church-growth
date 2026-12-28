@@ -1,5 +1,7 @@
 # Church Growth
 
+**[Permuting the arguments](reports/366-permutations.md)** · Of [197 nonidentity orders through 100 bits](results/hydra-permutations.csv), 133 provably return nonnumerals at input two. A [countdown on rotating stacks](reports/367-countdown.md) proves that 113 of these fully normalize to nonnumerals at every input from two. [Classifier](hydra_permutation.py) · [Checks](test_hydra_permutation.py)
+
 **[A family of Church hydras](reports/364-family.md)** · Two parameters put the 47-, 61-, 68- and 76-bit programs in one table. [Stretching the edges](reports/363-dilation.md) proves a strict infinite chain. [A common upper bound](reports/362-upper.md) puts every fixed balanced arity from three onward within four input units of the same Buchholz diagonal. [Five of Patcail's closed programs](reports/365-patcail.md) also fall into strict order. These are handwritten results. [111 canonical programs through 200 bits](results/hydra-family.csv) · [Generate the table](hydra_family.py) · [Replay the comparisons](hydra_dilation.py)
 
 **[PA cannot prove infinitely many successes](reports/360-pa.md)** · The 61-bit program has a full normal form on every Church input. PA proves each individual instance. Yet it cannot prove that successful inputs are unbounded. Even the shortest successful β-path eventually exceeds every PA-provably computable time budget. [The shift at ε₀](reports/360a-shift.md) · [Lean comparison](OrdinalBridge/Bridge/Speed.lean) · [Verification boundary](OrdinalBridge/README.md)

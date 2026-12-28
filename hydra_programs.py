@@ -15,20 +15,29 @@ import blc
 from symbolic import app, lam
 
 
-def operator(depth, copies):
-    """H g a_(d-1) ... a_1 y = y g ... g a_(d-1) ... a_1 y."""
+def operator(depth, copies, *, order=None):
+    """Optionally permute just the a's, numbered from 1 at the left.
+
+    The recognizer below still requires the original (identity) order.
+    """
     if any(type(x) is not int or x < 1 for x in (depth, copies)):
         raise ValueError("positive depth and copy count required")
+    slots = tuple(range(1, depth))
+    if order is not None:
+        order = tuple(order)
+        if any(type(x) is not int for x in order) or tuple(sorted(order)) != slots:
+            raise ValueError("order must permute slots 1 through depth-1")
+        slots = order
     t = 0
-    for i in [depth]*copies + list(reversed(range(depth))):
+    for i in [depth]*copies + [depth-i for i in slots] + [0]:
         t = t, i
     for _ in range(depth+1):
         t = (t,)
     return t
 
 
-def program(depth, copies, clock="linear"):
-    h = operator(depth, copies)
+def program(depth, copies, clock="linear", *, order=None):
+    h = operator(depth, copies, order=order)
     if clock == "linear":
         t = 0, h
     elif clock == "power":

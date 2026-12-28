@@ -374,3 +374,5 @@
 363. [Stretching the edges compares whole rays of hydras](363-dilation.md) shows that increasing arity and copies in the same proportion strictly increases the output whenever the larger run finishes.
 364. [One family of Church hydras](364-family.md) assembles the comparisons, transfers the PA argument, gives a linear bound for one fewer copy at arbitrary arity, and tabulates 111 canonical sources.
 365. [Five Patcail programs, one machine](365-patcail.md) orders the 90-, 94-, 95-, 96- and 100-bit examples and proves a general parameter comparison.
+366. [What changes if we permute the arguments?](366-permutations.md) recovers the order by counting binders, measures two 76-bit normal forms exactly and separates every order with numerical seeds.
+367. [A countdown hidden in a permutation](367-countdown.md) proves full normalization without numeral output for 113 orders at every height and base from two and gives the exact output length of the 54-bit swap.
