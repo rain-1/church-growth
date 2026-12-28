@@ -1,8 +1,10 @@
 # Church Growth
 
+**[Two copies reach a Buchholz diagonal](reports/354-launch.md)** · The 61-bit function reaches the diagonal with a shift of five. A strict 69-bit program reaches it at the same input. The 87-bit launch reaches $\psi_0(\Omega_{11})$ and the 94-bit launch reaches $\psi_0(\Omega_{12})$. These lower bounds use [our explicit sequences](reports/352-branches.md). [How the copy works](reports/353-stairs.md) · [Compile BLC](buchholz_blc.py) · [Branch compiler](hydra_buchholz.py) · [Independent replay](check_buchholz.py) · Run `python3 -m unittest test_buchholz`.
+
 **[An 87-bit BBλ candidate](reports/350-audit.md)** · Two implementations replay the start of the calculation. A handwritten comparison puts the normal form above the wiki's 82-bit example. [Original bound](reports/349-closed.md) · [Independent replay](verify_87.py) · [Tests](test_hydra_87.py) · Run `python3 verify_87.py`.
 
-**[Where the levels sit below Bachmann–Howard](reports/351-collapse.md)** · Each level corresponds to one block of ordinal addresses. Their limit is $\vartheta(\Omega^\Omega\cdot\omega)$. This identifies the indices used in the lower bounds. The true growth rate is open.
+**[Where the levels sit below Bachmann–Howard](reports/351-collapse.md)** · Each level corresponds to one block of ordinal addresses. Their limit is $\vartheta(\Omega^\Omega\cdot\omega)$. This identifies the earlier Veblen bounds. The new Buchholz construction goes further. The true growth rate is open.
 
 **[The 61-bit hydra reaches the large Veblen ordinal at six](reports/347-levels.md)** · A high label turns a returned tree into a new ordinal position. Each extra input makes another level available. [Ordinal arithmetic](reports/345-klammer.md) · [Compiler proof](reports/346-trigger.md) · [Strict comparison with the previous bound](reports/348-barriers.md) · [Census](results/hydra-klammer.csv) · Run `python3 hydra_klammer.py`.
 

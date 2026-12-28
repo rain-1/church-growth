@@ -353,3 +353,6 @@
 349. [An 87-bit closed candidate for BBλ](349-closed.md) uses positive fans at base two to apply the higher-label proof to a closed term.
 350. [An independent replay of the 87 bits](350-audit.md) retains 15 principal items, compares with the wiki's 82-bit entry and gives a separate checker.
 351. [Where the levels sit below Bachmann–Howard](351-collapse.md) identifies the limit of our indices and compares it to Buchholz's $\psi_0(\Omega_\omega)$.
+352. [A cofinal branch rule for Buchholz terms](352-branches.md) uses repeated substitutions at a collapsing operation and proves order, normality and cofinality.
+353. [Two copies can carry a Buchholz context](353-stairs.md) compiles arbitrary finite-index countable terms into both lambda operators. A staircase handles jumps in the indices.
+354. [A 61-bit program reaches a Buchholz diagonal](354-launch.md) gives the function bounds, sharper 87- and 94-bit launches, and a matching ceiling on labels along long paths.
