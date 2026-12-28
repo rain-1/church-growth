@@ -1,5 +1,7 @@
 # Research notebook
 
+**[The fourth call](../output/pdf/fourth-call.pdf)** · A 16-page working paper on the verified separation between the 87-bit term and Patcail’s 90-bit hydra, with worked diagrams, a guide to the Lean proofs and the connection to four functions on Church numerals. [Source and build instructions](../paper/README.md)
+
 **[Automatic prover guide](provers/README.md)** · Eighteen chapters organized by algorithm, with proofs, worked examples, historical coverage and runnable checks. Start with [positive iterates](provers/01-totality.md), [record comparison](provers/15-records.md) or [feedback levels](provers/17-feedback.md).
 
 1. [Totality through 20 bits](01-totality.md) covers proof rules and the first open cases.

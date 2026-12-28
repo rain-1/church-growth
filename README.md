@@ -1,5 +1,7 @@
 # Church Growth
 
+**[The fourth call](output/pdf/fourth-call.pdf)** · A 16-page working paper on the verified separation between the 87-bit term and Patcail’s 90-bit hydra, with worked diagrams, a guide to the Lean proofs and the connection to four functions on Church numerals. [Source and build instructions](paper/README.md)
+
 **[Lean proves that 87 bits beats Patcail's 90-bit program](reports/374-fourth.md)** · If the latter normal form has N bits, the former has more than $2^{f(N)}$ bits for the [specified row](reports/352-branches.md) at $B_{11}$. [Both literal programs in one theorem](OrdinalBridge/Bridge/Ranking.lean#L78-L89) · [The gap](OrdinalBridge/Bridge/Gap.lean#L76-L91) · [Comparison through height 10](OrdinalBridge/Bridge/ForestBound.lean) · [Printed proof statements](reports/audit87/comparison.txt#L223-L270)
 
 **[An 87-bit BBλ lower bound for independent review](REVIEW-87.md)** · [One Lean theorem](Church/Records.lean#L45-L63) ties the exact bits to the full normal form and the numerical bound. [Audit and replay logs](reports/audit87/README.md)
