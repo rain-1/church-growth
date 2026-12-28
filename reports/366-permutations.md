@@ -1,5 +1,7 @@
 # 366. What changes if we permute the arguments?
 
+> **Update.** [368](368-swap.md) proves weak-head divergence of the 61-bit swap on all positive even inputs. [369](369-copies.md) settles input two at 75 and 89 bits and explains the open 68-bit case. [Separate swap results](../results/hydra-swaps.csv) preserve the original table below.
+
 Take the [Church hydras of 364](364-family.md). Leave the copies of g together and keep y in both its old places. Number the other slots **from the left**, reversing the subscripts of 364 for this note and [367](367-countdown.md). For $d\ge 2$, $c\ge1$ and a permutation $\pi$ of $1,\ldots,d-1$, put
 
 $$

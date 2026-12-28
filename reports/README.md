@@ -376,3 +376,7 @@
 365. [Five Patcail programs, one machine](365-patcail.md) orders the 90-, 94-, 95-, 96- and 100-bit examples and proves a general parameter comparison.
 366. [What changes if we permute the arguments?](366-permutations.md) recovers the order by counting binders, measures two 76-bit normal forms exactly and separates every order with numerical seeds.
 367. [A countdown hidden in a permutation](367-countdown.md) proves full normalization without numeral output for 113 orders at every height and base from two and gives the exact output length of the 54-bit swap.
+368. [A swap turns the 61-bit hydra into a weak-head diverger](368-swap.md) proves divergence at all positive even inputs and counts the exact cost of a symbolic return.
+369. [The three-copy swap enters on the other parity](369-copies.md) extends the loop to arbitrarily many copies, settles two more input-two cases and isolates the odd entrance at 68 bits.
+370. [One permutation, two opposite behaviors at base one](370-unit.md) gives an exact five-symbol algorithm for all bare quartets and an independent-height separation.
+371. [Why pairs of equal letters disappear at the 68-bit frontier](371-pairs.md) proves numericality for a nested family of applications and reduces the next obstruction to an odd homogeneous word.
