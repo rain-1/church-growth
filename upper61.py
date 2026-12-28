@@ -16,7 +16,7 @@ ZERO = (0, ())
 @cache
 def rank(t):
     i, children = t
-    if not 0 <= i < H:
+    if not 0 <= i <= H:  # report 362 allows an occupied auxiliary index
         raise ValueError("paint out of range")
     R = tuple(sorted((rank(u) for u in children), reverse=True))
     M = max((visible(u, i) for u in children), default=())
@@ -79,7 +79,7 @@ def require(test, *args):
 def descend(t, u):
     old, new = (rank(t),), (rank(u),)
     require(ot(old) and ot(new) and new < old, t, u, old, new)
-    for r in range(H):
+    for r in range(H+1):
         require(visible(u, r) <= visible(t, r), t, u, r)
 
 

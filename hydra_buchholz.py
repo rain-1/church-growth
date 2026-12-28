@@ -1,4 +1,4 @@
-"""Compile an iterated Buchholz branch to raw hydra moves. Reports 353-354."""
+"""Compile an iterated Buchholz branch to raw hydra moves. Reports 353, 354 and 362."""
 from collections import Counter
 from dataclasses import dataclass
 from functools import cached_property
@@ -118,8 +118,8 @@ class Proof:
     """Primitive proof moves. Keep a log that a second checker can replay."""
 
     def __init__(self, tree, n, copies, record=False):
-        if n < 2 or copies not in (2, 3):
-            raise ValueError("need n >= 2 and two or three copies")
+        if n < 2 or type(copies) is not int or copies < 2:
+            raise ValueError("need n >= 2 and at least two copies")
         self.tree, self.n, self.c = tree, n, copies
         self.counts = Counter()
         self.log = [] if record else None
@@ -145,7 +145,7 @@ class Proof:
         self.save("raw", d)
 
     def fan(self, d, count):
-        """Uniform weaker bound for both systems, see 342 and 353."""
+        """Uniform bound for all c >= 2. See 342, 353 and 362."""
         parents, (label, children) = focus(self.tree, d)
         if children or d < 3 or label < 1 or count < 1:
             raise ValueError(f"invalid fan at {d}")
@@ -269,7 +269,7 @@ class Proof:
 
 def launch(n, t, c, i=None, zeros=None, record=False):
     """Project X_t M M M to (M^[zeros] list(D_0 D_i 0)) M M M."""
-    ceiling = t - (4 if c == 2 else 3)
+    ceiling = t - (4 if c == 2 else 3 if c == 3 else 2)
     i = ceiling-1 if i is None else i
     zeros = n if zeros is None else zeros
     if not (1 <= i < ceiling and zeros >= 0):
@@ -278,16 +278,22 @@ def launch(n, t, c, i=None, zeros=None, record=False):
     target = listing(code, i)
     proof = Proof(hs.initial(t, 3), n, c, record)
     proof.raw(3)
-    if c == 2:
-        proof.trim(4, hs.leaf(t-1))
-        proof.raw(4)
-    proof.trim(5, hs.leaf(t-2 if c == 2 else t-1))
-    proof.raw(5)
-    if c == 2:
-        proof.raw(7)  # two or more copies at depth six
+    if c >= 4:
+        # Four links reach depth six after just one decrement. At c=4
+        # the copied ancestor itself supplies the final zero.
+        proof.trim(7, M)
+        proof.raw(7)
     else:
-        proof.trim(7, hs.leaf(t-2))
-        proof.fan(7, 2)
+        if c == 2:
+            proof.trim(4, hs.leaf(t-1))
+            proof.raw(4)
+        proof.trim(5, hs.leaf(t-2 if c == 2 else t-1))
+        proof.raw(5)
+        if c == 2:
+            proof.raw(7)
+        else:
+            proof.trim(7, hs.leaf(t-2))
+            proof.fan(7, 2)
     proof.fan(6, 2)
     proof.trim(4, (ceiling+1, ((ceiling+1, (hs.leaf(ceiling+1),)), S)))
     depth = WIDTH*(i+2)

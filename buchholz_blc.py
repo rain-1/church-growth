@@ -14,8 +14,8 @@ from hydra_programs import operator
 
 def program(a, copies=2):
     """Compile a countable OT (including zero) to a strict Church program."""
-    if copies not in (2, 3) or not b.ot(a) or (a and a[0][0] != 0):
-        raise ValueError("need a countable OT and two or three copies")
+    if type(copies) is not int or copies < 2 or not b.ot(a) or (a and a[0][0] != 0):
+        raise ValueError("need a countable OT and at least two copies")
 
     def ceiling(forest):
         return max((max(v, ceiling(cs)) for v, cs in forest), default=0)
@@ -46,6 +46,6 @@ def compile_blc(a, copies=2):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("index", type=int, help="i in D_0 D_i 0 (positive)")
-    parser.add_argument("--copies", type=int, choices=(2, 3), default=2)
+    parser.add_argument("--copies", type=int, default=2)
     args = parser.parse_args()
     print(compile_blc(b.diagonal(args.index), args.copies))

@@ -83,7 +83,7 @@ class Programs(unittest.TestCase):
     def test_compiler(self):
         for a, top in [((), 0), ((b.ONE,), 0), (b.diagonal(2), 2),
                        (b.diagonal(11), 11), (b.step(b.diagonal(2), 3), 1)]:
-            for c in (2, 3):
+            for c in (2, 3, 4, 7):
                 bits = emitter.compile_blc(a, c)
                 outer = literal.parse(bits)
                 self.assertEqual(blc.parse(bits), emitter.program(a, c))
@@ -160,6 +160,31 @@ class Physical(unittest.TestCase):
                 h.launch(2, 16, c, 13)
             with self.assertRaises(ValueError):
                 h.launch(2, 40, c)
+
+    def test_more_copies(self):
+        for c in (4, 5, 6, 9, 15):
+            for n, t in [(2, 16), (5, 5), (8, 8)]:
+                i = t-3
+                p = h.launch(n, t, c, record=True)
+                target = append(h.listing(h.encode(b.diagonal(i)), i), *((M,)*n))
+                for _ in range(3):
+                    target = hs.apply(target, M)
+                self.assertEqual(p.tree, target)
+                start = hs.initial(t, 3)
+                self.assertTrue(independent.verify(start, target, p.log, n, c))
+                with self.assertRaises(ValueError):
+                    independent.verify(start, target, p.log, n, c-1)
+                with self.assertRaises(ValueError):
+                    h.launch(n, t, c, i+1)
+            z = self.branch(h.encode(b.diagonal(2)), 2, 2, c)
+            self.branch(z, 2, 2, c)
+        for c in (1, 0, -1, 2.5):
+            with self.assertRaises(ValueError):
+                h.Proof(M, 2, c)
+            with self.assertRaises(ValueError):
+                independent.verify(M, M, [], 2, c)
+            with self.assertRaises(ValueError):
+                emitter.program((), c)
 
     def test_reject(self):
         start = hs.initial(3, 3)

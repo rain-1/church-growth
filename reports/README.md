@@ -370,3 +370,7 @@
 360. [Peano arithmetic cannot prove infinitely many successes](360-pa.md) uses a published bounding theorem and a Lean proof that covers every successful β-path.
      [360a. Extracting a PA comparison before the output is printed](360a-shift.md) proves the exact shift to the Buchholz–Wainer convention and bounds the internal saved count.
 361. [The 76-bit question is a binary game](361-j.md) reduces all bounded repetitions to two, traps the first failure if it exists and rules out a class of ancestor priorities. Input four remains open.
+362. [A common upper bound for every surplus of copies](362-upper.md) puts Patcail's arity-three program between two diagonal calls four inputs apart and extends the compiler to every copy count from two.
+363. [Stretching the edges compares whole rays of hydras](363-dilation.md) shows that increasing arity and copies in the same proportion strictly increases the output whenever the larger run finishes.
+364. [One family of Church hydras](364-family.md) assembles the comparisons, transfers the PA argument, gives a linear bound for one fewer copy at arbitrary arity, and tabulates 111 canonical sources.
+365. [Five Patcail programs, one machine](365-patcail.md) orders the 90-, 94-, 95-, 96- and 100-bit examples and proves a general parameter comparison.

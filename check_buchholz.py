@@ -6,7 +6,7 @@ integers so that shared subexpressions remain shared. No project imports.
 
 
 def verify(before, after, moves, n, copies):
-    if n < 2 or copies not in (2, 3):
+    if n < 2 or type(copies) is not int or copies < 2:
         raise ValueError("unsupported machine")
     pairs, lookup, seen = [None], {}, {}
 
