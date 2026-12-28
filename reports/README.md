@@ -395,5 +395,11 @@
 382. [Three calls beat 77 bits. Sixteen still lose to 76.](382-interleave.md) places the 79-bit program strictly between the two wiki terms, with a handwritten interleaving theorem and an exact ordering of 13 shorter sources.
 383. [Three feedback rounds in the same 61 bits](383-triple.md) improves the full normal-form length of w218 by more than three exponentiations. Lean checks both literal terms and the final tree.
 384. [Four doublings in 82 bits](384-shared.md) beats the wiki’s 82-bit answer by more than two exponentiations. Lean verifies the comparison and weak-head divergence after a single reassociation.
+385. [Two extra bits buy a tower as tall as Melo’s answer](385-melo.md) proves in Lean that two 51-bit programs beat the actual 49-bit term and orders an infinite family starting at 47.
+386. [Three applications change the type, and then change it back](386-melo.md) follows numbers through two kinds of functions. Reassociating one application doubles the number of cycles at 57 bits.
+387. [An extra five bits can lose a diagonal](387-ticks.md) proves the alternating behavior of the Melo program as the seed increases. The 54-bit source loses to 49, while 59 wins.
+388. [The 47-bit term beats all 28 normalizers in a 48-bit family](388-spines.md) classifies 84 sources, corrects the composition count at 48 and orders a two-parameter family of numerals.
+389. [The first improvement on Melo within a family of 94,266 programs](389-census.md) decides every closed context containing one of the specified operators through 52 bits. The first strict improvement costs 51 bits.
+390. [A 57-bit program chooses the level, and the 61-bit comparison](390-level.md) identifies an exact tie with a much longer source and bounds the result by the fourth level of the w218 recurrence.
 
 [Review the 61- and 82-bit witnesses](../REVIEW-61-82.md) · [Review both BBλ submissions](../SUBMISSIONS.md) · [83-bit note](../REVIEW-83.md) · [87-bit note](../REVIEW-87.md) · [Audit of the main results and proof transcripts](audit87/README.md)

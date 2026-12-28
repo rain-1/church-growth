@@ -1,0 +1,243 @@
+✔ [107/111] Built Church.Melo (902ms)
+✔ [109/111] Built Church (177ms)
+Build completed successfully (111 jobs).
+'Church.Buchholz.ot_wf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Buchholz.step_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Buchholz.diagonal_cofinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Buchholz.CountableOT.F_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Beta.candidate_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Beta.source_sizes' depends on axioms: [propext, Classical.choice]
+'Church.Run.basicProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Run.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Run.pruneStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Run.mass_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Run.bonus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Height.uniform_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.launch87' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.launch94' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Stairs.holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Stairs.compiler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Stairs.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.start_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.observation_iff_accessible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Finite.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Finite.bound61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Finite.bound65' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Finite.bound68' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Finite.bound69' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Finite.bound87' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Finite.bound94' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Paint.ordinary_wf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Paint.simulate_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Three.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Three.bound68' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Three.bound94' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Three.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Reserve.prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Reserve.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Reserve.simulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Two.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Two.bound61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Two.bound65' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Two.bound69' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Two.strict65' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Two.strict69' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Two.fixed61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Two.bound87' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Two.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Records.literals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Records.index_order' does not depend on any axioms
+'Church.Records.bb87' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Records.bb94' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.Two.ends (n : Nat) (t : T) : Acc (Game.Next n 2) t
+Church.Two.bound87 : ∃ p, Results.ClosedBound (Beta.candidate 2) 87 p 11
+Church.Three.bound94 : ∃ p, Results.ClosedBound (Beta.candidate 3) 94 p 12
+Church.Records.review87 :
+  Beta.encode (Beta.candidate 2) =
+      List.map (fun ch => ch == '1')
+        "010001010101010101101010000000000101010101101111011110111011010101010100000011100111010".toList ∧
+    Beta.Closed (Beta.candidate 2) ∧
+      Beta.bits (Beta.candidate 2) = 87 ∧
+        ∃ p,
+          Beta.Red (Beta.candidate 2) (Beta.C p) ∧
+            Beta.Closed (Beta.C p) ∧
+              Beta.Normal (Beta.C p) ∧
+                Beta.bits (Beta.C p) = 5 * p + 6 ∧ 2 ^ Buchholz.CountableOT.iter (Readout.tower 11).F 4 4 ≤ p
+'Church.Records.review87' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.Records.bb87 : Records.BBLower 87 (Records.target 11)
+Church.Records.bb94 : Records.BBLower 94 (Records.target 12)
+Church.Two.direct (a : Buchholz.CountableOT) :
+  Beta.Closed (emit 2 (Stairs.program a)) ∧
+    ∀ (n : Nat), ∃ p, Beta.HasAnswer ((emit 2 (Stairs.program a)).app (Beta.C n)) p ∧ (n + 2) ^ a.F (n + 2) ≤ p
+Church.Three.direct (a : Buchholz.CountableOT) :
+  Beta.Closed (emit 3 (Stairs.program a)) ∧
+    ∀ (n : Nat), ∃ p, Beta.HasAnswer ((emit 3 (Stairs.program a)).app (Beta.C n)) p ∧ (n + 2) ^ a.F (n + 2) ≤ p
+Church.Two.bound61 {n : Nat} (hn : 7 ≤ n) : ∃ p, Results.FunctionBound (Beta.linear 2) 61 n p (n - 5)
+Church.Two.bound65 {n : Nat} (hn : 7 ≤ n) : ∃ p, Results.FunctionBound (Beta.extra (Beta.linear 2)) 65 n p (n - 5)
+Church.Three.bound68 {n : Nat} (hn : 6 ≤ n) : ∃ p, Results.FunctionBound (Beta.linear 3) 68 n p (n - 4)
+Church.Two.bound69 {n : Nat} (hn : 3 ≤ n) : ∃ p, Results.FunctionBound (Beta.square 2) 69 n p n
+'Church.Flat.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Flat.Sources.first83' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Flat.Sources.second83' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Flat.Sources.afterOne83' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Flat.Sources.afterTwo83' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Flat.Sources.third84' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Placement.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Flat.Sources.bb83' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Flat.Sources.order83' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Trade.simulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Trade.trade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Trade.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Trade.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Trade.lex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Trade.twins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.TradeGap.spend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.TradeGap.beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Cross.simulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Cross.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Cross.literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Cross.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Cross.podium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Cross.twins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Third.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Third.improves' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.Flat.Sources.bb83 : Records.BBLower 83 (5 * 2 ^ 2 ^ Flat.lower + 6)
+Church.Feedback.upper {x n : Nat} (hx : 4 ≤ x) (hn : 2 ≤ n) (lt : n < x) :
+  Feedback.Below ((Beta.linear 1).app (Beta.C n)) (Flat.U x)
+Church.Feedback.feedback {x : Nat} {v : Beta.T} (hx : 4 ≤ x) (p : Feedback.Below v x) (i : Nat) :
+  Feedback.Below (Beta.iter (Beta.linear 1) i v) (Readout.iter Flat.U i x)
+Church.Feedback.whole_family {n i : Nat} (hi : i ≤ 16382) (hn : 2 ≤ n) (lt : n < 6) :
+  ∃ p q,
+    Beta.HasAnswer Flat.Sources.power p ∧
+      Beta.HasAnswer (Beta.iter (Beta.linear 1) i (Beta.C n)) q ∧ 2 ^ 2 ^ Beta.bits (Beta.C q) < p
+Church.Feedback.bound82 : ∃ q, Beta.HasAnswer Feedback.wiki82 q ∧ Beta.bits (Beta.C q) < Flat.lower
+Church.Feedback.gap83 :
+  ∃ p q,
+    Beta.HasAnswer Flat.Sources.power p ∧
+      Beta.HasAnswer Feedback.wiki82 q ∧
+        5 * 2 ^ 2 ^ Flat.lower + 6 ≤ Beta.bits (Beta.C p) ∧
+          2 ^ 2 ^ Beta.bits (Beta.C q) < Beta.bits (Beta.C p) ∧ Beta.bits (Beta.C q) < Beta.bits (Beta.C p)
+Church.Feedback.review83vs82 :
+  Beta.encode Flat.Sources.power =
+      List.map (fun ch => ch == '1')
+        "01000101010101011010000000000101010101101111011110111011010101010100000011100111010".toList ∧
+    Beta.encode Feedback.wiki82 =
+        List.map (fun ch => ch == '1')
+          "0100010110000101010101100000000001010101101111011101101010101010100000011100111010".toList ∧
+      Beta.Closed Flat.Sources.power ∧
+        Beta.bits Flat.Sources.power = 83 ∧
+          Beta.Closed Feedback.wiki82 ∧
+            Beta.bits Feedback.wiki82 = 82 ∧
+              ∃ p q,
+                Beta.HasAnswer Flat.Sources.power p ∧
+                  Beta.HasAnswer Feedback.wiki82 q ∧
+                    5 * 2 ^ 2 ^ Flat.lower + 6 ≤ Beta.bits (Beta.C p) ∧
+                      2 ^ 2 ^ Beta.bits (Beta.C q) < Beta.bits (Beta.C p) ∧ Beta.bits (Beta.C q) < Beta.bits (Beta.C p)
+'Church.Flat.Sources.bb83' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Feedback.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Feedback.feedback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Feedback.whole_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Feedback.bound82' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Feedback.gap83' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Feedback.review83vs82' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.One.review81 :
+  Beta.encode (Beta.candidate 1) =
+      List.map (fun ch => ch == '1')
+        "01000101010101010110101000000000010101011011110111011010101010100000011100111010".toList ∧
+    Beta.encode One.source81 =
+        List.map (fun ch => ch == '1')
+          "010001010101010110100000000001010101101111011101101010101010000001110011100111010".toList ∧
+      Beta.encode Feedback.wiki82 =
+          List.map (fun ch => ch == '1')
+            "0100010110000101010101100000000001010101101111011101101010101010100000011100111010".toList ∧
+        Beta.Closed (Beta.candidate 1) ∧
+          Beta.bits (Beta.candidate 1) = 80 ∧
+            Beta.Closed One.source81 ∧
+              Beta.bits One.source81 = 81 ∧
+                Beta.Closed Feedback.wiki82 ∧
+                  Beta.bits Feedback.wiki82 = 82 ∧
+                    ∃ a b c,
+                      Beta.HasAnswer (Beta.candidate 1) a ∧
+                        Beta.HasAnswer One.source81 b ∧
+                          Beta.HasAnswer Feedback.wiki82 c ∧
+                            One.up 43 (Beta.bits (Beta.C a)) < Beta.bits (Beta.C b) ∧
+                              One.up 915 (Beta.bits (Beta.C b)) < Beta.bits (Beta.C c) ∧
+                                One.up (One.up 4 256) (Beta.bits (Beta.C b)) < Beta.bits (Beta.C c) ∧
+                                  Beta.bits (Beta.C a) < Beta.bits (Beta.C b) ∧
+                                    Beta.bits (Beta.C b) < Beta.bits (Beta.C c)
+'Church.One.review81' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.Beta.Sixty.review61 :
+  Beta.encode Beta.Sixty.wiki =
+      List.map (fun ch => ch == '1') "0100010110101000011001100000000101011011101100000011100111010".toList ∧
+    Beta.encode Beta.Sixty.triple =
+        List.map (fun ch => ch == '1') "0100011010000101011000000001010110111011000000111001110101010".toList ∧
+      Beta.Closed Beta.Sixty.wiki ∧
+        Beta.bits Beta.Sixty.wiki = 61 ∧
+          Beta.Closed Beta.Sixty.triple ∧
+            Beta.bits Beta.Sixty.triple = 61 ∧
+              ∃ p q,
+                Beta.HasAnswer Beta.Sixty.wiki p ∧
+                  Beta.Red Beta.Sixty.triple (Beta.Sixty.tree q).lam ∧
+                    Beta.Closed (Beta.Sixty.tree q).lam ∧
+                      Beta.Normal (Beta.Sixty.tree q).lam ∧
+                        2 ^ 2 ^ 2 ^ Beta.bits (Beta.C p) < Beta.bits (Beta.Sixty.tree q).lam
+'Church.Beta.Sixty.review61' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.Beta.Sixty.ignore_input (a : Beta.T) :
+  Beta.bits Beta.Sixty.triple.lam = 63 ∧ Beta.Red (Beta.Sixty.triple.lam.app a) Beta.Sixty.triple
+'Church.Beta.Sixty.ignore_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.Shared.review82 :
+  Beta.encode Shared.source =
+      List.map (fun ch => ch == '1')
+        "0100010110011000011001101100000000001010101011011110111101110110100000011100111010".toList ∧
+    Beta.Closed Shared.source ∧
+      Beta.bits Shared.source = 82 ∧
+        Beta.encode Feedback.wiki82 =
+            List.map (fun ch => ch == '1')
+              "0100010110000101010101100000000001010101101111011101101010101010100000011100111010".toList ∧
+          Beta.Closed Feedback.wiki82 ∧
+            Beta.bits Feedback.wiki82 = 82 ∧
+              ∃ p a b c d,
+                Beta.HasAnswer Feedback.wiki82 p ∧
+                  Beta.HasAnswer (Flat.Sources.mixed 1) a ∧
+                    Beta.HasAnswer Shared.source b ∧
+                      Beta.HasAnswer Flat.Sources.power c ∧
+                        Beta.HasAnswer Flat.Sources.ternary d ∧
+                          2 ^ 2 ^ Beta.bits (Beta.C p) < Beta.bits (Beta.C a) ∧
+                            Beta.bits (Beta.C a) < Beta.bits (Beta.C b) ∧
+                              Beta.bits (Beta.C b) < Beta.bits (Beta.C c) ∧ Beta.bits (Beta.C b) < Beta.bits (Beta.C d)
+'Church.Shared.review82' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.Beta.Brackets.review :
+  Beta.encode Beta.Brackets.other =
+      List.map (fun ch => ch == '1')
+        "0100010110011000010110101100000000001010101011011110111101110110100000011100111010".toList ∧
+    Beta.Closed Beta.Brackets.other ∧ Beta.bits Beta.Brackets.other = 82 ∧ Beta.Brackets.Diverges Beta.Brackets.other
+'Church.Beta.Brackets.review' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.Beta.Melo.certified (i : Nat) :
+  Beta.Closed (Beta.Melo.family i) ∧
+    Beta.bits (Beta.Melo.family i) = 47 + 4 * i ∧
+      Beta.HasAnswer (Beta.Melo.family i) (Beta.Melo.answer i) ∧ Beta.Melo.answer i < Beta.Melo.answer (i + 1)
+'Church.Beta.Melo.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.Beta.Melo.review :
+  Beta.Melo.Literal Beta.Melo.wiki47 47 "01000101101010000001011001101100000011100111010" ∧
+    Beta.Melo.Literal Beta.Melo.wiki49 49 "0100011010000110011000000101101100000011100111010" ∧
+      Beta.Melo.Literal Beta.Melo.small51 51 "010001011001101010000001011001101100000011100111010" ∧
+        Beta.Melo.Literal (Beta.Melo.family 1) 51 "010001011010100000010110011001101100000011100111010" ∧
+          Beta.Melo.Literal (Beta.Melo.family 2) 55 "0100010110101000000101100110011001101100000011100111010" ∧
+            Beta.Melo.Literal (Beta.Melo.family 3) 59 "01000101101010000001011001100110011001101100000011100111010" ∧
+              Beta.HasAnswer Beta.Melo.wiki47 (Beta.Melo.answer 0) ∧
+                Beta.HasAnswer Beta.Melo.wiki49 Beta.Melo.old ∧
+                  Beta.HasAnswer Beta.Melo.small51 Beta.Melo.middle ∧
+                    Beta.HasAnswer (Beta.Melo.family 1) (Beta.Melo.answer 1) ∧
+                      Beta.HasAnswer (Beta.Melo.family 2) (Beta.Melo.answer 2) ∧
+                        Beta.HasAnswer (Beta.Melo.family 3) (Beta.Melo.answer 3) ∧
+                          Beta.Melo.tower (Beta.bits (Beta.C Beta.Melo.old)) < Beta.bits (Beta.C Beta.Melo.middle) ∧
+                            Beta.bits (Beta.C Beta.Melo.middle) < Beta.bits (Beta.C (Beta.Melo.answer 1)) ∧
+                              Beta.Melo.answer 1 < Beta.Melo.answer 2 ∧ Beta.Melo.answer 2 < Beta.Melo.answer 3
+'Church.Beta.Melo.review' depends on axioms: [propext, Classical.choice, Quot.sound]
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 4982 declarations with no errors

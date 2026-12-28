@@ -113,3 +113,8 @@ open Church
 #print axioms Church.Shared.review82
 #check Church.Beta.Brackets.review
 #print axioms Church.Beta.Brackets.review
+
+#check Church.Beta.Melo.certified
+#print axioms Church.Beta.Melo.certified
+#check Church.Beta.Melo.review
+#print axioms Church.Beta.Melo.review

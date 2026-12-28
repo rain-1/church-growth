@@ -11,3 +11,4 @@ import Church.One
 import Church.Sixty
 import Church.Shared
 import Church.Brackets
+import Church.Melo

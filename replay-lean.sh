@@ -33,4 +33,6 @@ lake env leanexport Church -- \
   Church.Beta.Sixty.ignore_input \
   Church.Shared.review82 \
   Church.Beta.Brackets.review \
+  Church.Beta.Melo.certified \
+  Church.Beta.Melo.review \
   | lake env nanoda_bin nanoda.json
