@@ -1,5 +1,7 @@
 # Church Growth
 
+**[Lean proofs of all six bounds](reports/355-lean.md)** · The 61-, 65-, 68- and 69-bit functions and the 87- and 94-bit closed programs now have kernel-checked normalization and growth proofs. A [new local termination argument](reports/356-reserves.md) needs just three reserve numbers per node. [Exact BLC and BBλ witnesses](Church/Records.lean) · [Two copies](Church/Two.lean) · [Three copies](Church/Three.lean) · Run `lake build` and `lake env lean Audit.lean`. [Full replay with Nanoda](replay-lean.sh) checks the exported bounds independently.
+
 **[Two copies reach a Buchholz diagonal](reports/354-launch.md)** · The 61-bit function reaches the diagonal with a shift of five. A strict 69-bit program reaches it at the same input. The 87-bit launch reaches $\psi_0(\Omega_{11})$ and the 94-bit launch reaches $\psi_0(\Omega_{12})$. These lower bounds use [our explicit sequences](reports/352-branches.md). [How the copy works](reports/353-stairs.md) · [Compile BLC](buchholz_blc.py) · [Branch compiler](hydra_buchholz.py) · [Independent replay](check_buchholz.py) · Run `python3 -m unittest test_buchholz`.
 
 **[An 87-bit BBλ candidate](reports/350-audit.md)** · Two implementations replay the start of the calculation. A handwritten comparison puts the normal form above the wiki's 82-bit example. [Original bound](reports/349-closed.md) · [Independent replay](verify_87.py) · [Tests](test_hydra_87.py) · Run `python3 verify_87.py`.

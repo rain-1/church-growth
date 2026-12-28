@@ -1,5 +1,7 @@
 # 354. A 61-bit program reaches a Buchholz diagonal
 
+> **Lean update.** [Report 355](355-lean.md) gives the checked results, proof files and replay commands. The original account follows.
+
 The [61-bit program](340-paths.md) reaches the diagonal of [352](352-branches.md) with an input shift of five. A strict 69-bit program reaches it on the **same input**. We also obtain a bound at a particular index above Bachmann–Howard for [the 87-bit closed candidate](349-closed.md).
 
 These are handwritten lower bounds with replayable finite projections. The ordinal labels use the explicit branch rule of 352. We make no claim of matching numerical functions defined with different fundamental sequences.

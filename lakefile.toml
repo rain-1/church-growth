@@ -1,0 +1,6 @@
+name = "church-growth"
+version = "0.1.0"
+defaultTargets = ["Church"]
+
+[[lean_lib]]
+name = "Church"

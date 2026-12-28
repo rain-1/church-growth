@@ -1,5 +1,7 @@
 # 353. Two copies can carry a Buchholz context
 
+> **Lean update.** [Report 355](355-lean.md) gives the checked results, proof files and replay commands. The original account follows.
+
 **The third copy is unnecessary for this simulation.** A positive leaf can carry a copy of an arbitrarily long segment of its own computation, including every waiting branch. We first make a mark at each position. We then use a mark two steps ahead to move the copy forward one step. Two decrement links per move suffice.
 
 [Patcail's Lambda Calculus Hydra Proof, part 2](https://docs.google.com/document/d/1xlzaEQGarqnCocf4R2UWfqE3ck8YF_P32CmYxGXLhAI/export?format=pdf#page=17) develops context replication for three copies, a fixed branching parameter and a paired-sequence hydra. The last page asks about the two-copy operator. We adapt that idea to both operators, including base two. A staircase makes jumps between indices possible. Spare leaves pay for a branch request that changes between calls. We use [the ordinal terms and cofinal sequences of 352](352-branches.md) directly.

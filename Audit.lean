@@ -1,0 +1,62 @@
+import Church
+
+open Church
+#print axioms Buchholz.ot_wf
+#print axioms Buchholz.step_limit
+#print axioms Buchholz.diagonal_cofinal
+#print axioms Buchholz.CountableOT.F_bounds
+#print axioms Beta.candidate_literal
+#print axioms Beta.source_sizes
+#print axioms Run.basicProjection
+#print axioms Run.projection
+#print axioms Run.pruneStrict
+#print axioms Run.mass_credit
+#print axioms Run.bonus
+#print axioms Height.uniform_ceiling
+#print axioms launch87
+#print axioms launch94
+#print axioms Stairs.holes
+#print axioms Stairs.compiler
+#print axioms Stairs.direct
+#print axioms start_small
+#print axioms observation_iff_accessible
+#print axioms Finite.realizes
+#print axioms Finite.bound61
+#print axioms Finite.bound65
+#print axioms Finite.bound68
+#print axioms Finite.bound69
+#print axioms Finite.bound87
+#print axioms Finite.bound94
+#print axioms Paint.ordinary_wf
+#print axioms Paint.simulate_pos
+#print axioms Three.total
+#print axioms Three.bound68
+#print axioms Three.bound94
+#print axioms Three.direct
+#print axioms Reserve.prices
+#print axioms Reserve.positive
+#print axioms Reserve.simulate
+#print axioms Two.ends
+#print axioms Two.bound61
+#print axioms Two.bound65
+#print axioms Two.bound69
+#print axioms Two.strict65
+#print axioms Two.strict69
+#print axioms Two.fixed61
+#print axioms Two.bound87
+#print axioms Two.direct
+#print axioms Records.literals
+#print axioms Records.index_order
+#print axioms Records.bb87
+#print axioms Records.bb94
+#check Two.ends
+#check Two.bound87
+#check Three.bound94
+#check Records.bb87
+#check Records.bb94
+#check Two.direct
+#check Three.direct
+#check Two.bound61
+#check Two.bound65
+#check Three.bound68
+#check Two.bound69

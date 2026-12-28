@@ -1,5 +1,7 @@
 # 352. A cofinal branch rule for Buchholz terms
 
+> **Lean update.** [Report 355](355-lean.md) gives the checked results, proof files and replay commands. The original account follows.
+
 [351](351-collapse.md) located our previous lower bounds below Bachmann–Howard. The next question is whether the lambda terms can manipulate the collapsing expressions themselves. We will use the two operators
 
 ~~~text

@@ -354,5 +354,10 @@
 350. [An independent replay of the 87 bits](350-audit.md) retains 15 principal items, compares with the wiki's 82-bit entry and gives a separate checker.
 351. [Where the levels sit below Bachmann–Howard](351-collapse.md) identifies the limit of our indices and compares it to Buchholz's $\psi_0(\Omega_\omega)$.
 352. [A cofinal branch rule for Buchholz terms](352-branches.md) uses repeated substitutions at a collapsing operation and proves order, normality and cofinality.
+     [352a. Why the finite-index descent must end](352a-accessibility.md) proves global well-foundedness in Lean by restricting the visible arguments and then eliminating that restriction.
 353. [Two copies can carry a Buchholz context](353-stairs.md) compiles arbitrary finite-index countable terms into both lambda operators. A staircase handles jumps in the indices.
 354. [A 61-bit program reaches a Buchholz diagonal](354-launch.md) gives the function bounds, sharper 87- and 94-bit launches, and a matching ceiling on labels along long paths.
+355. [Lean proofs of the six Church growth bounds](355-lean.md) links the checked BLC literals, full β-normalization, ordinal simulations, both BBλ witnesses and a compiler for arbitrary countable terms.
+     [355a. Strict pruning](355a-strict.md) prices every removed subtree.
+     [355b. A depth test](355b-depth.md) proves a family of termination results by logical relations.
+356. [Three local numbers suffice for the two-copy hydra](356-reserves.md) replaces the global path calculation at arity three with a local invariant and removes sibling raises.
