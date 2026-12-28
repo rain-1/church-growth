@@ -46,4 +46,42 @@ lake env leanexport Bridge -- \
   Church.Records.literals \
   Church.Buchholz.uniform_step \
   Church.Buchholz.F_strict \
+  Bridge.Control.ceiling61 \
+  Bridge.Control.Chain.duration \
+  Bridge.Control.Chain.readout \
+  Bridge.Peano.first \
+  Bridge.Peano.plain_iff \
+  Bridge.Peano.cons_value \
+  Bridge.Peano.BW_zero \
+  Bridge.Peano.BW_successor \
+  Bridge.Peano.BW_limit \
+  Bridge.Peano.shift \
+  Bridge.Peano.saves \
+  Bridge.Peano.saves_BW \
+  Bridge.Peano.dominates \
+  Bridge.Peano.below_epsilon \
+  Church.Beta.Red.confluent \
+  Church.Beta.Red.normal_unique \
+  Church.Beta.Red.path \
+  Church.Beta.Path.bound61 \
+  Bridge.Peano.length_gt \
+  Bridge.Peano.slow \
+  Bridge.Peano.no_selector \
+  Bridge.Control.ceiling_prefix \
+  Bridge.Control.ceiling_towers \
+  Bridge.Control.Chain.towers \
+  Bridge.Control.source \
+  Bridge.Control.power_literal \
+  Bridge.Control.power_launch \
+  Bridge.Control.power_zero \
+  Bridge.Control.answer_power \
+  Bridge.Control.power_strict_source \
+  Bridge.Control.power_strict \
+  Bridge.Control.beat_at \
+  Bridge.Control.beyond_upper \
+  Bridge.Control.compare_clocks \
+  Bridge.Control.Chain.pay \
+  Bridge.Control.linear_prefix \
+  Bridge.Control.square_at \
+  Bridge.Control.square_vs_linear \
   | nanoda_bin ../nanoda.json

@@ -364,3 +364,9 @@
 357. [The second row is Bachmann–Howard](357-buchholz.md) constructs Buchholz's collapsing functions in Lean and identifies all positive finite levels, including the 87- and 94-bit witnesses.
      [357a. How to round a collapse argument](357a-rounding.md) proves the notation order covers every ordinal below $\psi_0(\Omega_\omega)$.
 358. [The smaller notation pays for the comparison](358-uniform.md) gives a uniform pointwise comparison rule and proves the 61-bit function eventually beats every fixed row below that endpoint.
+359. [An upper bound for the 61-bit hydra](359-upper.md) represents contractions and internal label changes by unary chains and bounds the cost of the descent. The tree argument is handwritten.
+     [359a. Two ways to spend the same four bits](359a-race.md) separates the running maxima of two 65-bit programs and compares the winner with a strict quadratic 69-bit program.
+     [359b. Put the decrement counter in the length of a chain](359b-linear.md) improves the bound from quadratic to linear in the argument of the diagonal and separates the quadratic clock from both linear programs.
+360. [Peano arithmetic cannot prove infinitely many successes](360-pa.md) uses a published bounding theorem and a Lean proof that covers every successful β-path.
+     [360a. Extracting a PA comparison before the output is printed](360a-shift.md) proves the exact shift to the Buchholz–Wainer convention and bounds the internal saved count.
+361. [The 76-bit question is a binary game](361-j.md) reduces all bounded repetitions to two, traps the first failure if it exists and rules out a class of ancestor priorities. Input four remains open.

@@ -1,5 +1,11 @@
 # Church Growth
 
+**[PA cannot prove infinitely many successes](reports/360-pa.md)** · The 61-bit program has a full normal form on every Church input. PA proves each individual instance. Yet it cannot prove that successful inputs are unbounded. Even the shortest successful β-path eventually exceeds every PA-provably computable time budget. [The shift at ε₀](reports/360a-shift.md) · [Lean comparison](OrdinalBridge/Bridge/Speed.lean) · [Verification boundary](OrdinalBridge/README.md)
+
+**[A linear bound for the 61-bit program](reports/359b-linear.md)** · With our Buchholz diagonal E, $E(n-5)<p(n)<E(10n+2)$ for $n\ge7$. [The tree rank](reports/359-upper.md) and [two ways to spend four bits](reports/359a-race.md) separate running maxima at three starting heights. The tree arguments are handwritten. Lean verifies the numerical consequences given a rank chain. [Finite checks](linear_paint.py) · [Lean comparison](OrdinalBridge/Bridge/Race.lean)
+
+**[The 76-bit mystery reduces to one binary game](reports/361-j.md)** · Fix every numeral at two and vary only the height. The same positive-totality question covers 125,971 marked sources. Input four remains open. [Replay the projections and the obstruction to ancestor priorities](hydra_universal.py)
+
 **[Lean proves the Bachmann–Howard comparison](reports/357-buchholz.md)** · The 61-bit program beats $F_{\mathrm{BH}}(n)$ for every $n\ge7$ under our sequences. It eventually beats [every fixed row](reports/358-uniform.md) below $\psi_0(\Omega_\omega)$. The 87- and 94-bit witnesses reach $B_{11}$ and $B_{12}$, with $\mathrm{BH}=B_2<B_{11}<B_{12}$. [Why the notation has no gaps](reports/357a-rounding.md) · [Lean statements](OrdinalBridge/Bridge/Endpoint.lean) · [Numerical bounds](OrdinalBridge/Bridge/Beyond.lean) · [Independent replay](OrdinalBridge/README.md)
 
 **[Lean proofs of all six bounds](reports/355-lean.md)** · The 61-, 65-, 68- and 69-bit functions and the 87- and 94-bit closed programs now have kernel-checked normalization and growth proofs. A [new local termination argument](reports/356-reserves.md) needs just three reserve numbers per node. [Exact BLC and BBλ witnesses](Church/Records.lean) · [Two copies](Church/Two.lean) · [Three copies](Church/Three.lean) · Run `lake build` and `lake env lean Audit.lean`. [Full replay with Nanoda](replay-lean.sh) checks the exported bounds independently.
@@ -8,7 +14,7 @@
 
 **[An 87-bit BBλ candidate](reports/350-audit.md)** · Two implementations replay the start of the calculation. A handwritten comparison puts the normal form above the wiki's 82-bit example. [Original bound](reports/349-closed.md) · [Independent replay](verify_87.py) · [Tests](test_hydra_87.py) · Run `python3 verify_87.py`.
 
-**[Where the levels sit below Bachmann–Howard](reports/351-collapse.md)** · Each level corresponds to one block of ordinal addresses. Their limit is $\vartheta(\Omega^\Omega\cdot\omega)$. This identifies the earlier Veblen bounds. The new Buchholz construction goes further. The true growth rate is open.
+**[Where the levels sit below Bachmann–Howard](reports/351-collapse.md)** · Each level corresponds to one block of ordinal addresses. Their limit is $\vartheta(\Omega^\Omega\cdot\omega)$. This identifies the earlier Veblen bounds. The new Buchholz construction goes further. [The newer bounds](reports/359b-linear.md) locate its growth up to a linear change of input.
 
 **[The 61-bit hydra reaches the large Veblen ordinal at six](reports/347-levels.md)** · A high label turns a returned tree into a new ordinal position. Each extra input makes another level available. [Ordinal arithmetic](reports/345-klammer.md) · [Compiler proof](reports/346-trigger.md) · [Strict comparison with the previous bound](reports/348-barriers.md) · [Census](results/hydra-klammer.csv) · Run `python3 hydra_klammer.py`.
 
@@ -329,4 +335,4 @@ Python 3.13 standard library. Run from a checkout on goblin.
 
 The census overwrites results by default. Use --output with a different folder for experiments. The individual program command prints the same fields as a census row. The stack evaluator limits shared states, so a larger input can be much harder than a very large answer represented compactly.
 
-The BLC utilities and normal-form counters come from [Lambweh at c14ede9](https://github.com/rain-1/lambweh/tree/c14ede9). The positive-input prover adapts its iterate_classes.py, free-variable calculation and numeral recognizer to a universally quantified input. This repo runs independently. The proofs rely on the Python implementations and mathematical arguments. No Lean verification is claimed.
+The BLC utilities and normal-form counters come from [Lambweh at c14ede9](https://github.com/rain-1/lambweh/tree/c14ede9). The positive-input prover adapts its iterate_classes.py, free-variable calculation and numeral recognizer to a universally quantified input. This repo runs independently. The exploratory census relies on Python implementations and mathematical arguments. The [Lean library](reports/355-lean.md) and [ordinal bridge](OrdinalBridge/README.md) check the individual theorems listed there.

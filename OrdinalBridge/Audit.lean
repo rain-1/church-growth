@@ -52,3 +52,52 @@ import Bridge
 #print axioms Church.Records.literals
 #print axioms Church.Buchholz.uniform_step
 #print axioms Church.Buchholz.F_strict
+
+#check Bridge.Control.ceiling61
+#check Bridge.Peano.below_epsilon
+#check Bridge.Peano.length_gt
+#check Bridge.Peano.no_selector
+
+#print axioms Bridge.Control.ceiling61
+#print axioms Bridge.Control.Chain.duration
+#print axioms Bridge.Control.Chain.readout
+#print axioms Bridge.Peano.first
+#print axioms Bridge.Peano.plain_iff
+#print axioms Bridge.Peano.cons_value
+#print axioms Bridge.Peano.BW_zero
+#print axioms Bridge.Peano.BW_successor
+#print axioms Bridge.Peano.BW_limit
+#print axioms Bridge.Peano.shift
+#print axioms Bridge.Peano.saves
+#print axioms Bridge.Peano.saves_BW
+#print axioms Bridge.Peano.dominates
+#print axioms Bridge.Peano.below_epsilon
+#print axioms Church.Beta.Red.confluent
+#print axioms Church.Beta.Red.normal_unique
+#print axioms Church.Beta.Red.path
+#print axioms Church.Beta.Path.bound61
+#print axioms Bridge.Peano.length_gt
+#print axioms Bridge.Peano.slow
+#print axioms Bridge.Peano.no_selector
+
+#check Bridge.Control.compare_clocks
+#print axioms Bridge.Control.ceiling_prefix
+#print axioms Bridge.Control.ceiling_towers
+#print axioms Bridge.Control.Chain.towers
+#print axioms Bridge.Control.source
+#print axioms Bridge.Control.power_literal
+#print axioms Bridge.Control.power_launch
+#print axioms Bridge.Control.power_zero
+#print axioms Bridge.Control.answer_power
+#print axioms Bridge.Control.power_strict_source
+#print axioms Bridge.Control.power_strict
+#print axioms Bridge.Control.beat_at
+#print axioms Bridge.Control.beyond_upper
+#print axioms Bridge.Control.compare_clocks
+
+#check Bridge.Control.linear_prefix
+#check Bridge.Control.square_vs_linear
+#print axioms Bridge.Control.Chain.pay
+#print axioms Bridge.Control.linear_prefix
+#print axioms Bridge.Control.square_at
+#print axioms Bridge.Control.square_vs_linear
