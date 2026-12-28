@@ -3,7 +3,7 @@ import Bridge.Confluence
 import Church.Records
 
 /-! The 87-bit submission and the separate comparison with Patcail's
-90-bit term. Only the comparison needs the rank certificate below. -/
+90-bit term. Bridge.Ranking proves the rank certificate below. -/
 namespace Bridge.Review
 open Church Church.Beta Church.Beta.T Church.Buchholz
 
@@ -42,7 +42,7 @@ theorem answer90 : ∃ m, Run 2 3 (start 4) m ∧ HasAnswer pat90 (2^(2^m)) := b
   obtain ⟨m,r⟩ := Three.observed (n:=2) (by decide) (Church.T.atom 4)
   exact ⟨m,r,readout (launch90.trans (r.answer (by decide)).1)⟩
 
-/-- Unformalized part of report 373. m counts saves, k counts moves. -/
+/-- Tree-ranking obligation of report 373. See Bridge.Review.rank90. m counts saves, k counts moves. -/
 def Rank90 : Prop :=
   ∀ m, Run 2 3 (start 4) m → ∃ (a : CountableOT) (k : ℕ),
     Control.Chain 2 a 4 k ∧ a.val < (Readout.tower 11).val ∧ m ≤ k

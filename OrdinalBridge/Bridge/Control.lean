@@ -123,7 +123,7 @@ private theorem exp_pay (hi : (Readout.tower 1).val ≤ a.val)
   _ ≤ 2^(a.F x) := Nat.pow_le_pow_right (by decide) (jump hi hx)
   _ ≤ a.F (a.F x) := lower hi (by have := (a.F_bounds x (by omega)).1; omega)
 
-private theorem inherit_bound (desc : b.val < a.val)
+theorem inherit_bound (desc : b.val < a.val)
     (pay : cost b.val + 1 ≤ y) (hy : 2 ≤ y) : (up b).F y ≤ a.F y := by
   rcases above_cut desc with l | e
   · exact (F_strict (a:=a) (d:=up b) l hy ((cost_up _).trans pay)).le
@@ -270,8 +270,8 @@ theorem linear_prefix {t v : ℕ} (hn : 7 ≤ n) (ht : 1 ≤ t) (tv : t ≤ v) (
   exact ⟨b.trans_lt ((h.pay (by omega) fit m mk 2).trans_le eight),
     (mono b).trans_lt ((h.pay (by omega) fit m mk 3).trans_le ten)⟩
 
-/-- Numerical part of the 90-bit comparison. The rank assignment for
-the three-copy run is a handwritten premise, not a result of this lemma. -/
+/-- Numerical part of the 90-bit comparison. Bridge.Ranking constructs
+the required chain from a run of the three-copy game. -/
 theorem Chain.below87 (h : Chain 2 a 4 k)
     (top : a.val < (Readout.tower 11).val) (m : ℕ) (mk : m ≤ k) :
     2^(2^m) < CountableOT.iter (Readout.tower 11).F 3 4 := by

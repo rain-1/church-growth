@@ -139,6 +139,10 @@ def check_90(root):
     """Check the separate 90-bit reference term and its height-four clock."""
     code = (root / "OrdinalBridge/Bridge/Review.lean").read_text(encoding="utf-8")
     bits, = re.findall(r'"([01]{90})"', code)
+    joint = (root / "OrdinalBridge/Bridge/Ranking.lean").read_text(encoding="utf-8")
+    statement = joint.split("theorem review87vs90 :", 1)[1].split(":=", 1)[0]
+    require(re.findall(r'"([01]+)"', statement) == [BITS, bits],
+            "joint comparison literals")
     p = parse(bits)
     require(encode(p) == bits and wiki(p) == r"(\11(\\\\1444321)1111)(\\2(21))",
             "90-bit reference term")
@@ -163,7 +167,7 @@ def main():
     if root is not None:
         check_sources(root)
         check_90(root)
-        print("Matched the 90-bit reference term and its height-four launch.")
+        print("Matched both comparison literals and the 90-bit height-four launch.")
         print("Matched the 87-bit literals in Beta.lean and Records.lean.")
     for n in range(65):
         body = 1

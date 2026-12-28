@@ -110,3 +110,31 @@ import Bridge
 #print axioms Bridge.Review.launch90
 #print axioms Bridge.Review.answer90
 #print axioms Bridge.Review.compare90
+
+#check Bridge.TreeRank.rank_run
+#check Bridge.Review.rank90
+#check Bridge.Review.beats90
+#check Bridge.Review.review87vs90
+#check Bridge.Review.all_answers90
+#check Bridge.Review.gap90
+#check Bridge.Review.gap_bits
+#check Bridge.Review.compare_tree
+#check Bridge.Review.compare181
+#check Bridge.Review.compare_clock
+#print Bridge.Review.Outgrown
+#print axioms Bridge.TreeRank.simulate_five
+#print axioms Bridge.TreeRank.descent
+#print axioms Bridge.TreeRank.legal
+#print axioms Bridge.TreeRank.cost_ok
+#print axioms Bridge.TreeRank.rank_run
+#print axioms Bridge.Review.rank90
+#print axioms Bridge.Review.beats90
+#print axioms Bridge.Review.review87vs90
+#print axioms Bridge.Review.all_answers90
+#print axioms Bridge.Review.size90
+#print axioms Bridge.Review.request87
+#print axioms Bridge.Review.gap90
+#print axioms Bridge.Review.gap_bits
+#print axioms Bridge.Review.compare_tree
+#print axioms Bridge.Review.compare181
+#print axioms Bridge.Review.compare_clock

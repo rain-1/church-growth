@@ -91,4 +91,20 @@ lake env leanexport Bridge -- \
   Bridge.Review.launch90 \
   Bridge.Review.answer90 \
   Bridge.Review.compare90 \
+  Bridge.TreeRank.simulate_five \
+  Bridge.TreeRank.descent \
+  Bridge.TreeRank.legal \
+  Bridge.TreeRank.cost_ok \
+  Bridge.TreeRank.rank_run \
+  Bridge.Review.rank90 \
+  Bridge.Review.beats90 \
+  Bridge.Review.review87vs90 \
+  Bridge.Review.all_answers90 \
+  Bridge.Review.size90 \
+  Bridge.Review.request87 \
+  Bridge.Review.gap90 \
+  Bridge.Review.gap_bits \
+  Bridge.Review.compare_tree \
+  Bridge.Review.compare181 \
+  Bridge.Review.compare_clock \
   | lake env nanoda_bin ../nanoda.json
