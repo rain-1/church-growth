@@ -1,4 +1,4 @@
-"""Cross-check the bounded census of reports 375–377."""
+"""Cross-check the bounded census of reports 375–378."""
 import csv
 from collections import Counter
 from math import comb
@@ -59,7 +59,7 @@ class Short(unittest.TestCase):
         self.assertEqual(len(ledger), len(actual))
         self.assertEqual(actual, expected)
         for bits, target in [(83, (313545, 118676, 118674, 2, 0)),
-                             (86, (463094, 169489, 169486, 2, 1))]:
+                             (86, (463094, 169489, 169487, 2, 0))]:
             self.assertEqual(tuple(sum(int(r[k]) for r in ledger if int(r['bits']) <= bits)
                                    for k in ['total', 'numeral', 'below', 'equal', 'open']), target)
 
@@ -73,8 +73,12 @@ class Short(unittest.TestCase):
         lean = (ROOT / 'Church' / 'Flat.lean').read_text()
         self.assertCountEqual(re.findall(r'"([01]{80,})"', lean),
                               [r['blc'] for r in table if r['proof'].startswith('flat-')])
-        self.assertEqual([(r['bits'], r['proof']) for r in table if r['vs83'] == 'open'],
-                         [('86', 'three-copies')])
+        self.assertFalse(any(r['vs83'] == 'open' for r in table))
+        cross = (ROOT / 'Church' / 'Cross.lean').read_text()
+        self.assertEqual(re.findall(r'"([01]{86})"', cross),
+                         [r['blc'] for r in table if r['proof'] == 'cross'])
+        self.assertEqual([(r['bits'], r['vs83']) for r in table if r['proof'] == 'cross'],
+                         [('86', 'below')])
         by_path = {r['proof']: r['body'] for r in table if r['proof'] in
                    ('flat-first', 'flat-second', 'pair', 'seed', 'slot-3')}
         self.assertEqual(by_path, {
@@ -104,12 +108,36 @@ class Short(unittest.TestCase):
         self.assertEqual(compare(b, a), -1)
         self.assertEqual(compare(a, a), 0)
         self.assertEqual(compare(a, Direct(2, 4, 8)), -1)
-        self.assertIsNone(compare(a, Direct(3, 2, 2)))
         self.assertIsNone(compare(a, Direct(2, 3, 2**128+1)))
         self.assertEqual(compare(a, Direct(2, 2, 2**128+1)), 1)
         self.assertEqual(compare(Direct(3, 2, 2), Direct(3, 1, 2**128)), 1)
         with self.assertRaises(ValueError):
             compare(a, Direct(2, 0, 3))
+
+    def test_cross(self):
+        challenger = Direct(3, 2, 2)
+        for two in (Direct(2, 3, 2), Direct(2, 3, 3), Direct(2, 4, 2), Direct(2, 99, 7)):
+            for three in (challenger, Direct(3, 1, 2**128)):
+                self.assertEqual(compare(two, three), 1)
+                self.assertEqual(compare(three, two), -1)
+        for a, b in ((Direct(2, 2, 3), challenger),
+                     (Direct(2, 2, 2**128+1), Direct(3, 3, 2)),
+                     (Direct(2, 3, 2), Direct(3, 1, 2**128+1)),
+                     (Direct(2, 4, 2), Direct(3, 2, 3)),
+                     (Direct(2, 4, 2), Direct(3, 3, 2)),
+                     (Direct(4, 4, 2), challenger)):
+            self.assertIsNone(compare(a, b))
+            self.assertIsNone(compare(b, a))
+
+    def test_third(self):
+        for n in (2, 3, 42, 2**128, 2**5000):
+            self.assertEqual(compare(Direct(3, 2, n), Direct(2, 2, n)), 1)
+            self.assertEqual(compare(Direct(2, 2, n), Direct(3, 2, n)), -1)
+        for two, three in ((Direct(2, 1, 2**128), Direct(3, 2, 2)),
+                           (Direct(2, 2, 2**128), Direct(3, 3, 2)),
+                           (Direct(2, 1, 2**128+1), Direct(3, 3, 2))):
+            self.assertEqual(compare(three, two), 1)
+            self.assertEqual(compare(two, three), -1)
 
     def test_malformed(self):
         h = sh.operator(3, 2)

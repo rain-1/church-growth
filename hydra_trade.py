@@ -1,8 +1,8 @@
-"""Compare direct A_{3,c}(height, base) computations. See report 377.
+"""Compare direct A_{3,c}(height, base) computations. See reports 377–378.
 
 python3 hydra_trade.py 2 4 2 2 3 3
 The input is two triples of (copies, height, base). Only c=2,3 have
-unconditional termination here. Use a single shared H on both sides.
+unconditional termination here. The two sides may use different copy counts.
 """
 import argparse
 from typing import NamedTuple
@@ -43,7 +43,21 @@ def compare(left: Direct, right: Direct):
         if (any(type(i) is not int for i in term) or term.copies < 1
                 or term.height < 1 or term.base < 2):
             raise ValueError('need positive copies, positive height and base >= 2')
-    if left.copies != right.copies or left.copies not in (2, 3):
+    if left.copies not in (2, 3) or right.copies not in (2, 3):
+        return None
+    if left.copies != right.copies:
+        two, three = (left, right) if left.copies == 2 else (right, left)
+        # Cross.bridge beats this anchor for all two-copy heights >= 3.
+        # The recursive comparison uses the same-copy rules only.
+        if two.height >= 3 and compare(Direct(3, 2, 2), three) in (0, 1):
+            return 1 if two == left else -1
+        # Third.improves switches from three copies to two at height 2.
+        # The height/base steps of Trade.trade are identical for both
+        # copy counts. Spend steps above height 2 on the three-copy side,
+        # then switch and spend the remaining steps on the two-copy side.
+        if (two.height <= 2 <= three.height and
+                compare(Direct(2, three.height, three.base), two) in (0, 1)):
+            return 1 if three == left else -1
         return None
     if left.height == right.height:
         return (left.base > right.base) - (left.base < right.base)

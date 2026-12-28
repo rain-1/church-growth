@@ -1,6 +1,6 @@
 # 376. Three candidates below 87 bits
 
-> **Update.** [377](377-trade.md) proves in Lean that the 83-bit twins beat the 84-bit challenger. The linked tables now reflect this comparison. The following report preserves the original two open cases.
+> **Update.** [377](377-trade.md) proves in Lean that the 83-bit twins beat the 84-bit challenger. [378](378-cross.md) settles the 86-bit comparison and orders all three finalists. The linked tables now reflect both results. The following report preserves the original two open cases.
 
 We can vary the **whole application tree** around the operator from [the paper](../paper/README.md). We can also put a unary program at the marked position and let the rest of the tree feed its outputs back as inputs. This includes the earlier 82-bit example.
 

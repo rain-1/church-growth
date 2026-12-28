@@ -79,3 +79,11 @@ open Church
 #print axioms Trade.twins
 #print axioms TradeGap.spend
 #print axioms TradeGap.beyond
+#print axioms Cross.simulate
+#print axioms Cross.family
+#print axioms Cross.literal
+#print axioms Cross.bridge
+#print axioms Cross.podium
+#print axioms Cross.twins
+#print axioms Third.common
+#print axioms Third.improves

@@ -1,4 +1,4 @@
-"""Closed Church hydras through 86 bits. See reports 375–377.
+"""Closed Church hydras through 86 bits. See reports 375–378.
 
 python3 short_hydras.py --output results
 Paths are read outwards from the single distinguished leaf. The census
@@ -113,7 +113,7 @@ def parse_source(bits, op, n):
 
 
 def route(d, c, n, kind, path, h):
-    """Relation of a saturated source to the 83-bit twins, reports 376–377.
+    """Relation of a saturated source to the 83-bit twins, reports 376–378.
 
     Limited to this grammar and budget. Any new exceptional shape must
     be justified before the coverage claim can be extended.
@@ -131,10 +131,12 @@ def route(d, c, n, kind, path, h):
         if tail == (('R', 0),)*4 and h < 65537:
             order = compare(Direct(c, h, n), Direct(2, 4, 2))
             if order is None:
-                return 'open', 'three-copies'
+                return 'open', 'direct'
             if order == 0:
                 return 'equal', 'flat-clock'
             if order < 0:
+                if c == 3:
+                    return 'below', 'cross'
                 return 'below', 'linear' if h == n == 2 else 'flat-trade'
             raise AssertionError('new larger source')
         if c == 2 and n == h == 2:

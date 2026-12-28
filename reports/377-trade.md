@@ -1,5 +1,7 @@
 # 377. One extra level pays for every repetition
 
+> **Update.** [378](378-cross.md) resolves the 86-bit comparison by delaying the padding. The current comparator and tables include that result. Section 6 below records the earlier frontier.
+
 **Both 83-bit programs beat the 84-bit challenger.** We can order a whole family this way. For either fixed copy count $c=2$ or $c=3$, for positive heights and bases from 2 through $2^{128}$, **sort by height first and base second**. This compares the actual Church indices and therefore the unshared normal-form lengths.
 
 It was easy to pay for a single ternary step with a little extra space. The difficulty was paying for **all future steps**, since a positive move inserts new links that did not exist when we set up the simulation. The solution is to attach a short block of zeros to every argument. Whenever an ancestor is copied, that block produces a fresh block for the next link and supplies all the zeros that the current link needs. It can do this any number of times.
