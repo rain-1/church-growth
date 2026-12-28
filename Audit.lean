@@ -52,6 +52,8 @@ open Church
 #check Two.ends
 #check Two.bound87
 #check Three.bound94
+#check Records.review87
+#print axioms Records.review87
 #check Records.bb87
 #check Records.bb94
 #check Two.direct

@@ -84,4 +84,11 @@ lake env leanexport Bridge -- \
   Bridge.Control.linear_prefix \
   Bridge.Control.square_at \
   Bridge.Control.square_vs_linear \
-  | nanoda_bin ../nanoda.json
+  Bridge.Control.Chain.below87 \
+  Bridge.Review.all_answers87 \
+  Bridge.Review.literal90 \
+  Bridge.Review.source90 \
+  Bridge.Review.launch90 \
+  Bridge.Review.answer90 \
+  Bridge.Review.compare90 \
+  | lake env nanoda_bin ../nanoda.json

@@ -270,4 +270,21 @@ theorem linear_prefix {t v : ℕ} (hn : 7 ≤ n) (ht : 1 ≤ t) (tv : t ≤ v) (
   exact ⟨b.trans_lt ((h.pay (by omega) fit m mk 2).trans_le eight),
     (mono b).trans_lt ((h.pay (by omega) fit m mk 3).trans_le ten)⟩
 
+/-- Numerical part of the 90-bit comparison. The rank assignment for
+the three-copy run is a handwritten premise, not a result of this lemma. -/
+theorem Chain.below87 (h : Chain 2 a 4 k)
+    (top : a.val < (Readout.tower 11).val) (m : ℕ) (mk : m ≤ k) :
+    2^(2^m) < CountableOT.iter (Readout.tower 11).F 3 4 := by
+  let f := (Readout.tower 11).F
+  have low : 16 ≤ f 4 := exp_tower 11 4 (by decide)
+  have pay : 256 ≤ f (f 4) :=
+    le_trans (Nat.pow_le_pow_right (by decide : 0 < 2)
+      (le_trans (by decide : 8 ≤ 16) low)) (exp_tower 11 (f 4) (by omega))
+  have fit : Fits 2 4 (f (f 4)) :=
+    ⟨pay, le_trans (by decide) pay, le_trans (by decide) pay⟩
+  have cheap : cost a.val + 1 ≤ f (f 4) :=
+    le_trans (Nat.add_le_add_right h.cost_bound 1) (le_trans (by decide) pay)
+  exact (h.readout (by decide) fit m mk).trans_le
+    (inherit_bound top cheap (le_trans (by decide) pay))
+
 end Bridge.Control

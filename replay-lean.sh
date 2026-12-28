@@ -20,4 +20,5 @@ lake env leanexport Church -- \
   Church.Buchholz.step_limit \
   Church.Buchholz.diagonal_cofinal \
   Church.Three.direct \
-  | nanoda_bin nanoda.json
+  Church.Records.review87 \
+  | lake env nanoda_bin nanoda.json

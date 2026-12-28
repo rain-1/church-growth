@@ -42,4 +42,22 @@ theorem index_order :
     (Readout.tower 11).val < (Readout.tower 12).val :=
   ⟨Less.arg (Less.index (by decide)), Less.arg (Less.index (by decide))⟩
 
+/-- Submission statement. The literal, source size, directed reduction,
+normality and lower bound refer to one and the same closed program. -/
+theorem review87 :
+    encode (candidate 2) =
+      ("010001010101010101101010000000000101010101101111011110111011010101010100000011100111010".toList.map
+        (fun ch => ch == '1')) ∧
+    Closed (candidate 2) ∧ bits (candidate 2) = 87 ∧
+    ∃ p, Red (candidate 2) (C p) ∧ Closed (C p) ∧ Normal (C p) ∧
+      bits (C p) = 5*p+6 ∧
+      2 ^ CountableOT.iter (Readout.tower 11).F 4 4 ≤ p := by
+  obtain ⟨p,h⟩ := Two.bound87
+  refine ⟨candidate_literal, h.closed, h.length, p, h.answer.1, h.answer.2.1,
+    h.answer.2.2.1, h.answer.2.2.2, ?_⟩
+  have lower := h.lower
+  rw [h.answer.2.2.2] at lower
+  rw [Readout.iter_same]
+  exact Nat.le_of_mul_le_mul_left (Nat.le_of_add_le_add_right lower) (by decide : 0 < 5)
+
 end Church.Records

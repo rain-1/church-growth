@@ -101,3 +101,12 @@ import Bridge
 #print axioms Bridge.Control.linear_prefix
 #print axioms Bridge.Control.square_at
 #print axioms Bridge.Control.square_vs_linear
+
+#check Bridge.Review.compare90
+#print axioms Bridge.Control.Chain.below87
+#print axioms Bridge.Review.all_answers87
+#print axioms Bridge.Review.literal90
+#print axioms Bridge.Review.source90
+#print axioms Bridge.Review.launch90
+#print axioms Bridge.Review.answer90
+#print axioms Bridge.Review.compare90
