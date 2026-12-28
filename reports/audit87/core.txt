@@ -1,0 +1,125 @@
+✔ [3/87] Built Church.Field (347ms)
+✔ [5/87] Built Church.Raw (337ms)
+✔ [7/87] Built Church.Buchholz (1.1s)
+✔ [9/87] Built Church.Beta (1.2s)
+✔ [11/87] Built Church.Height (1.0s)
+✔ [13/87] Built Church.Launch (1.2s)
+✔ [15/87] Built Church.Evaluation (451ms)
+✔ [17/87] Built Church.WellFounded (541ms)
+✔ [19/87] Built Church.Parallel (579ms)
+✔ [21/87] Built Church.Weight (543ms)
+✔ [23/87] Built Church.Fan (683ms)
+✔ [25/87] Built Church.Saturation (768ms)
+✔ [27/87] Built Church.Embedding (802ms)
+✔ [29/87] Built Church.Game (354ms)
+✔ [31/87] Built Church.Bonus (422ms)
+✔ [33/87] Built Church.Readout (487ms)
+✔ [35/87] Built Church.Carry (562ms)
+✔ [37/87] Built Church.Window (272ms)
+✔ [39/87] Built Church.OrdRead (425ms)
+✔ [41/87] Built Church.Transport (374ms)
+✔ [43/87] Built Church.GameWF (524ms)
+✔ [44/87] Built Church.Fits (353ms)
+✔ [46/87] Built Church.Prices (3.1s)
+✔ [49/87] Built Church.Nest (418ms)
+✔ [51/87] Built Church.PaintSpine (548ms)
+✔ [53/87] Built Church.Results (409ms)
+✔ [55/87] Built Church.Fitting (409ms)
+✔ [57/87] Built Church.Code (526ms)
+✔ [59/87] Built Church.Positive (494ms)
+✔ [61/87] Built Church.Edits (488ms)
+✔ [63/87] Built Church.PairMove (391ms)
+✔ [65/87] Built Church.Anchor (365ms)
+✔ [67/87] Built Church.Frames (482ms)
+✔ [69/87] Built Church.Context (402ms)
+✔ [71/87] Built Church.Split (462ms)
+✔ [73/87] Built Church.Finite (352ms)
+✔ [75/87] Built Church.Compiler (370ms)
+✔ [77/87] Built Church.Bounds (367ms)
+✔ [79/87] Built Church.Three (221ms)
+✔ [81/87] Built Church.Two (315ms)
+✔ [83/87] Built Church.Records (417ms)
+✔ [85/87] Built Church (173ms)
+Build completed successfully (87 jobs).
+'Church.Buchholz.ot_wf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Buchholz.step_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Buchholz.diagonal_cofinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Buchholz.CountableOT.F_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Beta.candidate_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Beta.source_sizes' depends on axioms: [propext, Classical.choice]
+'Church.Run.basicProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Run.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Run.pruneStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Run.mass_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Run.bonus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Height.uniform_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.launch87' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.launch94' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Stairs.holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Stairs.compiler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Stairs.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.start_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.observation_iff_accessible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Finite.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Finite.bound61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Finite.bound65' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Finite.bound68' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Finite.bound69' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Finite.bound87' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Finite.bound94' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Paint.ordinary_wf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Paint.simulate_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Three.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Three.bound68' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Three.bound94' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Three.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Reserve.prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Reserve.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Reserve.simulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Two.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Two.bound61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Two.bound65' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Two.bound69' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Two.strict65' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Two.strict69' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Two.fixed61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Two.bound87' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Two.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Records.literals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Records.index_order' does not depend on any axioms
+'Church.Records.bb87' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Church.Records.bb94' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.Two.ends (n : Nat) (t : T) : Acc (Game.Next n 2) t
+Church.Two.bound87 : ∃ p, Results.ClosedBound (Beta.candidate 2) 87 p 11
+Church.Three.bound94 : ∃ p, Results.ClosedBound (Beta.candidate 3) 94 p 12
+Church.Records.review87 :
+  Beta.encode (Beta.candidate 2) =
+      List.map (fun ch => ch == '1')
+        "010001010101010101101010000000000101010101101111011110111011010101010100000011100111010".toList ∧
+    Beta.Closed (Beta.candidate 2) ∧
+      Beta.bits (Beta.candidate 2) = 87 ∧
+        ∃ p,
+          Beta.Red (Beta.candidate 2) (Beta.C p) ∧
+            Beta.Closed (Beta.C p) ∧
+              Beta.Normal (Beta.C p) ∧
+                Beta.bits (Beta.C p) = 5 * p + 6 ∧ 2 ^ Buchholz.CountableOT.iter (Readout.tower 11).F 4 4 ≤ p
+'Church.Records.review87' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.Records.bb87 : Records.BBLower 87 (Records.target 11)
+Church.Records.bb94 : Records.BBLower 94 (Records.target 12)
+Church.Two.direct (a : Buchholz.CountableOT) :
+  Beta.Closed (emit 2 (Stairs.program a)) ∧
+    ∀ (n : Nat), ∃ p, Beta.HasAnswer ((emit 2 (Stairs.program a)).app (Beta.C n)) p ∧ (n + 2) ^ a.F (n + 2) ≤ p
+Church.Three.direct (a : Buchholz.CountableOT) :
+  Beta.Closed (emit 3 (Stairs.program a)) ∧
+    ∀ (n : Nat), ∃ p, Beta.HasAnswer ((emit 3 (Stairs.program a)).app (Beta.C n)) p ∧ (n + 2) ^ a.F (n + 2) ≤ p
+Church.Two.bound61 {n : Nat} (hn : 7 ≤ n) : ∃ p, Results.FunctionBound (Beta.linear 2) 61 n p (n - 5)
+Church.Two.bound65 {n : Nat} (hn : 7 ≤ n) : ∃ p, Results.FunctionBound (Beta.extra (Beta.linear 2)) 65 n p (n - 5)
+Church.Three.bound68 {n : Nat} (hn : 6 ≤ n) : ∃ p, Results.FunctionBound (Beta.linear 3) 68 n p (n - 4)
+Church.Two.bound69 {n : Nat} (hn : 3 ≤ n) : ∃ p, Results.FunctionBound (Beta.square 2) 69 n p n
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 4412 declarations with no errors

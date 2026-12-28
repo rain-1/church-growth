@@ -22,7 +22,7 @@ lake env leanchecker Bridge
 
 Lake can build dependencies from source. The cache step saves time. To include a second type checker, run `./replay.sh` here after fetching the cache. It repeats the checks and pipes the selected declarations and their dependencies from Lean's `leanexport` to `nanoda_bin` using [the parent configuration](../nanoda.json). That configuration rejects axioms outside `propext`, `Classical.choice` and `Quot.sound`.
 
-The verification run on kbld.uk built the library, checked the axiom lists of 78 declarations and replayed the module with `leanchecker`. Nanoda checked 11,356 declarations with no errors. That count includes dependencies. The [audit](Audit.lean) and [export list](replay.sh) give the public statements checked.
+The [submission replay](../reports/audit87/README.md) checked 85 axiom lists, replayed the module with `leanchecker` and passed Nanoda on 11,371 declarations including dependencies. The previous run checked 78 axiom lists and 11,356 declarations. See the [audit](Audit.lean), [export list](replay.sh) and [transcript](../reports/audit87/bridge.txt).
 
 ## Proof map
 
@@ -36,6 +36,7 @@ The verification run on kbld.uk built the library, checked the axiom lists of 78
 | [Benchmarks](Bridge/Benchmarks.lean) | `level` for all positive finite levels and simultaneous numerical bounds on the actual λ-programs. |
 | [Uniform](Bridge/Uniform.lean), [Dominance](Bridge/Dominance.lean), [Beyond](Bridge/Beyond.lean) | `BH_strict_all`, `beyond61` and the four simultaneous bounds. |
 | [Control](Bridge/Control.lean), [Race](Bridge/Race.lean) | `ceiling61`, `linear_prefix`, `compare_clocks` and `square_vs_linear` take a rank chain as a hypothesis. `beat_at` checks the power-clock lower bound unconditionally. |
+| [Review](Bridge/Review.lean) | `all_answers87` bounds every reachable normal form. The 90-bit launch and answer are unconditional. Only `compare90` requires the [handwritten rank construction](../reports/373-ninety.md). |
 | [Cantor](Bridge/Cantor.lean), [Shift](Bridge/Shift.lean), [Peano](Bridge/Peano.lean) | `first` identifies $B_1$ with $\varepsilon_0$. `shift` translates the iteration and branch conventions. `below_epsilon` gives uniform bounds for all later inputs. |
 | [Confluence](Bridge/Confluence.lean), [Length](Bridge/Length.lean), [Speed](Bridge/Speed.lean) | Unique normal forms, the depth bound per contraction and `no_selector` for arbitrary successful traces. |
 

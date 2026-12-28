@@ -1,5 +1,7 @@
 # Church Growth
 
+**[An 87-bit BBλ lower bound for independent review](REVIEW-87.md)** · [One Lean theorem](Church/Records.lean#L45-L63) ties the exact bits to the full normal form and the numerical bound. [Audit and replay logs](reports/audit87/README.md) · [A separate comparison with Patcail's 90-bit term](reports/373-ninety.md) uses a handwritten tree ranking. The 87-bit proof stands on its own.
+
 **[The 61-bit swap diverges on every positive even input](reports/368-swap.md)** · A forced weak-head loop explains the difference from the original 61-bit program. [The 68-bit swap](reports/369-copies.md) enters on the opposite parity and remains open. [A finite decision table](reports/370-unit.md) settles the independent base-one case. [Pairs of equal letters](reports/371-pairs.md) settle a nested computation inside the 68-bit swap. These are handwritten results. [Checker](hydra_swap.py) · [Swapped programs](results/hydra-swaps.csv)
 
 **[Same cycle type, different growth](reports/372-tiers.md)** · Two 68-bit transpositions differ by a full exponential level in normal-form size. [The comparator](hydra_tiers.py) separates 113 one-copy programs into four elementary levels and counts the successive sweeps.
