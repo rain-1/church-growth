@@ -62,3 +62,12 @@ open Church
 #check Two.bound65
 #check Three.bound68
 #check Two.bound69
+#print axioms Flat.uniform
+#print axioms Flat.Sources.first83
+#print axioms Flat.Sources.second83
+#print axioms Flat.Sources.afterOne83
+#print axioms Flat.Sources.afterTwo83
+#print axioms Flat.Sources.third84
+#print axioms Placement.chain
+#print axioms Flat.Sources.bb83
+#print axioms Flat.Sources.order83

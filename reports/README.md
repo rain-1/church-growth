@@ -385,5 +385,7 @@
 372. [Equal cycle types, different exponential heights](372-tiers.md) places all 113 countdown programs in four elementary levels, with exact recurrences for rotations and returns.
 373. [Trading a copy for a taller clock](373-ninety.md) compares the 87-bit and 90-bit programs, isolating the handwritten rank argument as one explicit Lean premise.
 374. [The fourth call can use the other normal form’s size](374-fourth.md) proves that premise in Lean and gives an output gap for every three-copy seed-two clock of height at most ten.
+375. [Four fewer bits and a hierarchy written sideways](375-flat.md) proves a lower bound for four 83-bit sources and an 84-bit source in Lean. Moving an iterator earlier gives a strict ordering at every positive height.
+376. [Three candidates below 87 bits](376-short.md) compares 169,489 numerical sources in a hydra and feedback grammar. Two 83-bit spellings tie for first through 83 bits, with comparisons against one 84-bit and one 86-bit program open.
 
 [Review the 87-bit submission](../REVIEW-87.md) · [Audit of the main results and proof transcripts](audit87/README.md)
