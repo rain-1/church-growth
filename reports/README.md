@@ -350,3 +350,6 @@
 346. [What survives when a three fires?](346-trigger.md) compiles computations of positions and entries separately. A surviving label turns a returning value into a new position, uniformly at every level.
 347. [The 61-bit hydra reaches the large Veblen ordinal at six](347-levels.md) extracts level $n-5$ from D. Another 3,397,769 sources in the same grammar have enough height for at least level $n^2-5$.
 348. [A descent that cannot skip the old record](348-barriers.md) gives strict same-input comparisons against the previous benchmark and between consecutive new levels from argument three.
+349. [An 87-bit closed candidate for BBλ](349-closed.md) uses positive fans at base two to apply the higher-label proof to a closed term.
+350. [An independent replay of the 87 bits](350-audit.md) retains 15 principal items, compares with the wiki's 82-bit entry and gives a separate checker.
+351. [Where the levels sit below Bachmann–Howard](351-collapse.md) identifies the limit of our indices and compares it to Buchholz's $\psi_0(\Omega_\omega)$.

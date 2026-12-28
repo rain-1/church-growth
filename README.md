@@ -1,5 +1,9 @@
 # Church Growth
 
+**[An 87-bit BBλ candidate](reports/350-audit.md)** · Two implementations replay the start of the calculation. A handwritten comparison puts the normal form above the wiki's 82-bit example. [Original bound](reports/349-closed.md) · [Independent replay](verify_87.py) · [Tests](test_hydra_87.py) · Run `python3 verify_87.py`.
+
+**[Where the levels sit below Bachmann–Howard](reports/351-collapse.md)** · Each level corresponds to one block of ordinal addresses. Their limit is $\vartheta(\Omega^\Omega\cdot\omega)$. This identifies the indices used in the lower bounds. The true growth rate is open.
+
 **[The 61-bit hydra reaches the large Veblen ordinal at six](reports/347-levels.md)** · A high label turns a returned tree into a new ordinal position. Each extra input makes another level available. [Ordinal arithmetic](reports/345-klammer.md) · [Compiler proof](reports/346-trigger.md) · [Strict comparison with the previous bound](reports/348-barriers.md) · [Census](results/hydra-klammer.csv) · Run `python3 hydra_klammer.py`.
 
 **[How fast does the 61-bit hydra grow?](reports/344-growth.md)** · From input seven it beats the exact $\varepsilon_0$ diagonal, the 81-bit quadratic-clock program and the small Veblen diagonal. [One marked root](reports/342-projection.md) supplies the repetitions. [A row of twos](reports/343-slots.md) encodes which Veblen slot is active. The lower bound covers [6,082,374 sources](results/hydra-veblen.csv) through 100 bits. [Compiler](hydra_veblen.py) · [Checks](test_hydra_veblen.py)
