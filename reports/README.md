@@ -401,5 +401,11 @@
 388. [The 47-bit term beats all 28 normalizers in a 48-bit family](388-spines.md) classifies 84 sources, corrects the composition count at 48 and orders a two-parameter family of numerals.
 389. [The first improvement on Melo within a family of 94,266 programs](389-census.md) decides every closed context containing one of the specified operators through 52 bits. The first strict improvement costs 51 bits.
 390. [A 57-bit program chooses the level, and the 61-bit comparison](390-level.md) identifies an exact tie with a much longer source and bounds the result by the fourth level of the w218 recurrence.
+391. [Swapping the two arguments costs a diagonal](391-flip.md) pins a second 49-bit numeral between consecutive inputs of the sixth finite row. All even seeds normalize.
+392. [Five programs that build Church two at run time](392-latent.md) finds a tower of constant functions and three divergent computations. One case remains open here.
+393. [Every 49-bit source containing Church two](393-literal.md) screens 20,628,158 programs with an orbit test, a size bound and a strict application lemma.
+394. [Hiding the kernel behind closed redexes](394-compression.md) proves a necessary condition on any 49- or 50-bit improvement by analyzing 161,880 possible ancestors.
+395. [Four largest outputs in a family of 3,276 terms](395-linear.md) lets a 29-bit operator pass arbitrarily constructed operands to its second argument. Melo wins.
+396. [From twenty million sources to 58 comparison questions](396-residual.md) bounds output size from a termination certificate and groups the surviving literal-two candidates by β-conversion.
 
 [Review the 61- and 82-bit witnesses](../REVIEW-61-82.md) · [Review both BBλ submissions](../SUBMISSIONS.md) · [83-bit note](../REVIEW-83.md) · [87-bit note](../REVIEW-87.md) · [Audit of the main results and proof transcripts](audit87/README.md)
