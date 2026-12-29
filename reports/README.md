@@ -455,5 +455,8 @@
 440. [The last application and the first nested case](440-guard.md) proves $A_1$ and arbitrary guarded chains in a [Lean term algebra](../Church/ForestAlgebra.lean). The actual $A_2$ needs a different condition.
 441. [A result type for the extra lambda](441-arrow.md) proves an endomorphism theorem for the exact inner operator of $A_2$ in [Lean](../Church/ForestArrow.lean).
 442. [Two tests instead of a universal input type](442-focused.md) finds a 25-bit counterexample and proves a [stronger rule](../Church/ForestFocused.lean) with one remaining family of tests for the next iterate.
+443. [Two recursive types replace the finite forest](443-phase.md) proves arbitrary finite runs of Y under changing Good parameters. [Phase search](../phase49.py) · [Lean](../Church/ForestPhase.lean)
+444. [Inserting a box between arbitrarily long runs](444-insert.md) proves the residual test for a class of insertions and exhibits a 34-bit separator. [Lean](../Church/ForestInsert.lean)
+445. [Changing two arrow results proves the second iterate](445-gate.md) proves $X(A_1)(X(A_1)\,r)\in E^2(L)$ at height 24 and every even height from 8. [Search](../gate49.py) · [Lean](../Church/ForestGate.lean)
 
 [Review the 61- and 82-bit witnesses](../REVIEW-61-82.md) · [Review both BBλ submissions](../SUBMISSIONS.md) · [83-bit note](../REVIEW-83.md) · [87-bit note](../REVIEW-87.md) · [Audit of the main results and proof transcripts](audit87/README.md)
