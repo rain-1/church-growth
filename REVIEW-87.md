@@ -65,7 +65,7 @@ $$
  N_{87}>2^{f(N_{90})}.
 $$
 
-[One statement](OrdinalBridge/Bridge/Ranking.lean#L78-L89) includes both literals, exact sizes, existence of normal forms and the strict inequality. [The stronger gap](OrdinalBridge/Bridge/Gap.lean#L76-L91) uses the entire normal-form length of Patcail's 90-bit term as a request in the proof of the 87-bit bound. [The printed results](reports/audit379/bridge.txt#L189-L246) include the more general comparison through height 10. Run the [ordinal replay](OrdinalBridge/README.md#reproduce) to check these results.
+[One statement](OrdinalBridge/Bridge/Ranking.lean#L92-L102) includes both literals, exact sizes, existence of normal forms and the strict inequality. [The stronger gap](OrdinalBridge/Bridge/Gap.lean#L76-L91) uses the entire normal-form length of Patcail's 90-bit term as a request in the proof of the 87-bit bound. [The printed results](reports/audit379/bridge.txt#L189-L246) include the more general comparison through height 10. Run the [ordinal replay](OrdinalBridge/README.md#reproduce) to check these results.
 
 [Report 350](reports/350-audit.md#comparing-the-actual-82-bit-entry) gives a separate handwritten comparison to the 82-bit entry. [The joint Lean theorem](OrdinalBridge/Bridge/Submissions.lean#L32-L41) now proves the 87-bit program beats the 83-bit one, which in turn beats the 82-bit reference. The 87-bit lower bound needs neither comparison.
 

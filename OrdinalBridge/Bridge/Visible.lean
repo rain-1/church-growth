@@ -28,6 +28,8 @@ theorem cup_case (a b : Term) : cup a b = a ∨ cup a b = b := by
 theorem cup_mono (p : a ≤ c) (q : b ≤ d) : cup a b ≤ cup c d :=
   cup_le (le_le p (cup_l _ _)) (le_le q (cup_r _ _))
 
+variable [cut : Ceiling]
+
 /-- At each node store the sorted list of child principals and a
 function giving the largest visible argument for each threshold. -/
 def dataT : T → Term × (Nat → Term)
@@ -53,10 +55,10 @@ def vis (t : T) (i : Nat) := if i ≤ root t then cup (A t) (M t i) else nil
 
 /-- Physical labels must be below the auxiliary index used in push. -/
 def Safe : T → Prop
- | atom j => j < 10
+ | atom j => j < (cut.offset+2)
  | app f a => Safe f ∧ Safe a
 
-theorem root_safe {t : T} (h : Safe t) : root t < 10 := by
+theorem root_safe {t : T} (h : Safe t) : root t < (cut.offset+2) := by
   induction t with
   | atom => exact h
   | app _ _ _ ih => exact ih h.2

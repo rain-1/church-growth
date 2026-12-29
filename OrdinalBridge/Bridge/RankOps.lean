@@ -21,11 +21,20 @@ def insMany (i : Nat) (a t : Term) : Nat → Term
   | 0 => t
   | k+1 => ins i a (insMany i a t k)
 
-/-- m + D₁₀(r). Discard a suffix at its first smaller principal. -/
+/-- The fresh paint is offset + 2. It must exceed paint 1. -/
+class Ceiling where
+  offset : Nat
+
+section
+variable [cut : Ceiling]
+
+/-- Add one principal at the fresh index. Discard a suffix at its first smaller principal. -/
 def push : Term → Term → Term
-  | nil, r => D 10 r
-  | cons i a t, r => if D i a < D 10 r then D 10 r
+  | nil, r => D (cut.offset+2) r
+  | cons i a t, r => if D i a < D (cut.offset+2) r then D (cut.offset+2) r
       else cons i a (push t r)
+
+end
 
 variable {a b c d e m r s t : Term} {i j k : Nat}
 
@@ -206,6 +215,8 @@ theorem ins_len (i : Nat) (a t : Term) : len (ins i a t) = len t + 1 := by
     rw [ins]
     split <;> simp only [len,ih]
 
+variable [cut : Ceiling]
+
 theorem push_gt (m r : Term) : m < push m r := by
   induction m with
   | nil => exact Less.nil
@@ -215,7 +226,7 @@ theorem push_gt (m r : Term) : m < push m r := by
     · exact head_lt (by assumption)
     exact Less.rest ih
 
-private theorem push_le (m r : Term) : D 10 r ≤ push m r := by
+private theorem push_le (m r : Term) : D (cut.offset+2) r ≤ push m r := by
   cases m with
   | nil => exact .inr rfl
   | cons i a t =>
@@ -224,21 +235,21 @@ private theorem push_le (m r : Term) : D 10 r ≤ push m r := by
     · exact .inr rfl
     next n => exact le_le (Buchholz.flip n) (head_le _ _ _)
 
-theorem push_low (m r : Term) : D 10 nil ≤ push m r := by
+theorem push_low (m r : Term) : D (cut.offset+2) nil ≤ push m r := by
   apply le_le _ (push_le m r)
   rcases min_le r with lt|eq
   · exact .inl (.arg lt)
   rw [eq]
   exact .inr rfl
 
-theorem push_cap (hm : m < D 11 nil) (r : Term) : push m r < D 11 nil := by
+theorem push_cap (hm : m < D (cut.offset+3) nil) (r : Term) : push m r < D (cut.offset+3) nil := by
   cases m with
-  | nil => exact Less.index (by decide)
+  | nil => exact Less.index (by omega)
   | cons i a t =>
     rw [push]
     split
-    · exact Less.index (by decide)
-    by_cases q : D i a < D 11 nil
+    · exact Less.index (by omega)
+    by_cases q : D i a < D (cut.offset+3) nil
     · exact head_lt q
     have := (compare_cons hm q).2
     cases this
@@ -266,14 +277,14 @@ theorem push_mono (h : s ≤ t) (r : Term) : push s r ≤ push t r := by
       exact rest_le _ _ ih
   exact .inr rfl
 
-private theorem push_small (h : a < b) (x : s < D 10 b) : push s a < D 10 b := by
+private theorem push_small (h : a < b) (x : s < D (cut.offset+2) b) : push s a < D (cut.offset+2) b := by
   cases s with
   | nil => exact Less.arg h
   | cons i c t =>
     rw [push]
     split
     · exact Less.arg h
-    by_cases q : D i c < D 10 b
+    by_cases q : D i c < D (cut.offset+2) b
     · exact head_lt q
     have := (compare_cons x q).2
     cases this
@@ -291,7 +302,7 @@ theorem push_below (h : a < b) (x : s < push t b) : push s a < push t b := by
       exact push_small h x
     next n =>
       rw [ite_eq_right n]
-      have l : D 10 a < D i c := lt_le (Less.arg h) (Buchholz.flip n)
+      have l : D (cut.offset+2) a < D i c := lt_le (Less.arg h) (Buchholz.flip n)
       cases s with
       | nil => exact head_lt l
       | cons j d u =>
@@ -308,7 +319,7 @@ theorem push_below (h : a < b) (x : s < push t b) : push s a < push t b := by
 theorem push_strict (m : Term) (h : a < b) : push m a < push m b :=
   push_below h (push_gt _ _)
 
-private theorem front_push (h : D 10 r ≤ D i a) (ht : front i a t) :
+private theorem front_push (h : D (cut.offset+2) r ≤ D i a) (ht : front i a t) :
     front i a (push t r) := by
   cases t with
   | nil => exact h
@@ -318,7 +329,7 @@ private theorem front_push (h : D 10 r ≤ D i a) (ht : front i a t) :
     · exact h
     exact ht
 
-theorem push_ot (hm : OT m) (hr : OT (D 10 r)) : OT (push m r) := by
+theorem push_ot (hm : OT m) (hr : OT (D (cut.offset+2) r)) : OT (push m r) := by
   induction hm with
   | nil => exact hr
   | cons ob ok _ fr _ ih =>
@@ -327,7 +338,7 @@ theorem push_ot (hm : OT m) (hr : OT (D 10 r)) : OT (push m r) := by
     · exact hr
     next n => exact .cons ob ok ih (front_push (Buchholz.flip n) fr)
 
-theorem push_seen (h : Seen j (push m r) e) : Seen j m e ∨ Seen j (D 10 r) e := by
+theorem push_seen (h : Seen j (push m r) e) : Seen j m e ∨ Seen j (D (cut.offset+2) r) e := by
   induction m with
   | nil => exact .inr h
   | cons i a m _ ih =>

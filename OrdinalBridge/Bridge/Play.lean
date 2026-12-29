@@ -19,10 +19,16 @@ inductive Edit : T → T → Prop where
   | contract (t : T) (i : Nat) (h : i ≤ root t) :
       Edit (changeRoot i t) (t ⊙ atom i)
 
+/-- A positive base, written as a successor for the zero-head rule. -/
+class Seed where
+  pred : Nat
+
+variable [seed : Seed]
+
 inductive Burst : T → T → Prop where
   | drop (f a : T) : Burst a (f ⊙ a)
   | left {f g : T} (a : T) : Burst g f → Burst (g ⊙ a) (f ⊙ a)
-  | repeat (a b : T) (k : Nat) (hk : k ≤ 2) :
+  | repeat (a b : T) (k : Nat) (hk : k ≤ seed.pred+1) :
       Burst (rep a k b) (atom 0 ⊙ a ⊙ b)
   | copy (j : Nat) (xs : List T) (u : T) (k : Nat)
       (hi : ∀ t ∈ xs, j < root t) (lo : root u ≤ j) (hk : k ≤ 4) :

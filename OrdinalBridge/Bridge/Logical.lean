@@ -162,6 +162,9 @@ theorem recoverEdit (f y : T) (xs ys rest : List T)
   rw [change_change, ← root_paint y, change_self] at g
   exact g
 
+section
+variable [seed : Seed]
+
 theorem Logical.post (p : Logical s t) (h : Edits t u) : Logical s u := by
   obtain ⟨v,q,r⟩ := p
   exact ⟨v,q,r.trans h⟩
@@ -210,6 +213,8 @@ theorem positive_paid (j : Nat) (a b y : T) (xs : List T)
     (3 - ys.length + 1) hi lo (by omega))
   exact ⟨_,ord,edits_depth rest ((edits_depth (A::B::ys) build).left u)⟩
 
+end
+
 private theorem seed_window (d : Nat) (a : T) : window d (M ⊙ a) = window d a := by
   cases d with
   | zero => simp only [window]
@@ -243,6 +248,8 @@ private theorem repeat_paint (n : Nat) (a b : T) :
   | zero => rw [rep, paint, win]; rfl
   | succ n ih => rw [rep, paint, win, ih, repeat_change, change_change]; rfl
 
+variable [seed : Seed]
+
 private theorem lift_spine {a b : T} (xs : List T)
     (win : ∀ d, window d a = window d b)
     (step : Burst (paint b) (paint a)) :
@@ -259,20 +266,20 @@ private theorem lift_spine {a b : T} (xs : List T)
     exact .left _ step
 
 private theorem zero_paid (a b : T) (xs : List T) :
-    Burst (paint (plug (rep a 2 b) xs)) (paint (plug (M ⊙ a ⊙ b) xs)) := by
+    Burst (paint (plug (rep a (seed.pred+1) b) xs)) (paint (plug (M ⊙ a ⊙ b) xs)) := by
   apply lift_spine
   · intro d
     cases d with
     | zero => rfl
     | succ d => rw [repeat_window, window, seed_window]
   · rw [repeat_paint, paint, seed_paint]
-    exact .repeat _ _ _ (by decide)
+    exact .repeat _ _ _ (Nat.le_refl _)
 
 /-- Induction over the painted trace. One link accounts for at most one save. -/
 theorem of_run {t : T} {m : Nat} {P : T → Nat → Prop}
     (terminal : P (atom 0) 0)
     (back : ∀ {u v i j}, Logical u v → i ≤ j + 1 → P v j → P u i)
-    (sat : Sat 0 t) (run : Run 2 3 t m) : P (paint t) m := by
+    (sat : Sat 0 t) (run : Run (seed.pred+1) 3 t m) : P (paint t) m := by
   induction run with
   | done => exact terminal
   | save r ih =>
@@ -280,9 +287,9 @@ theorem of_run {t : T} {m : Nat} {P : T → Nat → Prop}
     exact back ⟨_,.drop _ _,.refl _⟩ (Nat.le_refl _) (ih sat.2)
   | zero a b xs r ih =>
     exact back ⟨_,zero_paid a b xs,.refl _⟩ (Nat.le_succ _)
-      (ih ((next_zero 2 3 a b xs).back sat).1)
+      (ih ((next_zero (seed.pred+1) 3 a b xs).back sat).1)
   | pos j a b y xs r ih =>
     exact back (positive_paid j a b y xs sat) (Nat.le_succ _)
-      (ih ((next_pos 2 3 j a b y xs).back sat).1)
+      (ih ((next_pos (seed.pred+1) 3 j a b y xs).back sat).1)
 
 end Bridge.TreeRank

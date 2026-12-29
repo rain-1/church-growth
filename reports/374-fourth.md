@@ -1,6 +1,6 @@
 # 374. The fourth call can use the other normal form's size
 
-**Lean theorem.** Our 87-bit program has a strictly larger normal form than [Patcail's 90-bit entry](https://wiki.bbchallenge.org/w/index.php?title=Lambda_Calculus&oldid=13469#Champions). [The joint statement](../OrdinalBridge/Bridge/Ranking.lean#L78-L89) includes both literals, closure, exact budgets, normalizing reductions and a strict comparison. The former premise [Rank90](../OrdinalBridge/Bridge/Review.lean) is now [a theorem](../OrdinalBridge/Bridge/Ranking.lean#L58-L63).
+**Lean theorem.** Our 87-bit program has a strictly larger normal form than [Patcail's 90-bit entry](https://wiki.bbchallenge.org/w/index.php?title=Lambda_Calculus&oldid=13469#Champions). [The joint statement](../OrdinalBridge/Bridge/Ranking.lean#L92-L102) includes both literals, closure, exact budgets, normalizing reductions and a strict comparison. The former premise [Rank90](../OrdinalBridge/Bridge/Review.lean) is now [a theorem](../OrdinalBridge/Bridge/Ranking.lean#L71-L77).
 
 There is a much larger gap than the strict inequality suggests. Let $N_{87}$ and $N_{90}$ be the unshared BLC bit lengths of the two full β-normal forms. Write $f=F^B_{B_{11}}$ for the [specified row](352-branches.md) at $B_{11}=D_0D_{11}0$. Then
 
@@ -32,7 +32,7 @@ The first obstacle was an **upper** bound for the three-copy calculation. The se
 
 Represent application $U V$ by appending U as the last child of the root of V. The operator at the head is the last leaf on the active path. At base two a completed [run](../Church/Evaluation.lean) with m saved outer applications returns $C_{2^{2^m}}$. We will bound m by a length of ordinal descent.
 
-Paint a node with the largest raw label at distances zero, one or two downwards. Saturation means the first three raw layers have label zero, so the root stays painted zero. [TreeRank.of_run](../OrdinalBridge/Bridge/Logical.lean#L272-L288) refines [the earlier simulation](315-hydras.md). Each raw move has one distinguished action followed by edits.
+Paint a node with the largest raw label at distances zero, one or two downwards. Saturation means the first three raw layers have label zero, so the root stays painted zero. [TreeRank.of_run](../OrdinalBridge/Bridge/Logical.lean#L279-L293) refines [the earlier simulation](315-hydras.md). Each raw move has one distinguished action followed by edits.
 
 * A save deletes the active leaf. A deeper zero repeats the residual parent twice.
 * For a positive leaf $j+1$, find the nearest ancestor painted at most j. Its distance is $3+s$. Copy its path context with $1+\max(0,3-s)$ nested blocks. This gives at most four new blocks.
@@ -42,9 +42,9 @@ A contraction can change which ancestor will be used in a later copy. The soluti
 
 The [representation relation](../OrdinalBridge/Bridge/Spacer.lean) has two modes. A full representation may wrap a logical node in extra physical ancestors of sufficient paint. A core representation fixes the physical root at which another child may be appended. Both may skip waiting children. A physical application represents a logical application when its operator has a full representation and its operand has a core representation. Fixing the operand's root prevents the next child from being attached on the wrong side of a spacer.
 
-For example, suppose a positive leaf of paint 2 needs its logical parent of paint 1 as anchor, but the parent's physical paint is 3. A zero grandparent is eligible. The physical copy will reach that grandparent, taking some extra waiting branches along with it. In the new block its head is painted 1. The physical 3 can represent the intended 1 and the new head can wrap it. **We can leave the extra branches there.** If one later blocks the active path we remove it at that time. The [anchor lemma](../OrdinalBridge/Bridge/Spacer.lean#L374-L420) repeats this construction for every copied block.
+For example, suppose a positive leaf of paint 2 needs its logical parent of paint 1 as anchor, but the parent's physical paint is 3. A zero grandparent is eligible. The physical copy will reach that grandparent, taking some extra waiting branches along with it. In the new block its head is painted 1. The physical 3 can represent the intended 1 and the new head can wrap it. **We can leave the extra branches there.** If one later blocks the active path we remove it at that time. The [anchor lemma](../OrdinalBridge/Bridge/Spacer.lean#L389-L434) repeats this construction for every copied block.
 
-All subsequent logical edits preserve representation by the same physical tree. Every distinguished action still forces at least one physical move. When a zero must propagate through a spacer, one copy is retained and a duplicate is trimmed to the next zero trigger. At the final boundary there are at most two copies of the residual parent. For the positive move each added block costs at most the old physical mass S. Hence [simulate_five](../OrdinalBridge/Bridge/Spacer.lean#L482-L486) gives $S'\le5S$ at raw boundaries.
+All subsequent logical edits preserve representation by the same physical tree. Every distinguished action still forces at least one physical move. When a zero must propagate through a spacer, one copy is retained and a duplicate is trimmed to the next zero trigger. At the final boundary there are at most two copies of the residual parent. For the positive move each added block costs at most the old physical mass S. Hence [simulate_five](../OrdinalBridge/Bridge/Spacer.lean#L498-L507) gives $S'\le5S$ at raw boundaries.
 
 ## 2. Why a nested copy decreases the rank
 
@@ -58,14 +58,14 @@ The plus sign is ordinal addition. [Visible](../OrdinalBridge/Bridge/Visible.lea
 
 There are two distinct rules for repetition.
 
-* [ins_repeat](../OrdinalBridge/Bridge/RankOps.lean#L141) replaces a single child principal by any finite number of copies of a smaller principal in the sorted list. This handles the zero rule, since the residual parent has lost a leaf.
-* [push_below](../OrdinalBridge/Bridge/RankOps.lean#L283) handles successive **nested** blocks. If $a<b$ and $s<t+D_{10}b$, then $s+D_{10}a<t+D_{10}b$. Whatever prefix s retained, appending the smaller principal cannot cross the old bound.
+* [ins_repeat](../OrdinalBridge/Bridge/RankOps.lean#L150) replaces a single child principal by any finite number of copies of a smaller principal in the sorted list. This handles the zero rule, since the residual parent has lost a leaf.
+* [push_below](../OrdinalBridge/Bridge/RankOps.lean#L294) handles successive **nested** blocks. If $a<b$ and $s<t+D_{10}b$, then $s+D_{10}a<t+D_{10}b$. Whatever prefix s retained, appending the smaller principal cannot cross the old bound.
 
 For the positive move write i for the anchor paint, $j+1$ for the leaf paint and $C[-]$ for the forest with a hole below the anchor. All intervening paints exceed j and $i\le j$. Set $z_0$ to a zero leaf and $z_{s+1}=j[C[z_s]]$. Let $A_*$ be the old anchor argument.
 
 The replacement root drops from $j+1$ to at most j. At thresholds above j the new hole is invisible. This strictly decreases the child list R at the anchor for **every** s. At lower thresholds the context lemma bounds each new maximum by the larger of the old maximum and what the hole itself reveals. Induct on s. At threshold i both the argument of $z_s$ and its children's visible maximum stay below $A_*$. The base case uses the leaf argument $D_{10}0$. For the next block its prefix at threshold j is bounded by the maximum at threshold i. Apply `push_below` with the smaller child list. At thresholds below i, all new arguments are covered by the old visible maximum **including the anchor**. This last assertion is what permits the proof to continue through the surrounding tree. [Descent](../OrdinalBridge/Bridge/Descent.lean) proves strict decrease for any number of nested blocks.
 
-For [rank_run](../OrdinalBridge/Bridge/Ranking.lean#L43-L51) the induction hypothesis must hold for every physical representation of the current logical state. The next physical tree may still contain branches skipped many moves ago. Starting at the singleton representation of the painted path $0,4,4,4$ gives a controlled chain with initial mass four. Each raw step contributes one strict link, possibly realized by several physical moves. Thus the number of saves m is bounded by the chain length. This proves `Rank90`.
+For [rank_run](../OrdinalBridge/Bridge/Ranking.lean#L47-L63) the induction hypothesis must hold for every physical representation of the current logical state. The next physical tree may still contain branches skipped many moves ago. Starting at the singleton representation of the painted path $0,4,4,4$ gives a controlled chain with initial mass four. Each raw step contributes one strict link, possibly realized by several physical moves. Thus the number of saves m is bounded by the chain length. This proves `Rank90`.
 
 ## 3. Five exponentiations buy the whole output
 

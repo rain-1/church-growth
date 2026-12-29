@@ -6,11 +6,13 @@ cost estimate are proved separately. -/
 
 noncomputable section
 namespace Bridge.TreeRank
+variable [cut : Ceiling]
 open Church Church.T Church.Paint Church.Buchholz Church.Buchholz.Term
 
 local infixl:70 " ⊙ " => T.app
 variable {a b c d : Term} {f g t u v : T} {j i : Nat}
 
+omit cut in
 private theorem cup_lt (p : a < c) (q : b < c) : cup a b < c := by
   rcases cup_case a b with h | h <;> rw [h] <;> assumption
 
@@ -92,6 +94,7 @@ private theorem M_change (i : Nat) (u : T) (r : Nat) :
   | atom => rfl
   | app _ _ _ ih => simp only [changeRoot, M_app, ih]
 
+omit cut in
 private theorem cup_extra (p : a ≤ cup b d) (c : Term) :
     cup a c ≤ cup (cup b c) d :=
   cup_le (le_le p (cup_mono (cup_l _ _) (.inr rfl))) (le_le (cup_r _ _) (cup_l _ _))

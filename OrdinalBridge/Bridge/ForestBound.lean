@@ -21,7 +21,11 @@ theorem mass_paint (t : T) : mass (paint t) = mass t := by
   | atom => rfl
   | app f a ih ig => rw [paint,mass,mass_change,ih,ig,mass]
 
-private theorem Safe.window_lt (s : Safe t) (d : Nat) : window d t < 10 := by
+-- As in Ranking, this is a parameter local to the proof.
+set_option linter.concreteInstances false
+variable [cut : Ceiling]
+
+private theorem Safe.window_lt (s : Safe t) (d : Nat) : window d t < cut.offset+2 := by
   induction t generalizing d with
   | atom => cases d with
     | zero => exact Nat.zero_lt_succ _
@@ -41,6 +45,9 @@ theorem Safe.painted (s : Safe t) : Safe (paint t) := by
 end Bridge.TreeRank
 
 namespace Bridge.Review
+local instance forestPaint : TreeRank.Ceiling := ⟨8⟩
+
+@[local simp] private theorem offset_forest : TreeRank.Ceiling.offset = 8 := rfl
 open Church Church.Buchholz Church.Beta TreeRank
 
 /-- The gap holds throughout the prefix ending at the other output size. -/

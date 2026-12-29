@@ -11,6 +11,8 @@ This is a Lake project inside [Church Growth](../README.md). It imports the pare
 
 [379. A strict bound pays for the odd call](../reports/379-feedback.md) proves the 83-bit versus 82-bit comparison in the parent project. [Submissions](Bridge/Submissions.lean) uses confluence and combines the two comparisons. [Updated replay](../reports/audit379/bridge.txt)
 
+[455. One more round beats a third copy](../reports/455-leap.md) generalizes the tree ranking to arbitrary positive seeds and variable paint ceilings. [Leap](Bridge/Leap.lean) proves four shorter BBλ witnesses and an infinite family of three-bit improvements. [Replay](../reports/455-replay.txt#L266-L335)
+
 ## Reproduce
 
 From the repository root with the pinned Lean toolchain available, run
@@ -40,7 +42,7 @@ The [comparison replay](../reports/audit87/comparison.txt) checked 101 axiom lis
 | [Uniform](Bridge/Uniform.lean), [Dominance](Bridge/Dominance.lean), [Beyond](Bridge/Beyond.lean) | `BH_strict_all`, `beyond61` and the four simultaneous bounds. |
 | [Control](Bridge/Control.lean), [Race](Bridge/Race.lean) | `ceiling61`, `linear_prefix`, `compare_clocks` and `square_vs_linear` take a rank chain as a hypothesis. `beat_at` checks the power-clock lower bound unconditionally. |
 | [Review](Bridge/Review.lean), [Ranking](Bridge/Ranking.lean) | The premise of `compare90` is proved by `rank90`. The joint theorem `review87vs90` checks both literal terms and the strict comparison. |
-| [Play](Bridge/Play.lean), [Logical](Bridge/Logical.lean), [Spacer](Bridge/Spacer.lean), [Keeps](Bridge/Keeps.lean) | One raw move becomes a nonempty physical descent with at most fivefold growth. The simulation can ignore extra waiting branches. |
+| [Play](Bridge/Play.lean), [Logical](Bridge/Logical.lean), [Spacer](Bridge/Spacer.lean), [Keeps](Bridge/Keeps.lean) | One raw move becomes a nonempty physical descent with mass growth bounded by the larger of five and the seed. The simulation can ignore extra waiting branches. |
 | [RankOps](Bridge/RankOps.lean), [Visible](Bridge/Visible.lean), [Legal](Bridge/Legal.lean), [Descent](Bridge/Descent.lean) | Operations on principal lists, visible maxima, legality, quadratic comparison cost and strict rank descent. |
 | [Gap](Bridge/Gap.lean), [ForestBound](Bridge/ForestBound.lean) | `gap_bits` uses the full 90-bit output length as a request. `compare_tree`, `compare181` and `compare_clock` apply the argument to more programs. |
 | [Cantor](Bridge/Cantor.lean), [Shift](Bridge/Shift.lean), [Peano](Bridge/Peano.lean) | `first` identifies $B_1$ with $\varepsilon_0$. `shift` translates the iteration and branch conventions. `below_epsilon` gives uniform bounds for all later inputs. |

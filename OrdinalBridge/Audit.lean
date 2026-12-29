@@ -145,3 +145,25 @@ import Bridge
 #print axioms Bridge.Review.all_answers83vs82
 #print axioms Bridge.Review.all_answers87vs83
 #print axioms Bridge.Review.submissions
+
+#print Bridge.Leap.Match
+#print Bridge.Leap.Wins
+#print Bridge.Leap.Lead
+#check Bridge.Leap.ceiling
+#print axioms Bridge.Leap.ceiling
+#check Bridge.Leap.overtake
+#print axioms Bridge.Leap.overtake
+#check Bridge.Leap.feedback
+#print axioms Bridge.Leap.feedback
+#check Bridge.Leap.shorter
+#print axioms Bridge.Leap.shorter
+#check Bridge.Leap.ladder
+#print axioms Bridge.Leap.ladder
+#check Bridge.Leap.review88vs94
+#print axioms Bridge.Leap.review88vs94
+#check Bridge.Leap.review89vs95
+#print axioms Bridge.Leap.review89vs95
+#check Bridge.Leap.review93vs96
+#print axioms Bridge.Leap.review93vs96
+#check Bridge.Leap.review97vs100
+#print axioms Bridge.Leap.review97vs100

@@ -289,40 +289,50 @@ theorem attach (F : Full x f) (A : Core y a) (k : Nat) :
   | zero => exact A
   | succ _ ih => exact .app F ih
 
-theorem mass_rep_weak (p q : T) (hk : k ≤ 2) :
-    mass (rep p k q) ≤ 5 * mass (p ⊙ q) := by
-  rw [rep_mass,mass]
-  have := Nat.mul_le_mul_right (mass p) hk
-  omega
+section
+variable [seed : Seed]
 
-theorem stack_size (xs : List T) (h : mass q ≤ 5 * mass p) :
-    mass (plug q xs) ≤ 5 * mass (plug p xs) := by
+/-- Positive copies cost at most five. A zero can use the whole base. -/
+def factor := max 5 (seed.pred+1)
+
+theorem five_le : 5 ≤ factor := Nat.le_max_left _ _
+
+theorem mass_rep_weak (p q : T) (hk : k ≤ seed.pred+1) :
+    mass (rep p k q) ≤ factor * mass (p ⊙ q) := by
+  rw [rep_mass,mass]
+  rw [Nat.mul_add]
+  exact Nat.add_le_add (Nat.mul_le_mul_right _ (Nat.le_trans hk (Nat.le_max_right _ _)))
+    (Nat.le_mul_of_pos_left _ (Nat.lt_of_lt_of_le (by decide) five_le))
+
+omit seed in
+theorem stack_size {r : Nat} (hr : 0 < r) (xs : List T) (h : mass q ≤ r * mass p) :
+    mass (plug q xs) ≤ r * mass (plug p xs) := by
   induction xs generalizing p q with
   | nil => exact h
   | cons x xs ih =>
     apply ih
-    simp only [mass]
-    omega
+    simp only [mass, Nat.mul_add]
+    exact Nat.add_le_add h (Nat.le_mul_of_pos_left _ hr)
 
 theorem drop (h : Full p (x ⊙ y)) :
-    ∃ q, Full q y ∧ Strict q p ∧ mass q ≤ 5 * mass p := by
+    ∃ q, Full q y ∧ Strict q p ∧ mass q ≤ factor * mass p := by
   obtain ⟨f,a,ws,F,A,W,D⟩ := peel h
   have lower : mass (plug a ws) ≤ mass p := Nat.le_trans
     (mass_weak ws ((Thin.drop f a).2.1)) D.2.1
-  exact ⟨_,wrap_many A.relax W,D.before (under ws (.single (.drop f a))),by omega⟩
+  exact ⟨_,wrap_many A.relax W,D.before (under ws (.single (.drop f a))),
+    Nat.le_trans lower (Nat.le_mul_of_pos_left _ (Nat.lt_of_lt_of_le (by decide) five_le))⟩
 
-theorem dup_main (h : Full p (atom 0 ⊙ a ⊙ y)) (hk : k ≤ 2) :
-    ∃ q, Full q (rep a k y) ∧ Strict q p ∧ mass q ≤ 5 * mass p := by
+theorem dup_main (h : Full p (atom 0 ⊙ a ⊙ y)) (hk : k ≤ seed.pred+1) :
+    ∃ q, Full q (rep a k y) ∧ Strict q p ∧ mass q ≤ factor * mass p := by
   obtain ⟨f,b,zs,F,B,Z,D⟩ := peel h
   obtain ⟨l,x,ws,L,X,W,C⟩ := peel F
   have expose := ((Thin.expose L.root_le).right x).lift ws
   have base := C.trans expose
   have prep := D.trans ((base.right b).lift zs)
   have size := mass_weak ws (show mass x ≤ mass (atom 0 ⊙ x) from Nat.le_add_left _ _)
-  have raw : mass (rep (plug x ws) k b) ≤ 5 * mass (plug (atom 0 ⊙ x) ws ⊙ b) := by
+  have raw : mass (rep (plug x ws) k b) ≤ factor * mass (plug (atom 0 ⊙ x) ws ⊙ b) := by
     have aux := mass_rep_weak (plug x ws) b hk
-    simp only [mass] at aux ⊢
-    omega
+    exact Nat.le_trans aux (Nat.mul_le_mul_left _ (by simp only [mass]; omega))
   have rooteq : root (rep a k y) = root y := by
     clear hk raw
     induction k with
@@ -330,7 +340,9 @@ theorem dup_main (h : Full p (atom 0 ⊙ a ⊙ y)) (hk : k ≤ 2) :
     | succ _ ih => exact ih
   refine ⟨_,wrap_many (attach (wrap_many X.relax W) B k).relax
     (by rw [rooteq]; exact Z),prep.before (under zs (dup x b ws k)),?_⟩
-  exact Nat.le_trans (stack_size zs raw) (Nat.mul_le_mul_left _ prep.2.1)
+  exact Nat.le_trans (stack_size (by have := five_le; omega) zs raw) (Nat.mul_le_mul_left _ prep.2.1)
+
+end
 
 def weight : List T → Nat
   | [] => 0
@@ -359,7 +371,7 @@ theorem pay (xs : List T) (u : T) (rest : List T) (hi : High j xs)
     let before := plug (plug (atom (j+1)) xs ⊙ u) rest
     let after := plug (plug (nest xs (changeRoot j u) k) xs ⊙ u) rest
     Strict after before ∧ mass after ≤ 5 * mass before := by
-  refine ⟨under rest (.single (.copy j xs u k hi lo)),stack_size rest ?_⟩
+  refine ⟨under rest (.single (.copy j xs u k hi lo)),stack_size (by decide : 0 < 5) rest ?_⟩
   rw [mass,mass,size_plug,size_plug,size_nest,size_change,mass]
   have := Nat.mul_le_mul_right (weight xs + mass u) hk
   omega
@@ -419,16 +431,18 @@ theorem anchor {ys : List T} (L : Lift ys xs) (U : Core a u)
   rw [depth_join,depth_join]
   exact step
 
+variable [seed : Seed]
+
 def Perform (p t : T) : Prop :=
   ∀ (rest : List T), root (plug p rest) = 0 →
     ∃ q, Full q t ∧ Strict (plug q rest) (plug p rest) ∧
-      mass (plug q rest) ≤ 5 * mass (plug p rest)
+      mass (plug q rest) ≤ factor * mass (plug p rest)
 
-theorem Perform.under_stack (res : ∃ q, Full q t ∧ Strict q p ∧ mass q ≤ 5 * mass p) :
+theorem Perform.under_stack (res : ∃ q, Full q t ∧ Strict q p ∧ mass q ≤ factor * mass p) :
     Perform p t := by
   intro rest _
   obtain ⟨q,h,d,m⟩ := res
-  exact ⟨q,h,under rest d,stack_size rest m⟩
+  exact ⟨q,h,under rest d,stack_size (by have := five_le; omega) rest m⟩
 
 theorem Perform.pre (cut : Thin p q) (after : Perform q t) : Perform p t := by
   intro rest z
@@ -455,7 +469,7 @@ theorem copy_main (h : Full p (plug (atom (j+1)) xs ⊙ u))
   apply Perform.pre (E.right a)
   intro rest z
   obtain ⟨s,B,d,m⟩ := anchor L U H hk rest z
-  exact ⟨_,.app (L B) U,d,m⟩
+  exact ⟨_,.app (L B) U,d,Nat.le_trans m (Nat.mul_le_mul_right _ five_le)⟩
 
 theorem burst (h : Full p t) (e : Burst v t) : Perform p v := by
   induction e generalizing p with
@@ -476,13 +490,20 @@ def Rep (logical physical : T) := Full physical logical
 
 theorem Rep.same (t : T) : Rep t t := Enc.ident t
 
+variable [seed : Seed]
+
 /-- Each logical burst and its subsequent edits have a nonempty
 physical implementation. At most four copies of the old tree are
-added. Even with arbitrary overreach the resulting factor is five. -/
-theorem simulate_five {a b p : T} (r : Rep a p) (h : Logical a b) (z : root p = 0) :
-    ∃ q, Rep b q ∧ Relation.TransGen Phys q p ∧ mass q ≤ 5 * mass p := by
+added. A zero move can also use the full seed. -/
+theorem simulate_scaled {a b p : T} (r : Rep a p) (h : Logical a b) (z : root p = 0) :
+    ∃ q, Rep b q ∧ Relation.TransGen Phys q p ∧ mass q ≤ Spacer.factor * mass p := by
   obtain ⟨v,e,g⟩ := h
   obtain ⟨q,Q,d,m⟩ := Spacer.burst r e [] z
   exact ⟨q,Q.edits g,d,m⟩
+
+omit seed in
+theorem simulate_five {a b p : T} (r : Rep a p) (h : @Logical ⟨1⟩ a b) (z : root p = 0) :
+    ∃ q, Rep b q ∧ Relation.TransGen Phys q p ∧ mass q ≤ 5 * mass p :=
+  @simulate_scaled ⟨1⟩ _ _ _ r h z
 
 end Bridge.TreeRank

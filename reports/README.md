@@ -466,5 +466,7 @@
 451. [Transferring the wrapper calculus to longer words](451-transfer.md) proves the one-b theorem at input two, adds three 57-bit proofs to the comparison portfolio and finds the nested blocks at greater heights. [Prover](../orbit_transfer49.py) · [Ledger](../results/orbit-transfer49.tsv)
 452. [All 10,474 closed iterators through 23 bits](452-iteration.md) classifies totality of $\lambda n.n\,d$ by the size of d. Three normal operators first fail at two. [Induction in Lean](../Church/ForestStage.lean) · [Exhaustive replay](../iteration49.py)
 453. [Two iterators that first fail at three](453-delay.md) exhibits 28-bit witnesses and proves a 13-bit delay law for the whole domain. [Search](../iteration_delay49.py) · [Remaining normal bodies](../results/iteration-open49.tsv)
+454. [A 69-bit candidate between the 61- and 70-bit programs](454-feedback.md) follows the extra argument that prevents a win against the 70-bit entry. [Finite checks](../feedback69.py)
+455. [One more round beats a third copy](455-leap.md) proves 88 vs 94, 89 vs 95, 93 vs 96 and 97 vs 100 in Lean. An extra two-copy iteration suffices at every depth. [Proofs](../OrdinalBridge/Bridge/Leap.lean) · [Replay](455-replay.txt#L266-L335) · [Literal checks](../bb_leap.py)
 
 [Review the 61- and 82-bit witnesses](../REVIEW-61-82.md) · [Review both BBλ submissions](../SUBMISSIONS.md) · [83-bit note](../REVIEW-83.md) · [87-bit note](../REVIEW-87.md) · [Audit of the main results and proof transcripts](audit87/README.md)

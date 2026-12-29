@@ -110,4 +110,13 @@ lake env leanexport Bridge -- \
   Bridge.Review.all_answers83vs82 \
   Bridge.Review.all_answers87vs83 \
   Bridge.Review.submissions \
+  Bridge.Leap.ceiling \
+  Bridge.Leap.overtake \
+  Bridge.Leap.feedback \
+  Bridge.Leap.shorter \
+  Bridge.Leap.ladder \
+  Bridge.Leap.review88vs94 \
+  Bridge.Leap.review89vs95 \
+  Bridge.Leap.review93vs96 \
+  Bridge.Leap.review97vs100 \
   | lake env nanoda_bin ../nanoda.json

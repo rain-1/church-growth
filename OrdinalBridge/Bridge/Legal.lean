@@ -2,17 +2,19 @@ import Bridge.Visible
 
 /-!
 Report 359, §§2 and 4. Every physical tree with paints below the fresh
-index 10 gives a legal notation. Its comparison cost is bounded in
+index gives a legal notation. Its comparison cost is bounded in
 terms of physical nodes, even when the unshared notation is much larger.
 -/
 namespace Bridge.TreeRank
 open Church Church.T Church.Buchholz Church.Buchholz.Term
+section
+variable [cut : Ceiling]
 
 variable {a b e : Term} {t : T} {r i : Nat}
 
 /-- A dependency of an argument is either a child list (hence small)
 or bounded by an argument already included in the visible maximum. -/
-private def Paid (e m : Term) := e < D 10 nil ∨ e ≤ m
+private def Paid (e m : Term) := e < D (cut.offset+2) nil ∨ e ≤ m
 
 private theorem Paid.mono (h : Paid e a) (l : a ≤ b) : Paid e b :=
   h.imp_right fun p => le_le p l
@@ -20,9 +22,9 @@ private theorem Paid.mono (h : Paid e a) (l : a ≤ b) : Paid e b :=
 private structure Valid (t : T) : Prop where
   ro : OT (R t)
   mo : ∀ i, OT (M t i)
-  low : R t < D 10 nil
-  fresh : ∀ e, Seen 10 (R t) e → False
-  high : ∀ i, M t i < D 11 nil
+  low : R t < D (cut.offset+2) nil
+  fresh : ∀ e, Seen (cut.offset+2) (R t) e → False
+  high : ∀ i, M t i < D (cut.offset+3) nil
   rs : ∀ r e, Seen r (R t) e → Paid e (M t r)
   ms : ∀ r i e, r ≤ i → Seen r (M t i) e → Paid e (M t r)
 
@@ -53,7 +55,7 @@ private theorem Valid.vo (h : Valid t) (i : Nat) : OT (vis t i) := by
     · rw [eq]; exact h.mo _
   · exact .nil
 
-private theorem Valid.vhigh (h : Valid t) (i : Nat) : vis t i < D 11 nil := by
+private theorem Valid.vhigh (h : Valid t) (i : Nat) : vis t i < D (cut.offset+3) nil := by
   unfold vis
   split
   · rcases cup_case (A t) (M t i) with eq | eq
@@ -130,10 +132,12 @@ private theorem valid (h : Safe t) : Valid t := by
 theorem legal (h : Safe t) : OT (V t) := (valid h).val
 
 theorem rank_bounds (h : Safe t) (z : root t = 0) :
-    D 0 (D 1 nil) ≤ V t ∧ V t < D 0 (D 11 nil) := by
+    D 0 (D 1 nil) ≤ V t ∧ V t < D 0 (D (cut.offset+3) nil) := by
   rw [V, z]
-  exact ⟨Or.inl (Less.arg (lt_le (Less.index (by decide : 1 < 10)) (push_low _ _))),
+  exact ⟨Or.inl (Less.arg (lt_le (Less.index (by omega : 1 < cut.offset+2)) (push_low _ _))),
     Less.arg (push_cap ((valid h).high _) _)⟩
+
+end
 
 private theorem cost_height (a : Term) : cost a ≤ nesting a + 1 := by
   induction a <;> simp only [cost, nesting] <;> omega
@@ -149,6 +153,10 @@ private theorem sq_succ (n : Nat) : sq2 (n+1) = sq2 n + 4*n + 2 := by
 
 private theorem mass_positive (t : T) : 1 ≤ mass t := by
   induction t <;> simp only [mass] <;> omega
+
+variable [cut : Ceiling]
+
+variable {t : T}
 
 /-- Charge child lists for the mass below the root. A visible prefix
 comes from a proper descendant and can have at most that many entries. -/

@@ -1,5 +1,7 @@
 # Church Growth
 
+**[Four shorter BBλ witnesses](reports/455-leap.md)** · 88 beats 94 bits, 89 beats 95, 93 beats 96 and 97 beats 100. In each comparison the smaller source gives a full normal form longer than two raised to the other output's bit length. [Literal terms and Lean proofs](OrdinalBridge/Bridge/Leap.lean#L287-L316) · [Independent replay](reports/455-replay.txt#L266-L335) · [A 69-bit near miss](reports/454-feedback.md)
+
 **[All 10,474 closed iterators through 23 bits](reports/452-iteration.md)** · For $\lambda n.n\,d$ with d at most 23 bits, 10,462 operators work for every Church numeral, nine first fail at one, and three first fail at two. [Two 28-bit operators first fail at three](reports/453-delay.md) · [Prover](iteration49.py) · [Lean induction principle](Church/ForestStage.lean) · [Three further 57-bit composition proofs](reports/451-transfer.md)
 
 **[A counterexample that passes every actual probe](reports/449-probes.md)** · [Two recursive types together](reports/450-transport.md) allow any finite run of the partially applied $Y(A_1)\,x\,y$ followed by any finite run of $X(A_1)$ for a class of inputs. [Lean proof](Church/ForestReach.lean). Iteration of $Y(A_1)$ itself and the full answer for wrapper 136 remain open.
@@ -42,7 +44,7 @@
 
 **[The fourth call](output/pdf/fourth-call.pdf)** · A 16-page working paper on the verified separation between the 87-bit term and Patcail’s 90-bit hydra, with worked diagrams, a guide to the Lean proofs and the connection to four functions on Church numerals. [Source and build instructions](paper/README.md)
 
-**[Lean proves that 87 bits beats Patcail's 90-bit program](reports/374-fourth.md)** · If the latter normal form has N bits, the former has more than $2^{f(N)}$ bits for the [specified row](reports/352-branches.md) at $B_{11}$. [Both literal programs in one theorem](OrdinalBridge/Bridge/Ranking.lean#L78-L89) · [The gap](OrdinalBridge/Bridge/Gap.lean#L76-L91) · [Comparison through height 10](OrdinalBridge/Bridge/ForestBound.lean) · [Printed proof statements](reports/audit87/comparison.txt#L223-L270)
+**[Lean proves that 87 bits beats Patcail's 90-bit program](reports/374-fourth.md)** · If the latter normal form has N bits, the former has more than $2^{f(N)}$ bits for the [specified row](reports/352-branches.md) at $B_{11}$. [Both literal programs in one theorem](OrdinalBridge/Bridge/Ranking.lean#L92-L102) · [The gap](OrdinalBridge/Bridge/Gap.lean#L76-L91) · [Comparison through height 10](OrdinalBridge/Bridge/ForestBound.lean) · [Printed proof statements](reports/audit87/comparison.txt#L223-L270)
 
 **[An 87-bit BBλ lower bound for independent review](REVIEW-87.md)** · [One Lean theorem](Church/Records.lean#L45-L63) ties the exact bits to the full normal form and the numerical bound. [Audit and replay logs](reports/audit87/README.md)
 

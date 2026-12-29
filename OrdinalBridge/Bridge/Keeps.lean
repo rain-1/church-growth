@@ -4,12 +4,13 @@ import Bridge.Visible
 and a zero root. It may raise or lower the height of the tree. -/
 
 namespace Bridge.TreeRank
+variable [cut : Ceiling]
 open Church Church.T Church.Paint
 local infixl:70 " ⊙ " => T.app
 
 variable {u v t : T} {j : Nat} {xs : List T}
 
-theorem Safe.change (h : Safe u) (b : j < 10) : Safe (changeRoot j u) := by
+theorem Safe.change (h : Safe u) (b : j < (cut.offset+2)) : Safe (changeRoot j u) := by
   induction u with
   | atom => exact b
   | app _ _ _ ih => exact ⟨h.1, ih h.2⟩
@@ -42,6 +43,7 @@ theorem Prune.keep (h : Prune u v) (s : Safe v) : Safe u ∧ root u = root v := 
   | left _ _ ih => exact ⟨⟨(ih s.1).1,s.2⟩,rfl⟩
   | right _ _ ih => exact ⟨⟨s.1,(ih s.2).1⟩,(ih s.2).2⟩
 
+omit cut in
 private theorem root_rep (a b : T) (k : Nat) : root (rep a k b) = root b := by
   induction k with
   | zero => rfl

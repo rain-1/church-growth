@@ -2,6 +2,8 @@
 
 **For John Tromp, Patcail and the Busy Beaver community**
 
+**Further comparisons** · [Four shorter programs at 88, 89, 93 and 97 bits](reports/455-leap.md) beat Patcail's 94-, 95-, 96- and 100-bit entries, respectively. [Lean statements and independent replay](reports/455-replay.txt#L266-L335)
+
 See also [the 61- and 82-bit proposals](REVIEW-61-82.md). The 83-bit witness also beats the newer 82-bit construction.
 
 We propose closed witnesses of **83 and 87 bits** for the [BBλ table](https://wiki.bbchallenge.org/wiki/Lambda_Calculus#Champions). The 83-bit witness beats the listed 82-bit program. The 87-bit witness beats Patcail’s 90-bit program with three fewer source bits. Both comparisons use the programs’ actual full normal forms. We welcome independent checks and references to earlier or stronger constructions.
@@ -20,7 +22,7 @@ Use $C_n=\lambda f x.f^{[n]}x$ and $H=\lambda g a b y.y\,g\,g\,a\,b\,y$. Expand 
 01000101010101011010000000000101010101101111011110111011010101010100000011100111010
 ~~~
 
-**87 bits** · [Literal comparison](OrdinalBridge/Bridge/Ranking.lean#L78-L89) · [Printed theorem](reports/audit379/bridge.txt#L189-L203)
+**87 bits** · [Literal comparison](OrdinalBridge/Bridge/Ranking.lean#L92-L102) · [Printed theorem](reports/audit379/bridge.txt#L189-L203)
 
 ~~~text
 (λm.m m m (λg a b y.y g g a b y) m m m m) (λf x.f(f x))
