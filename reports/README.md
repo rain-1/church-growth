@@ -461,5 +461,10 @@
 446. [The third iterate and every finite iterate](446-orbit.md) proves the full rigid-seeded orbit of $X(A_1)$, even with changing admissible parameters. [Lean](../Church/ForestOrbit.lean)
 447. [Inferring the missing observation from the arrow stack](447-synthesis.md) solves a family of recursive type constraints symbolically. [Search and replay](../phase_search49.py)
 448. [Outside the orbit, a counterexample and an unreachable input](448-outside.md) proves rules for the next two blocks and separates their types by five β steps. [Lean](../Church/ForestOuter.lean)
+449. [The five-step counterexample passes the real tests](449-probes.md) strictly enlarges the entrance to the X orbit and proves a family of readers safe. [Lean](../Church/ForestProbes.lean) · [Reader search](../polar49.py)
+450. [Transporting the actual probes through a partially applied Y](450-transport.md) proves arbitrary runs of $Y(A_1)\,x\,y$ followed by arbitrary runs of $X(A_1)$ under explicit hypotheses. [Lean](../Church/ForestReach.lean)
+451. [Transferring the wrapper calculus to longer words](451-transfer.md) proves the one-b theorem at input two, adds three 57-bit proofs to the comparison portfolio and finds the nested blocks at greater heights. [Prover](../orbit_transfer49.py) · [Ledger](../results/orbit-transfer49.tsv)
+452. [All 10,474 closed iterators through 23 bits](452-iteration.md) classifies totality of $\lambda n.n\,d$ by the size of d. Three normal operators first fail at two. [Induction in Lean](../Church/ForestStage.lean) · [Exhaustive replay](../iteration49.py)
+453. [Two iterators that first fail at three](453-delay.md) exhibits 28-bit witnesses and proves a 13-bit delay law for the whole domain. [Search](../iteration_delay49.py) · [Remaining normal bodies](../results/iteration-open49.tsv)
 
 [Review the 61- and 82-bit witnesses](../REVIEW-61-82.md) · [Review both BBλ submissions](../SUBMISSIONS.md) · [83-bit note](../REVIEW-83.md) · [87-bit note](../REVIEW-87.md) · [Audit of the main results and proof transcripts](audit87/README.md)

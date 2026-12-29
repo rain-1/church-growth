@@ -1,5 +1,9 @@
 # Church Growth
 
+**[All 10,474 closed iterators through 23 bits](reports/452-iteration.md)** · For $\lambda n.n\,d$ with d at most 23 bits, 10,462 operators work for every Church numeral, nine first fail at one, and three first fail at two. [Two 28-bit operators first fail at three](reports/453-delay.md) · [Prover](iteration49.py) · [Lean induction principle](Church/ForestStage.lean) · [Three further 57-bit composition proofs](reports/451-transfer.md)
+
+**[A counterexample that passes every actual probe](reports/449-probes.md)** · [Two recursive types together](reports/450-transport.md) allow any finite run of the partially applied $Y(A_1)\,x\,y$ followed by any finite run of $X(A_1)$ for a class of inputs. [Lean proof](Church/ForestReach.lean). Iteration of $Y(A_1)$ itself and the full answer for wrapper 136 remain open.
+
 **[Every finite iterate inside wrapper 136](reports/446-orbit.md)** · $X(A_1)^{[j]}r$ normalizes for every rigid r and every finite j. [Lean proof](Church/ForestOrbit.lean) · [Symbolic search](reports/447-synthesis.md) · [The enclosing blocks and a counterexample](reports/448-outside.md). The case $A_2$ and full normalization of the whole 49-bit source remain open.
 
 **[The second iterate inside wrapper 136](reports/445-gate.md)** · $X(A_1)(X(A_1)\,r)$ normalizes for every rigid r. [Two recursive types](reports/443-phase.md) handle arbitrary finite runs of Y. [Two compatibility tests](reports/444-insert.md) handle insertions. Changing two arrow results makes every required input pass. [Lean theorem](Church/ForestGate.lean) · [Search](gate49.py). The enclosing $A_2$ and full normalization of the 49-bit source remain open.

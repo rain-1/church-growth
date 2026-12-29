@@ -144,7 +144,7 @@ theorem hold {s} (hx : M.mem (M.E s) W.X)
 /-- The final result is allowed to be a new type outside the list family. -/
 def arrival (p : Schedule) (s r : M.Ty) := M.link p (M.arr (M.link p (M.arr s (M.E M.L))) r)
 
-theorem relay {s y} (hx : M.mem (M.arr (M.E M.L) (M.link p (M.arr s (M.E M.L)))) W.X) (hs : M.sub s (M.E M.L))
+theorem relayA {s y} (hx : M.mem (M.arr (M.E M.L) (M.link p (M.arr s (M.E M.L)))) W.X) (hs : M.sub s M.A)
     (hy : M.mem (M.arr (M.link p (M.arr s (M.E M.L))) (M.link p (M.arr s (M.E M.L)))) (W.T y))
     {x r t} (e : M.maps (M.pow x (width p.height)) (M.arr (M.E M.L) r) t) :
     M.mem (M.arr (M.link p t) (arrival (M := M) p s r)) (M.app (M.app W.Y x) y) := by
@@ -156,11 +156,17 @@ theorem relay {s y} (hx : M.mem (M.arr (M.E M.L) (M.link p (M.arr s (M.E M.L))))
   have h₁ := M.stackPre p (by decide : 0 < 2)
     (M.power hy (M.same _) (Nat.mul_pos (by decide) (Nat.mul_pos (Nat.pow_pos (by decide)) (by decide)))) r
   have cap : M.sub (M.link p (M.arr s (M.E M.L))) (M.E M.L) := by
-    exact M.mono (M.stackL (M.inner (fun _ z => M.qa (M.same _) (hs z)) _) p) (M.same _)
+    exact M.mono (M.stackL (M.inner hs _) p) (M.same _)
   have h₂ := M.stackPre p (by decide : 0 < 4)
     (M.power hx cap
       (Nat.mul_pos (by decide) (Nat.mul_pos (Nat.pow_pos (by decide)) (by decide)))) r
   exact M.arrow.mp hz _ (M.stackLift p (by decide : 0 < 4) e (h₂ (h₁ ha)))
+
+theorem relay {s y} (hx : M.mem (M.arr (M.E M.L) (M.link p (M.arr s (M.E M.L)))) W.X) (hs : M.sub s (M.E M.L))
+    (hy : M.mem (M.arr (M.link p (M.arr s (M.E M.L))) (M.link p (M.arr s (M.E M.L)))) (W.T y))
+    {x r t} (e : M.maps (M.pow x (width p.height)) (M.arr (M.E M.L) r) t) :
+    M.mem (M.arr (M.link p t) (arrival (M := M) p s r)) (M.app (M.app W.Y x) y) :=
+  W.relayA (p := p) hx (fun _ z => M.qa (M.same _) (hs z)) hy e
 
 end Blocks
 
