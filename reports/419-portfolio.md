@@ -59,3 +59,5 @@ diff -u results/port49.tsv /tmp/port49.tsv
 python3 -BO results49.py > /tmp/feedback-final49.tsv
 diff -u results/feedback-final49.tsv /tmp/feedback-final49.tsv
 ~~~
+
+**Follow-up.** [422](422-padding.md) and [423](423-copies.md) prove all four open weak-head cases divergent. [426](426-wrapper.md) revisits the separate wrapper questions and extends the comparison.

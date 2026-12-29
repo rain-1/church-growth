@@ -434,4 +434,10 @@
 420. [How row 148 builds a queue of delayed operators](420-queue.md) derives two prefix rules by exact β-reduction.
 421. [Thirty-four copies are enough forever](421-cursor.md) proves weak-head divergence for row 148 with a [Lean proof of the cursor invariant](../Church/Cursor.lean).
 
+422. [A growing supply of identities](422-padding.md) proves weak-head divergence for feedback 290 and checks an optional return proof for 177.
+423. [When an infinite subterm must reach the head](423-copies.md) uses a stack inequality to finish feedback 114 and 261.
+424. [Two ways to count a 128-digit normal form](424-price.md) uses binding levels and weighted path counts on a shared graph.
+425. [A rigid variable stops the feedback](425-wall.md) proves that a normalizer with at least $2^{872\,415\,232}$ variable occurrences falls below Melo.
+426. [Eighty answers in Melo's wrapper](426-wrapper.md) leaves 70 open and tests the weak-head methods on 4,840 archived questions.
+
 [Review the 61- and 82-bit witnesses](../REVIEW-61-82.md) · [Review both BBλ submissions](../SUBMISSIONS.md) · [83-bit note](../REVIEW-83.md) · [87-bit note](../REVIEW-87.md) · [Audit of the main results and proof transcripts](audit87/README.md)

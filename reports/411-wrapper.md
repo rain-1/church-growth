@@ -71,3 +71,5 @@ python3 -BO check_feedback49.py
 ~~~
 
 The last command checks the stored table proofs, correspondence between the ledgers, a deliberately invalid table, an erasing counterexample and 1,539 small normalizing controls. The full driver above it also enumerates the easy cases. These are computer-assisted comparisons relying on handwritten correctness arguments.
+
+**Follow-up.** [The next wrapper round](426-wrapper.md) brings the [open list](../results/wrapper-open49.tsv) down to 70.
