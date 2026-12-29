@@ -453,5 +453,7 @@
 438. [No two levels of the shift hierarchy are comparable](438-separation.md) proves a minimum shift and gives explicit counterexamples for every word in the composition family.
 439. [From five iterates to 33,554,432](439-reset.md) proves the entire rigid base case inside wrapper 136 with a recursive family of finite trees.
 440. [The last application and the first nested case](440-guard.md) proves $A_1$ and arbitrary guarded chains in a [Lean term algebra](../Church/ForestAlgebra.lean). The actual $A_2$ needs a different condition.
+441. [A result type for the extra lambda](441-arrow.md) proves an endomorphism theorem for the exact inner operator of $A_2$ in [Lean](../Church/ForestArrow.lean).
+442. [Two tests instead of a universal input type](442-focused.md) finds a 25-bit counterexample and proves a [stronger rule](../Church/ForestFocused.lean) with one remaining family of tests for the next iterate.
 
 [Review the 61- and 82-bit witnesses](../REVIEW-61-82.md) · [Review both BBλ submissions](../SUBMISSIONS.md) · [83-bit note](../REVIEW-83.md) · [87-bit note](../REVIEW-87.md) · [Audit of the main results and proof transcripts](audit87/README.md)
