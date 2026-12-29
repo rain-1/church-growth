@@ -448,5 +448,8 @@
 433. [Four types for two independent heights](433-mixed.md) proves mixed iteration inside wrapper 136.
 434. [The first large shift inside wrapper 14](434-shifts.md) reduces its shortest open suffix to two demands.
 435. [Five ranks for wrapper 47](435-five-ranks.md) turns a join certificate into an upper bound below Melo. [68 remaining programs](../results/semantic-open49.tsv)
+436. [A ladder of types and its exact obstruction](436-ladder.md) synthesizes a proof for four iterates inside wrapper 136 and shows why its fixed-carrier rule stops.
+437. [A diagonal of sixteen million changes of type](437-diagonal.md) carries the entire inner repetition and proves the fifth iterate normalizes.
+438. [No two levels of the shift hierarchy are comparable](438-separation.md) proves a minimum shift and gives explicit counterexamples for every word in the composition family.
 
 [Review the 61- and 82-bit witnesses](../REVIEW-61-82.md) · [Review both BBλ submissions](../SUBMISSIONS.md) · [83-bit note](../REVIEW-83.md) · [87-bit note](../REVIEW-87.md) · [Audit of the main results and proof transcripts](audit87/README.md)
