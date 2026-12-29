@@ -439,5 +439,7 @@
 424. [Two ways to count a 128-digit normal form](424-price.md) uses binding levels and weighted path counts on a shared graph.
 425. [A rigid variable stops the feedback](425-wall.md) proves that a normalizer with at least $2^{872\,415\,232}$ variable occurrences falls below Melo.
 426. [Eighty answers in Melo's wrapper](426-wrapper.md) leaves 70 open and tests the weak-head methods on 4,840 archived questions.
+427. [Seven permutations and a weak-head theorem](427-composition.md) links three open wrappers to a family of functions defined at weak head on every Church input.
+428. [What one adjacent swap buys](428-affine.md) computes the binary orders of three enormous answers by composing affine maps. [Research plan](../RESEARCH-PLAN.md)
 
 [Review the 61- and 82-bit witnesses](../REVIEW-61-82.md) · [Review both BBλ submissions](../SUBMISSIONS.md) · [83-bit note](../REVIEW-83.md) · [87-bit note](../REVIEW-87.md) · [Audit of the main results and proof transcripts](audit87/README.md)
