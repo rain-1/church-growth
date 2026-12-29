@@ -444,5 +444,9 @@
 429. [A separator on the other side](429-separator.md) resolves wrapper 13 and tests a new prover on 331 programs. [69 remaining wrappers](../results/segments-open49.tsv)
 430. [Nine suffixes inside wrapper 14](430-suffixes.md) proves four of the nine full-normalization demands.
 431. [Two blocks of 24 and a fixed point of types](431-combs.md) splits wrapper 136 and proves an iteration theorem at each fixed height.
+432. [Recursive semantic type synthesis](432-semantic.md) gives replayable full-normalization proofs on 140 Lambweh inputs and compares three methods on Church programs.
+433. [Four types for two independent heights](433-mixed.md) proves mixed iteration inside wrapper 136.
+434. [The first large shift inside wrapper 14](434-shifts.md) reduces its shortest open suffix to two demands.
+435. [Five ranks for wrapper 47](435-five-ranks.md) turns a join certificate into an upper bound below Melo. [68 remaining programs](../results/semantic-open49.tsv)
 
 [Review the 61- and 82-bit witnesses](../REVIEW-61-82.md) · [Review both BBλ submissions](../SUBMISSIONS.md) · [83-bit note](../REVIEW-83.md) · [87-bit note](../REVIEW-87.md) · [Audit of the main results and proof transcripts](audit87/README.md)
