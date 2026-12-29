@@ -1,5 +1,7 @@
 # Church Growth
 
+**[From five iterates to 33,554,432](reports/439-reset.md)** · A family of finite trees proves the rigid base case inside the 49-bit wrapper 136. [The first nested case](reports/440-guard.md) and arbitrary guarded chains now have [Lean proofs in a term algebra](Church/ForestAlgebra.lean). Full normalization of the whole wrapper remains open. [68 open wrappers](results/semantic-open49.tsv)
+
 **[Wrapper 13 normalizes below Melo](reports/429-separator.md)** · The segment prover adds three normalizers to a finite-call baseline on 331 programs. [69 remaining wrappers](results/segments-open49.tsv). [Wrapper 14](reports/430-suffixes.md) reduces to nine suffixes, four of them settled. [Wrapper 136](reports/431-combs.md) leads to a fixed-point construction of types. Both are still open. [Seven-program comparison](results/permutations49.tsv) · [The seven permutations](reports/427-composition.md) · [The output gap](reports/428-affine.md) · [Research plan](RESEARCH-PLAN.md)
 
 **[The previous 70 questions in Melo’s wrapper](reports/426-wrapper.md)** · Of the previous 150, 78 have no full normal form and two finish below Melo. [One has a 128-digit size](reports/424-price.md). [Another has at least $2^{872\,415\,232}$ variable occurrences](reports/425-wall.md). [All 150 outcomes](results/round49.tsv) · [70 open programs](results/wrapper-open49.tsv)
