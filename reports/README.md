@@ -441,5 +441,8 @@
 426. [Eighty answers in Melo's wrapper](426-wrapper.md) leaves 70 open and tests the weak-head methods on 4,840 archived questions.
 427. [Seven permutations and a weak-head theorem](427-composition.md) links three open wrappers to a family of functions defined at weak head on every Church input.
 428. [What one adjacent swap buys](428-affine.md) computes the binary orders of three enormous answers by composing affine maps. [Research plan](../RESEARCH-PLAN.md)
+429. [A separator on the other side](429-separator.md) resolves wrapper 13 and tests a new prover on 331 programs. [69 remaining wrappers](../results/segments-open49.tsv)
+430. [Nine suffixes inside wrapper 14](430-suffixes.md) proves four of the nine full-normalization demands.
+431. [Two blocks of 24 and a fixed point of types](431-combs.md) splits wrapper 136 and proves an iteration theorem at each fixed height.
 
 [Review the 61- and 82-bit witnesses](../REVIEW-61-82.md) · [Review both BBλ submissions](../SUBMISSIONS.md) · [83-bit note](../REVIEW-83.md) · [87-bit note](../REVIEW-87.md) · [Audit of the main results and proof transcripts](audit87/README.md)

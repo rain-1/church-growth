@@ -1,6 +1,8 @@
 # Church Growth
 
-**[Seventy questions remain in Melo’s wrapper](reports/426-wrapper.md)** · Of the previous 150, 78 have no full normal form and two finish below Melo. [One has a 128-digit size](reports/424-price.md). [Another has at least $2^{872\,415\,232}$ variable occurrences](reports/425-wall.md). [All 150 outcomes](results/round49.tsv) · [70 open programs](results/wrapper-open49.tsv)
+**[Wrapper 13 normalizes below Melo](reports/429-separator.md)** · The segment prover adds three normalizers to a finite-call baseline on 331 programs. [69 remaining wrappers](results/segments-open49.tsv). [Wrapper 14](reports/430-suffixes.md) reduces to nine suffixes, four of them settled. [Wrapper 136](reports/431-combs.md) leads to a fixed-point construction of types. Both are still open. [Seven-program comparison](results/permutations49.tsv) · [The seven permutations](reports/427-composition.md) · [The output gap](reports/428-affine.md) · [Research plan](RESEARCH-PLAN.md)
+
+**[The previous 70 questions in Melo’s wrapper](reports/426-wrapper.md)** · Of the previous 150, 78 have no full normal form and two finish below Melo. [One has a 128-digit size](reports/424-price.md). [Another has at least $2^{872\,415\,232}$ variable occurrences](reports/425-wall.md). [All 150 outcomes](results/round49.tsv) · [70 open programs](results/wrapper-open49.tsv)
 
 **[All four remaining weak-head questions answered](reports/422-padding.md)** · [Counting arguments around a recurrent call](reports/423-copies.md) strengthens two full-divergence proofs. The methods yielded [259 weak-head divergence witnesses](results/heads49.tsv) on the archived 45–50-bit panels.
 
