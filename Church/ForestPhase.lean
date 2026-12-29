@@ -23,29 +23,35 @@ theorem turnsL {s} (hs : M.sub M.L s) (p) : M.sub M.L (M.turns p s) := by
 
 end Model
 
-/-- Two choices of codomains for the second pair of arrows. -/
+/-- The tuned schedules change the second pair to LO. In report 446 the first pair can also be HH. -/
 inductive Schedule
 | plain (p : Nat)
-| wide (k : Nat)
+| tuned (k : Nat) (openResult : Bool)
+
+abbrev Schedule.wide (k) := Schedule.tuned k false
+abbrev Schedule.loop (k) := Schedule.tuned k true
 
 def Schedule.height : Schedule → Nat
 | .plain p => p
-| .wide k => k+1+2
+| .tuned k _ => k+1+2
 
 namespace Model
 variable (M : Model)
 
-def widePair (s) := M.arr (M.arr (M.turn s) M.L) (M.E M.L)
+def outTy (b : Bool) := if b then M.H else M.R
+def bottomPair (b : Bool) (s) := M.arr (M.arr s M.H) (M.outTy b)
+def widePair (b : Bool) (s) := M.arr (M.arr (M.bottomPair b s) M.L) (M.E M.L)
 
 def stack : Schedule → M.Ty → M.Ty
 | .plain p, s => M.turns p s
-| .wide k, s => M.turns (k+1) (M.widePair s)
+| .tuned k b, s => M.turns (k+1) (M.widePair b s)
 
 theorem stackMono {s t} (h : M.sub s t) (p) : M.sub (M.stack p s) (M.stack p t) := by
   cases p with
   | plain p => exact M.turnsMono h p
-  | wide k =>
-    have e : M.sub (M.turn s) (M.turn t) := M.turnsMono h 1
+  | tuned k b =>
+    have e : M.sub (M.bottomPair b s) (M.bottomPair b t) :=
+      M.mono (M.mono h (M.same _)) (M.same _)
     exact M.turnsMono (M.mono (M.mono e (M.same _)) (M.same _)) (k+1)
 
 theorem turnsA {s} (hs : M.sub s M.A) (p) : M.sub (M.turns p s) M.A := by
@@ -56,40 +62,42 @@ theorem turnsA {s} (hs : M.sub s M.A) (p) : M.sub (M.turns p s) M.A := by
 theorem stackA {s} (hs : M.sub s M.A) (p) : M.sub (M.stack p s) M.A := by
   cases p with
   | plain p => exact M.turnsA hs p
-  | wide k =>
-    have e : M.sub (M.turn s) M.A := M.turnsA hs 1
+  | tuned k b =>
+    have e : M.sub (M.bottomPair b s) M.A := M.mono (M.inner hs M.H) (fun _ z => M.top z)
     exact M.turnsA (M.mono (M.inner e M.L) (fun _ z => M.top z)) (k+1)
 
 theorem stackL {s} (hs : M.sub M.L s) (p) : M.sub M.L (M.stack p s) := by
   cases p with
   | plain p => exact M.turnsL hs p
-  | wide k =>
-    have e : M.sub M.L (M.turn s) := M.turnsL hs 1
+  | tuned k b =>
+    have e : M.sub M.L (M.bottomPair b s) :=
+      M.inner (M.mono hs (M.same _)) (M.outTy b)
     exact M.turnsL (M.inner (M.qa e) (M.E M.L)) (k+1)
 
 theorem stackV {p : Schedule} {t} (hp : 0 < p.height) : M.sub (M.stack p t) M.V := by
   cases p with
   | plain p => exact M.turnsV hp
-  | wide k => exact M.turnsV (Nat.succ_pos k)
+  | tuned k b => exact M.turnsV (Nat.succ_pos k)
 
 theorem stackLift (p : Schedule) {g h s t} (pos : 0 < h)
     (e : M.maps (M.pow g (4^p.height*h)) s t) :
     M.maps (M.pow (M.box (2*p.height) g) h) (M.stack p s) (M.stack p t) := by
   cases p with
   | plain p => exact M.turnsLift p pos e
-  | wide k =>
+  | tuned k b =>
     rw [Schedule.height, Nat.pow_add] at e
     rw [Schedule.height, stack, stack, Nat.mul_add]
     let j := 4^(k+1)*h
     have hj : 0 < j := Nat.mul_pos (Nat.pow_pos (by decide)) pos
-    have eq : 4^(k+1)*4^2*h = 4^1*(2*(2*j)) := by
+    have eq : 4^(k+1)*4^2*h = 2*(2*(2*(2*j))) := by
       unfold j
       rw [Nat.mul_assoc, Nat.mul_left_comm (4^(k+1)) (4^2)]
-      simp only [Nat.pow_one, show 4^2 = 16 by decide]
+      rw [show 4^2 = 16 by decide]
       omega
     rw [eq] at e
-    have a := M.turnsLift 1 (Nat.mul_pos (by decide : 0 < 2)
-      (Nat.mul_pos (by decide : 0 < 2) hj)) e
+    have hj2 := Nat.mul_pos (by decide : 0 < 2) hj
+    have hj4 := Nat.mul_pos (by decide : 0 < 2) hj2
+    have a := M.flip hj4 (M.flip (Nat.mul_pos (by decide : 0 < 2) hj4) e M.H) (M.outTy b)
     have b := M.flip hj (M.flip (Nat.mul_pos (by decide : 0 < 2) hj) a M.L) (M.E M.L)
     have shift : M.box (2*(k+1)+2*2) g = M.box (2*(k+1)) (M.box 4 g) := by
       generalize 2*(k+1) = i
@@ -354,9 +362,9 @@ theorem stackAngle {s t} (hp : 0 < p.height) (h : G.model.sub s (G.arr t G.H)) :
     | succ i =>
       have k := G.angle h i
       exact M.mono (M.mono k (fun _ a => M.top a)) (fun _ a => M.bot a _)
-  | wide i =>
-    have k : M.sub (M.turns 2 s) (G.arr (M.widePair t) G.H) := by
-      have u : M.sub (M.turn s) (M.Q (M.turn t)) :=
+  | tuned i b =>
+    have k : M.sub (M.turns 2 s) (G.arr (M.widePair b t) G.H) := by
+      have u : M.sub (M.turn s) (M.Q (M.bottomPair b t)) :=
         M.mono (M.mono h (fun _ a => M.top a)) (fun _ a => M.bot a _)
       exact M.mono (M.mono u (fun _ a => M.top a)) (fun _ a => M.top a)
     have f := G.angle k i

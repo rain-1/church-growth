@@ -458,5 +458,8 @@
 443. [Two recursive types replace the finite forest](443-phase.md) proves arbitrary finite runs of Y under changing Good parameters. [Phase search](../phase49.py) · [Lean](../Church/ForestPhase.lean)
 444. [Inserting a box between arbitrarily long runs](444-insert.md) proves the residual test for a class of insertions and exhibits a 34-bit separator. [Lean](../Church/ForestInsert.lean)
 445. [Changing two arrow results proves the second iterate](445-gate.md) proves $X(A_1)(X(A_1)\,r)\in E^2(L)$ at height 24 and every even height from 8. [Search](../gate49.py) · [Lean](../Church/ForestGate.lean)
+446. [The third iterate and every finite iterate](446-orbit.md) proves the full rigid-seeded orbit of $X(A_1)$, even with changing admissible parameters. [Lean](../Church/ForestOrbit.lean)
+447. [Inferring the missing observation from the arrow stack](447-synthesis.md) solves a family of recursive type constraints symbolically. [Search and replay](../phase_search49.py)
+448. [Outside the orbit, a counterexample and an unreachable input](448-outside.md) proves rules for the next two blocks and separates their types by five β steps. [Lean](../Church/ForestOuter.lean)
 
 [Review the 61- and 82-bit witnesses](../REVIEW-61-82.md) · [Review both BBλ submissions](../SUBMISSIONS.md) · [83-bit note](../REVIEW-83.md) · [87-bit note](../REVIEW-87.md) · [Audit of the main results and proof transcripts](audit87/README.md)

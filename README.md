@@ -1,5 +1,7 @@
 # Church Growth
 
+**[Every finite iterate inside wrapper 136](reports/446-orbit.md)** · $X(A_1)^{[j]}r$ normalizes for every rigid r and every finite j. [Lean proof](Church/ForestOrbit.lean) · [Symbolic search](reports/447-synthesis.md) · [The enclosing blocks and a counterexample](reports/448-outside.md). The case $A_2$ and full normalization of the whole 49-bit source remain open.
+
 **[The second iterate inside wrapper 136](reports/445-gate.md)** · $X(A_1)(X(A_1)\,r)$ normalizes for every rigid r. [Two recursive types](reports/443-phase.md) handle arbitrary finite runs of Y. [Two compatibility tests](reports/444-insert.md) handle insertions. Changing two arrow results makes every required input pass. [Lean theorem](Church/ForestGate.lean) · [Search](gate49.py). The enclosing $A_2$ and full normalization of the 49-bit source remain open.
 
 **[From five iterates to 33,554,432](reports/439-reset.md)** · A family of finite trees proves the rigid base case inside the 49-bit wrapper 136. [The first nested case](reports/440-guard.md) and arbitrary guarded chains now have [Lean proofs in a term algebra](Church/ForestAlgebra.lean). [A higher result type](reports/441-arrow.md) reaches inside $A_2$. [A 25-bit counterexample](reports/442-focused.md) shows why repeating the same rule fails. Full normalization of the whole wrapper remains open. [68 open wrappers](results/semantic-open49.tsv)

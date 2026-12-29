@@ -151,8 +151,8 @@ theorem insertOne (hp : 0 < p.height) (q : G.Phase p) {t}
           | succ _ ih => exact congrArg M.turn ih
         rw [Schedule.height, Model.stack, ← shift, show 2*(i+1)-1 = 1+2*i by omega, ← G.shifted]
         exact hh
-    | wide i =>
-      have d3 := M.liftD (M.liftD dt M.L) (M.E M.L)
+    | tuned i b =>
+      have d3 := M.liftD (M.liftD (M.liftD ht (M.outTy b)) M.L) (M.E M.L)
       have hh := G.climb d3 (i+1)
       rw [Schedule.height, Model.stack, show 2*(i+1+2)-1 = 3+2*(i+1) by omega, ← G.shifted]
       exact hh

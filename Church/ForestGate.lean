@@ -31,12 +31,20 @@ theorem floorFixed (p : Nat) : G.floorType p = G.model.Q (G.gate p) := by
 
 def Guard (p v) := G.model.maps (G.app (G.C p v)) (G.gate p) G.R
 
-theorem gateReset {v s w} (good : G.Guard p v)
+/-- Report 446. It suffices to obtain a function that becomes rigid
+on A. This is the intermediate result of the recurrent bridge. -/
+def SoftGuard (p v) := G.model.maps (G.app (G.C p v)) (G.gate p) G.model.L
+
+theorem gateReset {v s w} (good : G.SoftGuard p v)
     (lo : G.sub (G.floorType p) s) (hi : G.sub w G.O) :
     (G.arr G.O (G.cell (.plain p) w s)).val (G.X p v) := by
   intro x hx y hy
   have h : (G.gate p).val y := G.model.turnsMono (G.model.mono (s := s) (t := G.floorType p) (u := w) (v := G.O) lo hi) p hy
-  have yy := good ((G.gate p).property.1 (good h))
+  have lg : G.model.sub G.model.L (G.gate p) :=
+    G.model.turnsL (G.model.inner (s := G.floorType p)
+      (fun _ z => G.lowO (G.rowCap (.plain p) G.O z)) G.O) p
+  have yy := good (lg (good h))
+  rw [G.model.fixL] at yy
   change G.model.mem G.model.L _
   rw [G.model.fixL]
   apply G.model.arrow.mpr
@@ -45,10 +53,11 @@ theorem gateReset {v s w} (good : G.Guard p v)
   change G.app (G.app (G.app (G.X p v) x) y) z = _ at eq
   change G.rig (G.app (G.app (G.app (G.X p v) x) y) z)
   rw [eq]
-  exact G.append yy (G.model.top (G.model.power (G.model.alternate hx p) (G.model.same _) (by decide : 2 > 0) hz))
+  exact G.model.arrow.mp yy _
+    (G.model.power (G.model.alternate hx p) (G.model.same _) (by decide : 2 > 0) hz)
 
 theorem gateExchange (q : G.Phase (.plain p)) {v x}
-    (good : G.Guard p v) (hx : q.swap.level.val x) :
+    (good : G.SoftGuard p v) (hx : q.swap.level.val x) :
     q.level.val (G.app (G.Y p v) x) := by
   have cap : G.sub q.b G.O := fun _ h => q.do' (q.db h)
   have lo : G.sub (G.floorType p) q.a := by rw [q.ra]; exact G.rowAnti _ cap
@@ -62,7 +71,7 @@ theorem gateExchange (q : G.Phase (.plain p)) {v x}
   rw [eq]
   exact G.gateReset good next cap _ (q.co (q.ca hy))
 
-theorem gateBox {v} (good : G.Guard p v) : G.nf (G.app (G.P p) v) := by
+theorem softBox {v} (good : G.SoftGuard p v) : G.nf (G.app (G.P p) v) := by
   let q := G.diagram (.plain p)
   have h : G.model.mem (G.model.E q.seeds) (G.Y p v) :=
     fun _ e => ⟨G.gateExchange q good e.2, G.gateExchange q.swap good e.1⟩
@@ -75,6 +84,9 @@ theorem gateBox {v} (good : G.Guard p v) : G.nf (G.app (G.P p) v) := by
   rw [G.blockLaw]
   exact G.model.top (G.model.arrow.mpr (fun _ z => a z))
 
+
+theorem gateBox {v} (good : G.Guard p v) : G.nf (G.app (G.P p) v) :=
+  G.softBox (fun _ h => G.model.bot (good h) _)
 
 /- For an outer threshold U = G^(k+3)(S → O), the inner ceiling
 is Q(G^(k+1)(S → O)). It is preserved by every modified cell. -/
@@ -96,38 +108,43 @@ theorem underGate {s} (hs : G.sub s (G.ceiling k)) (v) :
       (fun _ z => G.model.bot z v)
   exact G.model.turnsMono (s := G.model.turn a) (t := G.arr s v) st 1
 
-theorem ceilingStep {s} (hs : G.sub s (G.ceiling k)) (v) :
-    G.sub (G.cell (.wide k) v s) (G.ceiling k) := by
-  have h : G.sub (G.model.Q (G.model.turn (G.arr s v))) (G.floorType (k+1+2)) := by
+theorem ceilingStep (b : Bool) {s} (hs : G.sub s (G.ceiling k)) (v) :
+    G.sub (G.cell (.tuned k b) v s) (G.ceiling k) := by
+  have h : G.sub (G.model.Q (G.model.bottomPair b (G.arr s v))) (G.floorType (k+1+2)) := by
     conv => rhs; rw [G.floorFixed]
-    exact G.model.mono (G.underGate hs v) (G.model.same _)
-  have a : G.sub (G.arr (G.floorType (k+1+2)) G.O) (G.model.widePair (G.arr s v)) :=
+    have incl : G.sub (G.gate (k+1+2)) (G.model.bottomPair b (G.arr s v)) :=
+      fun _ e _ t => G.model.bot (G.underGate hs v e _ t) (G.model.outTy b)
+    exact G.model.mono incl (G.model.same _)
+  have a : G.sub (G.arr (G.floorType (k+1+2)) G.O) (G.model.widePair b (G.arr s v)) :=
     G.model.mono h (G.model.same _)
-  exact G.model.mono (G.model.turnsMono (s := G.arr (G.floorType (k+1+2)) G.O) (t := G.model.widePair (G.arr s v)) a (k+1)) (G.model.same _)
+  exact G.model.mono (G.model.turnsMono (s := G.arr (G.floorType (k+1+2)) G.O) (t := G.model.widePair b (G.arr s v)) a (k+1)) (G.model.same _)
 
-theorem ceilingRow (k v) : G.sub (G.rowType (.wide k) v) (G.ceiling k) :=
+theorem ceilingRow (b : Bool) (k v) : G.sub (G.rowType (.tuned k b) v) (G.ceiling k) :=
   fun _ h => h _ (fun _ z => Or.elim z (fun t => G.ceilingLow k t)
-    (fun t => G.ceilingStep (G.ceilingStep (fun _ x => x) G.O) v t))
+    (fun t => G.ceilingStep b (G.ceilingStep b (fun _ x => x) G.O) v t))
 
-theorem ceilingBoth (k) :
-    G.sub (G.diagram (.wide k)).c (G.ceiling k) ∧
-    G.sub (G.diagram (.wide k)).d (G.ceiling k) := by
-  let q := G.diagram (.wide k)
-  have a : G.sub q.a (G.ceiling k) := by rw [q.ra]; exact G.ceilingRow k _
-  have b : G.sub q.b (G.ceiling k) := G.ceilingRow k _
+theorem ceilingBoth (b : Bool) (k) :
+    G.sub (G.diagram (.tuned k b)).c (G.ceiling k) ∧
+    G.sub (G.diagram (.tuned k b)).d (G.ceiling k) := by
+  let q := G.diagram (.tuned k b)
+  have a : G.sub q.a (G.ceiling k) := by rw [q.ra]; exact G.ceilingRow b k _
+  have hb : G.sub q.b (G.ceiling k) := G.ceilingRow b k _
   have step {x y s} (hx : G.sub x (G.ceiling k)) (hs : G.sub s (G.ceiling k)) :
-      G.sub (G.join x (G.cell (.wide k) y s)) (G.ceiling k) :=
-    fun _ h => Or.elim h (fun u => hx u) (fun u => G.ceilingStep hs y u)
+      G.sub (G.join x (G.cell (.tuned k b) y s)) (G.ceiling k) :=
+    fun _ h => Or.elim h (fun u => hx u) (fun u => G.ceilingStep b hs y u)
   have c : G.sub q.c (G.ceiling k) :=
-    fun _ h => h _ (step (y := q.b) a (step (y := q.a) b (fun _ z => z)))
-  exact ⟨c, step (y := q.a) b c⟩
+    fun _ h => h _ (step (y := q.b) a (step (y := q.a) hb (fun _ z => z)))
+  exact ⟨c, step (y := q.a) hb c⟩
 
-theorem gateCompatible {t} (ht : (G.gate (k+1+2)).val t) :
-    (G.diagram (.wide k)).compatible t := by
-  let q := G.diagram (.wide k)
-  obtain ⟨h, e⟩ := G.ceilingBoth k
+theorem tunedCompatible (b : Bool) {t} (ht : (G.gate (k+1+2)).val t) :
+    (G.diagram (.tuned k b)).compatible t := by
+  let q := G.diagram (.tuned k b)
+  obtain ⟨h, e⟩ := G.ceilingBoth b k
   exact ⟨fun _ z => G.model.bot (G.underGate h q.a ht _ z) (G.arr q.op G.H),
     fun _ z => G.model.bot (G.underGate e q.b ht _ z) (G.arr q.swap.op G.H)⟩
+
+theorem gateCompatible {t} (ht : (G.gate (k+1+2)).val t) :
+    (G.diagram (.wide k)).compatible t := G.tunedCompatible false ht
 
 def gateSafe (p : Nat) (hp : 0 < p) : G.Carrier :=
   ⟨fun u => G.nf u ∧ G.Guard p u, fun u hu => ⟨G.incl hu, fun _ ht =>
