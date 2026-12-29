@@ -1,6 +1,8 @@
 # Church Growth
 
-**[51 bits beat our previous 57-bit Double](reports/466-ladder.md)** · The shorter term's score exceeds the result of applying $x\mapsto 2^x$ to Double's score $2^{131066}$ times. [Nine copies beat forty at 57 bits](reports/467-trees.md). Both fall short of the published 61-bit program. [Why the exact 61-bit operation cannot work through 60](reports/463-shell.md) · [352 candidates for reordered operations](reports/464-orders.md) · [Replay](reports/464-replay.txt)
+**[All 30 residual 57-bit candidates settled](reports/477-sweep.md)** · 28 normalize below w218. Two reach a lambda but have no full normal form. [Tracking variable occurrences backwards](reports/476-weights.md) recovered 121 exact lengths across the 57–60-bit table. [Results and 210 remaining candidates](results/review57.tsv) · [Replay](reports/477-replay.txt)
+
+**[51 bits beat our previous 57-bit Double](reports/466-ladder.md)** · The shorter term's score exceeds the result of applying $x\mapsto 2^x$ to Double's score $2^{131066}$ times. [Nine copies beat forty at 57 bits](reports/467-trees.md). Both fall short of the published 61-bit program. [Why the exact 61-bit operation cannot work through 60](reports/463-shell.md) · [Original 352 candidates for reordered operations](reports/464-orders.md) · [Replay](reports/464-replay.txt)
 
 **[The 43-bit mxdys program beats the 44- and 46-bit wiki entries](reports/461-shorter.md)** · [Lean verifies the arithmetic](Church/Shorter.lean) behind $2^{N_{46}}<N_{43}$ and $2^{N_{43}}<N_{48}$ for these witnesses. [A third copy diverges](reports/462-third.md). [Smaller BBλ witnesses](reports/456-ascent.md) include a Lean-checked 53 vs 55 comparison, a 65-bit improvement over our previous 69 and a 75-bit program that beats a whole family of longer clocks. [Independent replay](reports/461-replay.txt#L237-L298)
 

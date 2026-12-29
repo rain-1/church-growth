@@ -483,5 +483,12 @@
 468. [Every mixed tree of feedback operators and positive numerals normalizes](468-mixed.md) gives a linear-time test for a numerical answer. [Checker](../mixed51.py)
 469. [The fifth iterate fails](469-blocked.md) uses paired iterations to locate the obstruction in another 61-bit contender. [Checks](../blocked61.py)
 470. [Four bits saved bring the whole computation back](470-return.md) proves that a direct substitution into our 61-bit source makes a 57-bit program with no full normal form.
+471. [Forgetting the rigid part of a computation](471-first.md) solves four cases by abstract evaluation and two by extra binders. [Checks](../first57.py) · [471b. Why bare self-application survives the last two calls](471b-second.md) · [Checks](../continuation57.py)
+472. [Two ways to forget a variable](472-second.md) counts nodes exactly or bounds words by rank. [Checks](../second57.py) · [472b. A multiset with one reset](472b-multiset.md) · [Checks](../fifth57.py)
+473. [Two kinds of powers and a hierarchy of continuations](473-third.md) gives closure under application at every finite stage. [Checks](../third57.py)
+474. [Keep two integers per rigid term](474-lengths.md) recovers exact BLC lengths for a family of words. [Checks](../last57.py)
+475. [Two divergers without an exact loop](475-growth.md) identifies an invariant on pairs and a growing sequence of nested subterms.
+476. [Get exact BLC lengths by tracing variable occurrences backwards](476-weights.md) computes 121 answers on the original 352 rows. [Evaluator](../weight57.py) · [Exact lengths](../results/weight57.tsv)
+477. [All thirty 57-bit candidates settled](477-sweep.md) gives the scope of the result, proof map and transfer to larger sizes. [Combined results](../results/review57.tsv) · [Replay](477-replay.txt)
 
 [Review the 61- and 82-bit witnesses](../REVIEW-61-82.md) · [Review both BBλ submissions](../SUBMISSIONS.md) · [83-bit note](../REVIEW-83.md) · [87-bit note](../REVIEW-87.md) · [Audit of the main results and proof transcripts](audit87/README.md)

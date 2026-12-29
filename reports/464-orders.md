@@ -4,6 +4,8 @@ The exact operation from the [61-bit reference](383-triple.md) cannot be hidden 
 
 The target is the unshared BLC bit length after full β-normalization without η. The [wiki entry w218](https://wiki.bbchallenge.org/w/index.php?title=Lambda_Calculus&oldid=13469#Champions) and [our stronger comparison term](383-triple.md) both exceed all the upper bounds used here. Failure to close a case leaves its behavior open.
 
+[Update in 477](477-sweep.md) resolves all 30 cases at 57 bits and 112 more at larger sizes. The original search and table below are preserved.
+
 ## A syntactic test before reduction
 
 Write $M=\lambda f z.f(f z)$. Consider terms $\lambda g f y.A$ with body A built by three applications from the leaves g, f, y, M in any order. There are $4!\cdot5=120$ choices. Reserve one occurrence of the corresponding shell, with an arbitrary expression b independent of g, f, y in place of M. Reserve a literal M somewhere in the source, possibly inside b. Both marks are required.
