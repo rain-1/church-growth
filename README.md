@@ -1,5 +1,7 @@
 # Church Growth
 
+**[The 43-bit mxdys program beats the 44- and 46-bit wiki entries](reports/461-shorter.md)** · [Lean verifies the arithmetic](Church/Shorter.lean) behind $2^{N_{46}}<N_{43}$ and $2^{N_{43}}<N_{48}$ for these witnesses. [A third copy diverges](reports/462-third.md). [Smaller BBλ witnesses](reports/456-ascent.md) include a Lean-checked 53 vs 55 comparison, a 65-bit improvement over our previous 69 and a 75-bit program that beats a whole family of longer clocks. [Independent replay](reports/461-replay.txt#L237-L298)
+
 **[Four shorter BBλ witnesses](reports/455-leap.md)** · 88 beats 94 bits, 89 beats 95, 93 beats 96 and 97 beats 100. In each comparison the smaller source gives a full normal form longer than two raised to the other output's bit length. [Literal terms and Lean proofs](OrdinalBridge/Bridge/Leap.lean#L287-L316) · [Independent replay](reports/455-replay.txt#L266-L335) · [A 69-bit near miss](reports/454-feedback.md)
 
 **[All 10,474 closed iterators through 23 bits](reports/452-iteration.md)** · For $\lambda n.n\,d$ with d at most 23 bits, 10,462 operators work for every Church numeral, nine first fail at one, and three first fail at two. [Two 28-bit operators first fail at three](reports/453-delay.md) · [Prover](iteration49.py) · [Lean induction principle](Church/ForestStage.lean) · [Three further 57-bit composition proofs](reports/451-transfer.md)

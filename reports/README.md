@@ -468,5 +468,12 @@
 453. [Two iterators that first fail at three](453-delay.md) exhibits 28-bit witnesses and proves a 13-bit delay law for the whole domain. [Search](../iteration_delay49.py) · [Remaining normal bodies](../results/iteration-open49.tsv)
 454. [A 69-bit candidate between the 61- and 70-bit programs](454-feedback.md) follows the extra argument that prevents a win against the 70-bit entry. [Finite checks](../feedback69.py)
 455. [One more round beats a third copy](455-leap.md) proves 88 vs 94, 89 vs 95, 93 vs 96 and 97 vs 100 in Lean. An extra two-copy iteration suffices at every depth. [Proofs](../OrdinalBridge/Bridge/Leap.lean) · [Replay](455-replay.txt#L266-L335) · [Literal checks](../bb_leap.py)
+456. [A two-bit saving that grows into a much larger lead](456-ascent.md) proves a uniform saving from 53 bits onward, with the smaller term beating an entire interval of larger ones from 61 bits. [Lean](../Church/Ascent.lean) · [53-bit search](../ascent_scan.py) · [Ledger](../results/ascent53.tsv)
+457. [Four bits shorter by iterating the entire operator](457-nesting.md) gives 65- and 69-bit terms above the old 69-bit output and derives the exact normal forms at every nesting depth. [Checks](../feedback65.py)
+458. [One more copy inside Melo’s program](458-ascent.md) finds a 53-bit source above the whole literal-kernel census through 52, between two 55-bit witnesses. [Checks](../ascent53.py)
+459. [A 75-bit program beats a clock as tall as the previous answer](459-stack.md) bounds an extension of the 74-bit entry and places the new program below the 76- and 77-bit entries. [Checks](../stack75.py)
+460. [A 68-bit contender creates its own obstruction](460-descent.md) proves a uniform failure of full normalization after the successful construction of a huge numeral. [Checks](../descent68.py)
+461. [The 43-bit program beats the 44- and 46-bit entries](461-shorter.md) proves an exponential gap between the scores at every positive round. [Lean arithmetic](../Church/Shorter.lean) · [Replay](461-replay.txt#L266-L298) · [Checks](../small43.py)
+462. [A third copy destroys the 43-bit construction](462-third.md) proves that every application tree of three or more copies of the repeated operation lacks a full normal form.
 
 [Review the 61- and 82-bit witnesses](../REVIEW-61-82.md) · [Review both BBλ submissions](../SUBMISSIONS.md) · [83-bit note](../REVIEW-83.md) · [87-bit note](../REVIEW-87.md) · [Audit of the main results and proof transcripts](audit87/README.md)

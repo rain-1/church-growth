@@ -35,4 +35,11 @@ lake env leanexport Church -- \
   Church.Beta.Brackets.review \
   Church.Beta.Melo.certified \
   Church.Beta.Melo.review \
+  Church.Beta.Ascent.cheaper \
+  Church.Beta.Ascent.review53 \
+  Church.Beta.Ascent.range_win \
+  Church.Beta.Shorter.gaps \
+  Church.Beta.Shorter.review \
+  Church.Beta.Shorter.jump \
+  Church.Beta.Shorter.exponential \
   | lake env nanoda_bin nanoda.json

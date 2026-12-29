@@ -118,3 +118,19 @@ open Church
 #print axioms Church.Beta.Melo.certified
 #check Church.Beta.Melo.review
 #print axioms Church.Beta.Melo.review
+
+#check Church.Beta.Ascent.cheaper
+#print axioms Church.Beta.Ascent.cheaper
+#check Church.Beta.Ascent.review53
+#print axioms Church.Beta.Ascent.review53
+#check Church.Beta.Ascent.range_win
+#print axioms Church.Beta.Ascent.range_win
+
+#check Church.Beta.Shorter.gaps
+#print axioms Church.Beta.Shorter.gaps
+#check Church.Beta.Shorter.review
+#print axioms Church.Beta.Shorter.review
+#check Church.Beta.Shorter.jump
+#print axioms Church.Beta.Shorter.jump
+#check Church.Beta.Shorter.exponential
+#print axioms Church.Beta.Shorter.exponential
