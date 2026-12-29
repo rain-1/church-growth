@@ -45,7 +45,9 @@ const std::vector<int>& gen(int n, int d, int m) {
     if (n < 2) return out;
     if (m == 0 && n <= d + 1) out.push_back(n - 1);
     for (int x : gen(n - 2, d + 1, m)) {
+#ifndef LITERAL49_RIGID_HOLE
         if (m == 0 && n == 16 && same(x, nodes[M].f)) continue;
+#endif
         out.push_back(add(x));
     }
     for (int i = 0; i <= n - 2; ++i) for (int j = 0; j <= m; ++j) {
@@ -149,6 +151,7 @@ int read(const std::string& s, size_t &i, int d = 0) {
 }
 }
 
+#ifndef LITERAL49_NO_MAIN
 int main(int argc, char **argv) {
     if (argc == 2 && std::string(argv[1]) == "refine") {
         std::string b;
@@ -179,3 +182,4 @@ int main(int argc, char **argv) {
     }
     return !std::cout.flush();
 }
+#endif

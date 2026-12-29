@@ -475,5 +475,13 @@
 460. [A 68-bit contender creates its own obstruction](460-descent.md) proves a uniform failure of full normalization after the successful construction of a huge numeral. [Checks](../descent68.py)
 461. [The 43-bit program beats the 44- and 46-bit entries](461-shorter.md) proves an exponential gap between the scores at every positive round. [Lean arithmetic](../Church/Shorter.lean) · [Replay](461-replay.txt#L266-L298) · [Checks](../small43.py)
 462. [A third copy destroys the 43-bit construction](462-third.md) proves that every application tree of three or more copies of the repeated operation lacks a full normal form.
+463. [The 61-bit operation cannot be hidden cheaply enough](463-shell.md) bounds all 478,457 members of a class covering arbitrary closed contractions through 60 bits. [Checker](../shell60.py)
+464. [All 120 orders and bracketings of the four operands](464-orders.md) leaves 352 candidates after 57,415,320 marked tests. [Residuals](../results/orders60.tsv) · [Driver](../short60.py) · [Replay](464-replay.txt)
+465. [An exact crossover at $8p+41$ bits](465-copies.md) compares right-associated challengers with Double and ranks the winner among 66 sources through 60 bits. [Checks](../copies60.py) · [465b. Five diagonal calls in 60 bits](465b-clock.md) · [Checks](../append60.py)
+466. [Four copies in 51 bits beat Double at 57](466-ladder.md) gives exact normal forms, a rotation inequality and a bound below the 61-bit reference. [Checks](../ladder51.py)
+467. [Nine copies beat forty at the same 57 bits](467-trees.md) finds the best expansion at every budget through 60. [All 72 shapes](../results/trees60.tsv)
+468. [Every mixed tree of feedback operators and positive numerals normalizes](468-mixed.md) gives a linear-time test for a numerical answer. [Checker](../mixed51.py)
+469. [The fifth iterate fails](469-blocked.md) uses paired iterations to locate the obstruction in another 61-bit contender. [Checks](../blocked61.py)
+470. [Four bits saved bring the whole computation back](470-return.md) proves that a direct substitution into our 61-bit source makes a 57-bit program with no full normal form.
 
 [Review the 61- and 82-bit witnesses](../REVIEW-61-82.md) · [Review both BBλ submissions](../SUBMISSIONS.md) · [83-bit note](../REVIEW-83.md) · [87-bit note](../REVIEW-87.md) · [Audit of the main results and proof transcripts](audit87/README.md)

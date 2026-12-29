@@ -24,7 +24,7 @@ def shell(r, b):
     return (((t, b),),)
 
 
-def contexts(r, cap):
+def contexts(r, cap, wrap=shell):
     """Mask 1 marks M, mask 2 a shell, mask 3 requires both.
 
     Scope bit i-1 permits de Bruijn index i. The variables bound by
@@ -45,7 +45,7 @@ def contexts(r, cap):
             out.append(M)
         if mask & 2:
             for t in gen(n-cost, scope << arity, mask & 1):
-                out.append(shell(r, t))
+                out.append(wrap(r, t))
         out.extend((a,) for a in gen(n-2, (scope << 1) | 1, mask))
         for sub in range(mask+1):
             if (mask & sub) != sub:
