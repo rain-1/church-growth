@@ -1,5 +1,7 @@
 # Research notebook
 
+**[Every input of the 75-bit tree](579-stream.md)** · [Why the root misses self-application](575-root.md) · [The 79-bit jump and its exact domain](578-branch.md) · [Three shortcuts and a sharp 204-leaf cutoff](576-selector.md) · [Which generators protect their last arguments?](577-shrink.md) · [Checks](../test_selection579.py) · [Replay](579-replay.txt)
+
 **[All seven cases at 41 bits resolved for enumeration](574-choices.md)** · [Two probes and a surviving operand](568-tail.md) · [One probe and a forced variable](572-zero.md) · [Four exact normalization domains](569-middle.md) · [The self-rebuilding counters](571-counters.md) · [Combined ledger](../results/choice574/decisions.csv) · [Replay](574-replay.txt)
 
 **[A universal vertex in a 75-bit tree](573-vertex.md)** · [The 77-bit version and its exact root behavior](570-tree.md) · [Compiler checks](../test_choice574.py)
