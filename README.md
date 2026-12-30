@@ -1,5 +1,7 @@
 # Church Growth
 
+**[How many polynomials in ω do we see before ω^ω?](reports/483-polynomials.md)** · The 33-bit jump, the minimum costs under three scoring rules and [a way to skip a billion steps](omega_trace.py) inside the 41-bit program.
+
 **[What does the 32-bit champion actually compute?](reports/478-diagonal.md)** · A worked example at six, an exact arithmetic recurrence and [the last 80 digits](reversal32.py). [The same number of rounds on three different scales](reports/479-rounds.md) gives exact depths for the 32-, 33- and 34-bit programs. [Two 36-bit programs trade the lead forever](reports/480-probes.md).
 
 **[15 of 28 priority cases at 35 bits resolved](reports/481-shortlist.md)** · [The odd-input Ackermann program and updated frontier](reports/482-odd.md) · [30 improved comparisons at 35–37 bits](results/round482/changes.csv) · [Remaining priority list](results/round482/next35.csv) · [Counts](results/round482/summary.csv)

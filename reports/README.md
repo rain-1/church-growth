@@ -495,5 +495,6 @@
 480. [Starting two steps late wins four cutoffs out of six](480-probes.md) proves a general numericality test and an exact three-way reversal race.
 481. [Fifteen answers on the 35-bit shortlist](481-shortlist.md) gives exact numerical domains using reversals, ignored binders, outer variables and latent divergence. [Checks](../shortlist35.py)
 482. [The odd inputs select an Ackermann row](482-odd.md) gives a residue test and updates the [35–37 bit counts](../results/round482/summary.csv). [All 30 changes](../results/round482/changes.csv) · [13 priority cases at 35](../results/round482/next35.csv) · [Replay](../records482.py)
+483. [How many polynomials in ω do we see before ω^ω?](483-polynomials.md) counts the rows inside 41 bits and proves the same 33-bit minimum across an infinite interval. [Calculator and compiler](../omega_trace.py)
 
 [Review the 61- and 82-bit witnesses](../REVIEW-61-82.md) · [Review both BBλ submissions](../SUBMISSIONS.md) · [83-bit note](../REVIEW-83.md) · [87-bit note](../REVIEW-87.md) · [Audit of the main results and proof transcripts](audit87/README.md)
