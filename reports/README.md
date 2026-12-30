@@ -1,5 +1,7 @@
 # Research notebook
 
+**[The state of Church Growth](529-state.md)** · Growth tables, proof status, the two projects and open directions. [How much universality fits in 93 bits?](530-enumerators.md)
+
 **[The fourth call](../output/pdf/fourth-call.pdf)** · A 16-page working paper on the verified separation between the 87-bit term and Patcail’s 90-bit hydra, with worked diagrams, a guide to the Lean proofs and the connection to four functions on Church numerals. [Source and build instructions](../paper/README.md)
 
 **[Automatic prover guide](provers/README.md)** · Eighteen chapters organized by algorithm, with proofs, worked examples, historical coverage and runnable checks. Start with [positive iterates](provers/01-totality.md), [record comparison](provers/15-records.md) or [feedback levels](provers/17-feedback.md).
@@ -541,5 +543,7 @@
 526. [Square times in an erasing self-application](526-square.md) derives an exact projection law and permits closed divergent calls in a computable bound. [Prover](../square526.py)
 527. [Exactly three failures, then termination forever](527-slot.md) proves divergence precisely at 4, 12 and 28 and constructs a family with arbitrarily many isolated failures. [Recognizer](../slot527.py)
 528. [One pair of parentheses separates the identity from a tower](528-triangle.md) derives a triangular multiplication law and a strict ordering of five 38-bit running maxima. [Prover](../triangular528.py) · [Additional proofs](../results/round521/proofs528.csv)
+529. [The state of Church Growth](529-state.md) compares champions, large constructions and coverage. Matching the strict census removes 164,475 from the universal record search. [Counts](../results/overview529/summary.csv) · [Reconciliation](../overview529.py)
+530. [How much universality fits in 93 bits?](530-enumerators.md) compares prior work, gives an exact Jottary evaluator, separates enumeration from record growth and relates the records to closed BBλ. [Checks](../enumerators530.py)
 
 [Review the 61- and 82-bit witnesses](../REVIEW-61-82.md) · [Review both BBλ submissions](../SUBMISSIONS.md) · [83-bit note](../REVIEW-83.md) · [87-bit note](../REVIEW-87.md) · [Audit of the main results and proof transcripts](audit87/README.md)

@@ -1,6 +1,12 @@
 # Church Growth
 
-**[Which arguments survive erasure?](reports/521-erasure.md)** · 1,212 more exclusions from the 38–41-bit unrouted pool. [179 open at 38 bits](results/round521/after528-38.csv) · [39](results/round521/after528-39.csv) · [40](results/round521/after528-40.csv) · [41](results/round521/after528-41.csv) · [Latest counts](results/round521/frontier.csv) · [Six-way comparison](results/round521/summary.csv) · [Feature controls](results/round521/controls.csv)
+**[Start here · The state of Church Growth](reports/529-state.md)** · [Interactive comparison (download HTML)](https://github.com/rain-1/church-growth/raw/refs/heads/main/growth-map.html) · [Growth tables](reports/529-state.md#a-map-of-fast-growth) · [Champions](reports/529-state.md#which-programs-win) · [What remains open](reports/529-state.md#research-priorities)
+
+**[What makes 93 bits universal?](reports/530-enumerators.md)** · Classical λ-enumerators, Jottary, a 161-bit exact evaluator, and a comparison with closed BBλ. [Checks](enumerators530.py)
+
+**[Matching the archives](reports/529-state.md#what-the-eleven-billion-program-search-actually-bought)** · 164,475 more exclusions from universal record growth. [178 left at 38](results/overview529/after529-38.csv) · [346 at 39](results/overview529/after529-39.csv) · [930 at 40](results/overview529/after529-40.csv) · [2,369 at 41](results/overview529/after529-41.csv) · [Counts through 44](results/overview529/summary.csv) · [Reproduce](overview529.py)
+
+**[Which arguments survive erasure?](reports/521-erasure.md)** · 1,212 earlier exclusions from the 38–41-bit unrouted pool. [Previous counts](results/round521/frontier.csv) · [Six-way comparison](results/round521/summary.csv) · [Feature controls](results/round521/controls.csv)
 
 [Towers on odd inputs, divergence on even ones](reports/522-capture.md) · [Exactly three failures](reports/527-slot.md) · [Five ordered running maxima](reports/528-triangle.md) · [Square times](reports/526-square.md) · [Passing the stack](reports/523-force.md) · [Lazy grammars](reports/524-algebra.md) · [Protected arguments](reports/525-survive.md)
 

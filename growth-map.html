@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much growth fits? · Church Growth</title>
+<style>
+:root{--ink:#112d36;--muted:#435f64;--rule:#d3dcd9;--green:#006852;--sand:#fbf9f2}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--sand);font:16px/1.53 system-ui,sans-serif}
+main{width:min(960px,94%);margin:2rem auto 4rem}
+a{color:var(--green);text-underline-offset:.2em}
+nav,header,.slider{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{font-size:.87rem;border-bottom:1px solid var(--rule);padding-bottom:.8rem}
+nav b,label{letter-spacing:.1em;text-transform:uppercase;font-size:.73rem}
+h1,h2,output{font-family:Georgia,serif;font-weight:400;line-height:1.04}
+h1{font-size:clamp(2rem,4.7vw,3.55rem);letter-spacing:-.04em;margin:.48em 0 .28em}
+h2{font-size:1.65rem;letter-spacing:-.02em;margin:.65em 0}
+p{margin:.5em 0;max-width:83ch}
+header p,.note{color:var(--muted)}
+section{padding:1.2rem 0}
+.slider{margin:.5em 0 1em;flex-wrap:wrap}
+output{font-size:2rem;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:3.3em}
+input{accent-color:var(--green);min-width:115px;flex:1;cursor:pointer;height:1.7rem}
+button{color:var(--ink);background:transparent;border:1px solid #879e9b;border-radius:20px;padding:5px 11px;font:inherit;font-size:.88em;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:var(--ink);color:white}
+#preset{display:flex;gap:.32rem;flex-wrap:wrap}
+#result{background:#e8eeed;border-left:3px solid var(--ink);padding:.8em 1em;margin:.7em 0;min-height:4.7em}
+table{width:100%;border-spacing:4px;table-layout:fixed;margin:1em -4px .7em;font-variant-numeric:tabular-nums}
+th{text-align:left;font-weight:500;line-height:1.34}
+thead th{text-align:center;font-size:.92em;vertical-align:bottom;padding:.2em 0 .55em;font-weight:650}
+thead th:first-child{text-align:left;width:35%}
+thead small{display:block;color:var(--muted);font-weight:400;margin-top:.35em}
+tbody th{font-family:Georgia,serif;font-size:1.11rem;padding:.2em .25em;border-bottom:1px solid var(--rule)}
+td{text-align:center;padding:.5em .1em;color:var(--muted);background:#e6e9e7;border-radius:4px;font-size:.91em}
+.yes{background:var(--green);color:white}
+.maybe{background:#f7dfb4;color:#70420a}
+#key{display:flex;flex-wrap:wrap;gap:.6em;align-items:center;color:var(--muted);font-size:.84em}
+#key span{padding:3px 8px;border-radius:3px}
+#key .no{background:#e6e9e7}
+.note{font-size:.87em}
+aside{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6em}
+article{border-top:2px solid var(--ink);font-size:.94rem}
+article strong{color:var(--green)}
+footer{margin-top:2em;border-top:1px solid var(--rule);padding-top:1em}
+summary{cursor:pointer;color:var(--green)}
+@media(max-width:680px){
+ main{margin-top:.9rem}
+ aside{grid-template-columns:1fr;gap:1em}
+ #preset{width:100%}button{flex:auto}
+ thead th{font-size:.74rem;overflow-wrap:anywhere}
+ thead small{font-size:.69rem}
+ tbody th{font-size:.96rem}
+ td{font-size:.73rem;padding:.65em .03em}
+ table{width:calc(100% + 6px);border-spacing:3px}
+ thead th:first-child{width:29%}
+ label{font-size:.68rem}
+}
+@media print{body{background:white;print-color-adjust:exact}input,#preset{display:none}main{margin:0;width:100%}}
+</style>
+<main>
+<nav><b>Church Growth &nbsp; / &nbsp; 529</b><a href="https://github.com/rain-1/church-growth/blob/main/reports/529-state.md">Read the report ↗</a></nav>
+<header><div><h1>How much growth fits?</h1>
+<p>Give a program one Church numeral for free. Keep its largest numerical answer through input N. Can a program in budget beat the chosen function at every sufficiently large N?</p></div></header>
+<section>
+<div class="slider">
+<label for="bits">Source budget</label>
+<output for="bits" id="budget">33 bits</output>
+<input id="bits" aria-label="Source budget in bits" type="range" min="28" max="45" value="33">
+<div id="preset" aria-label="Landmark budgets"></div>
+</div>
+<div id="result" aria-live="polite"></div>
+<div id="key"><b>Cells show minimum bits</b><span class="yes">✓ Fits</span><span class="maybe">? Open at this budget</span><span class="no">× Too small</span></div>
+<table aria-label="Minimum program bits for eventual strict dominance">
+<thead><tr><th scope="col">Reference row<small>Target function F<sub>α</sub></small></th>
+<th scope="col">Strict<small>Always a numeral</small></th>
+<th scope="col">Total<small>Always normalizes</small></th>
+<th scope="col">Unrestricted<small>May diverge</small></th>
+</tr></thead>
+<tbody id="chart"></tbody></table>
+<noscript>Enable JavaScript for the budget control or read <a href="https://github.com/rain-1/church-growth/blob/main/reports/488-jump.md">the static threshold table</a>.</noscript>
+<p class="note">A range brackets the unknown minimum. A budget at its upper endpoint already suffices. Each interval of ordinals refers to each <em>fixed</em> α separately. The starting cutoff may depend on α.</p>
+<details><summary>How to read the rows and check the bounds</summary>
+<p>The first target is the Ackermann diagonal. Start at F₀(x) = x + 1 and obtain the next row by applying the previous row x times from x. At ω, input n chooses row n. At ω<sup>ω</sup>, input n chooses row ω<sup>n</sup>.</p>
+<p>The cells use full β-normalization without η and score the literal numeral index. A normal form of another shape contributes nothing. The same holds for divergence. The minimum sizes use computer-assisted censuses and mathematical proofs.</p>
+<p>See <a href="https://github.com/rain-1/church-growth/blob/main/reports/488-jump.md">the polynomial table</a>, <a href="https://github.com/rain-1/church-growth/blob/main/reports/267-record-race.md">the strict audit</a> and <a href="https://github.com/rain-1/church-growth/blob/main/reports/173-quadratic.md">the quadratic witness</a>. The last row combines the three championship ceilings and the same strict upper witness.</p>
+</details>
+</section>
+<aside>
+<article><h2>61 bits</h2><strong>Computable</strong>
+<p>A tree copies an ancestor. Its output beats the Bachmann–Howard row from seven, with the project's sequences. At zero it returns the identity.</p>
+<a href="https://github.com/rain-1/church-growth/blob/main/reports/357-buchholz.md">Lean comparison ↗</a></article>
+<article><h2>93 bits</h2><strong>Universal</strong>
+<p>A number selects a closed lambda term. Skipping unsuccessful inputs makes the running record as hard to compute as the halting problem.</p>
+<a href="https://github.com/rain-1/church-growth/blob/main/reports/530-enumerators.md">Proof and precedents ↗</a></article>
+<article><h2>157 bits</h2><strong>Deceptively slow</strong>
+<p>Another universal record is still two at input 2,097,150. Even that much evidence can hide growth beyond every computable function.</p>
+<a href="https://github.com/rain-1/church-growth/blob/main/reports/492-universal.md">The Jot experiment ↗</a></article>
+</aside>
+<footer class="note">Church Growth · Research snapshot through notes 529–530. The three examples are constructions. Their bit lengths carry no minimality claim.</footer>
+</main>
+<script>
+const data=[
+  ["α = ω",33,29,29],
+  ["α = ω + 1",37,33,33],
+  ["α = ω + k, finite k ≥ 2",39,[33,34],33],
+  ["α = ω · 2",41,34,33],
+  ["ω · 2 < α ≤ ω · 4",41,[36,39],33],
+  ["ω · 4 < α < ω²",41,[36,41],33],
+  ["ω² ≤ α ≤ ω² + ω",41,[36,41],33],
+  ["α = ω² + ω + 1",41,[36,41],[35,37]],
+  ["ω² + ω + 1 < α < ω<sup>ω</sup>",41,[36,41],[35,41]],
+  ["α = ω<sup>ω</sup>",[42,45],[36,45],[35,45]]
+]
+const stories=[
+  [28,"Even allowing divergence, every record through 28 bits has a primitive recursive bound."],
+  [29,"Two total programs share the lead over time. One can beat the Ackermann diagonal simply by allowing an answer of the wrong shape at zero."],
+  [32,"J wins the unrestricted race. It normalizes everywhere and uses the last answer to choose the next hierarchy row."],
+  [33,"D is the first divergent program to beat all equally short or shorter total rivals. One numerical answer every six inputs is enough to beat the quadratic row ω²."],
+  [34,"B reaches ω · 2 without diverging. The shorter D still wins the unrestricted race through 34."],
+  [35,"B still wins the total race. In the unrestricted race we do not yet know whether 35 bits can beat the next row above ω² + ω."],
+  [36,"The 33-bit strict winner survives this budget. Several minima are still open when other normal forms are allowed."],
+  [37,"The strict winner now beats ω + 1. Unrestricted programs can already reach past ω² + ω + 1."],
+  [39,"One shared iterator beats every fixed ω + k. The strict record still falls below ω · 2."],
+  [41,"R clears every fixed polynomial row in ω. It still falls short of the diagonal that selects ω to the power n at input n."],
+  [42,"Eight sources can still challenge the 41-bit strict winner. None of the eight has yet been established strict in the census."],
+  [43,"The known strict witness at 41 beats each fixed polynomial row. Whether the moving diagonal itself is beaten here remains open."],
+  [45,"A strict program repeats a transformer n² times and beats the moving diagonal. The minimum for this strict jump lies between 42 and 45 bits."]
+]
+const bits=document.querySelector("#bits")
+const buttons=[29,33,37,39,41,45].map(n=>{
+  const b=document.createElement("button")
+  b.textContent=n
+  b.setAttribute("aria-label","Set budget to "+n+" bits")
+  b.onclick=()=>{bits.value=n;draw()}
+  document.querySelector("#preset").append(b)
+  return b
+})
+function draw(){
+  const n=Number(bits.value)
+  document.querySelector("#budget").value=n+" bits"
+  document.querySelector("#result").textContent=stories.filter(s=>s[0]<=n).pop()[1]
+  buttons.forEach(b=>b.setAttribute("aria-pressed",Number(b.textContent)===n))
+  const chart=document.querySelector("#chart")
+  chart.replaceChildren()
+  for (const [label,...values] of data) {
+    const row=chart.insertRow()
+    const heading=document.createElement("th")
+    heading.scope="row"
+    heading.innerHTML=label
+    row.append(heading)
+    for (const value of values) {
+      const [lo,hi]=Array.isArray(value)?value:[value,value]
+      const td=row.insertCell()
+      const [cls,mark,description]=n>=hi?["yes","✓","Fits"]:n<lo?["no","×","Too small"]:["maybe","?","Open"]
+      const cost=lo===hi?String(lo):lo+"–"+hi
+      td.className=cls
+      td.textContent=mark+" "+cost
+      td.setAttribute("aria-label",description+", minimum "+cost+" bits")
+    }
+  }
+}
+bits.addEventListener("input",draw)
+draw()
+</script>
+</html>
