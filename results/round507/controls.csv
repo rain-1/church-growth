@@ -1,0 +1,5 @@
+bits,no_compiler,no_stacks,stationary,cycle,split,basic_orbit,no_templates,old_strip
+38,4,24,30,0,1,5,0,0
+39,119,179,52,0,1,55,0,0
+40,342,465,112,0,1,65,0,0
+41,631,860,310,0,3,157,0,0

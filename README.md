@@ -1,6 +1,10 @@
 # Church Growth
 
-**[719,488 more exclusions in the search for a universal record](reports/501-round.md)** · [38-bit proof matrix](results/round501/matrix38.csv) · [517 open at 38 bits](results/round501/open38.csv) · [39](results/round501/open39.csv) · [40](results/round501/open40.csv) · [41](results/round501/open41.csv)
+**[Which programs need a counter in the proof?](reports/507-counter.md)** · 2,601 more exclusions including [a three-cycle inside a four-cycle](reports/513-repeat.md). [Five-way comparison](results/round507/summary.csv) · [422 open at 38 bits](results/round507/after513-38.csv) · [39](results/round507/open39.csv) · [40](results/round507/open40.csv) · [41](results/round507/after513-41.csv)
+
+[Compiling new operators](reports/508-peel.md) · [Two grammars for one loop](reports/509-residue.md) · [A self-refilling counter](reports/510-orbit.md) · [Three strictly ordered 38-bit records](reports/511-clearing.md) · [Divergence after an argument swap](reports/512-strip.md)
+
+[Previous round with 719,488 exclusions](reports/501-round.md) · [Earlier 38-bit proof matrix](results/round501/matrix38.csv)
 
 [Three programs that agree at 65,536](reports/502-frames.md) · [Synthesizing application tables](reports/503-guarded-tables.md) · [Two clocks in one iterator](reports/504-transport.md) · [Counting through unbounded stacks](reports/505-blocks.md) · [Triangular self-application](reports/506-triangular.md)
 

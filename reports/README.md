@@ -519,5 +519,12 @@
 504. [Two clocks inside a 38-bit iterator](504-transport.md) recovers a hidden power and transports observations through a countdown. [Prover](../transport504.py)
 505. [Save the stack, then count the letters](505-blocks.md) bounds numerical scores on unbounded stacks and explains a four-cycle at 41 bits. [Replay](../graph505.py)
 506. [A triangular clock can be a leaf of a much larger tree](506-triangular.md) extends the frame theorem to arbitrary mixtures of self-applying operators, adding 65 proofs. [Checker](../tri506.py)
+507. [Which programs need a counter in the proof?](507-counter.md) excludes 2,597 additional candidates and measures the reach of each rule. [Matrices and open lists](../results/round507/) · [Replay](../round507.py) · [Controlled reruns](../controls507.py)
+508. [A compiler under a binder, and two stacks that explain themselves](508-peel.md) proves a word calculus and a unique score of 65,536 before a weak-head loop. [Prover](../peel508.py)
+509. [A counter that changes the grammar](509-residue.md) synthesizes separate even and odd proofs and finds a partial table for an infinite family. [Search and checker](../residue509.py)
+510. [When self-application refills the counter](510-orbit.md) proves weak-head divergence at positive multiples of five and derives an exact tower on a different program. [Prover](../orbit510.py)
+511. [One safe argument clears the stack](511-clearing.md) proves application closure for nested powers and strictly orders three 38-bit records around the same hierarchy row. [Prover](../clear511.py)
+512. [Reusing the strip theorems inside a program](512-strip.md) uses distances between tower heights to propagate divergence through larger loops. [Prover](../strip512.py)
+513. [A three-cycle inside a four-cycle](513-repeat.md) resolves the first remaining 38-bit program and automatically derives two numerical domains at 41 bits. [Prover](../repeat513.py) · [Four additional certificates](../results/round507/proofs513.csv)
 
 [Review the 61- and 82-bit witnesses](../REVIEW-61-82.md) · [Review both BBλ submissions](../SUBMISSIONS.md) · [83-bit note](../REVIEW-83.md) · [87-bit note](../REVIEW-87.md) · [Audit of the main results and proof transcripts](audit87/README.md)
