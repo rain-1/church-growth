@@ -42,4 +42,11 @@ lake env leanexport Church -- \
   Church.Beta.Shorter.review \
   Church.Beta.Shorter.jump \
   Church.Beta.Shorter.exponential \
+  Church.HydraFloor.run_bound \
+  Church.HydraFloor.strict_all \
+  Church.HydraFloor.strict_two \
+  Church.HydraIteration.realizes \
+  Church.HydraIteration.hydra61 \
+  Church.HydraIteration.diagonal \
+  Church.HydraIteration.input_two_finite \
   | lake env nanoda_bin nanoda.json

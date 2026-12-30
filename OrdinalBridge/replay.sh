@@ -119,4 +119,8 @@ lake env leanexport Bridge -- \
   Bridge.Leap.review89vs95 \
   Bridge.Leap.review93vs96 \
   Bridge.Leap.review97vs100 \
+  Bridge.Hydra61.index \
+  Bridge.Hydra61.calls \
+  Bridge.Hydra61.counter \
+  Bridge.Hydra61.hydra \
   | lake env nanoda_bin ../nanoda.json

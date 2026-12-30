@@ -167,3 +167,12 @@ import Bridge
 #print axioms Bridge.Leap.review93vs96
 #check Bridge.Leap.review97vs100
 #print axioms Bridge.Leap.review97vs100
+
+#check Bridge.Hydra61.index
+#print axioms Bridge.Hydra61.index
+#check Bridge.Hydra61.calls
+#print axioms Bridge.Hydra61.calls
+#check Bridge.Hydra61.counter
+#print axioms Bridge.Hydra61.counter
+#check Bridge.Hydra61.hydra
+#print axioms Bridge.Hydra61.hydra

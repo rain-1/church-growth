@@ -1,0 +1,83 @@
+BLC verified. D C_0 -> I, D C_1 -> C_1.
+Tree moves agree with beta through 24 transitions for n = 2,...,9.
+Saved counts: nu_2(M) = 4, nu_2(M M) = 16, nu_3(M) = 27.
+Input two after 3 and 18 uses of C_16: 42802 and 537142 BLC bits.
+Build completed successfully (2158 jobs).
+Church.HydraFloor.run_bound {n c k : ℕ} {t : Church.T} (hn : 2 ≤ n) (run : Church.Run n c t k) :
+  Church.HydraFloor.value n c t ≤ n ^ n ^ k
+'Church.HydraFloor.run_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.HydraFloor.strict_all {n : ℕ} (hn : 2 ≤ n) :
+  ∃ p,
+    Church.Beta.HasAnswer ((Church.Beta.linear 2).app (Church.Beta.C n)) p ∧
+      n ^ n ^ n ^ Church.HydraFloor.level n 2 n < p
+'Church.HydraFloor.strict_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.HydraFloor.strict_two :
+  ∃ p, Church.Beta.HasAnswer ((Church.Beta.linear 2).app (Church.Beta.C 2)) p ∧ 2 ^ 2 ^ 2 ^ 2 ^ 1024 < p
+'Church.HydraFloor.strict_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.HydraIteration.realizes {n : ℕ} (hn : 2 ≤ n) (i : ℕ) :
+  Church.Finite.Realizes n 2 (Church.HydraIteration.block i) (Church.HydraIteration.row n i)
+'Church.HydraIteration.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.HydraIteration.hydra61 {n : ℕ} (hn : 2 ≤ n) :
+  ∃ p,
+    Church.Beta.HasAnswer ((Church.Beta.linear 2).app (Church.Beta.C n)) p ∧
+      Church.HydraIteration.row n (Church.HydraIteration.slots n) (n ^ n) ≤ p
+'Church.HydraIteration.hydra61' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.HydraIteration.diagonal {n : ℕ} (hn : 2 ≤ n) :
+  ∃ p,
+    Church.Beta.HasAnswer ((Church.Beta.linear 2).app (Church.Beta.C n)) p ∧
+      Church.HydraIteration.finite (Church.HydraIteration.slots n) (Church.HydraIteration.slots n) < p
+'Church.HydraIteration.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.HydraIteration.input_two_finite :
+  ∃ p, Church.Beta.HasAnswer ((Church.Beta.linear 2).app (Church.Beta.C 2)) p ∧ Church.HydraIteration.finite 16 239 < p
+'Church.HydraIteration.input_two_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge.Hydra61.index (i : ℕ) : ↑(Bridge.notationIso (Bridge.Hydra61.nextRow i)) = Bridge.B i + 1
+'Bridge.Hydra61.index' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge.Hydra61.calls (i x : ℕ) : (Bridge.Hydra61.nextRow i).F x = Church.Readout.iter (Church.Readout.tower i).F x x
+'Bridge.Hydra61.calls' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge.Hydra61.counter {n s : ℕ} (hn : 7 ≤ n) (run : Church.Run n 2 (Church.start n) s) :
+  (Bridge.Hydra61.nextRow (n - 5)).F (n ^ n - 1) < s
+'Bridge.Hydra61.counter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge.Hydra61.hydra {n : ℕ} (hn : 7 ≤ n) :
+  ∃ s,
+    Church.Run n 2 (Church.start n) s ∧
+      Church.Results.FunctionBound (Church.Beta.linear 2) 61 n (n ^ n ^ s) (n - 5) ∧
+        (Bridge.Hydra61.nextRow (n - 5)).F (n ^ n - 1) < s ∧
+          (Bridge.Hydra61.nextRow (n - 5)).F (n ^ n) ≤ n ^ s ∧
+            ∀ {u : Church.Beta.T} {l : ℕ},
+              Church.Beta.Path ((Church.Beta.linear 2).app (Church.Beta.C n)) u l →
+                Church.Beta.Normal u → (Bridge.Hydra61.nextRow (n - 5)).F (n ^ n) < l
+'Bridge.Hydra61.hydra' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.Two.linear {n : ℕ} (hn : 0 < n) :
+  ∃ p, 0 < p ∧ Church.Beta.HasAnswer ((Church.Beta.linear 2).app (Church.Beta.C n)) p
+'Church.Two.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.Beta.linear_zero (c : ℕ) : Church.Beta.Red ((Church.Beta.linear c).app (Church.Beta.C 0)) Church.Beta.ident
+'Church.Beta.linear_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.Records.literals :
+  List.map Church.Beta.encode
+      [Church.Beta.linear 2, Church.Beta.extra (Church.Beta.linear 2), Church.Beta.linear 3, Church.Beta.square 2,
+        Church.Beta.candidate 2, Church.Beta.candidate 3] =
+    List.map (fun s => List.map (fun b => b == '1') s.toList)
+      ["0001010101011000000000010101010110111101111011101101010101010",
+        "00010101010101100000000001010101011011110111101110110101010101010",
+        "00010101010110000000000101010101011011110111101111011101101010101010",
+        "000101010101011001100000000001010101011011110111101110110101010101010",
+        "010001010101010101101010000000000101010101101111011110111011010101010100000011100111010",
+        "0100010101010101011010100000000001010101010110111101111011110111011010101010100000011100111010"]
+'Church.Records.literals' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge.program61_BH {n : ℕ} (h : 7 ≤ n) :
+  ∃ p, Church.Results.FunctionBound (Church.Beta.linear 2) 61 n p (n - 5) ∧ Bridge.row Bridge.atBH n < p
+'Bridge.program61_BH' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge.Peano.no_selector (g : ℕ → ℕ) (bounded : ∃ a, Bridge.Peano.Plain ↑a ∧ ∃ N, ∀ n ≥ N, g n ≤ Bridge.Peano.BW a n) :
+  ¬∀ (n : ℕ),
+      ∃ t ≥ n, ∃ u, Church.Beta.Path ((Church.Beta.linear 2).app (Church.Beta.C t)) u (g n) ∧ Church.Beta.Normal u
+'Bridge.Peano.no_selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker accepted Church.HydraFloor
+leanchecker accepted Church.HydraIteration
+leanchecker accepted Bridge.Hydra61
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 11007 declarations with no errors

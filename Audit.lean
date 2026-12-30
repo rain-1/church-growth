@@ -134,3 +134,18 @@ open Church
 #print axioms Church.Beta.Shorter.jump
 #check Church.Beta.Shorter.exponential
 #print axioms Church.Beta.Shorter.exponential
+
+#check Church.HydraFloor.run_bound
+#print axioms Church.HydraFloor.run_bound
+#check Church.HydraFloor.strict_all
+#print axioms Church.HydraFloor.strict_all
+#check Church.HydraFloor.strict_two
+#print axioms Church.HydraFloor.strict_two
+#check Church.HydraIteration.realizes
+#print axioms Church.HydraIteration.realizes
+#check Church.HydraIteration.hydra61
+#print axioms Church.HydraIteration.hydra61
+#check Church.HydraIteration.diagonal
+#print axioms Church.HydraIteration.diagonal
+#check Church.HydraIteration.input_two_finite
+#print axioms Church.HydraIteration.input_two_finite

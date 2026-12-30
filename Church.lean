@@ -15,3 +15,5 @@ import Church.Melo
 import Church.Ascent
 import Church.Shorter
 import Church.Cursor
+import Church.HydraFloor
+import Church.HydraIteration
