@@ -124,6 +124,8 @@ Finally G is total computable. So even with infinitely many failures permitted, 
 
 ## The next bit
 
+> **Update.** [The next round](614-frontier.md) reduced these queues to 44 against Clock and 81 against P. The counts below are the starting point for that round.
+
 The new recognizers found **no direct matches** among the [130 open unrestricted comparisons at 37](../results/round606/open37.csv). Of these, 27 already have computable ceilings, leaving 103 relevant to the computability question. This is a useful test of whether the methods generalize.
 
 They did [improve three of the 46 wide bounds](../results/round606/transfers37.csv). At 15744976 and 17231290 a single data argument suffices to expose a fully supplied previous map. At 18677940 the step is $S a b=b\,a\,(R I)\,b$ for $R u v=v u$. The source is $S S$, so the argument-controlled rule applies. All three eventually lose to B and hence to P.

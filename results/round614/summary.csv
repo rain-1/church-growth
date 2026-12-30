@@ -1,0 +1,11 @@
+note,matches,first,unknown,computable,wide,total
+607-fixed,11,11,11,0,0,5
+608-demand,29,29,20,9,0,23
+609-arguments,16,16,15,1,0,12
+610-copies,3,3,3,0,0,3
+611-wrappers,8,8,8,0,0,8
+612-guards,1,1,1,0,0,1
+613-powers,8,7,0,7,0,2
+613-words,5,5,0,5,0,5
+613-budgets,5,5,0,5,0,5
+613-counter,1,1,1,0,0,1

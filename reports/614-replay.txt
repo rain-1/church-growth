@@ -1,0 +1,128 @@
+== fixed607 ==
+18671657 0100011010000001011100011001011010110 below-L
+18672166 0100011010000001010110110100111000110 below-L
+18675871 0100011010000001011100110000110110110 below-L
+18676042 0100011010000001010110110011000110110 below-L
+18676409 0100011010000001010101101100011010110 below-L
+18678217 0100011010000001010111001101100011010 below-L
+18679944 0100011010000110000111001011000001010 below-L
+18679946 0100011010000110000111001011100011010 below-L
+18680322 0100011010000110000101110001100111010 below-L
+18903553 0100010110101000000110010111011000110 below-L
+19600264 0100011000000101011011010111000011010 below-L
+18676409 direct observations at 1 onwards [1, 'head-loop', 'head-loop', 4]
+18678217 direct observations at 1 onwards [1, 2, 3, 4, 'head-loop']
+Fixed point checks passed.
+== demand608 ==
+11750851 below-L lemma
+12039636 below-L flip
+13248630 below-L lemma
+13250789 below-L lemma
+13258205 below-L lemma
+13760995 below-L lemma
+13761271 below-L lemma
+13762637 below-B lemma
+13772109 below-L square-13772109
+13772494 below-L square-13772494
+13772648 below-L square-13772648
+13772760 below-L square-13772760
+13774136 below-B lemma
+14158502 below-L lemma
+14161895 below-L lemma
+14238212 below-L lemma
+14539255 below-L lemma
+15245527 below-L lemma
+15746927 below-D lemma
+15746953 below-L lemma
+15839225 below-L lemma
+15839236 below-L lemma
+15839270 below-L lemma
+15839306 below-L lemma
+16287438 below-L identity
+17240161 below-L double-flip
+17253333 below-L square-flip
+17285833 below-L flip
+17785375 below-L flip
+Counter({'?': 20, 'computable': 9})
+== arguments609 ==
+13869695 double below-B
+17236898 appender below-L
+17334539 wrap below-L
+17507306 single below-B
+17652536 marked below-L
+17652539 constant below-L
+17652549 repeat-right below-L
+17652550 repeat-left below-L
+17783623 nest below-L
+17784524 cancel below-L
+17784563 diagonal below-L
+17784894 lower below-L
+17784905 history below-B
+17784907 two-back below-L
+17785139 swap below-L
+17785373 identity below-L
+[0, -1, -2] [(-1, -2), (1, -2), (-1, -2)]
+[0, -1, -2, 'N', -4, -5] [(2, 3), (-2, 3), (2, 3)]
+== copies610 ==
+17237239 611 padding-17237239
+17237261 611 padding-17237261
+17237316 611 reset-17237316
+17237820 611 17237820
+17237826 611 reset-17237826
+17237828 610 2-leaves
+17238080 610 inside
+17238128 610 2-leaves
+17238552 611 reset-17238552
+17238991 611 reset-17238991
+17239053 611 17239053
+== guard612 ==
+17240026 0001011000011000010101100011101101010 probes 0
+211733322 00010101100001100001010110001110110101010 probes 1
+two updates agree at n=2, p_2 = 256 readout by theorem = 115792089237316195423570985008687907853269984665640564039457584007913129639936
+== power613 ==
+open37 8 [15245527, 17264516, 17265768, 17280981, 17787566, 18681012, 18891586, 18904801]
+total37 3 [15245527, 17265768, 17280981]
+Projection clock checks passed.
+38 15 prior clock hits below L
+39 24 prior clock hits below L
+40 53 prior clock hits below L
+41 147 prior clock hits below L
+== word613 ==
+17237546 data-loop
+17240111 data-loop
+17253283 data-loop
+17785325 data-loop
+18672501 padded-2
+== budget613 ==
+17228250 0001011000000101011101110100001101010
+17260556 0001011000010111001101100000011011010
+17784445 0001010110000001011100011001101101010
+17785365 0001010110000110000001011011000101010
+18891428 0100011001101000000101011100011011010
+== counter613 ==
+17239405 direct inputs 0..3, product replay 2..121, visits at 35 [5, 10, 15, 20, 25, 30, 35]
+.......................
+----------------------------------------------------------------------
+Ran 23 tests in 1.030s
+
+OK
+37 bits: 0 direct matches on 130 open comparisons
+37 bits: 3 of 46 wide comparisons improved, 146 possible total rivals
+607-fixed 11 11 11 0 0 5
+608-demand 29 29 20 9 0 23
+609-arguments 16 16 15 1 0 12
+610-copies 3 3 3 0 0 3
+611-wrappers 8 8 8 0 0 8
+612-guards 1 1 1 0 0 1
+613-powers 8 7 0 7 0 2
+613-words 5 5 0 5 0 5
+613-budgets 5 5 0 5 0 5
+613-counter 1 1 1 0 0 1
+New grades {'open': 87, 'below-L': 80, 'below-B': 5, 'below-P': 1}
+open37 130 -> 44 {'?': 44}
+total37 146 -> 81 {'wide': 43, '?': 38}
+38 236 tested, 178 in 529 queue, {'all': 15, 'prior_squares': 15, 'fresh': 0}
+39 467 tested, 346 in 529 queue, {'all': 24, 'prior_squares': 24, 'fresh': 0}
+40 1232 tested, 930 in 529 queue, {'all': 53, 'prior_squares': 53, 'fresh': 0}
+41 3154 tested, 2369 in 529 queue, {'all': 277, 'prior_squares': 147, 'fresh': 129}
+Tables match byte for byte

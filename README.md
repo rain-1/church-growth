@@ -2,7 +2,13 @@
 
 **[Start here · The state of Church Growth](reports/529-state.md)** · [Interactive comparison (download HTML)](https://github.com/rain-1/church-growth/raw/refs/heads/main/growth-map.html) · [Growth tables](reports/529-state.md#a-map-of-fast-growth) · [Champions](reports/529-state.md#which-programs-win) · [What remains open](reports/529-state.md#research-priorities)
 
-**[The first four places through 36 bits](reports/606-census.md)** · Among 24,325,850 programs, two pairs change leaders at the same cutoffs. [The 71 contenders](results/round606/ledger36.csv) · [Minimum lengths](reports/606-census.md#minimum-lengths) · [130 unrestricted comparisons](results/round606/open37.csv) and [146 possible total rivals](results/round606/total37.csv) at 37 · [Replay](reports/606-replay.txt)
+**[44 challengers remain at 37 bits](reports/614-frontier.md)** · 59 new computable ceilings and 27 sharper bounds. [Clock's shortlist](results/round614/open37.csv) · [81 possible total rivals to P](results/round614/total37.csv) · [All proofs by source](results/round614/ledger.csv) · [129 more ceilings at 41](reports/614-frontier.md#which-arguments-transferred) · [Replay](reports/614-replay.txt)
+
+[One hit in six](reports/607-fixed.md) · [An Ackermann diagonal](reports/608-demand.md#a-hidden-ackermann-diagonal) · [The level of an argument](reports/609-arguments.md) · [Counting surviving copies](reports/610-copies.md) · [Two paths into a loop](reports/611-wrappers.md) · [A four-bit probe reveals a self-power](reports/612-guards.md)
+
+[The last hit at fourteen](reports/613-powers.md) · [Two integers for a suspended operation](reports/613-words.md) · [Five numerical bounds](reports/613-budgets.md) · [The extra hit at 35](reports/613-counter.md)
+
+**[The first four places through 36 bits](reports/606-census.md)** · Among 24,325,850 programs, two pairs change leaders at the same cutoffs. [The 71 contenders](results/round606/ledger36.csv) · [Minimum lengths](reports/606-census.md#minimum-lengths) · [Earlier 130 unrestricted comparisons](results/round606/open37.csv) and [146 possible total rivals](results/round606/total37.csv) at 37 · [Replay](reports/606-replay.txt)
 
 [The duplicator that waits until sixteen](reports/599-fixed.md) · [A total rival to B](reports/600-wide.md) · [Twelve feedback updates](reports/601-applications.md) · [Testing a function with fresh variables](reports/602-returns.md) · [The extra binder](reports/603-padded.md) · [A parity table finds a loop](reports/604-reversed.md) · [When two unfinished histories meet](reports/605-history.md)
 
