@@ -1,0 +1,134 @@
+python3 -B search582.py
+(('x', 'L'), 'R') [7, 11, 15]
+(('L', 'R'), 'x') [4, 1, 4]
+(('L', 'x'), 'R') [1, 1, 4]
+('R', 'L') [1, 1, 1]
+(('R', 'L'), 'x') [1, 1, 1]
+('R', ('L', 'x')) [1, 1, 1]
+('R', ('x', 'L')) [1, 1, 1]
+('L', 'R') [4, 2, 0]
+('L', ('R', 'x')) [2, 1, 0]
+('L', ('x', 'R')) [3, 2, 0]
+('x', ('L', 'R')) [0, 0, 0]
+(('R', 'x'), 'L') [0, 0, 0]
+(('x', 'R'), 'L') [0, 0, 0]
+('x', ('R', 'L')) [0, 0, 0]
+Source, small inputs and the odd-input certificates passed.
+Six-step passage and both long stack rules checked.
+Leading binders [(12, 1515), (18, 45464), (24, 489598), (30, 14642778)]
+python3 -B reverse584.py
+Reverse jump: literal 141-bit relay, marked stacks and state transitions passed.
+python3 -B fibonacci585.py
+Six-step passage and both long stack rules checked.
+Target at 14, no weak head forced for numeral targets at [20]
+Target at 20, no weak head forced for numeral targets at [26]
+Target at 26, no weak head forced for numeral targets at [32, 38]
+Target at 32, no weak head forced for numeral targets at [38, 44]
+Target at 38, no weak head forced for numeral targets at [44, 50, 56]
+Target at 44, no weak head forced for numeral targets at [50, 56, 62]
+Target at 50, no weak head forced for numeral targets at [56, 62, 68, 74]
+python3 -B short586.py --check
+Source 90 000101010110000000010111100101111011001011000000001011110100111010000011000011011010001010
+constant suffix 12168 first address 12168 b4e0b4ba78cb94c38a453e5d55687f5dbed01db1ddd6258111bcf59545d53a3d
+native suffix 12368 first address 12369 bfcd15fe2750df041eef35ce9046439da959013419be51e3ba2e40943ecdb865
+indexed suffix 987540 first address 987543 c68fc8e8b3fd954d33f02935ad16819d3ea561fbab6beb6f54d25cadbb741d83
+Fold, open transitions, controller, final erasers and addresses passed
+Mode indexed step 5 * 2^ 987540 digits 987543
+SHA-256 c68fc8e8b3fd954d33f02935ad16819d3ea561fbab6beb6f54d25cadbb741d83
+python3 -B extend587.py --check
+Template 9 AASKK 1 False 353661 8b743c527f1b41394f5172d6bd63d5bdcdf70a45a5555249f6f1c31df5c260cf
+Template 9 S 28672 True 372270 1f066bd51d7bad02f91b7d4c622d21363c8b40ef9460e23af1336b1103ae7a5a
+Copied boundary, three readouts, arithmetic and symbolic SK replay passed
+python3 -B first588.py
+U90 residues 2,3: both finite prefixes and all four boundary inputs passed.
+python3 -B first589.py
+U90 residues 0,1. Prefix traps and all boundary cases passed.
+python3 -B dictionary590.py --check --readback
+Open actions, tags, decoders and 1093 short words passed
+Read back 64915 symbols and the header
+Controller nodes 64909
+Address digits 2934983
+SHA-256 e093f059f722d91bbf7d29827deae235614d036523e2da9500a2d7d45f35e413
+python3 -B duet591.py --check
+Parity dispatcher, pair scanner, suspended divergers and eraser counts passed
+Step 5 * 2^ 2423880 address digits 2423881
+SHA-256 80879b8eaea4710488e9d326a52af7fe5e3114fd634e969e811f072fdf4f2af5
+python3 -B duet591.py --blc --p 0010 --q 0000110
+Step 5 * 2^ 2425434 address digits 2425437
+SHA-256 9ad6ae30c7192e7ad48afb00ae4be703c7aa37ccfc6dd33ba27e39c56896fb6c
+python3 -B duet591.py --blc --p 0010 --q 0000110 --index 7 --output address.bits
+Step 5 * 2^ 2425434 address digits 2425440
+SHA-256 0f95032572c72b74e28bd25f4d5786a219b296c0f68ff241d55847763f810672
+python3 -B -m unittest -v test_extension587 test_relay583 test_selection579 test_choice574 test_observe565 test_choice561 test_fold552 test_wire551
+test_dispatch (test_extension587.Progressions.test_dispatch) ... ok
+test_four (test_extension587.Progressions.test_four) ... ok
+test_modulus (test_extension587.Progressions.test_modulus) ... ok
+test_next_block (test_extension587.Progressions.test_next_block) ... ok
+test_published (test_extension587.Progressions.test_published) ... ok
+test_under_binders (test_extension587.Progressions.test_under_binders) ... ok
+test_addresses (test_relay583.Relay.test_addresses) ... ok
+test_arithmetic (test_relay583.Relay.test_arithmetic) ... ok
+test_emitted_components (test_relay583.Relay.test_emitted_components) ... ok
+test_literal_source (test_relay583.Relay.test_literal_source) ... ok
+test_open_transition (test_relay583.Relay.test_open_transition) ... ok
+test_scanner (test_relay583.Relay.test_scanner) ... ok
+test_extra_argument (test_selection579.Selection.test_extra_argument) ... ok
+test_open_input_two (test_selection579.Selection.test_open_input_two) ... ok
+test_other_selectors (test_selection579.Selection.test_other_selectors) ... ok
+test_published_sources (test_selection579.Selection.test_published_sources) ... ok
+test_root_flow (test_selection579.Selection.test_root_flow) ... ok
+test_stream (test_selection579.Selection.test_stream) ... ok
+test_decisions (test_choice574.Seven.test_decisions) ... ok
+test_domains (test_choice574.Seven.test_domains) ... ok
+test_independent_size_sums (test_choice574.Seven.test_independent_size_sums) ... ok
+test_symbolic_sk_arithmetic (test_choice574.Vertex.test_symbolic_sk_arithmetic) ... ok
+test_trees (test_choice574.Vertex.test_trees) ... ok
+test_controls (test_observe565.Exclusions.test_controls) ... ok
+test_examples (test_observe565.Exclusions.test_examples) ... ok
+test_replay (test_observe565.Exclusions.test_replay) ... ok
+test_compile (test_choice561.Basis.test_compile) ... ok
+test_literal (test_choice561.Basis.test_literal) ... ok
+test_append (test_choice561.Sieve.test_append) ... ok
+test_archive (test_choice561.Sieve.test_archive) ... ok
+test_counterexamples (test_choice561.Sieve.test_counterexamples) ... ok
+test_real_enumerators (test_choice561.Sieve.test_real_enumerators) ... ok
+test_arithmetic (test_fold552.Enumerator.test_arithmetic) ... ok
+test_fold_and_selection (test_fold552.Enumerator.test_fold_and_selection) ... ok
+test_open_instructions (test_fold552.Enumerator.test_open_instructions) ... ok
+test_sizes (test_fold552.Enumerator.test_sizes) ... ok
+test_identity (test_wire551.Direct.test_identity) ... ok
+test_instructions (test_wire551.Direct.test_instructions) ... ok
+test_omega (test_wire551.Direct.test_omega) ... ok
+test_shapes (test_wire551.Direct.test_shapes) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 32.196s
+
+OK
+Parity dispatcher, pair scanner, suspended divergers and eraser counts passed
+87 000101010110000000010111100101111011001011000000001011110100111010000011001101000101010
+88 0001010101100000000101111001011110110010110000000010111101001110100000110000110110101010
+89 00010101011000000001011110010111000000001011110100111010000011001011110000110111010101010
+204 leaves Counter({'force': 6010, 'flow': 262}) and a weak head at 203
+87 bits, weak heads exactly at 0, 1, 2
+88 bits, checks for all five residues passed
+84 000101010110000000010111100101111011000011011001100000000111100101110001101000101010
+88 0001010101100000000101111001011110110000110001110011000000001011110001110011101000101010
+25 62 12 6
+26 218 62 23
+27 356 137 60
+28 410 156 70
+29 1272 380 195
+30 2946 683 313
+31 6332 1353 594
+total 11596 2783 1261
+Application words through 5 digits in shells through 84 bits [('00000001111001011100011010', '01011')]
+Stack test passed, M = False
+Stack test passed, M = True
+Leaf, stack, exceptional-input and n=10 flow checks passed.
+Fixed SK nodes: 20933
+Binary digits of n: 32345480 + per target symbol {'A': 1629, 'K': 1520, 'S': 1402}
+Identity address length: 32353180
+Fixed SK nodes: 21753
+Digits: 40138961 + per target symbol {'A': 1944, 'K': 1815, 'S': 1677}
+Identity: 40148156 b3774c91d311b16329564760680a2f67fec200a66ff981902ecdbd4aa4886010

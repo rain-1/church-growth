@@ -61,7 +61,7 @@ def action(bits):
 
 
 @lru_cache(None)
-def payload():
+def payload(finish=COUNT):
     """The reader and arithmetic, constructed without using their own code."""
     # p represents binary digits using A for 0 and K for 1.
     t = app("p", "e", "o", "e", sk.ZERO)
@@ -70,7 +70,7 @@ def payload():
     for var in "puvd":
         t = "z", app(var, *"fgh", t)
     t = app("v", *"aks", t)
-    task = lam("puvd", app(COUNT, t, "K"))
+    task = lam("puvd", app(finish, t, "K"))
     with_actions = app(lam("aksfghz", task),
                        *(action(x) for x in [*RAW.values(), *WIRE.values(), END]))
     return app(READ_FOUR, app(lam("eo", with_actions), sk.BIT["0"], sk.BIT["1"]))

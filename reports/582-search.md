@@ -53,7 +53,15 @@ F_n(T_{n-2}(I),T_{n-2}(D v)).
 $$
 The first operand wins for even n, the second for odd n, with $\lfloor n/2\rfloor$ further arguments from unwinding this recurrence.
 
-For odd $n\ge9$, $T_{n-2}(D v)$ demands $T_{n-3}(p)$ where $p=L(D v)$ and $p x=x v(K x)$. Thus it demands $T_{n-4}(L p)$ with $L p=v K S=F_n(K,S)$. Write $q_i=F_i(K,S)$. The [flow prover](562-front.md) excludes $q_{12}$ and $q_{13}$ at depth one, so all later terms diverge by induction. At 11 the same prover excludes $q_{11}$ applied to an arbitrary argument. At nine $q_9$ on two free arguments demands the first, so it suffices to exclude $L q_9$. A search for β contractions before running flow found a certificate. The replay uses 28 contractions identified by zero-based preorder redex indices, then depth-one flow in 826 queue events. The two starting terms are simplified by $q_6=\lambda x y.S(S y)(x y)$ and $q_7=S(S q_6)$. The remaining inputs zero through eight are checked directly by normalization or flow. For the flow tests on open terms a free atom counts as an immediate successful return even with pending operands. An exclusion therefore proves divergence regardless of how the atom is instantiated.
+For all $n\ge9$ we can exclude the second operand $T_{n-2}(D v)$ **even for an arbitrary leaf operator** in place of N. The earlier calculation in this paragraph interchanged v and x in $L(D v)$. The corrected reduction and certificates below give the same root classification.
+
+Set $p=L(D v)=S v K$, so $p x=v x(K x)$ and $L p=v S(K S)K$. Then $T_{n-2}(D v)$ demands $T_{n-3}(p)$. With $X=T_{n-4}(L p)$ that tree begins
+$$
+p X = v X(K X)=F_n(X,K X).
+$$
+Already $F_2=X(K X)$ and $F_3=X$ up to β. Every subsequent term therefore demands X. Since $n-4>0$, X in turn demands its seed $L p$.
+
+Put $q_i=F_i(S,K S)$, so $L p=q_n K$. The [flow prover](562-front.md) excludes $q_9 K$, $q_{10} K$, $q_{11}$ and $q_{12}$ at depth one, in 623, 2,121, 2,152 and 2,121 queue events. The replay normalizes $q_5$ and $q_6$ before building the last six terms. Nonexistence of a weak head for $q_{11}$ and $q_{12}$ propagates by the recurrence. This proves divergence of the second operand, hence of the whole root at odd inputs from nine. Inputs zero through eight are checked directly by normalization or flow.
 
 ## A descent that uses both directions
 

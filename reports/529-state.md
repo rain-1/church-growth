@@ -9,7 +9,7 @@
 | **The price of growth** | [The four thresholds](488-jump.md) | The minimum strict source lengths for beating the infinitely many fixed ordinal rows from $\omega$ up to but excluding $\omega^\omega$ take just four values, **33, 37, 39, 41**. |
 | **The price of requiring an answer** | [Divergence first pays at 33 bits](283-minimum.md) | A program can miss five inputs in every six and beat every competitor of the same or smaller size that normalizes everywhere. |
 | **A genuinely large computable function** | [The 61-bit hydra](533-branch.md) | At five the output and even the shortest normalization exceed [the Bachmann–Howard row evaluated at six](550-crossover.md). At six the length exceeds 46,656 iterations of that row from 46,656. The [same-input question](537-gap.md) is open. |
-| **The frontier of computability** | [The 90-bit enumerator](551-wire.md) | One Church numeral can select any closed lambda term. The running maximum has the Turing degree of the halting problem. This source is our shortest construction. |
+| **The frontier of computability** | [Two 90-bit enumerators](587-extension.md) | Each can return any closed term. [One](586-shortfold.md) reproduces a whole program on an arithmetic progression. Both running maxima have the Turing degree of the halting problem. |
 | **The value of two projects** | [The fourth call](../paper/README.md) | The machine hidden in several Church functions also compares two closed Busy Beaver candidates. Lean verifies a separation between 87 and 90 bits. |
 
 **My recommendation is to spend the next research cycle on the gap between 35 and 90 bits.** The most informative experiment is to attack the two ends with different tools. Seek a short universal record from above. From below, prove that all successful scores have a computable ceiling, without paying for a full theory of every program. In parallel there is a concrete, much smaller goal of settling the eight live challenges to the strict champion at 42 bits.
@@ -127,7 +127,11 @@ The hydras make the distinction between **size**, **growth** and **difficulty of
 
 **Can the choice repeat?** Two other 79-bit programs make [two long jumps](580-reverse.md) or follow [the same six edges arbitrarily many times](582-search.md). Both fully normalize only at 0, 1 and 2. A [127-bit selector](581-binary.md) can follow independent binary choices, with exact cost $8+12n-3\,\mathrm{popcount}(n)$ β contractions to the payload.
 
-**Can a single source reproduce an entire function?** The [98-bit construction](583-relay.md) counts the pairs of unused leaves and recovers n from the binary length of the count. Given any closed P, the [compiler](../relay583.py) finds positive a and b so that on input $a+bj$ the source returns $P\,C_j$ for every $j\ge0$. At the same inputs the 90-bit enumerator always reaches a weak head, and fully normalizes exactly when $P\,C_j$ does. So its full-normalization domain contains a copy of every computably enumerable set along an arithmetic progression.
+**Can we use the surviving arguments?** The [reverse jump](584-reverse-stack.md) can read a sequence of instructions from a specially prepared seed. Generating that seed within the bit budget remains open. On the other route [every fixed leaf controller](585-fibonacci-stack.md) admits only logarithmically many numeral answers through X.
+
+**Can a single source reproduce an entire function?** Yes, in [90 bits](586-shortfold.md). For any closed P the [compiler](../short586.py) chooses positive a and b so that input $a+bj$ returns $P\,C_j$ for every $j\ge0$. This even preserves the distinction between divergence at the head and divergence under a lambda. We got the new program W from the old U by exchanging two arguments. The [difference is provable](587-extension.md). If U returns even one numeral at an input of at least nine in a progression, it returns every closed term somewhere on that progression. In particular it cannot return zero throughout. [One compiler](591-duet.md) can set the two programs’ full-normalization domains independently on the very same progression.
+
+**How did we get there?** The [98-bit construction](583-relay.md) counts the pairs of unused leaves and recovers n from the binary length of the count. Given any closed P, the [compiler](../relay583.py) finds positive a and b so that on input $a+bj$ the source returns $P\,C_j$ for every $j\ge0$. At the same inputs the 90-bit enumerator always reaches a weak head, and fully normalizes exactly when $P\,C_j$ does. So its full-normalization domain contains a copy of every computably enumerable set along an arithmetic progression.
 
 The [direct push method](559-budget.md) for a particular binary fold needs at least 80 bits even if the instructions can use the numeral. Earlier examples include a [77-bit attempt](556-seed.md) that diverges on every input from twenty, the [actual application order of the 79-bit source](567-direct.md) and a [local bit reader](563-neighbours.md).
 
@@ -135,7 +139,8 @@ Here are the short universal constructions, with their jobs separated. [The comp
 
 | Bits | What we can prove |
 |---:|---|
-| [90](551-wire.md) | Every closed P is selected in every sufficiently large interval $(N,N+6N^{13/24}]$. [Interval proof](554-density.md) · [Selector](552-fold.md) · [Address compiler](../wire551.py) |
+| [90](586-shortfold.md) | The swapped source W simulates every Church-input program on a progression. [Direct compiler](../short586.py) |
+| [90](551-wire.md) | Every closed P is selected in every sufficiently large interval $(N,N+6N^{13/24}]$. [Interval proof](554-density.md) · [Selector](552-fold.md) · [Address compiler](../wire551.py) · [Reading code from neighbouring leaves](590-dictionary.md) |
 | [93](499-shorter.md) | For any closed term P we can compute an n such that $U C_n=_\beta P$. The number of binary digits of n is at most linear in the size of an SK expression for P. |
 | [94](496-fold.md) | Same guarantee with a different continuation. The compiler expands a Jot one into six digits instead of thirteen. |
 | [157](492-universal.md) | Direct Jot enumeration except at address one. The largest numeral index is still **two at input 2,097,150**. It eventually exceeds every computable bound. |

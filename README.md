@@ -2,6 +2,10 @@
 
 **[Start here · The state of Church Growth](reports/529-state.md)** · [Interactive comparison (download HTML)](https://github.com/rain-1/church-growth/raw/refs/heads/main/growth-map.html) · [Growth tables](reports/529-state.md#a-map-of-fast-growth) · [Champions](reports/529-state.md#which-programs-win) · [What remains open](reports/529-state.md#research-priorities)
 
+**[Swap two arguments to simulate every Church program in 90 bits](reports/586-shortfold.md)** · [Why the original 90 bits cannot do this](reports/587-extension.md) · [Two independent normalization domains on the same inputs](reports/591-duet.md) · [Compiler](short586.py) · [Joint compiler](duet591.py) · [Replay](reports/587-replay.txt)
+
+**[A programmable stack after the 79-bit jump](reports/584-reverse-stack.md)** · [A sparse-answer theorem for the other jump](reports/585-fibonacci-stack.md) · [Self-reading instructions](reports/590-dictionary.md) · [Divergence in residues two and three](reports/588-first.md) · [Divergence in residues zero and one](reports/589-first.md) · [Corrected odd-input proof](reports/582-search.md#the-first-choice)
+
 **[Every Church-input program on an arithmetic progression](reports/583-relay.md)** · A 98-bit source returns the chosen computation directly. The original 90 bits reproduce its full-normalization domain. [Address compiler](relay583.py) · [Two long jumps in 79 bits](reports/580-reverse.md) · [A repeating six-edge route](reports/582-search.md) · [A 127-bit selector with exact β cost](reports/581-binary.md) · [Tests](test_relay583.py) · [Replay](reports/583-replay.txt)
 
 **[Every input of the 75-bit tree](reports/579-stream.md)** · Internal vertices cover all closed programs, yet the root returns a Church numeral only at input two. [Weak heads](reports/575-root.md) · [A 79-bit jump and a tower at three](reports/578-branch.md) · [The sharp 204-leaf cutoff](reports/576-selector.md) · [A test for short generators](reports/577-shrink.md) · [Replay](reports/579-replay.txt)

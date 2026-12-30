@@ -1,5 +1,9 @@
 # Research notebook
 
+**[Swap two arguments to simulate every Church program in 90 bits](586-shortfold.md)** · [Why the original 90 bits cannot do this](587-extension.md) · [Two independent normalization domains on the same inputs](591-duet.md) · [Compiler](../short586.py) · [Joint compiler](../duet591.py) · [Replay](587-replay.txt)
+
+**[A programmable stack after the 79-bit jump](584-reverse-stack.md)** · [A sparse-answer theorem for the other jump](585-fibonacci-stack.md) · [Self-reading instructions](590-dictionary.md) · [Divergence in residues two and three](588-first.md) · [Divergence in residues zero and one](589-first.md) · [Corrected odd-input proof](582-search.md#the-first-choice)
+
 **[Every Church-input program on an arithmetic progression](583-relay.md)** · A 98-bit source returns the chosen computation directly. The original 90 bits reproduce its full-normalization domain. [Address compiler](../relay583.py) · [Two long jumps in 79 bits](580-reverse.md) · [A repeating six-edge route](582-search.md) · [A 127-bit selector with exact β cost](581-binary.md) · [Tests](../test_relay583.py) · [Replay](583-replay.txt)
 
 **[Every input of the 75-bit tree](579-stream.md)** · [Why the root misses self-application](575-root.md) · [The 79-bit jump and its exact domain](578-branch.md) · [Three shortcuts and a sharp 204-leaf cutoff](576-selector.md) · [Which generators protect their last arguments?](577-shrink.md) · [Checks](../test_selection579.py) · [Replay](579-replay.txt)

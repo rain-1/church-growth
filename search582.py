@@ -2,7 +2,6 @@
 from itertools import permutations
 
 from branch578 import A, B, C, D, I, K, M, S, W, Z, app, c, flow, lam, lc, left, nf
-from observe565 import head
 
 STEP = lam(2, app(0, (1, app(0, S, K)), (1, lam(1, (0, 1)))))
 SOURCE = lam(1, app(0, STEP, 0, 0))
@@ -76,20 +75,20 @@ def screen():
         print(form, counts)
 
 
-def redexes(t, path=()):
-    if type(t) != tuple:
-        return []
-    ans = [path] if len(t) == 2 and type(t[0]) == tuple and len(t[0]) == 1 else []
-    for i, u in enumerate(t):
-        ans.extend(redexes(u, path+(i,)))
-    return ans
-
-
-def contract(t, path):
-    if not path:
-        return lc.subst(t[0][0], t[1])
-    return tuple(contract(u, path[1:]) if i == path[0] else u
-                 for i, u in enumerate(t))
+def odd_operand():
+    """The second operand has no weak head from nine, for any leaf rule."""
+    x, v = "x", "v"
+    p = left((D, v))
+    assert nf((p, x)) == nf(app(v, x, (K, x)))
+    assert left(p) == nf(app(v, S, (K, S), K))
+    assert nf(app(K, x, (x, (K, x)))) == x
+    # F_n(S, K S) followed by K. Normalize two consecutive seeds.
+    q = [S, (K, S)]
+    for i in range(2, 13):
+        t = q[-2], q[-1]
+        q.append(nf(t) if i in (5, 6) else t)
+    for i, events in enumerate((623, 2121, 2152, 2121), 9):
+        assert flow((q[i], K) if i < 11 else q[i], 1) == events
 
 
 def cases():
@@ -102,22 +101,7 @@ def cases():
     for n, depth, events in [(3, 3, 2701), (4, 3, 1300), (5, 3, 1069),
                              (6, 5, 3402), (7, 4, 2638), (8, 4, 1095)]:
         assert flow((SOURCE, c(n)), depth) == events
-    q = lam(2, app(S, (S, 0), (1, 0)))
-    b = [K, S]
-    for _ in range(6):
-        b.append((b[-2], b[-1]))
-    assert nf(b[6]) == nf(q) and nf(b[7]) == nf((S, (S, q)))
-    b[6:] = [q, (S, (S, q))]
-    for _ in range(6):
-        b.append((b[-2], b[-1]))
-    assert flow((b[11], "α"), 1) == 1799
-    assert flow(b[12], 1) == 1998 and flow(b[13], 1) == 1799
-    assert head(b[9], "x", "y") == ("x", 3)
-    t = app(b[9], S, K)
-    for i in [7, 7, 8, 1, 1, 6, 0, 5, 0, 11, 2, 4, 5, 0,
-              7, 6, 4, 5, 5, 8, 6, 4, 0, 4, 5, 5, 4, 7]:
-        t = contract(t, redexes(t)[i])
-    assert flow(t, 1) == 826
+    odd_operand()
     print("Source, small inputs and the odd-input certificates passed.")
 
 
