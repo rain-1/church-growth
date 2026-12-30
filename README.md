@@ -2,6 +2,8 @@
 
 **[Start here · The state of Church Growth](reports/529-state.md)** · [Interactive comparison (download HTML)](https://github.com/rain-1/church-growth/raw/refs/heads/main/growth-map.html) · [Growth tables](reports/529-state.md#a-map-of-fast-growth) · [Champions](reports/529-state.md#which-programs-win) · [What remains open](reports/529-state.md#research-priorities)
 
+**[Two kinds of universality in 90 bits](reports/530-enumerators.md)** · [Eight constructions compared](reports/530-enumerators.md#which-construction-to-use) · [One address bit per program bit, after a fixed cost](reports/592-overhead.md) · [Checks](enumerators530.py) · [Replay](reports/530-replay.txt)
+
 **[Swap two arguments to simulate every Church program in 90 bits](reports/586-shortfold.md)** · [Why the original 90 bits cannot do this](reports/587-extension.md) · [Two independent normalization domains on the same inputs](reports/591-duet.md) · [Compiler](short586.py) · [Joint compiler](duet591.py) · [Replay](reports/587-replay.txt)
 
 **[A programmable stack after the 79-bit jump](reports/584-reverse-stack.md)** · [A sparse-answer theorem for the other jump](reports/585-fibonacci-stack.md) · [Self-reading instructions](reports/590-dictionary.md) · [Divergence in residues two and three](reports/588-first.md) · [Divergence in residues zero and one](reports/589-first.md) · [Corrected odd-input proof](reports/582-search.md#the-first-choice)
@@ -35,8 +37,6 @@
 **[The 61-bit hydra](output/pdf/hydra-61.pdf)** · Working paper 03. How two copies build a hierarchy at input two and force every full normalization past repeated Bachmann–Howard calls at seven. [New results and proofs](reports/532-hydra.md) · [Lean replay](paper/61/README.md) · [Download the source package](https://github.com/rain-1/church-growth/raw/refs/heads/main/output/pdf/hydra-61-source.zip)
 
 **[A 93-bit lambda enumerator](output/pdf/enumerator-93.pdf)** · Working paper 02. Every fixed closed program occurs within a sublinear interval after every sufficiently large input. [The proof in Markdown](reports/531-enumerator.md) · [Two address compilers and replay](paper/93/README.md) · [Download the source package](https://github.com/rain-1/church-growth/raw/refs/heads/main/output/pdf/enumerator-93-source.zip)
-
-**[What makes 93 bits universal?](reports/530-enumerators.md)** · Classical λ-enumerators, Jottary, a 161-bit exact evaluator, and a comparison with closed BBλ. [Checks](enumerators530.py)
 
 **[Matching the archives](reports/529-state.md#what-the-eleven-billion-program-search-actually-bought)** · 164,475 more exclusions from universal record growth. [178 left at 38](results/overview529/after529-38.csv) · [346 at 39](results/overview529/after529-39.csv) · [930 at 40](results/overview529/after529-40.csv) · [2,369 at 41](results/overview529/after529-41.csv) · [Counts through 44](results/overview529/summary.csv) · [Reproduce](overview529.py)
 

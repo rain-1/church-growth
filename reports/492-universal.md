@@ -1,5 +1,7 @@
 # 492. One at half a million, then faster than every computable function
 
+> [The updated universality survey](530-enumerators.md) compares this first construction with the exact 161-bit Jottary evaluator and both 90-bit enumerators. The early records below refer to the 157-bit program.
+
 This **157-bit** closed program has a running record of one at input 500,000. It reaches two at 588,825. It is still at two at 2,097,150.
 
 **Its running record eventually beats every total computable function.** Each fixed computable ordinal hierarchy row is included, however ambitious the ordinal. There are also infinitely many plateaus whose lengths are a fixed positive fraction of the current input. No choice of a computable recurrence using the entire previous record history can even upper-bound the next record eventually.

@@ -1,5 +1,7 @@
 # Research notebook
 
+**[Two kinds of universality in 90 bits](530-enumerators.md)** · [Eight constructions compared](530-enumerators.md#which-construction-to-use) · [One address bit per program bit, after a fixed cost](592-overhead.md) · [Checks](../enumerators530.py) · [Replay](530-replay.txt)
+
 **[Swap two arguments to simulate every Church program in 90 bits](586-shortfold.md)** · [Why the original 90 bits cannot do this](587-extension.md) · [Two independent normalization domains on the same inputs](591-duet.md) · [Compiler](../short586.py) · [Joint compiler](../duet591.py) · [Replay](587-replay.txt)
 
 **[A programmable stack after the 79-bit jump](584-reverse-stack.md)** · [A sparse-answer theorem for the other jump](585-fibonacci-stack.md) · [Self-reading instructions](590-dictionary.md) · [Divergence in residues two and three](588-first.md) · [Divergence in residues zero and one](589-first.md) · [Corrected odd-input proof](582-search.md#the-first-choice)
@@ -32,7 +34,7 @@
 
 **[A 93-bit lambda enumerator](../output/pdf/enumerator-93.pdf)** · Working paper 02. [Every program returns in a sublinear interval](531-enumerator.md) · [Source and reproducible checks](../paper/93/README.md)
 
-**[The state of Church Growth](529-state.md)** · Growth tables, proof status, the two projects and open directions. [How much universality fits in 93 bits?](530-enumerators.md)
+**[The state of Church Growth](529-state.md)** · Growth tables, proof status, the two projects and open directions. [Two kinds of universality in 90 bits](530-enumerators.md)
 
 **[The fourth call](../output/pdf/fourth-call.pdf)** · A 16-page working paper on the verified separation between the 87-bit term and Patcail’s 90-bit hydra, with worked diagrams, a guide to the Lean proofs and the connection to four functions on Church numerals. [Source and build instructions](../paper/README.md)
 
@@ -576,7 +578,7 @@
 527. [Exactly three failures, then termination forever](527-slot.md) proves divergence precisely at 4, 12 and 28 and constructs a family with arbitrarily many isolated failures. [Recognizer](../slot527.py)
 528. [One pair of parentheses separates the identity from a tower](528-triangle.md) derives a triangular multiplication law and a strict ordering of five 38-bit running maxima. [Prover](../triangular528.py) · [Additional proofs](../results/round521/proofs528.csv)
 529. [The state of Church Growth](529-state.md) compares champions, large constructions and coverage. Matching the strict census removes 164,475 from the universal record search. [Counts](../results/overview529/summary.csv) · [Reconciliation](../overview529.py)
-530. [How much universality fits in 93 bits?](530-enumerators.md) compares prior work, gives an exact Jottary evaluator, separates enumeration from record growth and relates the records to closed BBλ. [Checks](../enumerators530.py)
+530. [Two kinds of universality in 90 bits](530-enumerators.md) compares eight enumerators, separates record growth, enumeration and simulation on progressions, and connects them to [closed BBλ](592-overhead.md). [Checks](../enumerators530.py)
 531. [Every program returns in a sublinear interval](531-enumerator.md) gives two explicit compilers and shows weak-head divergence and high numeral scores coexist in every sufficiently large window. [Paper](../output/pdf/enumerator-93.pdf) · [Code](../paper/93/README.md)
 532. [A hierarchy at input two and the price of normalization](532-hydra.md) gives three checked bounds for Patcail’s two-copy hydra, including a lower bound for every normalizing reduction. [Paper](../output/pdf/hydra-61.pdf) · [Proofs](../paper/61/README.md)
 533. [Let the operand choose the first branch](533-branch.md) proves $p(t+4)>E(t)$ in Lean from two, strengthens the length estimate for every normalizing reduction from input five and gives 32,768 iterations at $B_{12}$ for the 87-bit witness. [Code](../Church/Branch.lean) · [Check](../hydra_branch.py)

@@ -135,7 +135,7 @@ The hydras make the distinction between **size**, **growth** and **difficulty of
 
 The [direct push method](559-budget.md) for a particular binary fold needs at least 80 bits even if the instructions can use the numeral. Earlier examples include a [77-bit attempt](556-seed.md) that diverges on every input from twenty, the [actual application order of the 79-bit source](567-direct.md) and a [local bit reader](563-neighbours.md).
 
-Here are the short universal constructions, with their jobs separated. [The companion note](530-enumerators.md) gives the sources, external comparisons, proofs and checks.
+Here are the short universal constructions, with their jobs separated. [The universality survey](530-enumerators.md) compares eight constructions, their address costs and their proofs.
 
 | Bits | What we can prove |
 |---:|---|
@@ -143,6 +143,8 @@ Here are the short universal constructions, with their jobs separated. [The comp
 | [90](551-wire.md) | Every closed P is selected in every sufficiently large interval $(N,N+6N^{13/24}]$. [Interval proof](554-density.md) · [Selector](552-fold.md) · [Address compiler](../wire551.py) · [Reading code from neighbouring leaves](590-dictionary.md) |
 | [93](499-shorter.md) | For any closed term P we can compute an n such that $U C_n=_\beta P$. The number of binary digits of n is at most linear in the size of an SK expression for P. |
 | [94](496-fold.md) | Same guarantee with a different continuation. The compiler expands a Jot one into six digits instead of thirteen. |
+| [98](583-relay.md) | Counting unused pairs gives a second direct simulator on progressions. [Joint compiler with W](591-duet.md) |
+| [127](581-binary.md) | Every program occurs on a fixed binary suffix. Selection uses $8+12n-3\,\mathrm{popcount}(n)$ β contractions before running the payload. |
 | [157](492-universal.md) | Direct Jot enumeration except at address one. The largest numeral index is still **two at input 2,097,150**. It eventually exceeds every computable bound. |
 | [161](530-enumerators.md#a-161-bit-exact-jottary-evaluator) | The exact Jottary address convention on **every** input, obtained in this review by changing one seed. Checked against all 511 Jot words through length eight. |
 
@@ -150,7 +152,7 @@ The most important word is **record**. A total program cannot return a value lar
 
 **How much of this was known?** [Classical λ-enumerators](https://doi.org/10.1017/S0956796800000356) already use a single Church numeral. [Borner's Jottary](https://text.marvinborner.de/2023-10-05-15.html) already uses the direct numbering of the 157-bit construction. The result worth presenting is the small decoder, the synthesized instruction and the quantitative bound on addresses. [The 162-bit BLC interpreter](https://github.com/a9lim/blam#readme) has to parse a specified stream. Comparing 90 with 162 as competing records would change the problem. Historical priority for the single-numeral size is open.
 
-There is an unexpected limit on what the charts can say. [A 102-bit variant](530-enumerators.md#a-separation-invisible-even-to-full-normalization) agrees with the 93-bit program on **every full normal form and every failure to normalize**. It reaches a lambda immediately on every input, so it cannot enumerate a term with no weak head. Even perfect full-normalization data would fail to separate them. This is a reason to keep Lambweh's weak-head techniques alongside Church Growth's numerical ones.
+There is an unexpected limit on what the charts can say. [A 99-bit variant](530-enumerators.md#a-separation-invisible-even-to-full-normalization) agrees with the 90-bit W on **every full normal form and every failure to normalize**. It reaches a lambda immediately on every input, so it cannot enumerate a term with no weak head. Even perfect full-normalization data would fail to separate them. This is a reason to keep Lambweh's weak-head techniques alongside Church Growth's numerical ones.
 
 ## How much of the space do we understand?
 
@@ -162,6 +164,7 @@ There is an unexpected limit on what the charts can say. [A 102-bit variant](530
 | Could a strict 42-bit program beat R? | Every established strict 42-bit source is eventually below R in [the audit](267-record-race.md). | **[Eight](../results/demand-pending.csv)** of the 25 unresolved sources lack a sufficient conditional ceiling. The others cannot change this championship. |
 | Which unrestricted records are largest? | [Through 34](302-census.md). D leads all 7,199,335 sources. | [The comparison pass](../results/round488/summary.csv) left 21, 214 and 464 at 35–37. These are historical counts. [Later work](490-raised.md) already settles one of those 37-bit entries. |
 | Can a single numeral select every closed term? | No [through 41](574-choices.md) by exhaustive exclusion. Yes at [90](552-fold.md). | **42–90**. [All seven exclusions](574-choices.md#every-remaining-source-at-41) |
+| Can one progression simulate a whole program? | No through 41, since this would imply enumeration. Yes at [90](586-shortfold.md). | **42–90**. [The other 90-bit enumerator cannot do this](587-extension.md). |
 | Can a record beat every total computable function? | No through 34, by the unrestricted champion's computable upper bound. Yes at [90](551-wire.md) by construction. | **35–90** is the interval for the minimum. The exhaustive screen at 38–46 does not close any intervening size. |
 
 ### What the eleven-billion-program search actually bought
@@ -212,7 +215,7 @@ Their union covered 1,208. [A seventh argument](528-triangle.md) added four. Thi
 
 1. **Proof reuse.** Closed-term divergence can settle a Church counterexample. An all-input invariant can explain many closed instances at once. The [transfer experiments](166-through50.md) and the [32-bit proof](478-diagonal.md) go in opposite directions.
 2. **The same machine with different parameters.** The [hydra family](364-family.md) explains five [Patcail terms](365-patcail.md). Our 87-bit closed source starts a two-copy machine at height 16 and base two. Patcail's 90-bit source starts a three-copy machine at height four and base two. [Lean proves the first wins](../OrdinalBridge/Bridge/Gap.lean). The 87-bit **function** in the table above is a separate program.
-3. **A common growth scale.** Write $B(b)$ for closed BBλ with at most b source bits. Give the 93-bit enumerator all addresses with at most k binary digits, so $D(k)=R_U(2^k-1)$. The [two compiler arguments](530-enumerators.md#a-quantitative-bridge-to-lambweh) give $5D(k)+6\le B(5k+174)$ and $B(b)\le D(ab+c)$ for some fixed positive integers a and c. One direction builds a Church input cheaply. The other supplies a closed source as data to a fixed normalizer that counts its answer. The growth rates therefore bound each other after **linear changes in bit budget**. This gives no same-budget ranking.
+3. **A common growth scale.** Let $B(t)$ be closed BBλ with at most t source bits, and $D_W(k)=R_W(2^k-1)$ for the swapped 90-bit enumerator. The [progression argument](592-overhead.md) gives $B(t)\le D_W(t+c)$ for a fixed c. Once a normalizer is encoded, every additional source bit costs at most one more address bit in this budget. The [reverse construction](530-enumerators.md#a-quantitative-bridge-to-lambweh) gives $5D_W(k)+6\le B(5k+171)$. The constants leave the same-budget comparison open.
 
 ## Research priorities
 
