@@ -513,5 +513,11 @@
 498. [A 38-bit period of sixty and a 54-bit moving modulus](498-period.md) derives an aperiodic numerical domain from the census. [Arithmetic checker](../period498.py)
 499. [A 93-bit program whose record beats every computable function](499-shorter.md) saves another bit by synthesizing an instruction on a free variable. [Search and proof checks](../fold499.py)
 500. [The eight programs that reached 256](500-eight.md) finds exact formulas by eliminating nested iterations. [Automatic prover](../collapse500.py) · [32 new bounds](../results/unrouted/collapse38.csv)
+501. [The search for a universal running record at 38–41 bits](501-round.md) excludes 719,488 more candidates. [Counts](../results/round501/summary.csv) · [38-bit overlap matrix](../results/round501/matrix38.csv) · [Remaining programs](../results/round501/)
+502. [Three answers of 65,536 and two different uses of a tower](502-frames.md) separates two Ackermann diagonals from an ordinary tower and proves a frame grammar closed under application. [Prover](../frames502.py)
+503. [A grammar that learns which arguments require protection](503-guarded-tables.md) synthesizes application tables even when a numerical grade can contain a divergent term. [Solver](../guard503.py)
+504. [Two clocks inside a 38-bit iterator](504-transport.md) recovers a hidden power and transports observations through a countdown. [Prover](../transport504.py)
+505. [Save the stack, then count the letters](505-blocks.md) bounds numerical scores on unbounded stacks and explains a four-cycle at 41 bits. [Replay](../graph505.py)
+506. [A triangular clock can be a leaf of a much larger tree](506-triangular.md) extends the frame theorem to arbitrary mixtures of self-applying operators, adding 65 proofs. [Checker](../tri506.py)
 
 [Review the 61- and 82-bit witnesses](../REVIEW-61-82.md) · [Review both BBλ submissions](../SUBMISSIONS.md) · [83-bit note](../REVIEW-83.md) · [87-bit note](../REVIEW-87.md) · [Audit of the main results and proof transcripts](audit87/README.md)

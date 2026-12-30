@@ -1,8 +1,12 @@
 # Church Growth
 
+**[719,488 more exclusions in the search for a universal record](reports/501-round.md)** · [38-bit proof matrix](results/round501/matrix38.csv) · [517 open at 38 bits](results/round501/open38.csv) · [39](results/round501/open39.csv) · [40](results/round501/open40.csv) · [41](results/round501/open41.csv)
+
+[Three programs that agree at 65,536](reports/502-frames.md) · [Synthesizing application tables](reports/503-guarded-tables.md) · [Two clocks in one iterator](reports/504-transport.md) · [Counting through unbounded stacks](reports/505-blocks.md) · [Triangular self-application](reports/506-triangular.md)
+
 **[A 93-bit program whose record beats every computable function](reports/499-shorter.md)** · [Why the selected program must know its own address](reports/496-fold.md) · [Compiler checks](fold499.py)
 
-**[Searching the 65,055,964 previously unclassified programs](reports/495-unrouted.md)** · [955 still open in the 38-bit set](results/unrouted/remaining38.csv) · [Open lists through 46 bits](residual495.py) · [A 38-bit program with period 60](reports/498-period.md) · [How eight enormous outputs simplify](reports/500-eight.md)
+**[Searching the 65,055,964 previously unclassified programs](reports/495-unrouted.md)** · [Earlier 955 at 38 bits](results/unrouted/remaining38.csv) · [Original open lists through 46 bits](residual495.py) · [A 38-bit program with period 60](reports/498-period.md) · [How eight enormous outputs simplify](reports/500-eight.md)
 
 **[11,777,147,297 closed programs screened at 38–46 bits](reports/489-wild.md)** · [Counts](results/wild/summary.csv) · [2,543 open cases in the higher-order selection](results/wild/review.csv) · [Exchanging two operands changes the growth class at 45 bits](reports/493-swap.md) · [A 46-bit program uses the answer to strengthen the next function](reports/494-feedback.md)
 

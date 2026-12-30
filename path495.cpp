@@ -1,4 +1,4 @@
-// A bounded record via a finite weighted graph. See report 495.
+// A bounded record via a finite weighted graph. See reports 495 and 505.
 #include <algorithm>
 #include <cstdint>
 #include <cstdio>
@@ -53,20 +53,27 @@ bool shallow(const char *&s,int d=0){
     if(c!='1') exit(26);
     return shallow(s,d) && shallow(s,d);
 }
-int input(int p,int q){
+int input(int p,int q,int stride=1){
     letter=add(F);
     last=add(X);
     int f=add(1), z=add(0);
     tree[0]={ALT,0,0,3};
     while(q--) z=add(APP,f,z);
-    int loop=add(APP,f,0);
+    int loop=0;
+    while(stride--) loop=add(APP,f,loop);
     tree[0]={ALT,z,loop,3};
     int a=0;
     while(p--) a=add(APP,f,a);
     return add(LAM,add(LAM,a));
 }
 
-constexpr int MAX=8192, S=18;
+constexpr int S=18, D=9;
+#ifdef WIDE505
+constexpr int MAX=64000;
+#else
+constexpr int MAX=16384;
+#endif
+static_assert(MAX<=65535);
 jmp_buf cutoff;
 struct Env { uint16_t data[32]; };
 struct Frame {
@@ -90,7 +97,73 @@ struct Val { int next; Env env; };
 struct State { int addr,next,edges; Frame f; };
 struct Task { int state, val; };
 struct Edge { int to,next,w; };
+struct Block { Frame key; int next, tails, needs; };
+struct Prev { int next, tail; };
+struct Need { int next, from, head, depth; };
 struct Machine {
+    uint32_t layer[MAX][D];
+    Block blocks[MAX];
+    Prev prev[MAX];
+    Need needs[MAX];
+    int bucket[1024], nb, np, nn;
+    bool spill;
+    // Generation tags avoid clearing the whole table on short trials.
+    struct Slot { uint32_t gen; int pos; };
+    static constexpr int H=2*MAX;
+    Slot indexAddr[H], indexState[H];
+    uint32_t gen;
+    void startGeneration(){
+        if(!++gen){
+            memset(indexAddr,0,sizeof(indexAddr));
+            memset(indexState,0,sizeof(indexState));
+            ++gen;
+        }
+    }
+    static uint32_t mix(uint32_t x){
+        x^=x>>16; x*=0x7feb352du;
+        x^=x>>15; x*=0x846ca68bu;
+        return x^(x>>16);
+    }
+    int save(Frame f){
+        // A nonempty suffix of exactly width operands. Distinguish a block
+        // at bottom from the same block over more operands.
+        int older=f.over;
+        f.over=!!older;
+        f.depth=0;
+        uint32_t code=0;
+        for(int i=0;i<width;i++) code=code*65599u+f.a[i];
+        int &first=bucket[mix(code)%1024];
+        int b=first;
+        while(b && !blocks[b].key.eq(f)) b=blocks[b].next;
+        if(!b){
+            if(++nb>=MAX) longjmp(cutoff,1);
+            blocks[b=nb]={f,first,0,0};
+            first=b;
+        }
+        auto &x=blocks[b];
+        for(int p=x.tails;p;p=prev[p].next) if(prev[p].tail==older) return b;
+        if(++np>=MAX) longjmp(cutoff,1);
+        prev[np]={x.tails,older};
+        x.tails=np;
+        f.over=older;
+        for(int a=x.needs;a;a=needs[a].next){
+            f.depth=needs[a].depth;
+            use(needs[a].from,needs[a].head,f);
+        }
+        return b;
+    }
+    void restore(int from,int head,const Frame &f){
+        auto &x=blocks[f.over];
+        if(++nn>=MAX) longjmp(cutoff,1);
+        needs[nn]={x.needs,from,head,f.depth};
+        x.needs=nn;
+        Frame h=x.key;
+        h.depth=f.depth;
+        for(int p=x.tails;p;p=prev[p].next){
+            h.over=prev[p].tail;
+            use(from,head,h);
+        }
+    }
     Addr addr[MAX];
     Val vs[MAX];
     State states[MAX];
@@ -112,14 +185,30 @@ struct Machine {
             if(depth>1) hash=1000003u*hash+65599u*(a.node+1u)+a.sub;
         }
         if(depth==1) hash=sub;
-        int j=nodeStart[s];
+        uint32_t keys[D]{};
+        if(depth>2){
+            for(unsigned b=t.mask;b;b&=b-1){
+                int h=e.data[__builtin_ctz(b)];
+                for(int r=0;r<depth;r++)
+                    keys[r]=1000003u*keys[r]+65599u*(addr[h].node+1u)+(r?layer[h][r-1]:0u);
+            }
+            hash=keys[depth-1];
+        }
+        uint32_t slot=mix(hash+s*65599u)%H;
+        int j=0;
         // Merging projection hash collisions is safe. Every distinct
         // environment is retained, even when keys collide.
-        while(j && addr[j].hash!=hash) j=addr[j].next;
+        while(indexAddr[slot].gen==gen){
+            j=indexAddr[slot].pos;
+            if(addr[j].node==s && addr[j].hash==hash) break;
+            j=0; slot=(slot+1)%H;
+        }
         if(!j){
             if(++na>=MAX) longjmp(cutoff,1);
             addr[j=na]={s,nodeStart[s],0,0,hash,sub};
+            if(depth>2) memcpy(layer[j],keys,depth*sizeof(uint32_t));
             nodeStart[s]=j;
+            indexAddr[slot]={gen,j};
         }
         auto &a=addr[j];
         for(int v=a.envs;v;v=vs[v].next){
@@ -143,12 +232,20 @@ struct Machine {
     }
     void use(int from,int j,const Frame &f,int w=0){
         auto &a=addr[j];
-        int i=a.uses;
-        for(;i;i=states[i].next) if(states[i].f.eq(f)) break;
+        uint32_t code=(j*31u+f.depth)*65599u+f.over;
+        for(int k=0;k<f.len;k++) code=code*65599u+f.a[k];
+        uint32_t slot=mix(code)%H;
+        int i=0;
+        while(indexState[slot].gen==gen){
+            i=indexState[slot].pos;
+            if(states[i].addr==j && states[i].f.eq(f)) break;
+            i=0; slot=(slot+1)%H;
+        }
         if(!i){
             if(++ns>=MAX) longjmp(cutoff,1);
             states[i=ns]={j,a.uses,0,f};
             a.uses=i;
+            indexState[slot]={gen,i};
             for(int v=a.envs;v;v=vs[v].next) queue(i,v);
         }
         if(from) link(from,i,w);
@@ -163,12 +260,17 @@ struct Machine {
                 use(i,ref(t.right,e),f);
                 return;
             case APP:
+                if(spill && f.len==width){
+                    f.over=save(f);
+                    f.len=0;
+                }
                 f.push(ref(t.right,e),width);
                 s=t.left;
                 break;
             case LAM: {
                 int x;
                 if(f.len) x=f.a[--f.len];
+                else if(f.over && spill) return restore(i,ref(s,e),f);
                 else if(f.over) longjmp(cutoff,1);
                 else if(f.depth==2) return;
                 else x=ref(f.depth++ ? last : letter,Env{});
@@ -179,6 +281,7 @@ struct Machine {
                 break;
             }
             case F:
+                if(f.depth==2 && f.over && !f.len && spill) return restore(i,ref(s,e),f);
                 if(f.depth==2 && f.over && !f.len) longjmp(cutoff,1);
                 if(f.depth==2 && !f.over && f.len==1){
                     int j=f.a[0]; f.len=0;
@@ -223,7 +326,13 @@ struct Machine {
         for(int p=sp;p<orig;p++) dist[stack[p]]=d;
     }
     int run(int root,int church,int d,int w,int fuel){
-        depth=d; width=w; limit=fuel;
+        depth=d; spill=w<0; width=abs(w); limit=fuel;
+        if(depth<0 || depth>D || !width || width>S || limit>MAX) abort();
+        if(spill){
+            nb=np=nn=0;
+            memset(bucket,0,sizeof(bucket));
+        }
+        startGeneration();
         na=nv=ns=ne=top=done=success=0;
         memset(nodeStart,0,nt*sizeof(int));
         if(setjmp(cutoff)) return -2;
@@ -245,9 +354,24 @@ struct Machine {
     }
 } m;
 
-struct Policy { int p,q,d,w,budget; };
+struct Policy { int p,q,d,w,budget,stride=1; };
 Policy policy[]={{1,0,0,4,50},{2,1,1,6,120},{3,0,2,8,300},
-                 {0,2,1,5,220},{1,1,2,12,900},{3,3,2,16,2800}};
+                 {0,2,1,5,220},{1,1,2,12,900},{3,3,2,16,2800},
+                 {0,2,2,-1,1000},{0,3,3,-2,1600},{2,2,4,-2,1800},
+                 {1,4,5,-3,2000},{0,5,7,-2,3000},{3,3,5,16,2700},
+                 {1,2,3,-2,2500,2},{2,3,5,-2,3000,2},{0,2,3,-1,2500,3},
+                 {1,3,5,-2,3500,3},{1,3,5,-2,4000,4},{1,2,5,-2,4000,6},
+                 {0,2,1,-1,12000},{2,2,3,-2,12000},{0,4,6,-3,12000},
+                 {3,5,9,-2,12000},
+                 {0,1,0,-1,12000},{1,0,1,-1,12000},{0,1,2,-1,14000},
+                 {2,0,2,-1,14000},
+#ifdef WIDE505
+                 {0,1,1,-1,60000},{0,1,2,-1,60000},{2,0,3,-1,60000},
+                 {1,1,2,-1,60000,2},{0,2,2,-2,60000},{0,3,5,-2,60000},
+                 {1,0,0,-1,60000},{0,1,1,-1,60000,2},{0,1,1,-1,60000,3},
+                 {0,1,1,-1,60000,4},{1,0,1,-1,60000,2},{0,1,3,-2,60000},
+#endif
+                 };
 }
 int main(int argc,char **argv){
     using namespace path495;
@@ -281,13 +405,19 @@ int main(int argc,char **argv){
         int base=nt;
         bool found=false;
         for(int k=lo;k<hi && !found;k++){
-            auto [p,q,d,w,budget]=policy[k];
-            nt=base;
-            int church=input(p,q);
+            auto [p,q,d,w,budget,stride]=policy[k];
             for(int flip=0;flip<=(strcmp(a+1,b+1)!=0);flip++){
-                int result=m.run(flip?other:root,church,d,w,budget);
+                int result=-1,tasks=0;
+                for(int r=0;r<stride;r++){
+                    nt=base;
+                    int church=input(p,q+r,stride);
+                    int cap=m.run(flip?other:root,church,d,w,budget);
+                    if(cap==-2){ result=-2; break; }
+                    tasks+=m.top;
+                    result=max(result,cap);
+                }
                 if(result!=-2){
-                    printf("%s,%d,%d,%d,%d\n",line,k,flip,result,m.top);
+                    printf("%s,%d,%d,%d,%d\n",line,k,flip,result,tasks);
                     found=true;
                     break;
                 }
