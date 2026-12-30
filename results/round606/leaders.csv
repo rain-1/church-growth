@@ -1,0 +1,7 @@
+residue,first,second,third,fourth,total_first,D_offset,Delay_offset,B_offset,A_offset
+0,D,Delay,B,A,B,-1,-2,-1,-2
+1,D,Delay,B,A,B,-1,-2,-1,-2
+2,D,Delay,B,A,B,-1,-2,-1,-2
+3,D,Delay,B,A,B,-1,-2,-1,-2
+4,Delay,D,A,B,A,-1,0,-1,0
+5,Delay,D,A,B,A,-1,0,-1,0

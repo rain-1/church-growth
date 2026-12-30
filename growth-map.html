@@ -77,12 +77,12 @@ summary{cursor:pointer;color:var(--green)}
 <th scope="col">Unrestricted<small>May diverge</small></th>
 </tr></thead>
 <tbody id="chart"></tbody></table>
-<noscript>Enable JavaScript for the budget control or read <a href="https://github.com/rain-1/church-growth/blob/main/reports/488-jump.md">the static threshold table</a>.</noscript>
+<noscript>Enable JavaScript for the budget control or read <a href="https://github.com/rain-1/church-growth/blob/main/reports/606-census.md#minimum-lengths">the static threshold table</a>.</noscript>
 <p class="note">A range brackets the unknown minimum. A budget at its upper endpoint already suffices. Each interval of ordinals refers to each <em>fixed</em> α separately. The starting cutoff may depend on α.</p>
 <details><summary>How to read the rows and check the bounds</summary>
 <p>The first target is the Ackermann diagonal. Start at F₀(x) = x + 1 and obtain the next row by applying the previous row x times from x. At ω, input n chooses row n. At ω<sup>ω</sup>, input n chooses row ω<sup>n</sup>.</p>
 <p>The cells use full β-normalization without η and score the literal numeral index. A normal form of another shape contributes nothing. The same holds for divergence. The minimum sizes use computer-assisted censuses and mathematical proofs.</p>
-<p>See <a href="https://github.com/rain-1/church-growth/blob/main/reports/488-jump.md">the polynomial table</a>, <a href="https://github.com/rain-1/church-growth/blob/main/reports/267-record-race.md">the strict audit</a> and <a href="https://github.com/rain-1/church-growth/blob/main/reports/173-quadratic.md">the quadratic witness</a>. The last row combines the three championship ceilings and the same strict upper witness.</p>
+<p>See <a href="https://github.com/rain-1/church-growth/blob/main/reports/606-census.md#minimum-lengths">the polynomial table</a>, <a href="https://github.com/rain-1/church-growth/blob/main/reports/267-record-race.md">the strict audit</a> and <a href="https://github.com/rain-1/church-growth/blob/main/reports/173-quadratic.md">the quadratic witness</a>. The last row combines the three championship ceilings and the same strict upper witness.</p>
 </details>
 </section>
 <aside>
@@ -96,7 +96,7 @@ summary{cursor:pointer;color:var(--green)}
 <p>Another universal record is still two at input 2,097,150. Even that much evidence can hide growth beyond every computable function.</p>
 <a href="https://github.com/rain-1/church-growth/blob/main/reports/492-universal.md">The Jot experiment ↗</a></article>
 </aside>
-<footer class="note">Church Growth · Research snapshot through note 598. The three examples are constructions. Their bit lengths carry no minimality claim.</footer>
+<footer class="note">Church Growth · Research snapshot through note 606. The three examples are constructions. Their bit lengths carry no minimality claim.</footer>
 </main>
 <script>
 const data=[
@@ -104,12 +104,12 @@ const data=[
   ["α = ω + 1",37,33,33],
   ["α = ω + k, finite k ≥ 2",39,[33,34],33],
   ["α = ω · 2",41,34,33],
-  ["ω · 2 < α ≤ ω · 4",41,[36,39],33],
-  ["ω · 4 < α < ω²",41,[36,41],33],
-  ["ω² ≤ α ≤ ω² + ω",41,[36,41],33],
-  ["α = ω² + ω + 1",41,[36,41],[36,37]],
-  ["ω² + ω + 1 < α < ω<sup>ω</sup>",41,[36,41],[36,41]],
-  ["α = ω<sup>ω</sup>",[42,45],[36,45],[36,45]]
+  ["ω · 2 < α ≤ ω · 4",41,[37,39],33],
+  ["ω · 4 < α < ω²",41,[37,41],33],
+  ["ω² ≤ α ≤ ω² + ω",41,[37,41],33],
+  ["α = ω² + ω + 1",41,[37,41],37],
+  ["ω² + ω + 1 < α < ω<sup>ω</sup>",41,[37,41],[37,41]],
+  ["α = ω<sup>ω</sup>",[42,45],[37,45],[37,45]]
 ]
 const stories=[
   [28,"Even allowing divergence, every record through 28 bits has a primitive recursive bound."],
@@ -118,8 +118,8 @@ const stories=[
   [33,"D is the first divergent program to beat all equally short or shorter total rivals. One numerical answer every six inputs is enough to beat the quadratic row ω²."],
   [34,"B reaches ω · 2 without diverging. The shorter D still wins the unrestricted race through 34."],
   [35,"D wins unrestricted among 13,177,198 sources. B is second and wins among total programs. Every other record eventually falls below the row at ω · 2."],
-  [36,"A delayed reset overtakes D at some cutoffs. The unrestricted race still has 44 open comparisons. The 33-bit strict winner survives."],
-  [37,"A two-step reset beats B while always normalizing. The strict winner now beats ω + 1. Unrestricted programs can reach past ω² + ω + 1."],
+  [36,"Among 24,325,850 sources, D and B lead the unrestricted and total races when the cutoff is 0–3 modulo 6. Delay and A take over at 4 and 5. This persists forever."],
+  [37,"For the first time a total program beats both B and A at every sufficiently large cutoff. The same budget is the first to beat the row at ω² + ω + 1 unrestricted."],
   [39,"One shared iterator beats every fixed ω + k. The strict record still falls below ω · 2."],
   [41,"R clears every fixed polynomial row in ω. It still falls short of the diagonal that selects ω to the power n at input n."],
   [42,"Eight sources can still challenge the 41-bit strict winner. None of the eight has yet been established strict in the census."],
@@ -127,7 +127,7 @@ const stories=[
   [45,"A strict program repeats a transformer n² times and beats the moving diagonal. The minimum for this strict jump lies between 42 and 45 bits."]
 ]
 const bits=document.querySelector("#bits")
-const buttons=[29,33,37,39,41,45].map(n=>{
+const buttons=[29,33,36,37,39,41,45].map(n=>{
   const b=document.createElement("button")
   b.textContent=n
   b.setAttribute("aria-label","Set budget to "+n+" bits")

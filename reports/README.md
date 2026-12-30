@@ -1,6 +1,10 @@
 # Research notebook
 
-**[The first two places through 35 bits](597-frontier.md)** · D wins unrestricted among 13,177,198 sources. B wins among total programs. [A 37-bit total program that beats B](596-pairs.md) · [A three-step cycle with divergence on one residue](598-wheel.md) · [174 open comparisons at 36–37 bits](../results/round597/open.csv) · [Replay](597-replay.txt)
+**[The first four places through 36 bits](606-census.md)** · Among 24,325,850 programs, two pairs change leaders at the same cutoffs. [The 71 contenders](../results/round606/ledger36.csv) · [Minimum lengths](606-census.md#minimum-lengths) · [130 unrestricted comparisons](../results/round606/open37.csv) and [146 possible total rivals](../results/round606/total37.csv) at 37 · [Replay](606-replay.txt)
+
+[The duplicator that waits until sixteen](599-fixed.md) · [A total rival to B](600-wide.md) · [Twelve feedback updates](601-applications.md) · [Testing a function with fresh variables](602-returns.md) · [The extra binder](603-padded.md) · [A parity table finds a loop](604-reversed.md) · [When two unfinished histories meet](605-history.md)
+
+**[The first two places through 35 bits](597-frontier.md)** · D wins unrestricted among 13,177,198 sources. B wins among total programs. [A 37-bit total program that beats B](596-pairs.md) · [A three-step cycle with divergence on one residue](598-wheel.md) · [Earlier queue of 174 at 36–37 bits](../results/round597/open.csv) · [Replay](597-replay.txt)
 
 **[All 21 final candidates at 35 bits](../results/round597/profiles35.csv)** · [Forced copies](593-self.md) · [Returns with growing exponents](594-fix.md) · [The binary tree that earns nothing](595-iterate.md) · [Which proofs transferred?](597-frontier.md#which-certificates-give-quantitative-information)
 

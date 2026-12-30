@@ -1,0 +1,4 @@
+bits,rank,program,term,note,method,after
+37,15744976,0001011000000101110111000011011000110,(λm.m(λab.am(λc.cb))(λa.m)),600,guarded-1,below-L
+37,17231290,0001011000000101110000001101110111010,(λm.m(λab.a(λcd.db)m)m),600,guarded-1,below-L
+37,18677940,0100011010000001010110110000110001010,(λm.mm)(λma.am(λb.b(λc.c))a),600,requested,below-B

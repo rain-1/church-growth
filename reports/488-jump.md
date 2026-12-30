@@ -1,6 +1,6 @@
 # 488. Do the champions pass through a cubic before ω^ω?
 
-> **Update.** [Note 597](597-frontier.md) extends the unrestricted championship through 35 bits, raises the next lower bounds and gives the current queues for 36 and 37. The counts below describe the earlier pass.
+> **Update.** [Note 597](597-frontier.md) extends the unrestricted championship through 35 bits. [Note 606](606-census.md) identifies the first four through 36, updates the polynomial table and gives the new queues at 37. The counts below describe the earlier pass.
 
 > **Scope correction.** [The strict championship audit](267-record-race.md) establishes R as the unique eventual winner among strict programs through 41 bits. The open 41-bit question below applies to the more permissive races. [The overview](529-state.md) separates these results.
 

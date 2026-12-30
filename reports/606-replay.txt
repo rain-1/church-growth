@@ -1,0 +1,118 @@
+Python 3.15.3
+fixed599.py
+10177271 010001101000000111001010111010110110 2 small inputs
+10179541 010001101000000101011011010011100010 7 small inputs
+10179720 010001101000000101110011011000001110 7 small inputs
+10179790 010001101000000101011101011001110110 0 small inputs
+10179925 010001101000000101100001101100110110 2 small inputs
+10180350 010001101000000101011011000110001110 7 small inputs
+10181559 010001101000000101011011000001110110 7 small inputs
+10181693 010001101000000101010111010110110110 2 small inputs
+10183816 010001101000011000011100101110001010 0 small inputs
+10305038 010001100110100000010110110000110110 3 small inputs
+10305040 010001100110100000010110110011000110 3 small inputs
+10313077 010001011010100000011100110000110110 2 small inputs
+Fixed-point source and wrapper checks passed.
+wide600.py
+5171364 below-L lemma
+7195295 below-L lemma
+7493433 below-L lemma
+7553387 below-L lemma
+7553980 below-L 1
+7553983 below-L 1
+7553994 below-L 1
+7771620 below-L lemma
+8064653 below-L 1
+8158886 below-L 1
+8158901 below-L 1
+8158951 below-L request
+8158956 below-L 1
+8431403 below-L 1
+8759903 below-L 1
+8761854 cross-B lemma
+8761880 below-L lemma
+9361565 below-L 2
+9384016 below-L lemma
+9386873 below-L lemma
+9510034 below-L 1
+9512278 below-L 1
+9528213 below-L lemma
+9528331 below-L lemma
+9566544 below-L lemma
+9679728 below-L 1
+9679853 below-L 1
+9680144 below-B request
+9680154 below-L 1
+9680516 below-L lemma
+9680662 below-L 1
+9680738 below-L lemma
+9708881 below-L 1
+10179538 below-B request
+10182659 below-B request
+36 automatic ['8158886', '8158901', '8158951', '8158956', '9361565']
+37 automatic []
+applications601.py
+9374561 ['miss', 'miss', 'miss', 'miss', 'miss', 'miss', 'miss']
+9374673 ['miss', 'miss', 'miss', 'miss', 'miss', 'miss', 'miss']
+9374730 ['miss', 'miss', 'miss', 'miss', 'miss', 'miss', 'miss']
+9374771 ['miss', 'miss', None, None, None, None, None]
+9375366 [None, None, None, None, None, None, None]
+9375368 ['miss', 'wh-diverge', 'miss', 'wh-diverge', 'feedback', 'wh-diverge', 'miss']
+9375565 ['miss', 'miss', 'miss', 'miss', 6, 'miss', 'miss']
+9376101 ['miss', 'miss', 4, 'miss', 'miss', 'miss', 'miss']
+9376977 [None, None, None, None, None, None, None]
+9383518 ['miss', 'miss', 'miss', 'miss', 'miss', 'miss', 'miss']
+9384096 ['miss', 'miss', 'miss', 'miss', 'miss', 'miss', 'miss']
+9387137 [None, None, None, None, None, None, None]
+checked seed visits through 32 iterations on inputs 2 through 12
+6561 height cells including the numerical axes
+returns602.py
+7198000 602
+7493734 603
+8230710 602
+8556117 602
+8557637 602
+8557650 602
+8605027 602
+9361640 602
+9394174 602
+9493113 605
+9680643 604
+9680782 602
+even return [((4, 2), (7, 1)), ((4, 1), (7, 1)), ((4, 2), (7, 1))]
+..........................
+----------------------------------------------------------------------
+Ran 26 tests in 1.308s
+
+OK
+{'bits': 35, 'entering': 21, 'older16': 17, 'upgraded': 17, 'below_L': 21, 'above_B': 0, 'above_D': 0, 'computable_only': 0, 'unknown': 0, 'open_comparisons': 0}
+{'bits': 36, 'entering': 214, 'older16': 178, 'upgraded': 154, 'below_L': 170, 'above_B': 0, 'above_D': 0, 'computable_only': 10, 'unknown': 34, 'open_comparisons': 44}
+{'bits': 37, 'entering': 464, 'older16': 356, 'upgraded': 304, 'below_L': 332, 'above_B': 1, 'above_D': 1, 'computable_only': 27, 'unknown': 103, 'open_comparisons': 130}
+Through 36: 24325850 sources. Open and total union: 71
+? {'below-L': 33, 'below-B': 1}
+computable {'below-L': 9, 'cross-B': 1}
+wide {'below-L': 24, 'below-B': 3}
+Total candidates: {'below-L': 58, 'cross-B': 1, 'below-B': 4}
+37 bits: 0 direct matches on 130 open comparisons
+37 bits: 3 of 46 wide comparisons improved, 146 possible total rivals
+Tables match byte for byte
+residue,first,second,third,fourth,total_first,D_offset,Delay_offset,B_offset,A_offset
+0,D,Delay,B,A,B,-1,-2,-1,-2
+1,D,Delay,B,A,B,-1,-2,-1,-2
+2,D,Delay,B,A,B,-1,-2,-1,-2
+3,D,Delay,B,A,B,-1,-2,-1,-2
+4,Delay,D,A,B,A,-1,0,-1,0
+5,Delay,D,A,B,A,-1,0,-1,0
+bits,rank,program,term,note,method,after
+37,15744976,0001011000000101110111000011011000110,(λm.m(λab.am(λc.cb))(λa.m)),600,guarded-1,below-L
+37,17231290,0001011000000101110000001101110111010,(λm.m(λab.a(λcd.db)m)m),600,guarded-1,below-L
+37,18677940,0100011010000001010110110000110001010,(λm.mm)(λma.am(λb.b(λc.c))a),600,requested,below-B
+R(6) starts at omega^5
+9,331 rows below the start, 9,324 nonconstant
+7,777 distinct values along the branch
+first input strictly below the start = 4
+step on this branch = 9280
+bits to beat F row (unrestricted) = 37
+bits to beat F row (total) = 37..41
+bits to beat F row (strict) = 41
+inlined F row length = 150 bits

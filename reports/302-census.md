@@ -1,6 +1,6 @@
 # 302. The unrestricted winner through 34 bits, and the next 37 million programs
 
-> **Update.** [Note 597](597-frontier.md) extends the unrestricted championship through 35 bits, raises the next lower bounds and gives the current queues for 36 and 37. The counts below describe the earlier pass.
+> **Update.** [Note 597](597-frontier.md) extends the unrestricted championship through 35 bits. [Note 606](606-census.md) identifies the first four through 36, updates the polynomial table and gives the new queues at 37. The counts below describe the earlier pass.
 
 The [five surviving rivals](293-total.md) have **four numerical answers between them**. Two of those answers are zero. This settles the first two places through 34 bits, including arbitrary partial programs. At 36 bits a delayed reset takes the lead over the old winner at two cutoffs in every six. At 37 bits we can beat it at every sufficiently large cutoff. The maximum beyond 34 is open.
 

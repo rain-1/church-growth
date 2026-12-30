@@ -1,5 +1,7 @@
 # 597. The first two places through 35 bits, and a faster total program at 37
 
+> **Update.** [The completed comparison through 36](606-census.md) puts the minimum cost of a total program eventually beating B at **37 bits**. The earlier bounds below record what was known at this stage.
+
 **D wins through 35 bits. B is second and wins among programs that always normalize.** This compares all 13,177,198 closed sources in that budget on their eventual running maxima. None of the last 21 candidates at 35 bits ever returns a numeral larger than one.
 
 Two bits further on, a change to D restores totality. [Rank 17253322](596-pairs.md) normalizes on every input. It spends **two** updates per numerical round where B spends three. That is enough to beat B even though the two programs grow on the same ordinal scale. The smallest total program that beats B now costs **36 or 37 bits**.

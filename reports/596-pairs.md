@@ -1,5 +1,7 @@
 # 596. A two-step reset beats B in 37 bits
 
+> **Update.** [The completed comparison through 36](606-census.md) puts the minimum cost of a total program eventually beating B at **37 bits**. The earlier bounds below record what was known at this stage.
+
 **Rank 17253322 normalizes on every Church input and scores exactly on even inputs.** It eventually beats every total program through 35 bits and loses to the 33-bit partial program D. We can count exactly how many iterations of the double-omega row its record buys, even between hits.
 
 ~~~text

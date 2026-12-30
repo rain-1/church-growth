@@ -12,7 +12,7 @@
 | **The frontier of computability** | [Two 90-bit enumerators](587-extension.md) | Each can return any closed term. [One](586-shortfold.md) reproduces a whole program on an arithmetic progression. Both running maxima have the Turing degree of the halting problem. |
 | **The value of two projects** | [The fourth call](../paper/README.md) | The machine hidden in several Church functions also compares two closed Busy Beaver candidates. Lean verifies a separation between 87 and 90 bits. |
 
-**My recommendation is to spend the next research cycle on the gap between 36 and 90 bits.** The most informative experiment is to attack the two ends with different tools. Seek a short universal record from above. From below, prove that all successful scores have a computable ceiling, without paying for a full theory of every program. In parallel there is a concrete, much smaller goal of settling the eight live challenges to the strict champion at 42 bits.
+**My recommendation is to spend the next research cycle on the gap between 37 and 90 bits.** The most informative experiment is to attack the two ends with different tools. Seek a short universal record from above. From below, prove that all successful scores have a computable ceiling, without paying for a full theory of every program. In parallel there is a concrete, much smaller goal of settling the eight live challenges to the strict champion at 42 bits.
 
 [Winners](#which-programs-win) · [Growth landmarks](#a-map-of-fast-growth) · [Universal programs](#where-computability-ends) · [Coverage](#how-much-of-the-space-do-we-understand) · [Research priorities](#research-priorities)
 
@@ -24,11 +24,11 @@ $$
 R_P(N)=\max\big(\{-1\}\cup\{j:\exists n\le N,\ P C_n\to_\beta^* C_j\}\big).
 $$
 
-| Race | Must normalize everywhere? | Must return a numeral everywhere? | Furthest budget with a proved eventual winner here |
+| Race | Must normalize everywhere? | Must return a numeral everywhere? | Furthest budget with the eventual leaders identified here |
 |---|---|---|---|
 | **Strict** | Yes | Yes | **41** · [R](267-record-race.md) |
-| **Total** | Yes | No | **35** · [B, a 34-bit source](488-jump.md) |
-| **Unrestricted** | No | No | **35** · [D, a 33-bit source](597-frontier.md) |
+| **Total** | Yes | No | **36** · [B and A alternate](606-census.md) |
+| **Unrestricted** | No | No | **36** · [D and Delay alternate](606-census.md) |
 
 Here “through” means all sources up to the stated budget. A winner beats every competitor at **every sufficiently large cutoff**, allowing ties between equivalent winning spellings. A term can finish with the identity, which misses the literal numeral test, or it can diverge. These events have the same effect on a score and very different implications for a proof. Early work also measured arbitrary normal forms. Those older scores and reduction lengths are separate observables.
 
@@ -65,7 +65,8 @@ One use of the numeral repeats a calculation. Here the repeated calculation can 
 | 32 | [J](478-diagonal.md) | The [unique unrestricted winner through 32](https://github.com/rain-1/lambweh/blob/ff068f95563ef36fb92cae45ece2788f7d494a36/reports/278-champion.md). It normalizes everywhere and scores on multiples of six and at three. |
 | 33 | [D](283-minimum.md) | First genuine advantage from divergence. It [wins unrestricted through 35](597-frontier.md), beats $F_{\omega^2+\omega}$ eventually and diverges before weak head at every odd input from three. |
 | 34 | [B](297-fixed.md) | Normalizes everywhere and wins the total race [through 35](488-jump.md). It beats $F_{\omega\cdot2}$ eventually. D and B both score exactly on multiples of six. |
-| 37 | [Two-step reset P](596-pairs.md) | Normalizes everywhere and scores on even inputs. Its record eventually beats B and loses to D. The first total improvement on B costs **36 or 37** bits. |
+| 36 | [Two simultaneous changes of leader](606-census.md) | D and B win unrestricted and total respectively at large cutoffs 0–3 modulo six. Delay and A take over at 4 and 5. All other programs eventually trail all four. |
+| 37 | [Two-step reset P](596-pairs.md) | Normalizes everywhere and scores on even inputs. Its record eventually beats both B and A and loses to D. The [first eventual total improvement on B](606-census.md#minimum-lengths) costs **37** bits. |
 | 37 and 40 | [Clock and its delay](490-raised.md) | The running maxima exchange the lead twice every six inputs. The larger record exceeds N iterations of $F_{\omega^2+\omega}$ applied to the smaller record at all sufficiently large cutoffs N. |
 
 The most instructive comparison is [three tiny variations](479-rounds.md). J feeds a result back as the next hierarchy level. At six it produces a number between $A(A(6))$ and $A(A(7))$, with $A=F_\omega$. At each positive multiple of six it fits between $A^{[n/3]}(n)$ and $A^{[n/3]}(n+1)$. B moves the original input inside an argument. D uses the current value there instead. The last change both strengthens the successful rounds and makes an infinite set of runs diverge.
@@ -163,10 +164,10 @@ There is an unexpected limit on what the charts can say. [A 99-bit variant](530-
 | Does every input produce a numeral? | [Through 41](213-finish41.md). **58,559,034** yes and **467,480,935** no among **526,039,969** sources. | [25, 485 and 1,169 open](274-demand-race.md) at exactly 42, 43 and 44 bits respectively. A single wrong-shaped normal form suffices for no. |
 | Compare every pair of strict records | [Through 37](226-records38.md), all 5,305,195 sources placed. | Through 38, 9,688,096 of 9,688,712 placed. [616](../results/records38/frontier.csv) still need comparisons. The winner is known independently. |
 | Could a strict 42-bit program beat R? | Every established strict 42-bit source is eventually below R in [the audit](267-record-race.md). | **[Eight](../results/demand-pending.csv)** of the 25 unresolved sources lack a sufficient conditional ceiling. The others cannot change this championship. |
-| Which unrestricted records are largest? | [Through 35](597-frontier.md). D leads all 13,177,198 sources, with B second. | [44 comparisons at 36 and 130 at 37](../results/round597/open.csv) remain open against the earlier benchmarks. The [total queue at 36](../results/round597/total36.csv) has 63 possible rivals to B. |
+| Which unrestricted records are largest? | [Through 36](606-census.md). D and Delay alternate in first place among 24,325,850 sources. B and A trade third and fourth. | At 37 there are [130 open comparisons](../results/round606/open37.csv) against Clock and [146 possible total rivals](../results/round606/total37.csv) to P. |
 | Can a single numeral select every closed term? | No [through 41](574-choices.md) by exhaustive exclusion. Yes at [90](552-fold.md). | **42–90**. [All seven exclusions](574-choices.md#every-remaining-source-at-41) |
 | Can one progression simulate a whole program? | No through 41, since this would imply enumeration. Yes at [90](586-shortfold.md). | **42–90**. [The other 90-bit enumerator cannot do this](587-extension.md). |
-| Can a record beat every total computable function? | No [through 35](597-frontier.md), by the unrestricted champion's computable upper bound. Yes at [90](551-wire.md) by construction. | **36–90** is the interval for the minimum. The exhaustive screen at 38–46 does not close any intervening size. |
+| Can a record beat every total computable function? | No [through 36](606-census.md), by a common computable upper bound. Yes at [90](551-wire.md) by construction. | **37–90** is the interval for the minimum. The exhaustive screen at 38–46 does not close any intervening size. |
 
 ### What the eleven-billion-program search actually bought
 
@@ -223,7 +224,7 @@ Their union covered 1,208. [A seventh argument](528-triangle.md) added four. Thi
 | Priority | Research question | What would count as progress? |
 |---|---|---|
 | **1. Shorten the universal source** | Can we go below [90 bits](552-fold.md)? | Generate the [grouping rule](563-neighbours.md#a-universal-schedule-made-of-local-bit-reads) internally, or find a way for the leaves themselves to delay application. The [80-bit obstruction](559-budget.md) gives a reason to try an encoded continuation instead of direct pushes. Check how the initial leaves select an address. Track the cost of addressing the identity alongside source length, using the [direct receiver](551-wire.md) as a baseline. |
-| **2. Raise the lower bound** | Can a 36-bit record beat every total computable function? | Start with the 34 question marks among the [44 at 36](../results/round597/open.csv). Ten already have computable ceilings. For the race against D we need quantitative comparisons for all 44. |
+| **2. Raise the lower bound** | Can a 37-bit record beat every total computable function? | Start with the 103 question marks among the [130 at 37](../results/round606/open37.csv). The other 27 already have computable ceilings. For the comparison against Clock we need quantitative bounds on all 130. |
 | **3. Finish the next strict championship** | Does 42 bits change the winner? | For [each of the eight](../results/demand-pending.csv), find one failure, a conditional growth ceiling or an explicit competing recurrence. This could settle the winner while other strict verdicts remain open. |
 | **4. Explain the copying law** | Why does one more ancestor change the difficulty so sharply? | Try to generate [the specific branch required at input n](537-gap.md), tighten the 61-bit upper bound, compare the 61- and 68-bit programs at equal input, and attack the [76-bit open case](361-j.md) with its base fixed at two. A theorem in the arity and copy count would apply beyond all three. |
 | **5. Measure discovery, not just coverage** | Which mathematical ideas carry over to unfamiliar programs? | Freeze the current proof portfolio before testing it on the 42–44-bit survivors. Record CPU time, exclusive successes, size of certificates and checking time. Keep a test set of related programs grouped by family so small rewrites cannot leak into both sides. |

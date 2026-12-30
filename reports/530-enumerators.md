@@ -14,13 +14,13 @@ Use β conversion without η. Weak-head evaluation of a closed term stops at the
 
 | Question | Required property | Current bounds on minimum BLC size |
 |---|---|---:|
-| Can the running record beat every total computable function? | For each such g, eventually $R_T(N)>g(N)$ at every N. | **[36](597-frontier.md)–[90](552-fold.md)** |
+| Can the running record beat every total computable function? | For each such g, eventually $R_T(N)>g(N)$ at every N. | **[37](606-census.md)–[90](552-fold.md)** |
 | Can one input select any program? | For every closed P there is some n with $T\,C_n=_\beta P$, including P with no weak head. | **[42](574-choices.md)–[90](552-fold.md)** |
 | Can equally spaced inputs reproduce a whole program? | Given P, compute $0<a<b$ such that $T\,C_{a+bj}=_\beta P\,C_j$ for every $j\ge0$. | **[42](574-choices.md)–[90](586-shortfold.md)** |
 
 We call the third property **affine simulation**. It implies enumeration by choosing the constant function $\lambda x.P$. Enumeration implies the record property by the [argument below](#what-follows-just-from-enumeration). Both converses fail. The counterexamples separate the properties, leaving open whether their minimum sizes differ.
 
-The lower bounds come from different searches. The [unrestricted growth census](597-frontier.md) gives a computable ceiling through 35 bits. The [enumeration census](574-choices.md) excludes all 526,039,969 closed sources through 41 bits. To exclude enumeration one missing answer suffices, even if the program's numerical record remains mysterious. The bounds are computer-assisted mathematical results. We have no proof of global optimality for either 90-bit construction.
+The lower bounds come from different searches. The [unrestricted growth census](606-census.md) gives a computable ceiling through 36 bits. The [enumeration census](574-choices.md) excludes all 526,039,969 closed sources through 41 bits. To exclude enumeration one missing answer suffices, even if the program's numerical record remains mysterious. The bounds are computer-assisted mathematical results. We have no proof of global optimality for either 90-bit construction.
 
 ## The two programs
 
