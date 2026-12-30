@@ -2,7 +2,11 @@
 
 **[Start here · The state of Church Growth](reports/529-state.md)** · [Interactive comparison (download HTML)](https://github.com/rain-1/church-growth/raw/refs/heads/main/growth-map.html) · [Growth tables](reports/529-state.md#a-map-of-fast-growth) · [Champions](reports/529-state.md#which-programs-win) · [What remains open](reports/529-state.md#research-priorities)
 
-**[A full enumerator needs at least 41 bits](reports/565-observe.md)** · Every closed source through 40 bits is excluded. [Seven candidates at 41](results/choice565/remaining.csv) · [When a program cannot inspect its argument](reports/562-front.md) · [How quickly an argument must be exposed](reports/566-exposure.md) · [Replay](reports/562-replay.txt)
+**[A full enumerator needs at least 42 bits](reports/574-choices.md)** · All 526,039,969 closed sources through 41 bits are excluded. [The seven final cases](reports/574-choices.md#every-remaining-source-at-41) · [Two probes](reports/568-tail.md) · [A 2,650-digit size, then divergence](reports/569-middle.md) · [Two counters](reports/571-counters.md) · [Proof ledger](results/choice574/decisions.csv) · [Replay](reports/574-replay.txt)
+
+**[A 75-bit tree can hide any program under a normalizing root](reports/573-vertex.md)** · Two programs build their own application trees. Vertex n on input n can represent every closed term. The root gives a different answer. [The 77-bit tree and its five root cases](reports/570-tree.md) · [Address compiler](vertex573.py)
+
+**[The exclusions through 40 bits](reports/565-observe.md)** · [When a program cannot inspect its argument](reports/562-front.md) · [How quickly an argument must be exposed](reports/566-exposure.md) · [Replay](reports/562-replay.txt)
 
 **[Five neighbouring leaves can spell S or K](reports/564-synthesis.md)** · A 79-bit program produces a row of arguments that can express every closed term if we supply the parentheses. With its own grouping it [jumps to 131,081 bits at input four and diverges from six](reports/567-direct.md). [A second construction reads an address bit in 48 leaves](reports/563-neighbours.md).
 

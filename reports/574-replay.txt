@@ -1,0 +1,82 @@
+python3 -B tail568.py
+Through 20 bits {'sources': 1972, 'guarded': 1343, 'timeouts': 118, 'hits': 78}
+221744015 01000110100000010111010000101100011101110
+221793017 01000110100000010111000010111010111000110
+221828044 01000110100000010111000010111011100011010
+221828067 01000110100000010111000010110001110111010
+On all 501 incoming candidates {40: 50, 41: 86}
+python3 -B middle569.py
+221787136 wrap-3 [33, 31, 187, None, None, None, None, None]
+221787137 wrap-cycle [6, 4, 31, 106, 6, 4, 31, 206]
+221793017 wrap-5 [8, 13, 16, 26478717775283197056976842148174, '2544332472656060... (2650 digits)', None, None, None]
+221808117 wrap-2 [31, 87, None, None, None, None, None, None]
+python3 -B tree570.py
+77 bits. Four normal forms, four flow exclusions and five root traps checked.
+Fixed SK nodes: 20933
+Binary digits of n: 32345480 + per target symbol {'A': 1629, 'K': 1520, 'S': 1402}
+Identity address length: 32353180
+python3 -B counters571.py
+n=3  d=4  295 steps, 181 pending
+n=4  d=10  1813 steps, 1514 pending
+n=5  d=18  5878 steps, 5334 pending
+n=6  d=28  14230 steps, 13381 pending
+n=7  d=40  29041 steps, 27827 pending
+n=8  d=54  52915 steps, 51276 pending
+n=9  d=70  88888 steps, 86764 pending
+n=10  d=88  140428 steps, 137759 pending
+n=11  d=108  211435 steps, 208161 pending
+n=12  d=130  306241 steps, 302302 pending
+python3 -B zero572.py
+221744015 01000110100000010111010000101100011101110 [('z', 2), ('lambda', 0)]
+221793017 01000110100000010111000010111010111000110 [('lambda', 0), ('lambda', 0)]
+On all 501 incoming candidates {'40': 6, '41': 16}
+python3 -B vertex573.py
+Fixed SK nodes: 21753
+Digits: 40138961 + per target symbol {'A': 1944, 'K': 1815, 'S': 1677}
+Identity: 40148156 b3774c91d311b16329564760680a2f67fec200a66ff981902ecdbd4aa4886010
+python3 -B choice574.py
+221744015 last-operand last-relay -
+221787136 - - wrap-3
+221787137 - - wrap-cycle
+221793017 last-operand last-relay wrap-5
+221808117 - - wrap-2
+221828044 - last-relay counter-pair
+221828067 - last-relay -
+40 131 {'operand': 6, 'relay': 50, 'domain': 0}
+41 370 {'operand': 16, 'relay': 86, 'domain': 5}
+New first proofs {'last-relay': 2, 'wrap-3': 1, 'wrap-cycle': 1, 'wrap-5': 1, 'wrap-2': 1, 'counter-pair': 1}
+Replayed 501 rows. None open.
+python3 -B -m unittest -v test_choice574 test_observe565 test_choice561 test_fold552 test_wire551
+test_decisions (test_choice574.Seven.test_decisions) ... ok
+test_domains (test_choice574.Seven.test_domains) ... ok
+test_independent_size_sums (test_choice574.Seven.test_independent_size_sums) ... ok
+test_symbolic_sk_arithmetic (test_choice574.Vertex.test_symbolic_sk_arithmetic) ... ok
+test_trees (test_choice574.Vertex.test_trees) ... ok
+test_controls (test_observe565.Exclusions.test_controls) ... ok
+test_examples (test_observe565.Exclusions.test_examples) ... ok
+test_replay (test_observe565.Exclusions.test_replay) ... ok
+test_compile (test_choice561.Basis.test_compile) ... ok
+test_literal (test_choice561.Basis.test_literal) ... ok
+test_append (test_choice561.Sieve.test_append) ... ok
+test_archive (test_choice561.Sieve.test_archive) ... ok
+test_counterexamples (test_choice561.Sieve.test_counterexamples) ... ok
+test_real_enumerators (test_choice561.Sieve.test_real_enumerators) ... ok
+test_arithmetic (test_fold552.Enumerator.test_arithmetic) ... ok
+test_fold_and_selection (test_fold552.Enumerator.test_fold_and_selection) ... ok
+test_open_instructions (test_fold552.Enumerator.test_open_instructions) ... ok
+test_sizes (test_fold552.Enumerator.test_sizes) ... ok
+test_identity (test_wire551.Direct.test_identity) ... ok
+test_instructions (test_wire551.Direct.test_instructions) ... ok
+test_omega (test_wire551.Direct.test_omega) ... ok
+test_shapes (test_wire551.Direct.test_shapes) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 26.469s
+
+OK
+Fixed SK nodes: 20933
+Binary digits of n: 32345480 + per target symbol {'A': 1629, 'K': 1520, 'S': 1402}
+Identity address length: 32353180
+Fixed SK nodes: 21753
+Digits: 40138961 + per target symbol {'A': 1944, 'K': 1815, 'S': 1677}
+Identity: 40148156 b3774c91d311b16329564760680a2f67fec200a66ff981902ecdbd4aa4886010

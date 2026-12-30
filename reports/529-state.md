@@ -123,7 +123,9 @@ The hydras make the distinction between **size**, **growth** and **difficulty of
 
 ## Where computability ends
 
-**What can we fit below 80 bits?** A [76-bit program](560-supply.md) returns two combinators that suffice, by application alone, to construct any closed term. The compiler still supplies the application tree. A [77-bit attempt](556-seed.md) to do more diverges on every input from twenty. The [direct push method](559-budget.md) for a particular binary fold needs at least 80 bits even if the instructions have access to the numeral. A [79-bit source](564-synthesis.md) builds enough material to express every closed term with external parentheses, but [its own application order](567-direct.md) forces divergence from input six. A [second fold](563-neighbours.md) supports a local bit reader. The [unrestricted census](565-observe.md) puts the minimum for a single-input enumerator in **41–90**. Our weaker question about numerical records remains at **35–90**.
+**What can we fit below 80 bits?** A [76-bit program](560-supply.md) produces a combinatory basis. A [79-bit source](564-synthesis.md) supplies all the leaves in order and lets a compiler choose the parentheses. The [75-bit and 77-bit trees](573-vertex.md) go further. The source supplies the parentheses too. On input n, vertex n can represent any closed program, even when [the root has no full normal form](570-tree.md). Choosing an internal vertex still requires an external readout. The [unrestricted census](574-choices.md) puts the minimum for a source that returns every program at the root in **42–90**. The interval for numerical records remains **35–90**.
+
+The [direct push method](559-budget.md) for a particular binary fold needs at least 80 bits even if the instructions can use the numeral. Earlier examples include a [77-bit attempt](556-seed.md) that diverges on every input from twenty, the [actual application order of the 79-bit source](567-direct.md) and a [local bit reader](563-neighbours.md).
 
 Here are the short universal constructions, with their jobs separated. [The companion note](530-enumerators.md) gives the sources, external comparisons, proofs and checks.
 
@@ -150,7 +152,7 @@ There is an unexpected limit on what the charts can say. [A 102-bit variant](530
 | Compare every pair of strict records | [Through 37](226-records38.md), all 5,305,195 sources placed. | Through 38, 9,688,096 of 9,688,712 placed. [616](../results/records38/frontier.csv) still need comparisons. The winner is known independently. |
 | Could a strict 42-bit program beat R? | Every established strict 42-bit source is eventually below R in [the audit](267-record-race.md). | **[Eight](../results/demand-pending.csv)** of the 25 unresolved sources lack a sufficient conditional ceiling. The others cannot change this championship. |
 | Which unrestricted records are largest? | [Through 34](302-census.md). D leads all 7,199,335 sources. | [The comparison pass](../results/round488/summary.csv) left 21, 214 and 464 at 35–37. These are historical counts. [Later work](490-raised.md) already settles one of those 37-bit entries. |
-| Can a single numeral select every closed term? | No [through 40](565-observe.md) by exhaustive exclusion. Yes at [90](552-fold.md). | **41–90**. [Seven candidates](../results/choice565/remaining.csv) remain at 41. |
+| Can a single numeral select every closed term? | No [through 41](574-choices.md) by exhaustive exclusion. Yes at [90](552-fold.md). | **42–90**. [All seven exclusions](574-choices.md#every-remaining-source-at-41) |
 | Can a record beat every total computable function? | No through 34, by the unrestricted champion's computable upper bound. Yes at [90](551-wire.md) by construction. | **35–90** is the interval for the minimum. The exhaustive screen at 38–46 does not close any intervening size. |
 
 ### What the eleven-billion-program search actually bought

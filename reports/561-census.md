@@ -2,7 +2,7 @@
 
 [C++ sieve](../enumerate561.cpp) · [Python pass](../sieve561.py) · [Counts](../results/choice561/count.csv) · [Intermediate frontier](../results/choice561/frontier.csv) · [Remaining sources](../results/choice561/remaining.csv) · [Tests](../test_choice561.py)
 
-**Update.** [The next round](565-observe.md) clears the 131 at 40 and leaves seven at 41. The original counts and proofs below are preserved.
+**Update.** [Report 565](565-observe.md) clears the 131 at 40 and [report 574](574-choices.md) resolves the final seven at 41. The original counts and proofs below are preserved.
 
 **Computer-assisted theorem.** No closed BLC source of at most 39 bits can enumerate all closed lambda terms up to β-conversion from a single Church numeral. A complete run through 41 bits leaves 131 candidates at 40 and 370 at 41 for a *shortest* enumerator. Together with [the 90-bit construction](552-fold.md) this puts the minimum in **[40,90]**.
 

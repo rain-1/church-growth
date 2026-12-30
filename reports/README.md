@@ -1,6 +1,10 @@
 # Research notebook
 
-**[All 131 cases at 40 bits resolved](565-observe.md)** · [Why 77 never inspect their argument](562-front.md) · [The last three and a theorem about exposure](566-exposure.md) · [Seven left at 41 bits](../results/choice565/remaining.csv) · [Replay](562-replay.txt)
+**[All seven cases at 41 bits resolved for enumeration](574-choices.md)** · [Two probes and a surviving operand](568-tail.md) · [One probe and a forced variable](572-zero.md) · [Four exact normalization domains](569-middle.md) · [The self-rebuilding counters](571-counters.md) · [Combined ledger](../results/choice574/decisions.csv) · [Replay](574-replay.txt)
+
+**[A universal vertex in a 75-bit tree](573-vertex.md)** · [The 77-bit version and its exact root behavior](570-tree.md) · [Compiler checks](../test_choice574.py)
+
+**[All 131 cases at 40 bits resolved](565-observe.md)** · [Why 77 never inspect their argument](562-front.md) · [The last three and a theorem about exposure](566-exposure.md) · [Original seven at 41 bits](../results/choice565/remaining.csv) · [Replay](562-replay.txt)
 
 **[Five leaves, two readings](564-synthesis.md)** · Neighbouring leaves in a 79-bit fold can give S or K. [What happens with the actual parentheses](567-direct.md) · [A local bit reader in a second fold](563-neighbours.md)
 

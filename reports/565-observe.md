@@ -1,5 +1,7 @@
 # 565. A Church-input enumerator needs at least 41 bits
 
+**Update.** [Report 574](574-choices.md) resolves all seven remaining cases at 41 bits and raises the lower bound to 42. The earlier frontier below is preserved.
+
 [Incoming census](561-census.md) · [Automatic prover](../observe565.py) · [All 501 decisions](../results/choice565/decisions.csv) · [Seven survivors](../results/choice565/remaining.csv) · [Replay](562-replay.txt)
 
 **Computer-assisted theorem.** Among all 283,817,255 closed BLC terms through 40 bits there is no U such that
