@@ -490,5 +490,10 @@
 475. [Two divergers without an exact loop](475-growth.md) identifies an invariant on pairs and a growing sequence of nested subterms.
 476. [Get exact BLC lengths by tracing variable occurrences backwards](476-weights.md) computes 121 answers on the original 352 rows. [Evaluator](../weight57.py) · [Exact lengths](../results/weight57.tsv)
 477. [All thirty 57-bit candidates settled](477-sweep.md) gives the scope of the result, proof map and transfer to larger sizes. [Combined results](../results/review57.tsv) · [Replay](477-replay.txt)
+478. [What does the 32-bit champion actually compute?](478-diagonal.md) gives J's exact integer recurrence, a one-input Ackermann window and [the last 80 digits](../reversal32.py).
+479. [The same number of rounds on three different scales](479-rounds.md) gives exact depths for B and D and [a procedure for two infinite families](../round_depth.py).
+480. [Starting two steps late wins four cutoffs out of six](480-probes.md) proves a general numericality test and an exact three-way reversal race.
+481. [Fifteen answers on the 35-bit shortlist](481-shortlist.md) gives exact numerical domains using reversals, ignored binders, outer variables and latent divergence. [Checks](../shortlist35.py)
+482. [The odd inputs select an Ackermann row](482-odd.md) gives a residue test and updates the [35–37 bit counts](../results/round482/summary.csv). [All 30 changes](../results/round482/changes.csv) · [13 priority cases at 35](../results/round482/next35.csv) · [Replay](../records482.py)
 
 [Review the 61- and 82-bit witnesses](../REVIEW-61-82.md) · [Review both BBλ submissions](../SUBMISSIONS.md) · [83-bit note](../REVIEW-83.md) · [87-bit note](../REVIEW-87.md) · [Audit of the main results and proof transcripts](audit87/README.md)

@@ -1,5 +1,9 @@
 # Church Growth
 
+**[What does the 32-bit champion actually compute?](reports/478-diagonal.md)** · A worked example at six, an exact arithmetic recurrence and [the last 80 digits](reversal32.py). [The same number of rounds on three different scales](reports/479-rounds.md) gives exact depths for the 32-, 33- and 34-bit programs. [Two 36-bit programs trade the lead forever](reports/480-probes.md).
+
+**[15 of 28 priority cases at 35 bits resolved](reports/481-shortlist.md)** · [The odd-input Ackermann program and updated frontier](reports/482-odd.md) · [30 improved comparisons at 35–37 bits](results/round482/changes.csv) · [Remaining priority list](results/round482/next35.csv) · [Counts](results/round482/summary.csv)
+
 **[All 30 residual 57-bit candidates settled](reports/477-sweep.md)** · 28 normalize below w218. Two reach a lambda but have no full normal form. [Tracking variable occurrences backwards](reports/476-weights.md) recovered 121 exact lengths across the 57–60-bit table. [Results and 210 remaining candidates](results/review57.tsv) · [Replay](reports/477-replay.txt)
 
 **[51 bits beat our previous 57-bit Double](reports/466-ladder.md)** · The shorter term's score exceeds the result of applying $x\mapsto 2^x$ to Double's score $2^{131066}$ times. [Nine copies beat forty at 57 bits](reports/467-trees.md). Both fall short of the published 61-bit program. [Why the exact 61-bit operation cannot work through 60](reports/463-shell.md) · [Original 352 candidates for reordered operations](reports/464-orders.md) · [Replay](reports/464-replay.txt)
