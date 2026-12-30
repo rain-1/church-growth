@@ -9,6 +9,8 @@
 using namespace std;
 
 using Rank = uint64_t;
+// Room for the growth scan through 46 bits. The strict census CLI still stops at 44.
+constexpr int grammar_max = 46;
 struct Choice {
   Rank start, width;
   int left;
@@ -16,18 +18,18 @@ struct Choice {
 struct Grammar {
   Rank count = 0;
   int len = 0;
-  Choice choices[45];
+  Choice choices[grammar_max+1];
   void add(int left, Rank a, Rank b) {
     if (a * b) {
       choices[len++] = {count, b, left};
       count += a * b;
     }
   }
-} grammar[45][23];
+} grammar[grammar_max+1][grammar_max/2+1];
 
 void init() {
-  for (int n = 2; n <= 44; n++)
-    for (int k = 0; k * 2 + n <= 44; k++) {
+  for (int n = 2; n <= grammar_max; n++)
+    for (int k = 0; k * 2 + n <= grammar_max; k++) {
       auto &g = grammar[n][k];
       if (n <= k + 1)
         g.add(-1, 1, 1);

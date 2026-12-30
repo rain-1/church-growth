@@ -501,5 +501,11 @@
 486. [A second copy makes the moving reset total](486-constructions.md) places a 39-bit program between iterations of the ω·4 row on consecutive inputs. [Checks](../constructions37.py)
 487. [A finite graph for the one path a numeral must take](487-spine.md) proves a tail with no hits on 406 programs. [Prover](../spine_tail.py) · [Replay parameters](../results/round488/spines.csv)
 488. [Do the champions pass through a cubic before ω^ω?](488-jump.md) gives four exact strict budgets and a saving of at least three bits from divergence. [488b. Pack the instructions before applying them to a function](488b-pack.md) finishes the total race through 35. [597 changes](../results/round488/changes.csv) · [699 open comparisons](../results/round488/open.csv) · [Replay](../polynomial_round.py)
+489. [Looking for fast functions among 11,777,147,297 programs](489-wild.md) screens **every closed source at 38–46 bits**. [Counts](../results/wild/summary.csv) · [33,270 selected](../results/wild/routing.csv) · [2,543 for review](../results/wild/review.csv)
+490. [Two enormous running maxima that keep overtaking one another](490-raised.md) separates the winning and losing records by more than N applications of the same fast-growing function. [Checks](../raised490.py)
+491. [Reset every argument and the degree still grows](491-reset.md) orders two strict functions and removes unnecessary higher-order iterations. [Classifier](../reset491.py)
+492. [One at half a million, then faster than every computable function](492-universal.md) gives a 157-bit program whose record computes the halting problem. [Prefix check](../universal492.py)
+493. [Two consecutive ranks, two different kinds of growth](493-swap.md) separates an explicit tower height from variable ordinal degree by exchanging two operands. [Recognizer](../wild_swap.py)
+494. [When the result of the function becomes the repetition count](494-feedback.md) orders the 46-bit feedback programs and proves that a larger argument can pay for extra copies at every depth.
 
 [Review the 61- and 82-bit witnesses](../REVIEW-61-82.md) · [Review both BBλ submissions](../SUBMISSIONS.md) · [83-bit note](../REVIEW-83.md) · [87-bit note](../REVIEW-87.md) · [Audit of the main results and proof transcripts](audit87/README.md)

@@ -1,5 +1,9 @@
 # Church Growth
 
+**[11,777,147,297 closed programs screened at 38–46 bits](reports/489-wild.md)** · [Counts](results/wild/summary.csv) · [2,543 open cases in the higher-order selection](results/wild/review.csv) · [Exchanging two operands changes the growth class at 45 bits](reports/493-swap.md) · [A 46-bit program uses the answer to strengthen the next function](reports/494-feedback.md)
+
+**[A 157-bit program whose running record beats every computable function](reports/492-universal.md)** · Its record is still two after two million inputs. [Two records that overtake each other forever](reports/490-raised.md) · [Resetting to the original input at every level](reports/491-reset.md)
+
 **[Do the champions pass through a cubic before ω^ω?](reports/488-jump.md)** · The [strict champion through 40](reports/484-strict.md) fits in 39 bits. Two bits later a single program beats every fixed polynomial row. [The total winner through 35](reports/488b-pack.md) · [A total 39-bit program above four copies of ω](reports/486-constructions.md) · [597 improved bounds](results/round488/changes.csv) · [699 open comparisons at 35–37](results/round488/open.csv)
 
 **[How many polynomials in ω do we see before ω^ω?](reports/483-polynomials.md)** · The 33-bit jump, the minimum costs under three scoring rules and [a way to skip a billion steps](omega_trace.py) inside the 41-bit program.
