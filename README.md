@@ -2,6 +2,8 @@
 
 **[Start here · The state of Church Growth](reports/529-state.md)** · [Interactive comparison (download HTML)](https://github.com/rain-1/church-growth/raw/refs/heads/main/growth-map.html) · [Growth tables](reports/529-state.md#a-map-of-fast-growth) · [Champions](reports/529-state.md#which-programs-win) · [What remains open](reports/529-state.md#research-priorities)
 
+**[A 93-bit lambda enumerator](output/pdf/enumerator-93.pdf)** · Working paper 02. Every fixed closed program occurs within a sublinear interval after every sufficiently large input. [The proof in Markdown](reports/531-enumerator.md) · [Two address compilers and replay](paper/93/README.md) · [Download the source package](https://github.com/rain-1/church-growth/raw/refs/heads/main/output/pdf/enumerator-93-source.zip)
+
 **[What makes 93 bits universal?](reports/530-enumerators.md)** · Classical λ-enumerators, Jottary, a 161-bit exact evaluator, and a comparison with closed BBλ. [Checks](enumerators530.py)
 
 **[Matching the archives](reports/529-state.md#what-the-eleven-billion-program-search-actually-bought)** · 164,475 more exclusions from universal record growth. [178 left at 38](results/overview529/after529-38.csv) · [346 at 39](results/overview529/after529-39.csv) · [930 at 40](results/overview529/after529-40.csv) · [2,369 at 41](results/overview529/after529-41.csv) · [Counts through 44](results/overview529/summary.csv) · [Reproduce](overview529.py)

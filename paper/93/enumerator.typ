@@ -8,7 +8,7 @@
 #let mono = "DejaVu Sans Mono"
 #let project = "https://github.com/rain-1/church-growth/"
 #let baseline = project+"blob/1854b18049bd6ff770b8594d426167be803ec4c1/"
-#let edition = project+"tree/main/paper/93/"
+#let edition = project+"tree/e28833987b21f9787ce1cfa61ff88ff359c96829/paper/93/"
 #let tag(body) = text(font:"Libertinus Serif",size:9pt,weight:"bold",tracking:.7pt,fill:accent,body)
 #let thm(body) = block(width:100%,inset:(left:12pt,top:4pt,bottom:4pt),stroke:(left:1.55pt+accent),above:11pt,below:11pt)[#set par(justify:false);#body]
 #let fig(name,alt,number,body) = block(above:10pt,below:11pt)[
@@ -21,20 +21,9 @@
 #let secondary(body)=block(above:8pt,below:8pt)[#set text(size:10.3pt,fill:muted);#set par(leading:.5em,justify:false);#body]
 #let panel(body)=block(width:100%,fill:wash,above:9pt,below:9pt,inset:9pt)[#set par(justify:false,leading:.48em);#body]
 #let q=box(width:5pt,height:5pt,stroke:.65pt+accent)
-#let br = $arrow.r^ast$
-#let concat = $parallel$
-#let appl = $upright("A")$
-#let bits = $upright("bits")$
-#let idty = $I$
-#let yes = $checkmark$
-#let addr = $ell$
 #let ar = $arrow.r^ast$
-#let fin = $upright("end")$
-#let val = $upright("val")$
-#let pre = $upright("pre")$
 #let ct = $upright("count")$
 #let nxt = $upright("step")$
-#let dbl = $upright("dbl")$
 #let pd = $upright("pred")$
 #let stamp = [Church Growth project #h(5pt) · #h(5pt) Working paper 02 #h(5pt) · #h(5pt) December 2026]
 #set document(title:"A 93-bit lambda enumerator", author:"Church Growth project",date:none,
@@ -393,8 +382,10 @@ Conversely, construct an input below $2^k$ by starting at $C_0$ and wrapping the
 
 The #link(edition)[source package] includes the manuscript, vector figures and four Python files. Run the following in its `paper/93` directory with Python 3.10 or later.
 
-#panel[`python3 -B check.py` #h(14pt) `python3 -B -m unittest -v test_address` \
-`python3 -B address.py --blc 0010` #h(9pt) `python3 -B window.py --prefix 101`]
+#panel[`python3 -B check.py` \
+`python3 -B -m unittest -v test_address` \
+`python3 -B address.py --blc 0010` \
+`python3 -B window.py --prefix 101`]
 
 The first check reduces open instructions and tests small folds and selectors. The second reads compiled SK with checked quotation steps, treating the digit operations and final count symbolically. It checks small examples of arithmetic separately. For Theorem 7 the implementation takes $q=1$, $D=9$ and chooses one of five header suffixes using the prefix modulo five. The fixed code has 56,339 nodes, giving $C=50 thin 300 thin 096$ in Theorem 7. The identity example begins `101` and has 50,995,803 digits.
 

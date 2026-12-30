@@ -1,4 +1,9 @@
-# The fourth call
+# Church Growth working papers
+
+1. [The fourth call](#the-fourth-call) compares two closed lambda terms and links the Lean proofs.
+2. [A 93-bit lambda enumerator](93/README.md) compiles any closed program to a Church numeral address and bounds how often it recurs. [PDF](../output/pdf/enumerator-93.pdf) · [Manuscript](93/enumerator.typ) · [Proof and examples](../reports/531-enumerator.md)
+
+## The fourth call
 
 *A verified separation between two binary lambda terms*
 

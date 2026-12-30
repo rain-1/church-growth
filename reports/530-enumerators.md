@@ -1,5 +1,7 @@
 # 530. How much universality fits in 93 bits?
 
+> **Follow-up.** [The paper](../output/pdf/enumerator-93.pdf) and [note 531](531-enumerator.md) give an explicit arithmetic program for the 93-bit decoder, check two complete symbolic address traces and prove a bound on gaps. The original account below records the earlier construction.
+
 [State of Church Growth](529-state.md) · [Source checks](../enumerators530.py) · [93-bit proof](499-shorter.md) · [94-bit proof](496-fold.md) · [157-bit proof](492-universal.md)
 
 **One Church numeral suffices to address every closed lambda term.** This is a classical theorem. Our contribution is a small explicit implementation, a bound on the number of binary digits needed for an address, and a way to find the decoder by searching for identities on an unknown operand. The smallest source we have proved works costs **93 bits** in Tromp's binary lambda calculus (BLC).

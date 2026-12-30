@@ -1,5 +1,7 @@
 # 499. A 93-bit program whose record beats every computable function
 
+> **Follow-up.** [The paper](../output/pdf/enumerator-93.pdf) and [note 531](531-enumerator.md) give an explicit arithmetic program for the 93-bit decoder, check two complete symbolic address traces and prove a bound on gaps. The original account below records the earlier construction.
+
 Change the continuation in [the 94-bit fold](496-fold.md) to use its **second** argument. This saves one more bit. The price is a longer compiler. Here is the full source.
 
 ~~~text

@@ -1,5 +1,7 @@
 # Research notebook
 
+**[A 93-bit lambda enumerator](../output/pdf/enumerator-93.pdf)** · Working paper 02. [Every program returns in a sublinear interval](531-enumerator.md) · [Source and reproducible checks](../paper/93/README.md)
+
 **[The state of Church Growth](529-state.md)** · Growth tables, proof status, the two projects and open directions. [How much universality fits in 93 bits?](530-enumerators.md)
 
 **[The fourth call](../output/pdf/fourth-call.pdf)** · A 16-page working paper on the verified separation between the 87-bit term and Patcail’s 90-bit hydra, with worked diagrams, a guide to the Lean proofs and the connection to four functions on Church numerals. [Source and build instructions](../paper/README.md)
@@ -545,5 +547,6 @@
 528. [One pair of parentheses separates the identity from a tower](528-triangle.md) derives a triangular multiplication law and a strict ordering of five 38-bit running maxima. [Prover](../triangular528.py) · [Additional proofs](../results/round521/proofs528.csv)
 529. [The state of Church Growth](529-state.md) compares champions, large constructions and coverage. Matching the strict census removes 164,475 from the universal record search. [Counts](../results/overview529/summary.csv) · [Reconciliation](../overview529.py)
 530. [How much universality fits in 93 bits?](530-enumerators.md) compares prior work, gives an exact Jottary evaluator, separates enumeration from record growth and relates the records to closed BBλ. [Checks](../enumerators530.py)
+531. [Every program returns in a sublinear interval](531-enumerator.md) gives two explicit compilers and shows weak-head divergence and high numeral scores coexist in every sufficiently large window. [Paper](../output/pdf/enumerator-93.pdf) · [Code](../paper/93/README.md)
 
 [Review the 61- and 82-bit witnesses](../REVIEW-61-82.md) · [Review both BBλ submissions](../SUBMISSIONS.md) · [83-bit note](../REVIEW-83.md) · [87-bit note](../REVIEW-87.md) · [Audit of the main results and proof transcripts](audit87/README.md)
