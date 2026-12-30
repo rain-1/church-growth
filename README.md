@@ -1,5 +1,9 @@
 # Church Growth
 
+**[A 93-bit program whose record beats every computable function](reports/499-shorter.md)** · [Why the selected program must know its own address](reports/496-fold.md) · [Compiler checks](fold499.py)
+
+**[Searching the 65,055,964 previously unclassified programs](reports/495-unrouted.md)** · [955 still open in the 38-bit set](results/unrouted/remaining38.csv) · [Open lists through 46 bits](residual495.py) · [A 38-bit program with period 60](reports/498-period.md) · [How eight enormous outputs simplify](reports/500-eight.md)
+
 **[11,777,147,297 closed programs screened at 38–46 bits](reports/489-wild.md)** · [Counts](results/wild/summary.csv) · [2,543 open cases in the higher-order selection](results/wild/review.csv) · [Exchanging two operands changes the growth class at 45 bits](reports/493-swap.md) · [A 46-bit program uses the answer to strengthen the next function](reports/494-feedback.md)
 
 **[A 157-bit program whose running record beats every computable function](reports/492-universal.md)** · Its record is still two after two million inputs. [Two records that overtake each other forever](reports/490-raised.md) · [Resetting to the original input at every level](reports/491-reset.md)

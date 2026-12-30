@@ -507,5 +507,11 @@
 492. [One at half a million, then faster than every computable function](492-universal.md) gives a 157-bit program whose record computes the halting problem. [Prefix check](../universal492.py)
 493. [Two consecutive ranks, two different kinds of growth](493-swap.md) separates an explicit tower height from variable ordinal degree by exchanging two operands. [Recognizer](../wild_swap.py)
 494. [When the result of the function becomes the repetition count](494-feedback.md) orders the 46-bit feedback programs and proves that a larger argument can pay for extra copies at every depth.
+495. [Searching 65,055,964 programs for a universal running record](495-unrouted.md) develops a weighted graph that counts numeral letters. [Results](../results/unrouted/summary.csv) · [955 open at 38 bits](../results/unrouted/remaining38.csv) · [Read the other open lists](../residual495.py)
+496. [A 94-bit universal fold](496-fold.md) uses self-description to discard exponentially many unwanted arguments. [Compiler checks](../universal496.py)
+497. [The function can change while its shape cycles](497-widen.md) proves primitive recursive bounds for higher-order terms using periodic invariants. [Native prover](../widen497.cpp)
+498. [A 38-bit period of sixty and a 54-bit moving modulus](498-period.md) derives an aperiodic numerical domain from the census. [Arithmetic checker](../period498.py)
+499. [A 93-bit program whose record beats every computable function](499-shorter.md) saves another bit by synthesizing an instruction on a free variable. [Search and proof checks](../fold499.py)
+500. [The eight programs that reached 256](500-eight.md) finds exact formulas by eliminating nested iterations. [Automatic prover](../collapse500.py) · [32 new bounds](../results/unrouted/collapse38.csv)
 
 [Review the 61- and 82-bit witnesses](../REVIEW-61-82.md) · [Review both BBλ submissions](../SUBMISSIONS.md) · [83-bit note](../REVIEW-83.md) · [87-bit note](../REVIEW-87.md) · [Audit of the main results and proof transcripts](audit87/README.md)

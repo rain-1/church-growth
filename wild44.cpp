@@ -162,15 +162,23 @@ int main(int argc,char **argv){
       int d,e,o;
       int order=m::order(s,d,e,o);
       hist[order+1]++;
+#ifdef WILD_UNKNOWN
+      if(order!=m::U) continue;
+#else
       if(order<m::T) continue;
+#endif
 #else
     if(k==0 || all){
 #endif
+#ifdef WILD_UNKNOWN
+      printf("%llu,",(unsigned long long)r);
+#else
       printf("%llu,%d,",(unsigned long long)r,k);
+#endif
       encode(0);
       putchar(',');
       encode(s);
-#ifdef WILD_FUSED
+#if defined(WILD_FUSED) && !defined(WILD_UNKNOWN)
       printf(",%d,%d,%d",d,e,o);
 #endif
       putchar('\n');
