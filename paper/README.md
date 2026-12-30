@@ -2,6 +2,7 @@
 
 1. [The fourth call](#the-fourth-call) compares two closed lambda terms and links the Lean proofs.
 2. [A 93-bit lambda enumerator](93/README.md) compiles any closed program to a Church numeral address and bounds how often it recurs. [PDF](../output/pdf/enumerator-93.pdf) · [Manuscript](93/enumerator.typ) · [Proof and examples](../reports/531-enumerator.md)
+3. [The 61-bit hydra](61/README.md) studies Patcail’s two-copy function, from its finite iterators at input two to every normalizing path at seven. [PDF](../output/pdf/hydra-61.pdf) · [Manuscript](61/hydra.typ) · [Proofs](../reports/532-hydra.md)
 
 ## The fourth call
 

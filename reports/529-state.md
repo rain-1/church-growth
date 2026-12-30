@@ -92,7 +92,7 @@ All these examples are strict. For the $\varepsilon_0$ comparison let $\tau_0=1$
 
 ### The much shorter tree construction
 
-The [61-bit program](355-lean.md) fits on two lines.
+The [61-bit program](355-lean.md) fits on two lines. [The 61-bit hydra](../output/pdf/hydra-61.pdf) develops the proof with diagrams and worked examples.
 
 ~~~text
 P m       = m G m m m m
@@ -105,6 +105,8 @@ This program returns the identity at zero and a literal numeral $C_{p(n)}$ at ev
 
 | Result | Evidence and scope |
 |---|---|
+| $p(2)>F_{16}(239)$ and $p(n)>F_N(N)$ for $N=n^{n^n}$ and $n\ge2$ | [Two fan applications](532-hydra.md) turn a block of operators into an iterator of the previous level. [Lean](../Church/HydraIteration.lean) |
+| For $n\ge7$, every full normalization takes more than $F^B_{B_{n-5}+1}(n^n)$ ordinary β-contractions | [The successor bound](../OrdinalBridge/Bridge/Hydra61.lean) applies even to the shortest reduction. At seven it gives 823,543 iterations of the Bachmann–Howard row on 823,543. |
 | $p(n)>F^B_{\mathrm{BH}}(n)$ for $n\ge7$, and eventually above every fixed row below $\psi_0(\Omega_\omega)$ | [Lean reduction](../Church/Two.lean), [ordinal interpretation](357-buchholz.md), [uniform comparison](358-uniform.md) and [endpoint theorem](../OrdinalBridge/Bridge/Endpoint.lean). |
 | $E(n-5)<p(n)\le R_P(n)<E(10n+2)$ for $n\ge7$ | [The linear bounds](359b-linear.md). Lean checks the lower bound. The upper bound combines a handwritten tree argument with checked arithmetic. Comparing $p(n)$ directly with $E(n)$ remains open. |
 | Every fixed input has a finite normalization proof in Peano arithmetic, yet PA cannot prove there are arbitrarily large successful inputs | [The independence argument](360-pa.md) combines the growth bounds with an external proof-theoretic theorem. The entire independence claim has no Lean certificate here. |

@@ -40,6 +40,7 @@ The [comparison replay](../reports/audit87/comparison.txt) checked 101 axiom lis
 | [Rows](Bridge/Rows.lean), [Endpoint](Bridge/Endpoint.lean) | The ordinal-indexed recursion, cofinality, `comparison`, `record_rows`, `program61_BH` and `records_BH`. |
 | [Benchmarks](Bridge/Benchmarks.lean) | `level` for all positive finite levels and simultaneous numerical bounds on the actual λ-programs. |
 | [Uniform](Bridge/Uniform.lean), [Dominance](Bridge/Dominance.lean), [Beyond](Bridge/Beyond.lean) | `BH_strict_all`, `beyond61` and the four simultaneous bounds. |
+| [Hydra61](Bridge/Hydra61.lean) | `index`, `calls`, `counter` and `hydra` give successor-row bounds on saved applications and all normalizing paths of the 61-bit function. [Replay](../paper/61/README.md) |
 | [Control](Bridge/Control.lean), [Race](Bridge/Race.lean) | `ceiling61`, `linear_prefix`, `compare_clocks` and `square_vs_linear` take a rank chain as a hypothesis. `beat_at` checks the power-clock lower bound unconditionally. |
 | [Review](Bridge/Review.lean), [Ranking](Bridge/Ranking.lean) | The premise of `compare90` is proved by `rank90`. The joint theorem `review87vs90` checks both literal terms and the strict comparison. |
 | [Play](Bridge/Play.lean), [Logical](Bridge/Logical.lean), [Spacer](Bridge/Spacer.lean), [Keeps](Bridge/Keeps.lean) | One raw move becomes a nonempty physical descent with mass growth bounded by the larger of five and the seed. The simulation can ignore extra waiting branches. |

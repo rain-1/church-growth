@@ -2,6 +2,8 @@
 
 **[Start here · The state of Church Growth](reports/529-state.md)** · [Interactive comparison (download HTML)](https://github.com/rain-1/church-growth/raw/refs/heads/main/growth-map.html) · [Growth tables](reports/529-state.md#a-map-of-fast-growth) · [Champions](reports/529-state.md#which-programs-win) · [What remains open](reports/529-state.md#research-priorities)
 
+**[The 61-bit hydra](output/pdf/hydra-61.pdf)** · Working paper 03. How two copies build a hierarchy at input two and force every full normalization past repeated Bachmann–Howard calls at seven. [New results and proofs](reports/532-hydra.md) · [Lean replay](paper/61/README.md) · [Download the source package](https://github.com/rain-1/church-growth/raw/refs/heads/main/output/pdf/hydra-61-source.zip)
+
 **[A 93-bit lambda enumerator](output/pdf/enumerator-93.pdf)** · Working paper 02. Every fixed closed program occurs within a sublinear interval after every sufficiently large input. [The proof in Markdown](reports/531-enumerator.md) · [Two address compilers and replay](paper/93/README.md) · [Download the source package](https://github.com/rain-1/church-growth/raw/refs/heads/main/output/pdf/enumerator-93-source.zip)
 
 **[What makes 93 bits universal?](reports/530-enumerators.md)** · Classical λ-enumerators, Jottary, a 161-bit exact evaluator, and a comparison with closed BBλ. [Checks](enumerators530.py)
