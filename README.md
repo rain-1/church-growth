@@ -1,6 +1,10 @@
 # Church Growth
 
-**[What if the transition builds a new operator?](reports/514-operators.md)** · 5,215 more exclusions from the 38–41-bit unrouted pool. [236 open at 38 bits](results/round514/after520-38.csv) · [39](results/round514/after520-39.csv) · [40](results/round514/after520-40.csv) · [41](results/round514/after520-41.csv) · [Latest counts](results/round514/frontier.csv) · [Five-way comparison](results/round514/summary.csv) · [Feature controls](results/round514/controls.csv)
+**[Which arguments survive erasure?](reports/521-erasure.md)** · 1,212 more exclusions from the 38–41-bit unrouted pool. [179 open at 38 bits](results/round521/after528-38.csv) · [39](results/round521/after528-39.csv) · [40](results/round521/after528-40.csv) · [41](results/round521/after528-41.csv) · [Latest counts](results/round521/frontier.csv) · [Six-way comparison](results/round521/summary.csv) · [Feature controls](results/round521/controls.csv)
+
+[Towers on odd inputs, divergence on even ones](reports/522-capture.md) · [Exactly three failures](reports/527-slot.md) · [Five ordered running maxima](reports/528-triangle.md) · [Square times](reports/526-square.md) · [Passing the stack](reports/523-force.md) · [Lazy grammars](reports/524-algebra.md) · [Protected arguments](reports/525-survive.md)
+
+[What if the transition builds a new operator?](reports/514-operators.md) · 5,215 earlier exclusions. [38-bit starting list](results/round514/after520-38.csv) · [39](results/round514/after520-39.csv) · [40](results/round514/after520-40.csv) · [41](results/round514/after520-41.csv) · [Previous counts](results/round514/frontier.csv) · [Five-way comparison](results/round514/summary.csv) · [Feature controls](results/round514/controls.csv)
 
 [A tower of 28 threes on exactly one input](reports/519-maps.md) · [A triangular clock](reports/515-factory.md) · [Induction on new operators](reports/516-alternate.md) · [Demanded calls](reports/517-demand.md) · [Synthesizing closure grammars](reports/518-flow.md) · [Protecting an argument](reports/520-seal.md)
 

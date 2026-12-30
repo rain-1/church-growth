@@ -533,5 +533,13 @@
 518. [Growing a grammar from the calls a program makes](518-flow.md) infers closures and power invariants and reduces a quadratic stack to three states. [Search and checker](../flow518.py)
 519. [A tower of 28 threes, on exactly one input](519-maps.md) derives a multiplication law for reversals and the complete numerical domain of a 38-bit self-application. [Prover](../maps519.py)
 520. [Passing an argument through an unknown operator](520-seal.md) proves the first remaining program never scores and automatically excludes 16 more. [Prover](../seal520.py) · [Results](../results/round514/proofs520.csv)
+521. [Which arguments survive erasure?](521-erasure.md) compares six methods and one follow-up, excluding 1,212 candidates and finding 275 mixed infinite domains. [Driver](../round521.py) · [Feature controls](../controls521.py) · [Current lists](../results/round521/frontier.csv)
+522. [An eraser that switches between towers and divergence](522-capture.md) solves rank 24667191 on every input and strictly orders a family of records by the number of unused binders. [Prover](../capture522.py)
+523. [Pass the stack through the iterator](523-force.md) discovers how pending arguments are erased, copied and permuted over a long sequence of calls. [Prover](../force523.py)
+524. [An eraser can refill the stack](524-algebra.md) proves two return laws and synthesizes grammars that inspect a captured argument only when it is demanded. [Prover](../algebra524.py)
+525. [Protect every possible survivor](525-survive.md) transfers a numerical obstruction across erasing functions, including a chain of length 2 + 2²⁵⁶. [Prover](../survive525.py)
+526. [Square times in an erasing self-application](526-square.md) derives an exact projection law and permits closed divergent calls in a computable bound. [Prover](../square526.py)
+527. [Exactly three failures, then termination forever](527-slot.md) proves divergence precisely at 4, 12 and 28 and constructs a family with arbitrarily many isolated failures. [Recognizer](../slot527.py)
+528. [One pair of parentheses separates the identity from a tower](528-triangle.md) derives a triangular multiplication law and a strict ordering of five 38-bit running maxima. [Prover](../triangular528.py) · [Additional proofs](../results/round521/proofs528.csv)
 
 [Review the 61- and 82-bit witnesses](../REVIEW-61-82.md) · [Review both BBλ submissions](../SUBMISSIONS.md) · [83-bit note](../REVIEW-83.md) · [87-bit note](../REVIEW-87.md) · [Audit of the main results and proof transcripts](audit87/README.md)
