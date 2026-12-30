@@ -2,6 +2,8 @@
 
 **[Start here · The state of Church Growth](reports/529-state.md)** · [Interactive comparison (download HTML)](https://github.com/rain-1/church-growth/raw/refs/heads/main/growth-map.html) · [Growth tables](reports/529-state.md#a-map-of-fast-growth) · [Champions](reports/529-state.md#which-programs-win) · [What remains open](reports/529-state.md#research-priorities)
 
+**[Every Church-input program on an arithmetic progression](reports/583-relay.md)** · A 98-bit source returns the chosen computation directly. The original 90 bits reproduce its full-normalization domain. [Address compiler](relay583.py) · [Two long jumps in 79 bits](reports/580-reverse.md) · [A repeating six-edge route](reports/582-search.md) · [A 127-bit selector with exact β cost](reports/581-binary.md) · [Tests](test_relay583.py) · [Replay](reports/583-replay.txt)
+
 **[Every input of the 75-bit tree](reports/579-stream.md)** · Internal vertices cover all closed programs, yet the root returns a Church numeral only at input two. [Weak heads](reports/575-root.md) · [A 79-bit jump and a tower at three](reports/578-branch.md) · [The sharp 204-leaf cutoff](reports/576-selector.md) · [A test for short generators](reports/577-shrink.md) · [Replay](reports/579-replay.txt)
 
 **[A full enumerator needs at least 42 bits](reports/574-choices.md)** · All 526,039,969 closed sources through 41 bits are excluded. [The seven final cases](reports/574-choices.md#every-remaining-source-at-41) · [Two probes](reports/568-tail.md) · [A 2,650-digit size, then divergence](reports/569-middle.md) · [Two counters](reports/571-counters.md) · [Proof ledger](results/choice574/decisions.csv) · [Replay](reports/574-replay.txt)

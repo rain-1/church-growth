@@ -1,0 +1,104 @@
+python3 -B reverse580.py
+Reverse 79-bit tree. Small roots, two variable jumps, four traps and stream checked.
+python3 -B binary581.py
+n 464 suffix 111010000 prefix beta steps 5564 weak-head beta steps 5596
+n 940 suffix 1110101100 prefix beta steps 11270 weak-head beta steps 11298
+n 3756 suffix 111010101100 prefix beta steps 45059 weak-head beta steps 45091
+127-bit branch and marked root checks passed
+Triples 15792774 cell candidates 787 minimum 15 advances 99 joint 2132 pass 83 terminals tried 133 survivors 1
+python3 -B search582.py
+(('x', 'L'), 'R') [7, 11, 15]
+(('L', 'R'), 'x') [4, 1, 4]
+(('L', 'x'), 'R') [1, 1, 4]
+('R', 'L') [1, 1, 1]
+(('R', 'L'), 'x') [1, 1, 1]
+('R', ('L', 'x')) [1, 1, 1]
+('R', ('x', 'L')) [1, 1, 1]
+('L', 'R') [4, 2, 0]
+('L', ('R', 'x')) [2, 1, 0]
+('L', ('x', 'R')) [3, 2, 0]
+('x', ('L', 'R')) [0, 0, 0]
+(('R', 'x'), 'L') [0, 0, 0]
+(('x', 'R'), 'L') [0, 0, 0]
+('x', ('R', 'L')) [0, 0, 0]
+Source, small inputs and the odd-input certificates passed.
+Six-step passage and both long stack rules checked.
+Leading binders [(12, 1515), (18, 45464), (24, 489598), (30, 14642778)]
+python3 -B relay583.py --mode constant
+Source 98 00010101010101100000000101111001011110110010110000000010111101001110100000110000110110001010101010
+Mode constant step 5 * 2^ 2165 address digits 2167
+SHA-256 d4374c3b937eb9cc23bac79f04a8fd833c9cec8c08a60e0f2ea2d49a2e60dd29
+python3 -B relay583.py --mode native
+Source 98 00010101010101100000000101111001011110110010110000000010111101001110100000110000110110001010101010
+Mode native step 5 * 2^ 27648 address digits 27650
+SHA-256 fed75052cf2778214a9ff3920af55e113742ebff75c9258276ca14b3fefa25f8
+python3 -B relay583.py --mode indexed
+Source 98 00010101010101100000000101111001011110110010110000000010111101001110100000110000110110001010101010
+Mode indexed step 5 * 2^ 1422420 address digits 1422422
+SHA-256 0ba3f01c82e8fc1f8dbd99a207bc52a48df9bd589a81f50946fb240001272e73
+python3 -B -m unittest -v test_relay583 test_selection579 test_choice574 test_observe565 test_choice561 test_fold552 test_wire551
+test_addresses (test_relay583.Relay.test_addresses) ... ok
+test_arithmetic (test_relay583.Relay.test_arithmetic) ... ok
+test_emitted_components (test_relay583.Relay.test_emitted_components) ... ok
+test_literal_source (test_relay583.Relay.test_literal_source) ... ok
+test_open_transition (test_relay583.Relay.test_open_transition) ... ok
+test_scanner (test_relay583.Relay.test_scanner) ... ok
+test_extra_argument (test_selection579.Selection.test_extra_argument) ... ok
+test_open_input_two (test_selection579.Selection.test_open_input_two) ... ok
+test_other_selectors (test_selection579.Selection.test_other_selectors) ... ok
+test_published_sources (test_selection579.Selection.test_published_sources) ... ok
+test_root_flow (test_selection579.Selection.test_root_flow) ... ok
+test_stream (test_selection579.Selection.test_stream) ... ok
+test_decisions (test_choice574.Seven.test_decisions) ... ok
+test_domains (test_choice574.Seven.test_domains) ... ok
+test_independent_size_sums (test_choice574.Seven.test_independent_size_sums) ... ok
+test_symbolic_sk_arithmetic (test_choice574.Vertex.test_symbolic_sk_arithmetic) ... ok
+test_trees (test_choice574.Vertex.test_trees) ... ok
+test_controls (test_observe565.Exclusions.test_controls) ... ok
+test_examples (test_observe565.Exclusions.test_examples) ... ok
+test_replay (test_observe565.Exclusions.test_replay) ... ok
+test_compile (test_choice561.Basis.test_compile) ... ok
+test_literal (test_choice561.Basis.test_literal) ... ok
+test_append (test_choice561.Sieve.test_append) ... ok
+test_archive (test_choice561.Sieve.test_archive) ... ok
+test_counterexamples (test_choice561.Sieve.test_counterexamples) ... ok
+test_real_enumerators (test_choice561.Sieve.test_real_enumerators) ... ok
+test_arithmetic (test_fold552.Enumerator.test_arithmetic) ... ok
+test_fold_and_selection (test_fold552.Enumerator.test_fold_and_selection) ... ok
+test_open_instructions (test_fold552.Enumerator.test_open_instructions) ... ok
+test_sizes (test_fold552.Enumerator.test_sizes) ... ok
+test_identity (test_wire551.Direct.test_identity) ... ok
+test_instructions (test_wire551.Direct.test_instructions) ... ok
+test_omega (test_wire551.Direct.test_omega) ... ok
+test_shapes (test_wire551.Direct.test_shapes) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 31.337s
+
+OK
+87 000101010110000000010111100101111011001011000000001011110100111010000011001101000101010
+88 0001010101100000000101111001011110110010110000000010111101001110100000110000110110101010
+89 00010101011000000001011110010111000000001011110100111010000011001011110000110111010101010
+204 leaves Counter({'force': 6010, 'flow': 262}) and a weak head at 203
+87 bits, weak heads exactly at 0, 1, 2
+88 bits, checks for all five residues passed
+84 000101010110000000010111100101111011000011011001100000000111100101110001101000101010
+88 0001010101100000000101111001011110110000110001110011000000001011110001110011101000101010
+25 62 12 6
+26 218 62 23
+27 356 137 60
+28 410 156 70
+29 1272 380 195
+30 2946 683 313
+31 6332 1353 594
+total 11596 2783 1261
+Application words through 5 digits in shells through 84 bits [('00000001111001011100011010', '01011')]
+Stack test passed, M = False
+Stack test passed, M = True
+Leaf, stack, exceptional-input and n=10 flow checks passed.
+Fixed SK nodes: 20933
+Binary digits of n: 32345480 + per target symbol {'A': 1629, 'K': 1520, 'S': 1402}
+Identity address length: 32353180
+Fixed SK nodes: 21753
+Digits: 40138961 + per target symbol {'A': 1944, 'K': 1815, 'S': 1677}
+Identity: 40148156 b3774c91d311b16329564760680a2f67fec200a66ff981902ecdbd4aa4886010

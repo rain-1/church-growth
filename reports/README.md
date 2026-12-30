@@ -1,5 +1,7 @@
 # Research notebook
 
+**[Every Church-input program on an arithmetic progression](583-relay.md)** · A 98-bit source returns the chosen computation directly. The original 90 bits reproduce its full-normalization domain. [Address compiler](../relay583.py) · [Two long jumps in 79 bits](580-reverse.md) · [A repeating six-edge route](582-search.md) · [A 127-bit selector with exact β cost](581-binary.md) · [Tests](../test_relay583.py) · [Replay](583-replay.txt)
+
 **[Every input of the 75-bit tree](579-stream.md)** · [Why the root misses self-application](575-root.md) · [The 79-bit jump and its exact domain](578-branch.md) · [Three shortcuts and a sharp 204-leaf cutoff](576-selector.md) · [Which generators protect their last arguments?](577-shrink.md) · [Checks](../test_selection579.py) · [Replay](579-replay.txt)
 
 **[All seven cases at 41 bits resolved for enumeration](574-choices.md)** · [Two probes and a surviving operand](568-tail.md) · [One probe and a forced variable](572-zero.md) · [Four exact normalization domains](569-middle.md) · [The self-rebuilding counters](571-counters.md) · [Combined ledger](../results/choice574/decisions.csv) · [Replay](574-replay.txt)
