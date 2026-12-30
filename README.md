@@ -1,6 +1,10 @@
 # Church Growth
 
-**[Which programs need a counter in the proof?](reports/507-counter.md)** · 2,601 more exclusions including [a three-cycle inside a four-cycle](reports/513-repeat.md). [Five-way comparison](results/round507/summary.csv) · [422 open at 38 bits](results/round507/after513-38.csv) · [39](results/round507/open39.csv) · [40](results/round507/open40.csv) · [41](results/round507/after513-41.csv)
+**[What if the transition builds a new operator?](reports/514-operators.md)** · 5,215 more exclusions from the 38–41-bit unrouted pool. [236 open at 38 bits](results/round514/after520-38.csv) · [39](results/round514/after520-39.csv) · [40](results/round514/after520-40.csv) · [41](results/round514/after520-41.csv) · [Latest counts](results/round514/frontier.csv) · [Five-way comparison](results/round514/summary.csv) · [Feature controls](results/round514/controls.csv)
+
+[A tower of 28 threes on exactly one input](reports/519-maps.md) · [A triangular clock](reports/515-factory.md) · [Induction on new operators](reports/516-alternate.md) · [Demanded calls](reports/517-demand.md) · [Synthesizing closure grammars](reports/518-flow.md) · [Protecting an argument](reports/520-seal.md)
+
+[Earlier counter experiments](reports/507-counter.md) · 2,601 exclusions including [a three-cycle inside a four-cycle](reports/513-repeat.md). [Previous comparison](results/round507/summary.csv) · [38-bit starting list](results/round507/after513-38.csv) · [39](results/round507/open39.csv) · [40](results/round507/open40.csv) · [41](results/round507/after513-41.csv)
 
 [Compiling new operators](reports/508-peel.md) · [Two grammars for one loop](reports/509-residue.md) · [A self-refilling counter](reports/510-orbit.md) · [Three strictly ordered 38-bit records](reports/511-clearing.md) · [Divergence after an argument swap](reports/512-strip.md)
 

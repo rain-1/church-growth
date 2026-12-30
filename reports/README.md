@@ -526,5 +526,12 @@
 511. [One safe argument clears the stack](511-clearing.md) proves application closure for nested powers and strictly orders three 38-bit records around the same hierarchy row. [Prover](../clear511.py)
 512. [Reusing the strip theorems inside a program](512-strip.md) uses distances between tower heights to propagate divergence through larger loops. [Prover](../strip512.py)
 513. [A three-cycle inside a four-cycle](513-repeat.md) resolves the first remaining 38-bit program and automatically derives two numerical domains at 41 bits. [Prover](../repeat513.py) · [Four additional certificates](../results/round507/proofs513.csv)
+514. [What if the transition builds a new operator?](514-operators.md) compares five provers and a follow-up rule on 10,304 candidates, excluding 5,215. [Driver](../round514.py) · [Feature controls](../controls514.py) · [236 remaining at 38 bits](../results/round514/after520-38.csv)
+515. [A word can manufacture its own instructions](515-factory.md) proves the application lemma for recursive factories and derives a triangular clock made of projections. [Prover](../factory515.py)
+516. [What a freshly manufactured operator promises](516-alternate.md) synthesizes numerical action and inherited failure, including a pair that diverges on every positive even input. [Prover](../alternate516.py)
+517. [When does a generated operator actually demand its recursive call?](517-demand.md) discovers and checks cyclic obligations that may require further arguments. [Prover](../demand517.py)
+518. [Growing a grammar from the calls a program makes](518-flow.md) infers closures and power invariants and reduces a quadratic stack to three states. [Search and checker](../flow518.py)
+519. [A tower of 28 threes, on exactly one input](519-maps.md) derives a multiplication law for reversals and the complete numerical domain of a 38-bit self-application. [Prover](../maps519.py)
+520. [Passing an argument through an unknown operator](520-seal.md) proves the first remaining program never scores and automatically excludes 16 more. [Prover](../seal520.py) · [Results](../results/round514/proofs520.csv)
 
 [Review the 61- and 82-bit witnesses](../REVIEW-61-82.md) · [Review both BBλ submissions](../SUBMISSIONS.md) · [83-bit note](../REVIEW-83.md) · [87-bit note](../REVIEW-87.md) · [Audit of the main results and proof transcripts](audit87/README.md)
