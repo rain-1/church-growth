@@ -20,3 +20,11 @@ import Church.HydraIteration
 import Church.Branch
 import Church.FieldCost
 import Church.FiveMoves
+import Church.WaitingLaunch
+import Church.Context540
+import Church.Pressure
+import Church.Clusters
+import Church.Fifth
+import Church.Stock
+import Church.Restart
+import Church.LastLeaf

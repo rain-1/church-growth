@@ -209,3 +209,25 @@ import Bridge
 #print axioms Bridge.AfterFirst.initial
 #check Bridge.AfterFirst.ceiling
 #print axioms Bridge.AfterFirst.ceiling
+#check Bridge.SiblingPressure.shape
+#print axioms Bridge.SiblingPressure.shape
+#check Bridge.SiblingPressure.hit
+#print axioms Bridge.SiblingPressure.hit
+#check Bridge.SiblingPressure.one_less
+#print axioms Bridge.SiblingPressure.one_less
+#check Bridge.SiblingPressure.ceiling
+#print axioms Bridge.SiblingPressure.ceiling
+#check Bridge.SiblingPressure.threshold
+#print axioms Bridge.SiblingPressure.threshold
+#check Bridge.ContextPressure.shape
+#print axioms Bridge.ContextPressure.shape
+#check Bridge.ContextPressure.hit
+#print axioms Bridge.ContextPressure.hit
+#check Bridge.ContextPressure.one_less
+#print axioms Bridge.ContextPressure.one_less
+#check Bridge.ContextPressure.ceiling
+#print axioms Bridge.ContextPressure.ceiling
+#check Bridge.ContextPressure.threshold
+#print axioms Bridge.ContextPressure.threshold
+#check Bridge.ContextPressure.nodes_eq
+#print axioms Bridge.ContextPressure.nodes_eq

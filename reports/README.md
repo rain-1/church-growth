@@ -1,5 +1,7 @@
 # Research notebook
 
+**[The copied parent restarts the calculation](544-restart.md)** · Five nested constructors for the 61-bit hydra. [Three high frames](539-siblings.md) · [A taller leaf](540-context.md) · [Why it must come last](545-last.md) · [Two exact cutoffs](541-compress.md) · [A nested generator checked from the source](542-waiting.md) · [The fourth leaf](543-fourth.md) · [Replay](539-replay.txt)
+
 **[One fewer branch](537-gap.md)** · How far can the 61-bit hydra get by making more calls? [Bachmann–Howard at six](533-branch.md) · [Upper bound](538-first.md) · [Path obstruction](535-obstruction.md) · [Five moves](536-five.md) · [Lean transcript and checks](533-replay.txt)
 
 **[The 61-bit hydra](../output/pdf/hydra-61.pdf)** · Working paper 03. [A hierarchy at input two and the price of normalization](532-hydra.md) · [Lean proofs and reproducible checks](../paper/61/README.md)
@@ -559,5 +561,12 @@
 536. [Three strict drops in five moves](536-five.md) shows why the new local simulation pays four units per label under two explicit tests. [Lean](../Church/FiveMoves.lean)
 537. [How much is one more branch worth?](537-gap.md) gives a two-call comparison lemma and the exact threshold for bounded adaptive calls. The hydra itself remains open at equal input. [Lean](../OrdinalBridge/Bridge/Reset.lean) · [Replay of 533–538](533-replay.txt)
 538. [Start the ordinal comparison one move later](538-first.md) lowers the upper argument to $4n-2$ and shows that the quadratic clock beats both linear prefixes from five. [Conditional Lean theorem](../OrdinalBridge/Bridge/AfterFirst.lean)
+539. [Three high frames in one copy](539-siblings.md) uses waiting siblings to encode three consecutive top constructors and generate the branch of a fourth. [Compiler](../hydra_siblings.py)
+540. [A taller leaf and the cost of moving a copy](540-context.md) separates reverse positive folding from forward projections and bounds successive sweeps. [Lean](../Church/Context540.lean)
+541. [How many waiting siblings, how many copies of a context?](541-compress.md) proves a comparison theorem sensitive to runs and visible indices, then two exact adaptive thresholds. [Lean](../Church/Pressure.lean)
+542. [A generator inside a generator](542-waiting.md) proves a recursive family of lower bounds directly from the 61-bit program. [Lean](../Church/WaitingLaunch.lean)
+543. [A fourth high leaf with nowhere to put a counter](543-fourth.md) moves the supply of copies up the tree and turns a copied parent into any requested number of terminals. [Lean](../Church/Stock.lean) · [Compiler](../hydra_fourth.py)
+544. [The copied parent restarts the calculation](544-restart.md) realizes the branch of a fifth constructor, proves the ordinal ceiling for every finite frame allowance and explains the remaining gap. [Lean](../Church/Restart.lean) · [Compiler](../hydra_fifth.py) · [Replay of 539–545](539-replay.txt)
+545. [A taller leaf must come last](545-last.md) rules out grouping taller siblings before the first inverse Church repetition and isolates a necessary configuration for a mixed escape. [Lean](../Church/LastLeaf.lean)
 
 [Review the 61- and 82-bit witnesses](../REVIEW-61-82.md) · [Review both BBλ submissions](../SUBMISSIONS.md) · [83-bit note](../REVIEW-83.md) · [87-bit note](../REVIEW-87.md) · [Audit of the main results and proof transcripts](audit87/README.md)

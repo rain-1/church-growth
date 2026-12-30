@@ -66,4 +66,55 @@ lake env leanexport Church -- \
   Church.FiveMoves.witness \
   Church.FiveMoves.four \
   Church.FiveMoves.admissible \
+  Church.Waiting.generate \
+  Church.Waiting.Tape.edit \
+  Church.Waiting.realizes \
+  Church.Waiting.descend \
+  Church.Waiting.fill \
+  Church.Waiting.launch \
+  Church.Waiting.code \
+  Church.Waiting.hydra \
+  Church.Context540.limit \
+  Church.Context540.reverse_gain \
+  Church.Context540.reverse_zero \
+  Church.Context540.bound \
+  Church.Context540.witness \
+  Church.Context540.separation \
+  Church.Buchholz.Pressure.uniform_step \
+  Church.Buchholz.Pressure.F_strict \
+  Church.Buchholz.Pressure.plus_two_fits \
+  Church.Clusters.below \
+  Church.Clusters.closed \
+  Church.Clusters.first_branch \
+  Church.Clusters.prepared \
+  Church.Clusters.cofinal \
+  Church.Carry.shiftAt \
+  Church.Stock.one \
+  Church.Stock.tail \
+  Church.Stock.iterate \
+  Church.Fourth.closed \
+  Church.Fourth.member \
+  Church.Fourth.improves \
+  Church.Fourth.below \
+  Church.Fourth.branch_eq \
+  Church.Fourth.strict \
+  Church.Fourth.cofinal \
+  Church.Fifth.Allows.closed \
+  Church.Fifth.Allows.lt_ceiling \
+  Church.Fifth.ceiling_eq \
+  Church.Fifth.ceiling_strict \
+  Church.Fifth.ceiling_prepared \
+  Church.Fifth.ceiling_cofinal \
+  Church.Fifth.first_branch \
+  Church.Fifth.improves_branch \
+  Church.Fifth.improves \
+  Church.Restart.fire \
+  Church.Restart.restart \
+  Church.Restart.fourth_beats \
+  Church.Restart.beats \
+  Church.LastLeaf.last \
+  Church.LastLeaf.single \
+  Church.LastLeaf.inverse \
+  Church.LastLeaf.bounded \
+  Church.LastLeaf.exception \
   | lake env nanoda_bin nanoda.json

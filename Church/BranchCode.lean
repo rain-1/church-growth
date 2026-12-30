@@ -44,17 +44,12 @@ private theorem inner (R x : Nat) :
 
 /-- A nonempty path for B_i[x] bounded by raw label i. The branch row
 agrees with B_i at this request, not necessarily at a later request. -/
-theorem branch_code {i x : Nat} (hi : 1 ≤ i) (hx : 2 ≤ x) :
+theorem exact_branch {i x : Nat} (hi : 1 ≤ i) (hx : 2 ≤ x) :
     ∃ js : List Nat, js.length ≤ 5*(i+x)+2 ∧ js ≠ [] ∧ (∀ j ∈ js, 1 ≤ j ∧ j ≤ i) ∧
-      ∃ a : CountableOT, Code (i-1) a (ready 1 js) ∧ a.F x = (tower i).F x := by
+      Code (i-1) ((tower i).next x (by intro h; cases h)) (ready 1 js) := by
   let R := i-1
   have ir : i = R+1 := by unfold R; omega
   have nz : (tower i).val ≠ nil := by intro h; cases h
-  have lim : ∀ t, (tower i).val ≠ plusOne t := by
-    intro t h
-    have hv : view (tower i).val = .lim (collapse 0 R id) := rfl
-    rw [h, CountableOT.view_plusOne] at hv
-    contradiction
   let a := (tower i).next x nz
   have ea : a.val = D 0 (seed R id x) := rfl
   obtain ⟨ys, len, ok, enc⟩ := inner R x
@@ -77,7 +72,7 @@ theorem branch_code {i x : Nat} (hi : 1 ≤ i) (hx : 2 ≤ x) :
   have sh : Shape R 0 (seed R id x) xs j := .long (Nat.zero_le _) 0 (by
     simp [stairs, L] at e ⊢
     exact e.symm)
-  refine ⟨L ++ ys, ?_, ?_, ?_, a, ?_, ((tower i).F_limit nz lim x).symm⟩
+  refine ⟨L ++ ys, ?_, ?_, ?_, ?_⟩
   · rw [List.length_append]; omega
   · intro h
     have h' := Nat.le_trans hx (show x ≤ (L ++ ys).length by
@@ -90,9 +85,21 @@ theorem branch_code {i x : Nat} (hi : 1 ≤ i) (hx : 2 ≤ x) :
       omega
     · have h' := ok j h
       omega
-  · unfold Code
+  · change Code (i-1) a _
+    unfold Code
     rw [ea, e, List.append_assoc, List.singleton_append]
     refine ⟨_, put sh (enc _) (atom 1), ?_⟩
     cases xs <;> rfl
+
+theorem branch_code {i x : Nat} (hi : 1 ≤ i) (hx : 2 ≤ x) :
+    ∃ js : List Nat, js.length ≤ 5*(i+x)+2 ∧ js ≠ [] ∧ (∀ j ∈ js, 1 ≤ j ∧ j ≤ i) ∧
+      ∃ a : CountableOT, Code (i-1) a (ready 1 js) ∧ a.F x = (tower i).F x := by
+  obtain ⟨js, len, ne, good, code⟩ := exact_branch hi hx
+  have lim : ∀ t, (tower i).val ≠ plusOne t := by
+    intro t h
+    have hv : view (tower i).val = .lim (collapse 0 (i-1) id) := rfl
+    rw [h, CountableOT.view_plusOne] at hv
+    contradiction
+  exact ⟨js,len,ne,good,_,code,((tower i).F_limit (by intro h; cases h) lim x).symm⟩
 
 end Church.Dynamic

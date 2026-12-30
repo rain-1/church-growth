@@ -97,26 +97,33 @@ theorem grow_one (t : T) (l i : Nat) :
 
 /-- Use a mark two places ahead to push the stored copy one place down.
 The residual trees a, b and y, including all earlier children, survive intact. -/
-theorem shift (fan : Four n c) (hl : 0 < l) (hy : l ≤ root y)
-    (hq : l < root z) (hu : 0 < root u)
-    (keep : Basic n c (x ⊙ (atom (root z) ⊙ (z ⊙ b) ⊙ a)) u) (v : T) :
-    Basic n c (pad (x ⊙ (atom (root z) ⊙ (z ⊙ b) ⊙ a)) ⊙ y ⊙ v)
-      (pad (grow u l (c + 1) ⊙ (z ⊙ b)) ⊙ a ⊙ y ⊙ v) := by
-  let t := S ⊙ (x ⊙ (atom (root z) ⊙ (z ⊙ b) ⊙ a))
-  have p : Basic n c t (atom (l+1) ⊙ (z ⊙ b) ⊙ a) :=
+theorem shiftAt {j : Nat} (fan : Four n c) (hl : 0 < l) (hy : l ≤ root y)
+    (hq : l < j) (hu : 0 < root u)
+    (keep : Basic n c (x ⊙ (atom j ⊙ b ⊙ a)) u) (v : T) :
+    Basic n c (pad (x ⊙ (atom j ⊙ b ⊙ a)) ⊙ y ⊙ v)
+      (pad (grow u l (c + 1) ⊙ b) ⊙ a ⊙ y ⊙ v) := by
+  let t := S ⊙ (x ⊙ (atom j ⊙ b ⊙ a))
+  have p : Basic n c t (atom (l+1) ⊙ b ⊙ a) :=
     .trans (.erase _ _) (.trans (.erase _ _) (.both (.both (.lower hq) (.refl _)) (.refl _)))
   have q : Basic n c (t ⊙ y) (S ⊙ u ⊙ y) := (keep.right S).left y
   refine .trans (fan t y v) ?_
   refine .trans ((Basic.fewer (n:=n) (c:=c) t y (show 2 ≤ 4 by decide)).left v) ?_
   refine .trans ((p.both q).left v) ?_
-  refine .trans ((Basic.pos l (z ⊙ b) a (S ⊙ u ⊙ y)).left v) ?_
+  refine .trans ((Basic.pos l b a (S ⊙ u ⊙ y)).left v) ?_
   have h : Basic n c (S ⊙ u ⊙ y) (grow (S ⊙ u) l 1) :=
     .both (.refl _) (toRoot _ hy)
   have g := h.growBoth (Nat.le_refl l) c
   change Basic n c _ (grow (S ⊙ u ⊙ atom l) l c) at g
   rw [grow_one] at g
   refine .trans ((((g.left _).left _).both (.erase _ _)).left v) ?_
-  exact ((bubble fan hl hu (c+1) (z ⊙ b) a).left y).left v
+  exact ((bubble fan hl hu (c+1) b a).left y).left v
+
+theorem shift (fan : Four n c) (hl : 0 < l) (hy : l ≤ root y)
+    (hq : l < root z) (hu : 0 < root u)
+    (keep : Basic n c (x ⊙ (atom (root z) ⊙ (z ⊙ b) ⊙ a)) u) (v : T) :
+    Basic n c (pad (x ⊙ (atom (root z) ⊙ (z ⊙ b) ⊙ a)) ⊙ y ⊙ v)
+      (pad (grow u l (c + 1) ⊙ (z ⊙ b)) ⊙ a ⊙ y ⊙ v) :=
+  shiftAt fan hl hy hq hu keep v
 
 /-- Each shift after the first contributes c+2 unary nodes. -/
 theorem carry (fan : Four n c) (hl : 0 < l) (hy : l ≤ root y)

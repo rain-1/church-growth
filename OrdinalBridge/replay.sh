@@ -139,4 +139,15 @@ lake env leanexport Bridge -- \
   Bridge.Reset.threshold \
   Bridge.AfterFirst.initial \
   Bridge.AfterFirst.ceiling \
+  Bridge.SiblingPressure.shape \
+  Bridge.SiblingPressure.hit \
+  Bridge.SiblingPressure.one_less \
+  Bridge.SiblingPressure.ceiling \
+  Bridge.SiblingPressure.threshold \
+  Bridge.ContextPressure.shape \
+  Bridge.ContextPressure.hit \
+  Bridge.ContextPressure.one_less \
+  Bridge.ContextPressure.ceiling \
+  Bridge.ContextPressure.threshold \
+  Bridge.ContextPressure.nodes_eq \
   | lake env nanoda_bin ../nanoda.json

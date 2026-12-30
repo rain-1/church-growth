@@ -184,3 +184,105 @@ open Church
 #print axioms Church.FiveMoves.four
 #check Church.FiveMoves.admissible
 #print axioms Church.FiveMoves.admissible
+#check Church.Waiting.generate
+#print axioms Church.Waiting.generate
+#check Church.Waiting.Tape.edit
+#print axioms Church.Waiting.Tape.edit
+#check Church.Waiting.realizes
+#print axioms Church.Waiting.realizes
+#check Church.Waiting.descend
+#print axioms Church.Waiting.descend
+#check Church.Waiting.fill
+#print axioms Church.Waiting.fill
+#check Church.Waiting.launch
+#print axioms Church.Waiting.launch
+#check Church.Waiting.code
+#print axioms Church.Waiting.code
+#check Church.Waiting.hydra
+#print axioms Church.Waiting.hydra
+#check Church.Context540.limit
+#print axioms Church.Context540.limit
+#check Church.Context540.reverse_gain
+#print axioms Church.Context540.reverse_gain
+#check Church.Context540.reverse_zero
+#print axioms Church.Context540.reverse_zero
+#check Church.Context540.bound
+#print axioms Church.Context540.bound
+#check Church.Context540.witness
+#print axioms Church.Context540.witness
+#check Church.Context540.separation
+#print axioms Church.Context540.separation
+#check Church.Buchholz.Pressure.uniform_step
+#print axioms Church.Buchholz.Pressure.uniform_step
+#check Church.Buchholz.Pressure.F_strict
+#print axioms Church.Buchholz.Pressure.F_strict
+#check Church.Buchholz.Pressure.plus_two_fits
+#print axioms Church.Buchholz.Pressure.plus_two_fits
+#check Church.Clusters.below
+#print axioms Church.Clusters.below
+#check Church.Clusters.closed
+#print axioms Church.Clusters.closed
+#check Church.Clusters.first_branch
+#print axioms Church.Clusters.first_branch
+#check Church.Clusters.prepared
+#print axioms Church.Clusters.prepared
+#check Church.Clusters.cofinal
+#print axioms Church.Clusters.cofinal
+#check Church.Carry.shiftAt
+#print axioms Church.Carry.shiftAt
+#check Church.Stock.one
+#print axioms Church.Stock.one
+#check Church.Stock.tail
+#print axioms Church.Stock.tail
+#check Church.Stock.iterate
+#print axioms Church.Stock.iterate
+#check Church.Fourth.closed
+#print axioms Church.Fourth.closed
+#check Church.Fourth.member
+#print axioms Church.Fourth.member
+#check Church.Fourth.improves
+#print axioms Church.Fourth.improves
+#check Church.Fourth.below
+#print axioms Church.Fourth.below
+#check Church.Fourth.branch_eq
+#print axioms Church.Fourth.branch_eq
+#check Church.Fourth.strict
+#print axioms Church.Fourth.strict
+#check Church.Fourth.cofinal
+#print axioms Church.Fourth.cofinal
+#check Church.Fifth.Allows.closed
+#print axioms Church.Fifth.Allows.closed
+#check Church.Fifth.Allows.lt_ceiling
+#print axioms Church.Fifth.Allows.lt_ceiling
+#check Church.Fifth.ceiling_eq
+#print axioms Church.Fifth.ceiling_eq
+#check Church.Fifth.ceiling_strict
+#print axioms Church.Fifth.ceiling_strict
+#check Church.Fifth.ceiling_prepared
+#print axioms Church.Fifth.ceiling_prepared
+#check Church.Fifth.ceiling_cofinal
+#print axioms Church.Fifth.ceiling_cofinal
+#check Church.Fifth.first_branch
+#print axioms Church.Fifth.first_branch
+#check Church.Fifth.improves_branch
+#print axioms Church.Fifth.improves_branch
+#check Church.Fifth.improves
+#print axioms Church.Fifth.improves
+#check Church.Restart.fire
+#print axioms Church.Restart.fire
+#check Church.Restart.restart
+#print axioms Church.Restart.restart
+#check Church.Restart.fourth_beats
+#print axioms Church.Restart.fourth_beats
+#check Church.Restart.beats
+#print axioms Church.Restart.beats
+#check Church.LastLeaf.last
+#print axioms Church.LastLeaf.last
+#check Church.LastLeaf.single
+#print axioms Church.LastLeaf.single
+#check Church.LastLeaf.inverse
+#print axioms Church.LastLeaf.inverse
+#check Church.LastLeaf.bounded
+#print axioms Church.LastLeaf.bounded
+#check Church.LastLeaf.exception
+#print axioms Church.LastLeaf.exception

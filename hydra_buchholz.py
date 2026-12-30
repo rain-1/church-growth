@@ -172,6 +172,34 @@ class Proof:
             self.fan(j+1, k+2)
             self.trim(j-1, append(frames[j-1], *((ready,)*k), S, S))
 
+    def shift(self, fs, d, marked, stock, outer=None):
+        """Move a stored subtree down a marked path (reports 353, 543)."""
+        low, m = fs[0][0], len(fs)-1
+        payload = None
+        for j in range(m):
+            parent = fs[j-1] if j else (outer or (low, ()))
+            i = d+j
+            self.fan(i+1, 2)
+            stored = stock if not j else (low, (payload,))
+            working = append(fs[j], marked[j+1])
+            self.trim(i-1, append(parent, append(stored, S), working))
+            self.raw(i+2)
+            # The third ancestor supplied the stored sibling. Discard
+            # its other branches and bring a disposable back up the links.
+            prefix = fs[j+1]
+            if j+1 < m:
+                prefix = append(prefix, marked[j+2])
+            packet = chain(low, self.c+1, append(stored, S))
+            self.trim(i-1, append(parent, append(fs[j], append(prefix, packet))))
+            payload = stored
+            for r in reversed(range(self.c+2)):
+                self.fan(i+3+r, 3)
+                if r:
+                    payload = low, (payload,)
+                    self.trim(i+1+r, append(payload, S))
+                else:
+                    self.trim(i+1, append(prefix, payload, S, S))
+
     def carry(self, frames, d, m, x):
         """Nonempty path. Shift a stored copy one frame at a time."""
         fs = frames[d:d+m+1]
@@ -190,30 +218,7 @@ class Proof:
                 child = marked[j+1]
                 marked[j] = append(fs[j], child, hs.leaf(child[0]))
                 self.trim(d+j, append(marked[j], S, S))
-            payload = None
-            for j in range(m):
-                parent = fs[j-1] if j else (low, ())
-                i = d+j
-                self.fan(i+1, 2)
-                stored = marked[0] if not j else (low, (payload,))
-                working = append(fs[j], marked[j+1])
-                self.trim(i-1, append(parent, append(stored, S), working))
-                self.raw(i+2)
-                # The third ancestor supplied the stored sibling. Discard
-                # its other branches and bring a disposable back up the links.
-                prefix = fs[j+1]
-                if j+1 < m:
-                    prefix = append(prefix, marked[j+2])
-                packet = chain(low, self.c+1, append(stored, S))
-                self.trim(i-1, append(parent, append(fs[j], append(prefix, packet))))
-                payload = stored
-                for r in reversed(range(self.c+2)):
-                    self.fan(i+3+r, 3)
-                    if r:
-                        payload = low, (payload,)
-                        self.trim(i+1+r, append(payload, S))
-                    else:
-                        self.trim(i+1, append(prefix, payload, S, S))
+            self.shift(fs, d, marked, marked[0])
             width = m*(self.c+2)
             fresh = spine(fs, (p, (S,)*(left+2)))
             self.trim(d, spine(fs, chain(low, width-1, fresh)))
