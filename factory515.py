@@ -23,9 +23,12 @@ class Stop(Exception):
     pass
 
 
-def search(f, budget=2000, *, factories=True, recursive=True, higher=True):
+def search(f, budget=2000, *, factories=True, recursive=True, higher=True, data_only=False):
     """Check a closed source on every Church input of index at least four."""
     goals = BASE_GOALS + EXTRA_GOALS if higher else BASE_GOALS
+    if data_only:
+        # Report 597. Each unbounded loop carries word data, never a map.
+        goals = (N, P, W)
 
     def tick():
         nonlocal budget
@@ -119,7 +122,7 @@ def search(f, budget=2000, *, factories=True, recursive=True, higher=True):
             if v[0] == "abs":
                 _, body, e = v
                 return program(body, e) in (P, goal)
-        if goal in ARROWS:
+        if goal in ARROWS and not data_only:
             x, y = ARROWS[goal]
             return fits(act(v, x), y)
         return False
@@ -142,7 +145,7 @@ def search(f, budget=2000, *, factories=True, recursive=True, higher=True):
             return y if fits(b, x) else U
         if a in (P, W) and fits(b, W):
             return W
-        if (a in (P, W) and fits(b, S)) or (a == S and fits(b, W)):
+        if not data_only and ((a in (P, W) and fits(b, S)) or (a == S and fits(b, W))):
             return S
         if a[0] == "power":
             step = a[1]
@@ -157,7 +160,7 @@ def search(f, budget=2000, *, factories=True, recursive=True, higher=True):
     try:
         v = act(run(f, ()), N)
         for i in range(5):
-            if fits(v, S):
+            if fits(v, W if data_only else S):
                 return True
             if i < 4:
                 v = act(v, N)

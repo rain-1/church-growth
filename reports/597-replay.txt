@@ -1,0 +1,49 @@
+counts35 19 match method count
+screen35 17197 match rank program rep
+bounds35 17197 match rank program bound
+rivals35 208 match rank program bound
+extra35 150 match rank program bound
+frontier35 128 match program bound
+5465290 20
+5466604 hand argument
+5467527 1356
+5467556 55
+5467567 16
+5467716 24
+5468343 hand argument
+5534381 hand argument
+3997061 orbit capture  [0, 'miss', 'miss', 'wh-diverge', 'miss', 'miss', 'wh-diverge']
+4593776 lazy  ['miss', 1, 'miss', 'miss', 'wh-diverge', 'wh-diverge', 'wh-diverge']
+5031454 flow lazy  [0, 'miss', 'nf-diverge', 'nf-diverge', 'nf-diverge', 'nf-diverge', 'nf-diverge']
+5037222 alternate demand flow capture force lazy  [0, 'miss', 'wh-diverge', 'wh-diverge', 'wh-diverge', 'wh-diverge', 'wh-diverge']
+5048879 phase flow lazy  [0, 'miss', 'wh-diverge', 'wh-diverge', 'wh-diverge', 'wh-diverge', 'wh-diverge']
+5199322 diagonal-wh-3 ['miss', 'miss', 'miss', 'wh-diverge', 'wh-diverge', 'wh-diverge', 'wh-diverge']
+Source, normal form and diagonal checks passed.
+37.17253322 0001011000010110100000010110110111010, 130 open beta identities
+family sizes {37: 1, 41: 3, 45: 9, 49: 28, 53: 90}
+36 7203459 ['miss', 'diverge', 'miss', 'miss', 'miss', 'numeral']
+37 13850570 ['miss', 'miss', 'miss', 'numeral', 'miss', 'numeral']
+2401 height cells verified at three multiplicities
+.........................
+----------------------------------------------------------------------
+Ran 25 tests in 1.333s
+
+OK
+3873843 diverge diverge 2D-2D
+3873848 I diverge 2D-2D
+3875528 diverge diverge 2D-2D
+3876138 diverge diverge 2D-2D
+3876242 diverge diverge 2D-2D
+3876465 I diverge 2D-2D
+3877135 diverge diverge 2D-2D
+7493375 - - [None, None, None] None
+9606351 n - [0, None, 2] None
+11588780 ((n^n)^n) - [None, None, 16] None
+11882656 ((n^n)^n) - [None, None, 16] None
+12043808 (n^n) - [None, None, 4] None
+12056422 (n^n) - [None, None, 4] None
+13069204 (n^(n^n)) - [0, None, 16] None
+17334519 (n^(n^n)) - [0, None, 16] None
+{'bits': 35, 'entering': 21, 'older16': 17, 'upgraded': 17, 'below_L': 21, 'above_B': 0, 'above_D': 0, 'computable_only': 0, 'unknown': 0, 'open_comparisons': 0}
+{'bits': 36, 'entering': 214, 'older16': 178, 'upgraded': 154, 'below_L': 170, 'above_B': 0, 'above_D': 0, 'computable_only': 10, 'unknown': 34, 'open_comparisons': 44}
+{'bits': 37, 'entering': 464, 'older16': 356, 'upgraded': 304, 'below_L': 332, 'above_B': 1, 'above_D': 1, 'computable_only': 27, 'unknown': 103, 'open_comparisons': 130}

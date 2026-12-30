@@ -1,5 +1,7 @@
 # 488. Do the champions pass through a cubic before ω^ω?
 
+> **Update.** [Note 597](597-frontier.md) extends the unrestricted championship through 35 bits, raises the next lower bounds and gives the current queues for 36 and 37. The counts below describe the earlier pass.
+
 > **Scope correction.** [The strict championship audit](267-record-race.md) establishes R as the unique eventual winner among strict programs through 41 bits. The open 41-bit question below applies to the more permissive races. [The overview](529-state.md) separates these results.
 
 **In the strict race they skip even the quadratic.** The 39-bit champion also wins through 40. Its output at n lies between two consecutive rows with indices $\omega+n-1$ and $\omega+n$. Then one 41-bit program already outruns **every** fixed polynomial in ω. There are exactly four minimum lengths for beating the infinitely many nonconstant polynomial targets.

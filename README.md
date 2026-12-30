@@ -2,6 +2,10 @@
 
 **[Start here · The state of Church Growth](reports/529-state.md)** · [Interactive comparison (download HTML)](https://github.com/rain-1/church-growth/raw/refs/heads/main/growth-map.html) · [Growth tables](reports/529-state.md#a-map-of-fast-growth) · [Champions](reports/529-state.md#which-programs-win) · [What remains open](reports/529-state.md#research-priorities)
 
+**[The first two places through 35 bits](reports/597-frontier.md)** · D wins unrestricted among 13,177,198 sources. B wins among total programs. [A 37-bit total program that beats B](reports/596-pairs.md) · [A three-step cycle with divergence on one residue](reports/598-wheel.md) · [174 open comparisons at 36–37 bits](results/round597/open.csv) · [Replay](reports/597-replay.txt)
+
+**[All 21 final candidates at 35 bits](results/round597/profiles35.csv)** · [Forced copies](reports/593-self.md) · [Returns with growing exponents](reports/594-fix.md) · [The binary tree that earns nothing](reports/595-iterate.md) · [Which proofs transferred?](reports/597-frontier.md#which-certificates-give-quantitative-information)
+
 **[Two kinds of universality in 90 bits](reports/530-enumerators.md)** · [Eight constructions compared](reports/530-enumerators.md#which-construction-to-use) · [One address bit per program bit, after a fixed cost](reports/592-overhead.md) · [Checks](enumerators530.py) · [Replay](reports/530-replay.txt)
 
 **[Swap two arguments to simulate every Church program in 90 bits](reports/586-shortfold.md)** · [Why the original 90 bits cannot do this](reports/587-extension.md) · [Two independent normalization domains on the same inputs](reports/591-duet.md) · [Compiler](short586.py) · [Joint compiler](duet591.py) · [Replay](reports/587-replay.txt)

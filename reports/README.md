@@ -1,5 +1,9 @@
 # Research notebook
 
+**[The first two places through 35 bits](597-frontier.md)** · D wins unrestricted among 13,177,198 sources. B wins among total programs. [A 37-bit total program that beats B](596-pairs.md) · [A three-step cycle with divergence on one residue](598-wheel.md) · [174 open comparisons at 36–37 bits](../results/round597/open.csv) · [Replay](597-replay.txt)
+
+**[All 21 final candidates at 35 bits](../results/round597/profiles35.csv)** · [Forced copies](593-self.md) · [Returns with growing exponents](594-fix.md) · [The binary tree that earns nothing](595-iterate.md) · [Which proofs transferred?](597-frontier.md#which-certificates-give-quantitative-information)
+
 **[Two kinds of universality in 90 bits](530-enumerators.md)** · [Eight constructions compared](530-enumerators.md#which-construction-to-use) · [One address bit per program bit, after a fixed cost](592-overhead.md) · [Checks](../enumerators530.py) · [Replay](530-replay.txt)
 
 **[Swap two arguments to simulate every Church program in 90 bits](586-shortfold.md)** · [Why the original 90 bits cannot do this](587-extension.md) · [Two independent normalization domains on the same inputs](591-duet.md) · [Compiler](../short586.py) · [Joint compiler](../duet591.py) · [Replay](587-replay.txt)
