@@ -139,6 +139,7 @@ int screen(int &s) {
 }
 }
 
+#ifndef WILD_LIBRARY
 int main(int argc,char **argv){
   init();
   if(argc!=4) return 1;
@@ -192,3 +193,4 @@ int main(int argc,char **argv){
   fputc('\n',stderr);
   return ferror(stdout)||ferror(stderr)?3:0;
 }
+#endif

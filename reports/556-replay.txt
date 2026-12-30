@@ -1,0 +1,119 @@
+python3 -B seed556.py
+77 00010101011000000001011110010111101100000001111000000101111010011101000101010
+delta 1 from 925 exits [-2]
+delta 0 from 37 exits [-3, -2, -1]
+delta -1 from 117 exits [0]
+n 20 ordinary jumps before and after the exception 35856 22
+n 32 ordinary jumps before and after the exception 90961176 37306
+n 64 ordinary jumps before and after the exception 193903158808018382 59961719590075
+n 128 ordinary jumps before and after the exception 1780233528951406438702000902289451565 484397399626828915426905223628953
+python3 -B fold557.py
+Shell overhead 45
+All 464143
+Operand 28419
+Operand, erasure 22138
+Operand, erasure, copy 18350
+All four 516
+Source lengths after all four {77: 62, 78: 148, 79: 306}
+Shapes of second action {'one push': 224, 'abstraction': 292}
+python3 -B basis558.py
+BLC   ordered pairs    active    +erase  +operand
+ 49               1         0        0         0
+ 50               0         0        0         0
+ 51               2         0        0         0
+ 52               2         0        0         0
+ 53               5         0        0         0
+ 54               4         0        0         0
+ 55              15         0        0         0
+ 56              16         0        0         0
+ 57              38         0        0         0
+ 58              48         0        0         0
+ 59             117         0        0         0
+ 60             156         0        0         0
+ 61             335         0        0         0
+ 62             500         0        0         0
+ 63           1,043         0        0         0
+ 64           1,612         0        0         0
+ 65           3,217         0        0         0
+ 66           5,260        24        0         0
+ 67          10,258         0        0         0
+ 68          17,220        48       24        12
+ 69          33,002       120      120        60
+ 70          56,968       408      120        60
+ 71         107,864       480      264       132
+ 72         189,514     1,776      840       460
+ 73         356,344     3,336    2,592     1,576
+ 74         635,486     8,264    5,136     3,104
+ 75       1,189,026    15,096   11,112     6,700
+ 76       2,144,078    38,928   25,112    15,500
+ 77       4,002,698    74,384   55,208    36,084
+ 78       7,280,930   167,448  119,712    79,616
+ 79      13,576,365   333,008  261,576   176,568
+All ordered pairs 29612124
+Tests 02 passed 643320
+Tests 04 passed 2921996
+Tests 08 passed 26948361
+Tests 10 passed 481816
+Tests 14 passed 319872
+Excluded for enumeration 29130308
+Distinct unordered pairs using x, excluding x alone. Normal = False
+Total 2646707
+Three necessary conditions 3842
+Also copy a dynamic variable 1088
+Distinct unordered pairs using x, excluding x alone. Normal = True
+Total 464143
+Three necessary conditions 1506
+Also copy a dynamic variable 516
+S from ambient numerals 2 through 12 checked
+python3 -B budget559.py
+76 {('static', 'wrapper'): 432}
+77 {('static', 'wrapper'): 3792}
+78 {('static', 'wrapper'): 9264}
+79 {('static', 'wrapper'): 15408, ('numeral', 'wrapper'): 288, ('numeral', 9): 96}
+All pairs passing the budget tests (ordered) {('static', 'wrapper'): 28896, ('numeral', 'wrapper'): 288, ('numeral', 9): 96}
+At equality with n and no wrapper: 96 syntactic pairs
+python3 -B supply560.py
+Basis producer 76 0000000001010111110000001010110110111001110000000100011100001111100110000010
+Leaves for K and S 2 407
+pbc 00000010 000010 88
+pcb 000000110 0000000110110 97
+bpc 00000010 0000110 88
+bcp 000000110 000000011110110 97
+cpb 0000001110 00000001101110 99
+cbp 0000001110 000000011101110 99
+S maker 0000000001010111110000001010110110111100111000000010001100000000101111111010011110000010
+Generic translation 1032 bits
+Step translation 403 bits
+0001000101010111001011001011000110010110000111000111001011001011000110010110000000110010110001100101100000001100010010110010110001100101100001110001110010110000111000000011001011001011000110010110000000110001000001000000101111001011110001000111100000001100000010111100001111100010010111100000001100010001011011001000000000101011111000000101011011011110011100000001000110000000010111111101001111000001010
+python3 -B sieve561.py results/choice561
+36 11148652 {'flow': 4}
+37 20414058 {'affine': 12, 'flow': 2}
+38 38071898 {'affine': 42}
+39 70125402 {'restricted': 12, 'affine': 30, 'flow': 4}
+Through 39 152937208
+40 130880047 {'restricted': 12, 'affine': 54, 'open': 131, 'flow': 284}
+41 242222714 {'open': 370, 'restricted': 39, 'affine': 114, 'flow': 453}
+Through 41 526039969
+python3 -B -m unittest -v test_choice561 test_wire551 test_fold552 test_universal496
+test_compile (test_choice561.Basis.test_compile) ... ok
+test_literal (test_choice561.Basis.test_literal) ... ok
+test_append (test_choice561.Sieve.test_append) ... ok
+test_archive (test_choice561.Sieve.test_archive) ... ok
+test_counterexamples (test_choice561.Sieve.test_counterexamples) ... ok
+test_real_enumerators (test_choice561.Sieve.test_real_enumerators) ... ok
+test_identity (test_wire551.Direct.test_identity) ... ok
+test_instructions (test_wire551.Direct.test_instructions) ... ok
+test_omega (test_wire551.Direct.test_omega) ... ok
+test_shapes (test_wire551.Direct.test_shapes) ... ok
+test_arithmetic (test_fold552.Enumerator.test_arithmetic) ... ok
+test_fold_and_selection (test_fold552.Enumerator.test_fold_and_selection) ... ok
+test_open_instructions (test_fold552.Enumerator.test_open_instructions) ... ok
+test_sizes (test_fold552.Enumerator.test_sizes) ... ok
+test_addresses (test_universal496.Fold.test_addresses) ... ok
+test_jot_selector (test_universal496.Fold.test_jot_selector) ... ok
+test_program (test_universal496.Fold.test_program) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 15.866s
+
+OK

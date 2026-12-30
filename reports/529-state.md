@@ -123,6 +123,8 @@ The hydras make the distinction between **size**, **growth** and **difficulty of
 
 ## Where computability ends
 
+**What can we fit below 80 bits?** A [76-bit program](560-supply.md) returns two combinators that suffice, by application alone, to construct any closed term. The compiler still supplies the application tree. A [77-bit attempt](556-seed.md) to do more diverges on every input from twenty. The [direct push method](559-budget.md) for a particular binary fold needs at least 80 bits even if the instructions have access to the numeral. The [unrestricted census](561-census.md) uses a separate necessary condition and puts the minimum for a single-input enumerator in **40–90**. Our weaker question about numerical records remains at **35–90**.
+
 Here are the short universal constructions, with their jobs separated. [The companion note](530-enumerators.md) gives the sources, external comparisons, proofs and checks.
 
 | Bits | What we can prove |
@@ -148,6 +150,7 @@ There is an unexpected limit on what the charts can say. [A 102-bit variant](530
 | Compare every pair of strict records | [Through 37](226-records38.md), all 5,305,195 sources placed. | Through 38, 9,688,096 of 9,688,712 placed. [616](../results/records38/frontier.csv) still need comparisons. The winner is known independently. |
 | Could a strict 42-bit program beat R? | Every established strict 42-bit source is eventually below R in [the audit](267-record-race.md). | **[Eight](../results/demand-pending.csv)** of the 25 unresolved sources lack a sufficient conditional ceiling. The others cannot change this championship. |
 | Which unrestricted records are largest? | [Through 34](302-census.md). D leads all 7,199,335 sources. | [The comparison pass](../results/round488/summary.csv) left 21, 214 and 464 at 35–37. These are historical counts. [Later work](490-raised.md) already settles one of those 37-bit entries. |
+| Can a single numeral select every closed term? | No [through 39](561-census.md) by exhaustive exclusion. Yes at [90](552-fold.md). | **40–90**. [131 and 370 candidates](../results/choice561/remaining.csv) remain for minimality at 40 and 41. |
 | Can a record beat every total computable function? | No through 34, by the unrestricted champion's computable upper bound. Yes at [90](551-wire.md) by construction. | **35–90** is the interval for the minimum. The exhaustive screen at 38–46 does not close any intervening size. |
 
 ### What the eleven-billion-program search actually bought
@@ -204,7 +207,7 @@ Their union covered 1,208. [A seventh argument](528-triangle.md) added four. Thi
 
 | Priority | Research question | What would count as progress? |
 |---|---|---|
-| **1. Shorten the universal source** | Can we go below [90 bits](552-fold.md)? | Synthesize pairs of open operations that build a basis and a reset. Check how the initial leaves select an address. Track the cost of addressing the identity alongside source length, using the [direct receiver](551-wire.md) as a baseline. |
+| **1. Shorten the universal source** | Can we go below [90 bits](552-fold.md)? | Try to assemble the [two outputs](560-supply.md) into a program using neighboring leaves. The [80-bit obstruction](559-budget.md) gives a reason to try an encoded continuation instead of direct pushes. Check how the initial leaves select an address. Track the cost of addressing the identity alongside source length, using the [direct receiver](551-wire.md) as a baseline. |
 | **2. Raise the lower bound** | Can a 35-bit record eventually beat every total computable function? | Start with the [21 saved comparisons](../results/round488/open.csv) at 35. Check coverage of every other branch before advancing the lower bound. Keep separate columns for a computable score bound, a decidable domain, and exclusion of enumeration alone. A proof of one need not settle the others. |
 | **3. Finish the next strict championship** | Does 42 bits change the winner? | For [each of the eight](../results/demand-pending.csv), find one failure, a conditional growth ceiling or an explicit competing recurrence. This could settle the winner while other strict verdicts remain open. |
 | **4. Explain the copying law** | Why does one more ancestor change the difficulty so sharply? | Try to generate [the specific branch required at input n](537-gap.md), tighten the 61-bit upper bound, compare the 61- and 68-bit programs at equal input, and attack the [76-bit open case](361-j.md) with its base fixed at two. A theorem in the arity and copy count would apply beyond all three. |

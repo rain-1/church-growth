@@ -2,6 +2,10 @@
 
 **[Start here · The state of Church Growth](reports/529-state.md)** · [Interactive comparison (download HTML)](https://github.com/rain-1/church-growth/raw/refs/heads/main/growth-map.html) · [Growth tables](reports/529-state.md#a-map-of-fast-growth) · [Champions](reports/529-state.md#which-programs-win) · [What remains open](reports/529-state.md#research-priorities)
 
+**[A 76-bit program that produces a complete basis](reports/560-supply.md)** · Apply its answers at zero and two to one another and you can express every closed term. Swapping two arguments breaks the construction. [The compiler](supply560.py) · [Why the direct fold needs 80 bits](reports/559-budget.md) · [A 77-bit divergence proof](reports/556-seed.md)
+
+**[A full enumerator needs at least 40 bits](reports/561-census.md)** · The search excluded 152,937,208 closed programs through 39 bits. [131 candidates at 40 and 370 at 41](results/choice561/remaining.csv) · [What the input supplies](reports/557-fold.md) · [The two-capture lemma](reports/558-basis.md) · [Replay](reports/556-replay.txt)
+
 **[A 90-bit universal lambda program](reports/551-wire.md)** · Our shortest enumerator. One Church numeral can select any closed term, including a diverger. A [new interval bound](reports/554-density.md) puts every fixed target within $6N^{13/24}$ inputs after every sufficiently large N. [How the decoder works](reports/552-fold.md) · [Compiler](wire551.py) · [Replay](reports/551-replay.txt)
 
 **[Four strict 45-bit programs](reports/553-clock.md)** · Self-application and feedback can trade the lead in any prescribed primitive recursive pattern, even on running maxima. [Which record eventually wins?](reports/555-complexity.md) · [Automatic comparison](clock553.py)

@@ -1,5 +1,7 @@
 # Research notebook
 
+**[A 76-bit basis producer](560-supply.md)** · Two answers generate all closed terms by application alone. [Why the direct compiler needs 80 bits](559-budget.md) · [Search through 41 bits](561-census.md) · [Compiler](../supply560.py) · [Replay](556-replay.txt)
+
 **[A 90-bit universal enumerator](551-wire.md)** · [The selector](552-fold.md) · [How often a chosen program returns](554-density.md) · [Address compiler](../wire551.py) · [Replay](551-replay.txt)
 
 **[Self-application or feedback?](553-clock.md)** · Four strict 45-bit functions and a rule for comparing whole families. [The complexity of eventually staying ahead](555-complexity.md)
@@ -584,5 +586,11 @@
 553. [The threshold where self-application beats feedback](553-clock.md) identifies four strict 45-bit programs and prescribes the eventual pattern of a record race. [Comparison algorithm](../clock553.py)
 554. [How often does every program come back?](554-density.md) proves a $6N^{13/24}$ interval bound, including arithmetic progressions. [Dictionary checks](../dense554.py)
 555. [How hard is it to decide which record eventually wins?](555-complexity.md) classifies strict and unrestricted comparisons, including a lower bound with isolated failures only. [Replay of 551–554](551-replay.txt)
+556. [A 77-bit candidate diverges from input twenty](556-seed.md) follows the argument stack to a repeating computation in its last few blocks. [Symbolic jumps](../seed556.py)
+557. [The one-variable operand test](557-fold.md) rules out three instructions for every length of word in the normal-action census. [Census](../fold557.py)
+558. [The two-capture lemma](558-basis.md) rules out a choice between earlier arguments, excluding over 29 million short fold programs. [Counter](../basis558.py)
+559. [Why the direct compiler needs at least 80 bits](559-budget.md) allows redexes, repeated placeholders and access to the Church input. [Budget check](../budget559.py)
+560. [A 76-bit program that produces its own combinatory basis](560-supply.md) uses just two different inputs. Exchanging two arguments changes which operations are possible. [Tree compiler](../supply560.py)
+561. [A Church-input enumerator needs at least 40 bits](561-census.md) excludes every closed source through 39 and leaves 501 candidates for minimality across 40 and 41. [Frontier](../results/choice561/remaining.csv) · [Replay of 556–561](556-replay.txt)
 
 [Review the 61- and 82-bit witnesses](../REVIEW-61-82.md) · [Review both BBλ submissions](../SUBMISSIONS.md) · [83-bit note](../REVIEW-83.md) · [87-bit note](../REVIEW-87.md) · [Audit of the main results and proof transcripts](audit87/README.md)
