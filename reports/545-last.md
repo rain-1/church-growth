@@ -6,6 +6,8 @@ Can we collect the taller leaves of [540](540-context.md#what-would-break-it) un
 
 Take $H=\lambda g a b y.y\,g\,g\,a\,b\,y$, $M=C_n$, $X_0=M$, $X_{j+1}=H X_j$. Start with $X_h M M M$ at $h\ge5$, $n\ge2$. The 61-bit program $P=\lambda m.m\,H\,m\,m\,m\,m$ has $h=n$ on input $M$. Our convention is ordinary full β-normalization without η. Here we study an overapproximation of projection edits on the tree, including operations that need not preserve an answer. The conclusions constrain this approach to lower bounds.
 
+**Follow-up.** [546](546-folds.md) reaches the exceptional siblings using unrestricted mixing of both inverse equations. The restricted results here still apply.
+
 ## The two equations
 
 The application $f\,a$ appends $f$ as the last child of $a$. A leaf of label $j$ denotes $X_j$. The two equations are

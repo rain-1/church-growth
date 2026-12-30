@@ -4,6 +4,8 @@
 
 The most useful part of the fourth leaf in [543](543-fourth.md) was the parent it copied. We turned that parent into zeros to count off a list of terminals. Its children were actually **intact copies of the very operation that made it**. Keep those children and one physical step can start the entire calculation again, five edges deeper.
 
+**Follow-up.** [549](549-seventh.md) makes two low positions act as high constructors and reaches the seventh row in this sequence. [550](550-crossover.md) compares it with the moving diagonal.
+
 ## Where we got to
 
 ~~~text

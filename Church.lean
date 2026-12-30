@@ -28,3 +28,6 @@ import Church.Fifth
 import Church.Stock
 import Church.Restart
 import Church.LastLeaf
+import Church.Fold546
+import Church.Skip
+import Church.Seventh

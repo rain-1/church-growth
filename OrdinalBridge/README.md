@@ -17,6 +17,8 @@ This is a Lake project inside [Church Growth](../README.md). It imports the pare
 
 [541. Counting waiting siblings and copied contexts](../reports/541-compress.md) uses the [index-sensitive comparison](../Church/Pressure.lean) to prove exact cutoffs after two more branch steps, in [SiblingPressure](Bridge/SiblingPressure.lean) and [ContextPressure](Bridge/ContextPressure.lean). [The new physical construction](../reports/544-restart.md) remains below those thresholds. [Replay](../reports/539-replay.txt)
 
+[548. How much depth can a table replace?](../reports/548-width.md) proves the joint constructor threshold for adaptive nested loops in [Width548](Bridge/Width548.lean). [550. Bachmann–Howard at five and a crossover at ten](../reports/550-crossover.md) applies it to the [seven-constructor row](../reports/549-seventh.md). [Crossover](Bridge/Crossover.lean) checks the numerical theorem for arbitrary row lengths, separately from the physical compiler. [Replay](../reports/546-replay.txt)
+
 ## Reproduce
 
 From the repository root with the pinned Lean toolchain available, run

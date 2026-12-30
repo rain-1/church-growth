@@ -117,4 +117,24 @@ lake env leanexport Church -- \
   Church.LastLeaf.inverse \
   Church.LastLeaf.bounded \
   Church.LastLeaf.exception \
+  Church.Fold546.comparison \
+  Church.Fold546.transfer \
+  Church.Fold546.relocate \
+  Church.Fold546.escape \
+  Church.Fold546.skip \
+  Church.Fold546.cross \
+  Church.Fold546.high \
+  Church.Skip.jump \
+  Church.Skip.bridge \
+  Church.Skip.period \
+  Church.Skip.generate \
+  Church.Skip.enter \
+  Church.Skip.substitute \
+  Church.LowEntry.one \
+  Church.LowEntry.iterate \
+  Church.Seventh.pair \
+  Church.Seventh.restart \
+  Church.Seventh.beats \
+  Church.LowEntry.short \
+  Church.Seventh.periodic \
   | lake env nanoda_bin nanoda.json

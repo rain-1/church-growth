@@ -92,8 +92,8 @@ def launch(n, zeros):
     return p
 
 
-def prepare(n, x, operand, proof, result):
-    """Build the same staircase and x+4 triggers for either use of the copy."""
+def prepare(n, x, operand, proof, result, *, first=None, count=None):
+    """Build the staircase. The final fan defaults to x+4 tagged triggers."""
     i = n-4
     a, r = hs.leaf(i+1), hs.leaf(i+2)
     before = hs.apply(generator(i), operand)
@@ -107,13 +107,13 @@ def prepare(n, x, operand, proof, result):
         d += 5
     frames, _ = sib.path(result, i)
     # Ready path with one high trigger. Propagate the request down.
-    trigger = append(frames[d], append(frames[d+1], r))
+    trigger = first or append(frames[d], append(frames[d+1], r))
     p.trim(1, h.spine(frames[1:d], append(trigger, S, S)))
     p.up(frames, d)
     _, root = h.focus(p.tree, 1)
     p.trim(1, (1, root[1][:-2]))
     for k in range(2, d+1):
-        p.fan(k+1, x+4)
+        p.fan(k+1, count if k == d and count is not None else x+4)
     return p, before, frames, d, trigger
 
 

@@ -286,3 +286,43 @@ open Church
 #print axioms Church.LastLeaf.bounded
 #check Church.LastLeaf.exception
 #print axioms Church.LastLeaf.exception
+#check Church.Fold546.comparison
+#print axioms Church.Fold546.comparison
+#check Church.Fold546.transfer
+#print axioms Church.Fold546.transfer
+#check Church.Fold546.relocate
+#print axioms Church.Fold546.relocate
+#check Church.Fold546.escape
+#print axioms Church.Fold546.escape
+#check Church.Fold546.skip
+#print axioms Church.Fold546.skip
+#check Church.Fold546.cross
+#print axioms Church.Fold546.cross
+#check Church.Fold546.high
+#print axioms Church.Fold546.high
+#check Church.Skip.jump
+#print axioms Church.Skip.jump
+#check Church.Skip.bridge
+#print axioms Church.Skip.bridge
+#check Church.Skip.period
+#print axioms Church.Skip.period
+#check Church.Skip.generate
+#print axioms Church.Skip.generate
+#check Church.Skip.enter
+#print axioms Church.Skip.enter
+#check Church.Skip.substitute
+#print axioms Church.Skip.substitute
+#check Church.LowEntry.one
+#print axioms Church.LowEntry.one
+#check Church.LowEntry.iterate
+#print axioms Church.LowEntry.iterate
+#check Church.Seventh.pair
+#print axioms Church.Seventh.pair
+#check Church.Seventh.restart
+#print axioms Church.Seventh.restart
+#check Church.Seventh.beats
+#print axioms Church.Seventh.beats
+#check Church.LowEntry.short
+#print axioms Church.LowEntry.short
+#check Church.Seventh.periodic
+#print axioms Church.Seventh.periodic

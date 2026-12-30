@@ -1,5 +1,7 @@
 # Research notebook
 
+**[Two low positions can store two high constructors](549-seventh.md)** · The 61-bit hydra reaches a seventh nested constructor. [Bachmann–Howard at five and the exact crossover](550-crossover.md) · [Escaping the old depth bound](546-folds.md) · [Repeated crossings](547-skip.md) · [Limits of adaptive loops](548-width.md) · [Replay](546-replay.txt)
+
 **[The copied parent restarts the calculation](544-restart.md)** · Five nested constructors for the 61-bit hydra. [Three high frames](539-siblings.md) · [A taller leaf](540-context.md) · [Why it must come last](545-last.md) · [Two exact cutoffs](541-compress.md) · [A nested generator checked from the source](542-waiting.md) · [The fourth leaf](543-fourth.md) · [Replay](539-replay.txt)
 
 **[One fewer branch](537-gap.md)** · How far can the 61-bit hydra get by making more calls? [Bachmann–Howard at six](533-branch.md) · [Upper bound](538-first.md) · [Path obstruction](535-obstruction.md) · [Five moves](536-five.md) · [Lean transcript and checks](533-replay.txt)
@@ -568,5 +570,10 @@
 543. [A fourth high leaf with nowhere to put a counter](543-fourth.md) moves the supply of copies up the tree and turns a copied parent into any requested number of terminals. [Lean](../Church/Stock.lean) · [Compiler](../hydra_fourth.py)
 544. [The copied parent restarts the calculation](544-restart.md) realizes the branch of a fifth constructor, proves the ordinal ceiling for every finite frame allowance and explains the remaining gap. [Lean](../Church/Restart.lean) · [Compiler](../hydra_fifth.py) · [Replay of 539–545](539-replay.txt)
 545. [A taller leaf must come last](545-last.md) rules out grouping taller siblings before the first inverse Church repetition and isolates a necessary configuration for a mixed escape. [Lean](../Church/LastLeaf.lean)
+546. [The forbidden siblings are reachable](546-folds.md) characterizes the combination of both inverse equations and moves a high internal node through the old depth barrier. [Lean](../Church/Fold546.lean)
+547. [Reopen the path after a pair of low positions](547-skip.md) regenerates a marked continuation from a second copy, across arbitrarily many periods as the budget grows. [Lean](../Church/Skip.lean)
+548. [How much depth can a table replace?](548-width.md) gives joint minimum requirements on a single primitive even for adaptively nested loops. [Lean](../OrdinalBridge/Bridge/Width548.lean)
+549. [Two low positions can store two high constructors](549-seventh.md) encodes six consecutive high frames and realizes the first branch of a seventh. [Transfer](../Church/LowEntry.lean) · [Restart and periodic paths](../Church/Seventh.lean) · [Compiler](../hydra_seventh.py)
+550. [Bachmann–Howard at five and a crossover at ten](550-crossover.md) proves the exact threshold for an iterated family of rows and separates that threshold from the open same-input question. [Lean](../OrdinalBridge/Bridge/Crossover.lean) · [Replay of 546–550](546-replay.txt)
 
 [Review the 61- and 82-bit witnesses](../REVIEW-61-82.md) · [Review both BBλ submissions](../SUBMISSIONS.md) · [83-bit note](../REVIEW-83.md) · [87-bit note](../REVIEW-87.md) · [Audit of the main results and proof transcripts](audit87/README.md)

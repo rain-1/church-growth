@@ -1,0 +1,265 @@
+leanprover/lean4:v4.37.1
+
+$ python3 -BOu hydra_seventh.py
+5 2 ['repeat top', 'top 6', 'repeat top', 'top 6'] {'fan': 683, 'raw': 28, 'trim': 498}
+5 5 ['repeat top', 'top 6', 'repeat top', 'top 6'] {'fan': 1442, 'raw': 58, 'trim': 1062}
+6 2 ['repeat top', 'top 6', 'repeat top', 'top 6'] {'fan': 738, 'raw': 30, 'trim': 529}
+6 6 ['repeat top', 'top 6', 'repeat top', 'top 6'] {'fan': 1750, 'raw': 70, 'trim': 1281}
+7 2 ['repeat top', 'top 6', 'repeat top', 'top 6'] {'fan': 793, 'raw': 32, 'trim': 560}
+7 7 ['repeat top', 'top 6', 'repeat top', 'top 6'] {'fan': 2058, 'raw': 82, 'trim': 1500}
+8 2 ['repeat top', 'top 6', 'repeat top', 'top 6'] {'fan': 848, 'raw': 34, 'trim': 591}
+8 8 ['repeat top', 'top 6', 'repeat top', 'top 6'] {'fan': 2366, 'raw': 94, 'trim': 1719}
+12 2 ['repeat top', 'top 6', 'repeat top', 'top 6'] {'fan': 1068, 'raw': 42, 'trim': 715}
+12 12 ['repeat top', 'top 6', 'repeat top', 'top 6'] {'fan': 3598, 'raw': 142, 'trim': 2595}
+982 minimum-width branch checks {'successor': 200, 'repeat': 338, 'carry': 208, 'top 1': 108, 'repeat top': 58, 'carry through top': 50, 'top 2': 14, 'top 3': 4, 'top 4': 2}
+top 1 with waiting siblings {'trim': 27, 'fan': 31, 'raw': 2}
+top 2 with waiting siblings {'trim': 29, 'fan': 33, 'raw': 2}
+top 3 with waiting siblings {'trim': 31, 'fan': 35, 'raw': 3}
+top 4 with waiting siblings {'trim': 66, 'fan': 64, 'raw': 5}
+top 5 with waiting siblings {'trim': 91, 'fan': 87, 'raw': 7}
+top 6 with waiting siblings {'trim': 116, 'fan': 110, 'raw': 9}
+single-node terminal carry through top {'trim': 423, 'fan': 387, 'raw': 34}
+
+$ python3 -BOu hydra_fifth.py
+5 2 ['repeat top', 'top 4', 'repeat top', 'top 4'] {'fan': 477, 'raw': 21, 'trim': 360}
+5 5 ['repeat top', 'top 4', 'repeat top', 'top 4'] {'fan': 990, 'raw': 42, 'trim': 756}
+6 2 ['repeat top', 'top 4', 'repeat top', 'top 4'] {'fan': 532, 'raw': 23, 'trim': 391}
+6 6 ['repeat top', 'top 4', 'repeat top', 'top 4'] {'fan': 1216, 'raw': 51, 'trim': 919}
+7 2 ['repeat top', 'top 4', 'repeat top', 'top 4'] {'fan': 587, 'raw': 25, 'trim': 422}
+7 7 ['repeat top', 'top 4', 'repeat top', 'top 4'] {'fan': 1442, 'raw': 60, 'trim': 1082}
+8 2 ['repeat top', 'top 4', 'repeat top', 'top 4'] {'fan': 642, 'raw': 27, 'trim': 453}
+8 8 ['repeat top', 'top 4', 'repeat top', 'top 4'] {'fan': 1668, 'raw': 69, 'trim': 1245}
+12 2 ['repeat top', 'top 4', 'repeat top', 'top 4'] {'fan': 862, 'raw': 35, 'trim': 577}
+12 12 ['repeat top', 'top 4', 'repeat top', 'top 4'] {'fan': 2572, 'raw': 105, 'trim': 1897}
+982 branches at minimum width {'successor': 200, 'repeat': 338, 'carry': 208, 'top 1': 108, 'repeat top': 58, 'carry through top': 50, 'top 2': 14, 'top 3': 4, 'top 4': 2}
+top 3 with waiting siblings {'trim': 69, 'fan': 69, 'raw': 5}
+top 4 with waiting siblings {'trim': 94, 'fan': 92, 'raw': 7}
+top 5 with waiting siblings {'trim': 119, 'fan': 115, 'raw': 9}
+top 8 with waiting siblings {'trim': 194, 'fan': 184, 'raw': 15}
+top 12 with waiting siblings {'trim': 294, 'fan': 276, 'raw': 23}
+single-node terminal carry through top {'trim': 349, 'fan': 319, 'raw': 28}
+
+$ python3 -BOu hydra_fourth.py
+5 2 ['top 4', 'repeat top', 'top 4'] {'fan': 358, 'raw': 24, 'trim': 294}
+5 5 ['top 4', 'repeat top', 'top 4'] {'fan': 736, 'raw': 48, 'trim': 618}
+6 2 ['top 4', 'repeat top', 'top 4'] {'fan': 403, 'raw': 26, 'trim': 320}
+6 6 ['top 4', 'repeat top', 'top 4'] {'fan': 907, 'raw': 58, 'trim': 752}
+7 2 ['top 4', 'repeat top', 'top 4'] {'fan': 448, 'raw': 28, 'trim': 346}
+7 7 ['top 4', 'repeat top', 'top 4'] {'fan': 1078, 'raw': 68, 'trim': 886}
+8 2 ['top 4', 'repeat top', 'top 4'] {'fan': 493, 'raw': 30, 'trim': 372}
+8 8 ['top 4', 'repeat top', 'top 4'] {'fan': 1249, 'raw': 78, 'trim': 1020}
+12 2 ['top 4', 'repeat top', 'top 4'] {'fan': 673, 'raw': 38, 'trim': 476}
+12 12 ['top 4', 'repeat top', 'top 4'] {'fan': 1933, 'raw': 118, 'trim': 1556}
+Three rejections passed
+
+$ python3 -BOu hydra_siblings.py
+n=5 x=2 branch={'fan': 25, 'raw': 5, 'trim': 25} ['repeat top', 'top 3', 'repeat top'] total={'fan': 185, 'raw': 7, 'trim': 123}
+n=5 x=5 branch={'fan': 40, 'raw': 8, 'trim': 40} ['repeat top', 'top 3', 'repeat top'] total={'fan': 335, 'raw': 13, 'trim': 219}
+n=6 x=2 branch={'fan': 30, 'raw': 6, 'trim': 30} ['repeat top', 'top 3', 'repeat top'] total={'fan': 220, 'raw': 8, 'trim': 143}
+n=6 x=6 branch={'fan': 50, 'raw': 10, 'trim': 50} ['repeat top', 'top 3', 'repeat top'] total={'fan': 420, 'raw': 16, 'trim': 271}
+n=7 x=2 branch={'fan': 35, 'raw': 7, 'trim': 35} ['repeat top', 'top 3', 'repeat top'] total={'fan': 255, 'raw': 9, 'trim': 163}
+n=7 x=7 branch={'fan': 60, 'raw': 12, 'trim': 60} ['repeat top', 'top 3', 'repeat top'] total={'fan': 505, 'raw': 19, 'trim': 323}
+n=8 x=2 branch={'fan': 40, 'raw': 8, 'trim': 40} ['repeat top', 'top 3', 'repeat top'] total={'fan': 290, 'raw': 10, 'trim': 183}
+n=8 x=8 branch={'fan': 70, 'raw': 14, 'trim': 70} ['repeat top', 'top 3', 'repeat top'] total={'fan': 590, 'raw': 22, 'trim': 375}
+n=12 x=2 branch={'fan': 60, 'raw': 12, 'trim': 60} ['repeat top', 'top 3', 'repeat top'] total={'fan': 430, 'raw': 14, 'trim': 263}
+n=12 x=12 branch={'fan': 110, 'raw': 22, 'trim': 110} ['repeat top', 'top 3', 'repeat top'] total={'fan': 930, 'raw': 34, 'trim': 583}
+490 source terms, 980 branches: {'successor': 200, 'repeat': 338, 'carry': 208, 'top 1': 108, 'repeat top': 58, 'carry through top': 50, 'top 2': 14, 'top 3': 4}
+Three nested tops with waiting siblings: ['carry through top', 'repeat top', 'carry through top'] {'trim': 602, 'fan': 761, 'raw': 32}
+Three rejections passed
+
+$ python3 -BOu hydra_branch.py
+n=5  launch {'raw': 4, 'trim': 4, 'fan': 2}
+  B_1[2]  k=4  {'fan': 18, 'raw': 4, 'trim': 22}
+  B_1[5]  k=7  {'fan': 33, 'raw': 7, 'trim': 40}
+  B_1[6]  k=8  {'fan': 38, 'raw': 8, 'trim': 46}
+n=6  launch {'raw': 4, 'trim': 4, 'fan': 2}
+  B_2[2]  k=5  {'fan': 23, 'raw': 5, 'trim': 28}
+  B_2[6]  k=9  {'fan': 43, 'raw': 9, 'trim': 52}
+  B_2[7]  k=10  {'fan': 48, 'raw': 10, 'trim': 58}
+n=7  launch {'raw': 4, 'trim': 4, 'fan': 2}
+  B_3[2]  k=6  {'fan': 28, 'raw': 6, 'trim': 34}
+  B_3[7]  k=11  {'fan': 53, 'raw': 11, 'trim': 64}
+  B_3[8]  k=12  {'fan': 58, 'raw': 12, 'trim': 70}
+n=8  launch {'raw': 4, 'trim': 4, 'fan': 2}
+  B_4[2]  k=7  {'fan': 33, 'raw': 7, 'trim': 40}
+  B_4[8]  k=13  {'fan': 63, 'raw': 13, 'trim': 76}
+  B_4[9]  k=14  {'fan': 68, 'raw': 14, 'trim': 82}
+n=12  launch {'raw': 4, 'trim': 4, 'fan': 2}
+  B_8[2]  k=11  {'fan': 53, 'raw': 11, 'trim': 64}
+  B_8[12]  k=21  {'fan': 103, 'raw': 21, 'trim': 124}
+  B_8[13]  k=22  {'fan': 108, 'raw': 22, 'trim': 130}
+87 bits, 2 zeros {'raw': 4, 'trim': 4, 'fan': 2}
+87 bits, 15 zeros {'raw': 4, 'trim': 4, 'fan': 2}
+B_12[3] {'fan': 78, 'raw': 16, 'trim': 94}
+base 2, seven waiting children {'fan': 53, 'raw': 11, 'trim': 64}
+15 first and second branches, 1 waiting-operand case, 4 rejections passed
+
+$ python3 -B -m unittest test_buchholz test_hydra_family test_hydra_siblings test_hydra_seventh
+......................
+----------------------------------------------------------------------
+Ran 22 tests in 43.663s
+
+OK
+
+Excerpts showing the new declarations and the independent checker totals.
+
+$ bash replay-lean.sh
+Build completed successfully (163 jobs).
+Church.Fold546.comparison {n k l : Nat} {a b : T} (hn : 2 ≤ n) (r : Run n 2 a k) (s : Run n 2 b l) :
+  Fold546.Mix n a b ↔ l ≤ k
+'Church.Fold546.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.Fold546.transfer {n i : Nat} (hn : 2 ≤ n) (hi : 3 ≤ i) (a : T) (s d : Nat) (hd : d ≤ 5 * s) :
+  Fold546.Mix n (observe (rep (T.atom i) s a)) (grow (observe a) 0 d)
+'Church.Fold546.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.Fold546.relocate {n i : Nat} (hn : 2 ≤ n) (hi : 3 ≤ i) (d r : Nat) (room : 5 * r + d ≤ 5 * n) :
+  Fold546.Mix n (start (i + 1)) (grow (observe (rep (T.atom i) r (T.atom i))) 0 d)
+'Church.Fold546.relocate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.Fold546.escape {n : Nat} (hn : 5 ≤ n) :
+  Fold546.Mix n (start n) (Fold546.siblings n (n - 3)) ∧
+    Context540.Good n 0 false (Fold546.siblings n (n - 3)) ∧
+      Fold546.Fire n (Fold546.grouped (n - 3)) (Fold546.siblings n (n - 3)) ∧
+        Fold546.Mix n (start n) (Fold546.grouped (n - 3)) ∧ ¬Context540.Good n 0 false (Fold546.grouped (n - 3))
+'Church.Fold546.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.Fold546.skip {n : Nat} (hn : 2 ≤ n) (a b : T) : Fold546.Mix n (observe (a.app b)) (observe a)
+'Church.Fold546.skip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.Fold546.cross {n : Nat} (hn : 2 ≤ n) (j : Nat) (a : T) :
+  Fold546.Mix n (observe ((T.atom (j + 3)).app a)) (observe (Fold546.bridge j a))
+'Church.Fold546.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.Fold546.high {n : Nat} (hn : 2 ≤ n) (j : Nat) :
+  Fold546.Mix n (start (j + 4)) (observe (Fold546.bridge j (rep (T.atom (j + 3)) (n - 1) (T.atom (j + 3)))))
+'Church.Fold546.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.Skip.jump {n l : Nat} {y f a u t : T} (fan : Carry.Four n 2) (hl : 0 < l) (hy : l < root y) (ha : l ≤ root a)
+  (hu : 0 < root u) (keep : Basic n 2 (t.app (((T.atom (l + 1)).app a).app f)) u) (v : T) :
+  Basic n 2 (((Carry.pad (t.app (((T.atom (l + 1)).app a).app f))).app y).app v)
+    (((((grow u l 8).app a).app f).app y).app v)
+'Church.Skip.jump' does not depend on any axioms
+Church.Skip.bridge {n l : Nat} {y f a u w z : T} (fan : Carry.Four n 2) (hl : 0 < l) (hy : l < root y) (hu : 0 < root u)
+  (work : Basic n 2 w (((T.atom (l + 1)).app a).app f)) (keep : Basic n 2 w ((T.atom 1).app u))
+  (supply : Basic n 2 (u.app y) ((T.atom (l + 1)).app z)) (v : T) :
+  Basic n 2 (((Carry.pad w).app y).app v) (((((grow (Carry.pad ((grow u l 5).app z)) l 2).app a).app f).app y).app v)
+'Church.Skip.bridge' does not depend on any axioms
+Church.Skip.period {n l : Nat} {y f a : T} (fan : Carry.Four n 2) (hl : 0 < l) (hy : l < root y) (hf : l < root f)
+  (ha : l < root a) (k : Nat) (t v : T) :
+  Basic n 2 (((Skip.current l (k + 1) f a t).app y).app v)
+    (((((grow ((Skip.current l k f a (grow t l 10)).app y) l 2).app a).app f).app y).app v)
+'Church.Skip.period' does not depend on any axioms
+Church.Skip.generate {n l : Nat} {y f a : T} (hn : 2 ≤ n) (hl : 0 < l) (hy : l < root y) (hf : l < root f)
+  (ha : l < root a) (k : Nat) (hk : k + 1 ≤ budget n) (t v : T) :
+  Basic n 2 (((Skip.seed l f a t).app y).app v)
+    ((Skip.periods l y f a k (((Carry.pad ((grow t l (10 * k + 4)).app a)).app f).app y)).app v)
+'Church.Skip.generate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.Skip.enter {n l : Nat} {x y f a b t : T} (hn : 2 ≤ n) (hl : 0 < l) (hy : l < root y) (hf : l < root f)
+  (ha : l < root a) (hx : l ≤ root x) (hb : l ≤ root b) (ht : root t = l) (k : Nat) (hk : k + 1 ≤ budget n) :
+  Basic n 2 ((Skip.entry l x b y f a).app ((T.atom 1).app t)) (Skip.exit l k x b y f a t)
+'Church.Skip.enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.Skip.substitute {n l : Nat} {x y f a b t w : T} (hn : 2 ≤ n) (hl : 0 < l) (hy : l < root y) (hf : l < root f)
+  (ha : l < root a) (hx : l ≤ root x) (hb : l ≤ root b) (ht : root t = l) (k : Nat) (hk : k + 1 ≤ budget n)
+  (hw : 0 < root w) (work : Basic n 2 w (Skip.entry l x b y f a)) (r : Nat) :
+  Basic n 2 (rep w (2 * r + 1) t) (Skip.nested l k x b y f a t r (w.app t))
+'Church.Skip.substitute' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.LowEntry.one {n c i : Nat} {f g e : T} {fs : List T} (fan : Carry.Four n c) (pos : 0 < i) (hf : i ≤ root f)
+  (hg : i ≤ root g) (hs : Carry.high i fs) (he : i < root e) (y : T) (hy : root y = i) :
+  Basic n c ((LowEntry.input i f g e fs).app ((T.atom 1).app y)) ((LowEntry.wrap i c f g e fs y).app y)
+'Church.LowEntry.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.LowEntry.iterate {n c i : Nat} {f g e w : T} {fs : List T} (fan : Carry.Four n c) (pos : 0 < i) (hf : i ≤ root f)
+  (hg : i ≤ root g) (hs : Carry.high i fs) (he : i < root e) (work : Basic n c w (LowEntry.input i f g e fs))
+  (hw : 0 < root w) (k : Nat) (y : T) (hy : root y = i) :
+  Basic n c (rep w (2 * k + 1) y) (LowEntry.nest i c f g e fs y k (w.app y))
+'Church.LowEntry.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.Seventh.pair {i n : Nat} (hn : 2 ≤ n) (k : Nat) (hk : 1 ≤ k) :
+  Basic n 2 (Seventh.stock i (k + 3)) (Seventh.block i (Seventh.stock i k))
+'Church.Seventh.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.Seventh.restart {i n : Nat} (hn : 2 ≤ n) (hi : 1 ≤ i) (x : Nat) :
+  Basic n 2 (Seventh.stock i (3 * x + 2)) (Seventh.blocks i x)
+'Church.Seventh.restart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.Seventh.beats {n : Nat} (hn : 5 ≤ n) (u : Nat) : (Seventh.old u).F n < (Seventh.row u).F n
+'Church.Seventh.beats' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.LowEntry.short {n c i : Nat} {f g w : T} (work : Basic n c w (((T.atom (i + 1)).app g).app f)) (k : Nat)
+  (y : T) : Basic n c (rep w (k + 1) y) (LowEntry.shortNest i c f g y k (w.app y))
+'Church.LowEntry.short' does not depend on any axioms
+Church.Seventh.periodic {i n : Nat} (hn : 2 ≤ n) (hi : 1 ≤ i) (k r : Nat) (hk : k + 1 ≤ budget n)
+  (hr : 2 * r + 1 ≤ budget n) :
+  Basic n 2 (Seventh.stock i 5)
+    (grow
+      (Skip.nested i k (Seventh.first i) (Seventh.second i) (T.atom (i + 1)) (T.atom (i + 1)) (T.atom (i + 1))
+        (T.atom i) r ((Seventh.packed i).app (T.atom i)))
+      i 3)
+'Church.Seventh.periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 6157 declarations with no errors
+
+$ bash OrdinalBridge/replay.sh
+Build completed successfully (2239 jobs).
+Bridge.Width548.beyond {n : ℕ} (hn : 6 ≤ n) : ↑(Bridge.Reset.capRow n) < ↑(Bridge.Width548.maxShort n)
+'Bridge.Width548.beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge.Width548.simulate {n r x y z : ℕ} {b : Church.Buchholz.CountableOT} (hn : 6 ≤ n)
+  (ba : ↑b ≤ ↑(Bridge.Width548.maxShort n)) (p : Bridge.Width548.Block n b r x z)
+  (hy : max (Bridge.Reset.grant n) x ≤ y) : z ≤ (Bridge.Width548.raised n r).F ((Bridge.Width548.raised n r).F y)
+'Bridge.Width548.simulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge.Width548.finite_room {n : ℕ} (hn : 6 ≤ n) (r : ℕ) : ↑(Bridge.Width548.raised n r) < ↑(Bridge.Width548.sibling n)
+'Bridge.Width548.finite_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge.Width548.compress {n r x y z : ℕ} {b : Church.Buchholz.CountableOT} (hn : 6 ≤ n)
+  (ba : ↑b ≤ ↑(Bridge.Width548.maxShort n)) (p : Bridge.Width548.Block n b r x z)
+  (depth : r ≤ Bridge.Width548.allowance n x) (hy : max (Bridge.Reset.grant n) x ≤ y) :
+  z ≤ (Bridge.Width548.sibling n).F ((Bridge.Width548.sibling n).F y)
+'Bridge.Width548.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge.Width548.ceiling {n k x : ℕ} {b : Church.Buchholz.CountableOT} (hn : 6 ≤ n)
+  (ba : ↑b ≤ ↑(Bridge.Width548.maxShort n)) (p : Bridge.Width548.Plan n b k x) (hk : k ≤ Bridge.Reset.grant n) :
+  x < (Church.Readout.tower n).F n
+'Bridge.Width548.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge.Width548.include_calc {n k x : ℕ} {b : Church.Buchholz.CountableOT} (hn : 6 ≤ n)
+  (p : Bridge.Reset.Calc n b k x) : Bridge.Width548.Plan n b k x
+'Bridge.Width548.include_calc' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge.Width548.threshold {n : ℕ} (hn : 6 ≤ n) (r : ℕ) :
+  (∃ k x,
+      k ≤ Bridge.Reset.grant n ∧
+        Bridge.Width548.Plan n (Bridge.Reset.branch n r) k x ∧ (Church.Readout.tower n).F n < x) ↔
+    n ≤ r
+'Bridge.Width548.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge.Width548.short {n : ℕ} {b : Church.Buchholz.CountableOT} (hn : 6 ≤ n) (front : Bridge.Width548.Front (n - 1) ↑b)
+  (test : Bridge.Width548.height n ↑b < n ∨ Church.Buchholz.nodes ↑b ≤ n + 1) : ↑b ≤ ↑(Bridge.Width548.maxShort n)
+'Bridge.Width548.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge.Width548.syntax_threshold {n : ℕ} (hn : 6 ≤ n) (m h : ℕ) :
+  (∃ b k x,
+      Bridge.Width548.Front (n - 1) ↑b ∧
+        Church.Buchholz.nodes ↑b ≤ m ∧
+          Bridge.Width548.height n ↑b ≤ h ∧
+            k ≤ Bridge.Reset.grant n ∧ Bridge.Width548.Plan n b k x ∧ (Church.Readout.tower n).F n < x) ↔
+    n + 2 ≤ m ∧ n ≤ h
+'Bridge.Width548.syntax_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge.Crossover.enough {n j h : ℕ} (hn : 5 ≤ n) (hj : 2 ≤ j) (le : j ≤ n) (sizeH : j ≤ h) :
+  (Church.Readout.tower j).F j < (Bridge.Crossover.ridge j h).F (n ^ n)
+'Bridge.Crossover.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge.Crossover.short {n j x h : ℕ} (hj : 6 ≤ j) (hn : j ≤ n) (paidN : n ≤ j ^ j + 2) (low : h < j) (hx : 2 ≤ x)
+  (le : x ≤ n ^ n) :
+  n ^ n ^ Church.Readout.iter (Bridge.Crossover.ridge j h).F (Church.Dynamic.calls n) x < (Church.Readout.tower j).F j
+'Bridge.Crossover.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge.Crossover.threshold {n j h : ℕ} (hj : 6 ≤ j) (hn : j ≤ n) (paidN : n ≤ j ^ j + 2) :
+  (Church.Readout.tower j).F j < Church.Readout.iter (Bridge.Crossover.ridge j h).F (Church.Dynamic.calls n) (n ^ n) ↔
+    j ≤ h
+'Bridge.Crossover.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge.Crossover.wins {n : ℕ} (hn : 5 ≤ n) (small : n ≤ 9) :
+  (Church.Readout.tower (n - 3)).F (n - 3) < (Bridge.Crossover.seven (n - 3)).F (n ^ n)
+'Bridge.Crossover.wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge.Crossover.loses {n x : ℕ} (hn : 10 ≤ n) (hx : 2 ≤ x) (le : x ≤ n ^ n) :
+  n ^ n ^ Church.Readout.iter (Bridge.Crossover.seven (n - 3)).F (Church.Dynamic.calls n) x <
+    (Church.Readout.tower (n - 3)).F (n - 3)
+'Bridge.Crossover.loses' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge.Crossover.reach {j x h y : ℕ} (hj : 2 ≤ j) (hx : 2 ≤ x) (le : x + 4 ≤ y) (sizeH : x ≤ h) :
+  (Church.Readout.tower j).F x < (Bridge.Crossover.ridge j h).F y
+'Bridge.Crossover.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge.Crossover.atFive {x : ℕ} (hx : 2 ≤ x) (le : x ≤ 6) :
+  (Church.Readout.tower 2).F x < (Church.Seventh.row 0).F (5 ^ 5)
+'Bridge.Crossover.atFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 12913 declarations with no errors

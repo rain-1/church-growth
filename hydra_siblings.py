@@ -92,7 +92,8 @@ class Proof(h.Proof):
         self.fan(d+2, x+3)
         for remaining in reversed(range(x)):
             # An isolated top terminal needs both nodes of its tag.
-            trigger = h.chain(i+1, 3-n_top, hs.leaf(i+1))
+            trigger = h.chain(segment[0][0] if segment else spent[0],
+                              3-n_top, hs.leaf(i+1))
             self.trim(d+1, h.spine(segment, trigger))
             self.raw(d+3)
             fresh = append(anchor, *((spent,)*(remaining+3)))

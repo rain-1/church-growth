@@ -150,4 +150,20 @@ lake env leanexport Bridge -- \
   Bridge.ContextPressure.ceiling \
   Bridge.ContextPressure.threshold \
   Bridge.ContextPressure.nodes_eq \
+  Bridge.Width548.beyond \
+  Bridge.Width548.simulate \
+  Bridge.Width548.finite_room \
+  Bridge.Width548.compress \
+  Bridge.Width548.ceiling \
+  Bridge.Width548.include_calc \
+  Bridge.Width548.threshold \
+  Bridge.Width548.short \
+  Bridge.Width548.syntax_threshold \
+  Bridge.Crossover.enough \
+  Bridge.Crossover.short \
+  Bridge.Crossover.threshold \
+  Bridge.Crossover.wins \
+  Bridge.Crossover.loses \
+  Bridge.Crossover.reach \
+  Bridge.Crossover.atFive \
   | lake env nanoda_bin ../nanoda.json

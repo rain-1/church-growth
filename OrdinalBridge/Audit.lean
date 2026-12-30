@@ -231,3 +231,35 @@ import Bridge
 #print axioms Bridge.ContextPressure.threshold
 #check Bridge.ContextPressure.nodes_eq
 #print axioms Bridge.ContextPressure.nodes_eq
+#check Bridge.Width548.beyond
+#print axioms Bridge.Width548.beyond
+#check Bridge.Width548.simulate
+#print axioms Bridge.Width548.simulate
+#check Bridge.Width548.finite_room
+#print axioms Bridge.Width548.finite_room
+#check Bridge.Width548.compress
+#print axioms Bridge.Width548.compress
+#check Bridge.Width548.ceiling
+#print axioms Bridge.Width548.ceiling
+#check Bridge.Width548.include_calc
+#print axioms Bridge.Width548.include_calc
+#check Bridge.Width548.threshold
+#print axioms Bridge.Width548.threshold
+#check Bridge.Width548.short
+#print axioms Bridge.Width548.short
+#check Bridge.Width548.syntax_threshold
+#print axioms Bridge.Width548.syntax_threshold
+#check Bridge.Crossover.enough
+#print axioms Bridge.Crossover.enough
+#check Bridge.Crossover.short
+#print axioms Bridge.Crossover.short
+#check Bridge.Crossover.threshold
+#print axioms Bridge.Crossover.threshold
+#check Bridge.Crossover.wins
+#print axioms Bridge.Crossover.wins
+#check Bridge.Crossover.loses
+#print axioms Bridge.Crossover.loses
+#check Bridge.Crossover.reach
+#print axioms Bridge.Crossover.reach
+#check Bridge.Crossover.atFive
+#print axioms Bridge.Crossover.atFive

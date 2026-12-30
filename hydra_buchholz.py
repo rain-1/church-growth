@@ -172,11 +172,11 @@ class Proof:
             self.fan(j+1, k+2)
             self.trim(j-1, append(frames[j-1], *((ready,)*k), S, S))
 
-    def shift(self, fs, d, marked, stock, outer=None):
-        """Move a stored subtree down a marked path (reports 353, 543)."""
+    def shift(self, fs, d, marked, stock, outer=None, *, resume=None):
+        """Move along a marked path, optionally resuming with (position, payload)."""
         low, m = fs[0][0], len(fs)-1
-        payload = None
-        for j in range(m):
+        start, payload = resume or (0, None)
+        for j in range(start, m):
             parent = fs[j-1] if j else (outer or (low, ()))
             i = d+j
             self.fan(i+1, 2)
