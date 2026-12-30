@@ -9,10 +9,10 @@
 | **The price of growth** | [The four thresholds](488-jump.md) | The minimum strict source lengths for beating the infinitely many fixed ordinal rows from $\omega$ up to but excluding $\omega^\omega$ take just four values, **33, 37, 39, 41**. |
 | **The price of requiring an answer** | [Divergence first pays at 33 bits](283-minimum.md) | A program can miss five inputs in every six and beat every competitor of the same or smaller size that normalizes everywhere. |
 | **A genuinely large computable function** | [The 61-bit hydra](533-branch.md) | At five the output and even the shortest normalization exceed [the Bachmann–Howard row evaluated at six](550-crossover.md). At six the length exceeds 46,656 iterations of that row from 46,656. The [same-input question](537-gap.md) is open. |
-| **The frontier of computability** | [The 93-bit enumerator and its predecessors](530-enumerators.md) | One Church numeral can select any closed lambda term. The running maximum has the Turing degree of the halting problem. This source is our shortest construction. |
+| **The frontier of computability** | [The 90-bit enumerator](551-wire.md) | One Church numeral can select any closed lambda term. The running maximum has the Turing degree of the halting problem. This source is our shortest construction. |
 | **The value of two projects** | [The fourth call](../paper/README.md) | The machine hidden in several Church functions also compares two closed Busy Beaver candidates. Lean verifies a separation between 87 and 90 bits. |
 
-**My recommendation is to spend the next research cycle on the gap between 35 and 93 bits.** The most informative experiment is to attack the two ends with different tools. Seek a short universal record from above. From below, prove that all successful scores have a computable ceiling, without paying for a full theory of every program. In parallel there is a concrete, much smaller goal of settling the eight live challenges to the strict champion at 42 bits.
+**My recommendation is to spend the next research cycle on the gap between 35 and 90 bits.** The most informative experiment is to attack the two ends with different tools. Seek a short universal record from above. From below, prove that all successful scores have a computable ceiling, without paying for a full theory of every program. In parallel there is a concrete, much smaller goal of settling the eight live challenges to the strict champion at 42 bits.
 
 [Winners](#which-programs-win) · [Growth landmarks](#a-map-of-fast-growth) · [Universal programs](#where-computability-ends) · [Coverage](#how-much-of-the-space-do-we-understand) · [Research priorities](#research-priorities)
 
@@ -88,6 +88,8 @@ The next table is organized by **what changes during evaluation**. These are wit
 
 All these examples are strict. For the $\varepsilon_0$ comparison let $\tau_0=1$, $\tau_{i+1}=\omega^{\tau_i}$ and $\varepsilon_0[n]=\tau_n$. In plain terms, the 117-bit program computes $F_{\tau_n}(n)$, increasing the height of the ordinal tower by one for every extra unit of input.
 
+[Four more strict 45-bit programs](553-clock.md) beat R and lose to the quadratic clock. The comparison between two of the underlying operations can realize every primitive recursive pattern of winners with a suitable shared seed. [The complexity of the comparison](555-complexity.md) depends on which program is guaranteed to return numerals.
+
 **What did exhaustive search teach us here?** At consecutive 45-bit ranks, `y h (y f) y` and `y h (f y) y` have the same outer loop. In the first, the argument rebuilds a function. In the second, a function produces a value. One eventually beats every fixed polynomial row in $\omega$ while the other has a primitive recursive bound. This [controlled comparison](493-swap.md) is a better test for a new automatic prover than simply recognizing a large output.
 
 ### The much shorter tree construction
@@ -125,6 +127,7 @@ Here are the short universal constructions, with their jobs separated. [The comp
 
 | Bits | What we can prove |
 |---:|---|
+| [90](551-wire.md) | Every closed P is selected in every sufficiently large interval $(N,N+6N^{13/24}]$. [Interval proof](554-density.md) · [Selector](552-fold.md) · [Address compiler](../wire551.py) |
 | [93](499-shorter.md) | For any closed term P we can compute an n such that $U C_n=_\beta P$. The number of binary digits of n is at most linear in the size of an SK expression for P. |
 | [94](496-fold.md) | Same guarantee with a different continuation. The compiler expands a Jot one into six digits instead of thirteen. |
 | [157](492-universal.md) | Direct Jot enumeration except at address one. The largest numeral index is still **two at input 2,097,150**. It eventually exceeds every computable bound. |
@@ -132,7 +135,7 @@ Here are the short universal constructions, with their jobs separated. [The comp
 
 The most important word is **record**. A total program cannot return a value larger than every computable function eventually. Its own output plus one would refute that. Here a finite set of computations contains some that never finish. We can keep improving a lower estimate by running them in parallel, but there is no general test for when the last improvement has arrived. For an enumerator the exact record is as hard to compute as the halting problem. This is a different phenomenon from climbing to a larger computable ordinal.
 
-**How much of this was known?** [Classical λ-enumerators](https://doi.org/10.1017/S0956796800000356) already use a single Church numeral. [Borner's Jottary](https://text.marvinborner.de/2023-10-05-15.html) already uses the direct numbering of the 157-bit construction. The result worth presenting is the small decoder, the synthesized instruction and the quantitative bound on addresses. [The 162-bit BLC interpreter](https://github.com/a9lim/blam#readme) has to parse a specified stream. Comparing 93 with 162 as competing records would change the problem. Historical priority for the single-numeral size is open.
+**How much of this was known?** [Classical λ-enumerators](https://doi.org/10.1017/S0956796800000356) already use a single Church numeral. [Borner's Jottary](https://text.marvinborner.de/2023-10-05-15.html) already uses the direct numbering of the 157-bit construction. The result worth presenting is the small decoder, the synthesized instruction and the quantitative bound on addresses. [The 162-bit BLC interpreter](https://github.com/a9lim/blam#readme) has to parse a specified stream. Comparing 90 with 162 as competing records would change the problem. Historical priority for the single-numeral size is open.
 
 There is an unexpected limit on what the charts can say. [A 102-bit variant](530-enumerators.md#a-separation-invisible-even-to-full-normalization) agrees with the 93-bit program on **every full normal form and every failure to normalize**. It reaches a lambda immediately on every input, so it cannot enumerate a term with no weak head. Even perfect full-normalization data would fail to separate them. This is a reason to keep Lambweh's weak-head techniques alongside Church Growth's numerical ones.
 
@@ -145,7 +148,7 @@ There is an unexpected limit on what the charts can say. [A 102-bit variant](530
 | Compare every pair of strict records | [Through 37](226-records38.md), all 5,305,195 sources placed. | Through 38, 9,688,096 of 9,688,712 placed. [616](../results/records38/frontier.csv) still need comparisons. The winner is known independently. |
 | Could a strict 42-bit program beat R? | Every established strict 42-bit source is eventually below R in [the audit](267-record-race.md). | **[Eight](../results/demand-pending.csv)** of the 25 unresolved sources lack a sufficient conditional ceiling. The others cannot change this championship. |
 | Which unrestricted records are largest? | [Through 34](302-census.md). D leads all 7,199,335 sources. | [The comparison pass](../results/round488/summary.csv) left 21, 214 and 464 at 35–37. These are historical counts. [Later work](490-raised.md) already settles one of those 37-bit entries. |
-| Can a record beat every total computable function? | No through 34, by the unrestricted champion's computable upper bound. Yes at 93 by construction. | **35–93** is the interval for the minimum. The exhaustive screen at 38–46 does not close any intervening size. |
+| Can a record beat every total computable function? | No through 34, by the unrestricted champion's computable upper bound. Yes at [90](551-wire.md) by construction. | **35–90** is the interval for the minimum. The exhaustive screen at 38–46 does not close any intervening size. |
 
 ### What the eleven-billion-program search actually bought
 
@@ -201,7 +204,7 @@ Their union covered 1,208. [A seventh argument](528-triangle.md) added four. Thi
 
 | Priority | Research question | What would count as progress? |
 |---|---|---|
-| **1. Make the 93-bit claim easy to audit** | Can we turn the address proof into a small, checkable compiler? | Emit the arithmetic payload and prove its specification symbolically. Verify the 161-bit address identity first, then the 93-bit selector and erasure theorem. Measure address length as well as decoder length. Avoid materializing the astronomical unary inputs. |
+| **1. Shorten the universal source** | Can we go below [90 bits](552-fold.md)? | Synthesize pairs of open operations that build a basis and a reset. Check how the initial leaves select an address. Track the cost of addressing the identity alongside source length, using the [direct receiver](551-wire.md) as a baseline. |
 | **2. Raise the lower bound** | Can a 35-bit record eventually beat every total computable function? | Start with the [21 saved comparisons](../results/round488/open.csv) at 35. Check coverage of every other branch before advancing the lower bound. Keep separate columns for a computable score bound, a decidable domain, and exclusion of enumeration alone. A proof of one need not settle the others. |
 | **3. Finish the next strict championship** | Does 42 bits change the winner? | For [each of the eight](../results/demand-pending.csv), find one failure, a conditional growth ceiling or an explicit competing recurrence. This could settle the winner while other strict verdicts remain open. |
 | **4. Explain the copying law** | Why does one more ancestor change the difficulty so sharply? | Try to generate [the specific branch required at input n](537-gap.md), tighten the 61-bit upper bound, compare the 61- and 68-bit programs at equal input, and attack the [76-bit open case](361-j.md) with its base fixed at two. A theorem in the arity and copy count would apply beyond all three. |

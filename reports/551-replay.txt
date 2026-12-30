@@ -1,0 +1,55 @@
+Python 3.15.3
+
+$ python3 -B -m unittest -v test_wire551 test_fold552 test_universal496
+test_identity (test_wire551.Direct.test_identity) ... ok
+test_instructions (test_wire551.Direct.test_instructions) ... ok
+test_omega (test_wire551.Direct.test_omega) ... ok
+test_shapes (test_wire551.Direct.test_shapes) ... ok
+test_arithmetic (test_fold552.Enumerator.test_arithmetic) ... ok
+test_fold_and_selection (test_fold552.Enumerator.test_fold_and_selection) ... ok
+test_open_instructions (test_fold552.Enumerator.test_open_instructions) ... ok
+test_sizes (test_fold552.Enumerator.test_sizes) ... ok
+test_addresses (test_universal496.Fold.test_addresses) ... ok
+test_jot_selector (test_universal496.Fold.test_jot_selector) ... ok
+test_program (test_universal496.Fold.test_program) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 13.570s
+
+OK
+
+$ python3 -B wire551.py --blc 0010
+Fixed SK nodes 7611
+Binary digits 210444
+Address SHA-256 5c9e8ee3f65171490a50ac5be8461b14285e8400269c91ec327a718d92cbc42f
+
+$ python3 -B wire551.py --sk AASKK --prefix 101101 --length 211000
+Fixed SK nodes 7611
+Binary digits 211000
+Address SHA-256 7738375c0aa264b21b84d027d657be66b63d06b58661890421f5ce024e208f97
+
+$ python3 -B fold552.py --blc 0010
+Fixed SK nodes: 44307
+Address costs (constant and per target node): (79024610, {'A': 1879, 'K': 1755, 'S': 1617})
+Address digits: 79033495
+Address SHA-256 (ASCII, no newline): e06ff1fe1119498fa69e18e50c5f4dd0237b410b8c7e2b243a9fda58b5c71540
+
+$ python3 -B dense554.py
+C(1130) // 2^958 = 1
+Remaining fraction before rounding and fixed costs: 13 / 22992
+Beta tests, padding, small dictionaries and 103 full blocks passed
+
+$ python3 -B clock553.py
+Start 2578384218 000101010110000000010101101110110011010101010
+Square 2578386926 000101010110000000010101100110111011010101010
+Self 2578386949 000101010110000000010101011010111011010101010
+Post 2578387054 000101010110000000010101011011101101010101010
+216 sources, zero and one checked
+winner Feedback
+45 2578386949 000101010110000000010101011010111011010101010
+46 4832801613 0001010101100000000101010111010111011010101010
+winner Self
+53 341666721664 00010101011000000001010101101011101101010100101101010
+54 644979132365 000101010110000000010101011101011101101010100101101010
+alternating Self 134
+alternating Feedback 135

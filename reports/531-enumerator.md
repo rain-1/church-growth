@@ -1,5 +1,7 @@
 # 531. Every program returns in a sublinear interval
 
+> **Later result.** [A 90-bit source](551-wire.md) now gives a shorter enumerator and a [stronger bound on the gaps](554-density.md). The 93-bit construction below is preserved as originally studied.
+
 [Read the paper](../output/pdf/enumerator-93.pdf) · [Compiler, checks and build instructions](../paper/93/README.md) · [Original 93-bit construction](499-shorter.md) · [Comparison with earlier work](530-enumerators.md)
 
 The original proof selected one address for each program. We can now choose **the length and the leading digits** of that address. This gives a quantitative result about where successful evaluations and genuine divergence occur.

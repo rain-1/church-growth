@@ -1,5 +1,7 @@
 # 530. How much universality fits in 93 bits?
 
+> **Later result.** [A 90-bit source](551-wire.md) now gives a shorter enumerator and a [stronger bound on the gaps](554-density.md). The 93-bit construction below is preserved as originally studied.
+
 > **Follow-up.** [The paper](../output/pdf/enumerator-93.pdf) and [note 531](531-enumerator.md) give an explicit arithmetic program for the 93-bit decoder, check two complete symbolic address traces and prove a bound on gaps. The original account below records the earlier construction.
 
 [State of Church Growth](529-state.md) · [Source checks](../enumerators530.py) · [93-bit proof](499-shorter.md) · [94-bit proof](496-fold.md) · [157-bit proof](492-universal.md)

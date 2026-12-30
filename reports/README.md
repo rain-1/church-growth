@@ -1,5 +1,9 @@
 # Research notebook
 
+**[A 90-bit universal enumerator](551-wire.md)** · [The selector](552-fold.md) · [How often a chosen program returns](554-density.md) · [Address compiler](../wire551.py) · [Replay](551-replay.txt)
+
+**[Self-application or feedback?](553-clock.md)** · Four strict 45-bit functions and a rule for comparing whole families. [The complexity of eventually staying ahead](555-complexity.md)
+
 **[Two low positions can store two high constructors](549-seventh.md)** · The 61-bit hydra reaches a seventh nested constructor. [Bachmann–Howard at five and the exact crossover](550-crossover.md) · [Escaping the old depth bound](546-folds.md) · [Repeated crossings](547-skip.md) · [Limits of adaptive loops](548-width.md) · [Replay](546-replay.txt)
 
 **[The copied parent restarts the calculation](544-restart.md)** · Five nested constructors for the 61-bit hydra. [Three high frames](539-siblings.md) · [A taller leaf](540-context.md) · [Why it must come last](545-last.md) · [Two exact cutoffs](541-compress.md) · [A nested generator checked from the source](542-waiting.md) · [The fourth leaf](543-fourth.md) · [Replay](539-replay.txt)
@@ -575,5 +579,10 @@
 548. [How much depth can a table replace?](548-width.md) gives joint minimum requirements on a single primitive even for adaptively nested loops. [Lean](../OrdinalBridge/Bridge/Width548.lean)
 549. [Two low positions can store two high constructors](549-seventh.md) encodes six consecutive high frames and realizes the first branch of a seventh. [Transfer](../Church/LowEntry.lean) · [Restart and periodic paths](../Church/Seventh.lean) · [Compiler](../hydra_seventh.py)
 550. [Bachmann–Howard at five and a crossover at ten](550-crossover.md) proves the exact threshold for an iterated family of rows and separates that threshold from the open same-input question. [Lean](../OrdinalBridge/Bridge/Crossover.lean) · [Replay of 546–550](546-replay.txt)
+551. [A 90-bit enumerator that reads its arguments as data](551-wire.md) reduces the identity address to 210,444 binary digits. [Direct compiler](../wire551.py) · [SK replay](../test_wire551.py)
+552. [A one-argument continuation](552-fold.md) shortens the 93-bit source and recovers K from an open word. [Quotation compiler](../fold552.py) · [Tests](../test_fold552.py)
+553. [The threshold where self-application beats feedback](553-clock.md) identifies four strict 45-bit programs and prescribes the eventual pattern of a record race. [Comparison algorithm](../clock553.py)
+554. [How often does every program come back?](554-density.md) proves a $6N^{13/24}$ interval bound, including arithmetic progressions. [Dictionary checks](../dense554.py)
+555. [How hard is it to decide which record eventually wins?](555-complexity.md) classifies strict and unrestricted comparisons, including a lower bound with isolated failures only. [Replay of 551–554](551-replay.txt)
 
 [Review the 61- and 82-bit witnesses](../REVIEW-61-82.md) · [Review both BBλ submissions](../SUBMISSIONS.md) · [83-bit note](../REVIEW-83.md) · [87-bit note](../REVIEW-87.md) · [Audit of the main results and proof transcripts](audit87/README.md)

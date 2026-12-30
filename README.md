@@ -2,6 +2,10 @@
 
 **[Start here · The state of Church Growth](reports/529-state.md)** · [Interactive comparison (download HTML)](https://github.com/rain-1/church-growth/raw/refs/heads/main/growth-map.html) · [Growth tables](reports/529-state.md#a-map-of-fast-growth) · [Champions](reports/529-state.md#which-programs-win) · [What remains open](reports/529-state.md#research-priorities)
 
+**[A 90-bit universal lambda program](reports/551-wire.md)** · Our shortest enumerator. One Church numeral can select any closed term, including a diverger. A [new interval bound](reports/554-density.md) puts every fixed target within $6N^{13/24}$ inputs after every sufficiently large N. [How the decoder works](reports/552-fold.md) · [Compiler](wire551.py) · [Replay](reports/551-replay.txt)
+
+**[Four strict 45-bit programs](reports/553-clock.md)** · Self-application and feedback can trade the lead in any prescribed primitive recursive pattern, even on running maxima. [Which record eventually wins?](reports/555-complexity.md) · [Automatic comparison](clock553.py)
+
 **[Two low positions can store two high constructors](reports/549-seventh.md)** · At input five, both the 61-bit hydra’s output and the shortest normalization length exceed $F_{\mathrm{BH}}(6)$ under our branch convention. The new lower bound beats $E(n-3)$ for $5\le n\le9$. [Lean checks the exact crossover](reports/550-crossover.md). The [compiler](hydra_seventh.py) argument combines checked lemmas with a handwritten proof. The same-input Buchholz diagonal remains open. [Reversible folds](reports/546-folds.md) · [Repeated crossings](reports/547-skip.md) · [Limits of iteration](reports/548-width.md) · [Replay](reports/546-replay.txt)
 
 **[A copied parent can restart a whole collapse](reports/544-restart.md)** · For $i=n-4$, a five-node operator reaches the row $D_0D_i^{[5]}0$ with the full iteration budget. [Lean checks the restart and numerical gains](Church/Restart.lean). The full compiler argument is handwritten. [A separate nested family proved from the literal term](reports/542-waiting.md) · [Two exact cutoffs](reports/541-compress.md) · [Independent replay](reports/539-replay.txt)
