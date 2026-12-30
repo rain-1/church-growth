@@ -1,5 +1,9 @@
 # Research notebook
 
+**[All 131 cases at 40 bits resolved](565-observe.md)** · [Why 77 never inspect their argument](562-front.md) · [The last three and a theorem about exposure](566-exposure.md) · [Seven left at 41 bits](../results/choice565/remaining.csv) · [Replay](562-replay.txt)
+
+**[Five leaves, two readings](564-synthesis.md)** · Neighbouring leaves in a 79-bit fold can give S or K. [What happens with the actual parentheses](567-direct.md) · [A local bit reader in a second fold](563-neighbours.md)
+
 **[A 76-bit basis producer](560-supply.md)** · Two answers generate all closed terms by application alone. [Why the direct compiler needs 80 bits](559-budget.md) · [Search through 41 bits](561-census.md) · [Compiler](../supply560.py) · [Replay](556-replay.txt)
 
 **[A 90-bit universal enumerator](551-wire.md)** · [The selector](552-fold.md) · [How often a chosen program returns](554-density.md) · [Address compiler](../wire551.py) · [Replay](551-replay.txt)
@@ -592,5 +596,11 @@
 559. [Why the direct compiler needs at least 80 bits](559-budget.md) allows redexes, repeated placeholders and access to the Church input. [Budget check](../budget559.py)
 560. [A 76-bit program that produces its own combinatory basis](560-supply.md) uses just two different inputs. Exchanging two arguments changes which operations are possible. [Tree compiler](../supply560.py)
 561. [A Church-input enumerator needs at least 40 bits](561-census.md) excludes every closed source through 39 and leaves 501 candidates for minimality across 40 and 41. [Frontier](../results/choice561/remaining.csv) · [Replay of 556–561](556-replay.txt)
+562. [When a function can never inspect its argument](562-front.md) transfers Lambweh proofs to Church-input enumeration and excludes 146 sources. [Checker](../front562.py)
+563. [A universal alphabet inside a fold that always ends at S](563-neighbours.md) reads bits with a 48-leaf window and supplies an external grouping rule for Jot. [Compiler](../neighbours563.py)
+564. [Five neighbouring leaves can spell either S or K](564-synthesis.md) builds a universal alphabet without a literal S. The reversed fold diverges from four. [Compiler and checks](../synthesis564.py)
+565. [A Church-input enumerator needs at least 41 bits](565-observe.md) clears every remaining 40-bit source and 363 more at 41. [Exclusion rules](../observe565.py) · [All 501 decisions](../results/choice565/decisions.csv)
+566. [How quickly must a program expose its argument?](566-exposure.md) explains the last three 40-bit cases and a protected copy of a variable. [Regression tests](../test_observe565.py)
+567. [The programmable tape diverges from input six](567-direct.md) determines the full domain and computes a 131,081-bit normal form by counting erasers. [Checker](../direct567.py) · [Replay of 562–567](562-replay.txt)
 
 [Review the 61- and 82-bit witnesses](../REVIEW-61-82.md) · [Review both BBλ submissions](../SUBMISSIONS.md) · [83-bit note](../REVIEW-83.md) · [87-bit note](../REVIEW-87.md) · [Audit of the main results and proof transcripts](audit87/README.md)

@@ -1,0 +1,79 @@
+python3 -B front562.py
+Exchange 119807644 0100011010000101100000010111101011000110
+40 {'exchange': 1, 'flow-0': 1, 'flow-1': 11, 'flow-2': 4, 'flow-3': 1, 'flow-5': 1, 'guarded': 48, 'guarded-operand': 10, 'open': 54}
+41 {'flow-0': 9, 'flow-1': 13, 'guarded': 36, 'guarded-operand': 11, 'open': 301}
+python3 -B neighbours563.py
+79 0001010101100000000101111001011110110011000001100000000101111010011101000101010
+48-leaf parity decoder, all 253 windows at n = 12
+direct 0000110 from n = 7
+direct 00000001011110100111010 from n = 10
+direct 0010 from n = 7
+direct 0000011100111010 from n = 9
+uniform 0010 from n = 11
+uniform 0000110 from n = 11
+uniform 00000001011110100111010 from n = 12
+uniform 0000011100111010 from n = 12
+Fixed Jot scheme, six symbolic checks from n = 84
+90-bit function, prefix leaves 4065 from n = 12
+python3 -B synthesis564.py
+Source 0001010101100000000101111001011110110000000010111010011110100110000011000101010
+Source 0001010101100000000101111001011110110011000001100000000101110100111101000101010
+YGYKY K ((Y((GY)K))Y)
+GYIYG K ((G((YI)Y))G)
+YGYIKKYX K ((Y((GY)(IK)))(K(YX)))
+YGYIKKYX S (((YG)Y)(I(K((KY)X))))
+YGYIKKYX I ((Y(GY))(I((KK)(YX))))
+Short windows and full normalizations 45 122
+K AAYAAGYAIAAYAAGYKYAAAGAAYIYGAYX
+S AAAYGYAAAIAAYAAGYKYAAAGAAYIYGYX
+I AAAYGAYIAAAAYAAGYKYAAGAAYIYGAYX
+Full ordered replays and reversed divergence identities passed
+python3 -B observe565.py
+open 341 41 221744015
+open 347 41 221787136
+open 348 41 221787137
+open 351 41 221793017
+open 362 41 221808117
+open 367 41 221828044
+open 368 41 221828067
+40 {'arity': 26, 'bare': 8, 'erasers': 1, 'exchange': 1, 'fast': 1, 'fixed': 15, 'flow': 18, 'guarded': 58, 'strict': 3}
+41 {'affine': 6, 'arity': 134, 'bare': 105, 'fast': 1, 'fixed': 22, 'flow': 22, 'guarded': 47, 'identity': 4, 'open': 7, 'strict': 22}
+python3 -B direct567.py
+Normal form 0 0010
+Normal form 1 000001011101000110
+Normal form 2 0000000000110
+Normal form 3 000000110
+Normal form 5 00000000110
+Four 146 calls, erasers [1, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768]
+Reversed trap at 1491
+WHNF 0 14 machine transitions
+WHNF 1 33 machine transitions
+WHNF 2 70 machine transitions
+WHNF 3 257 machine transitions
+WHNF 4 1814 machine transitions
+WHNF 5 1190 machine transitions
+Open identities passed
+Both tables identical on replay
+python3 -B -m unittest -v test_observe565 test_choice561 test_fold552 test_wire551
+test_controls (test_observe565.Exclusions.test_controls) ... ok
+test_examples (test_observe565.Exclusions.test_examples) ... ok
+test_replay (test_observe565.Exclusions.test_replay) ... ok
+test_compile (test_choice561.Basis.test_compile) ... ok
+test_literal (test_choice561.Basis.test_literal) ... ok
+test_append (test_choice561.Sieve.test_append) ... ok
+test_archive (test_choice561.Sieve.test_archive) ... ok
+test_counterexamples (test_choice561.Sieve.test_counterexamples) ... ok
+test_real_enumerators (test_choice561.Sieve.test_real_enumerators) ... ok
+test_arithmetic (test_fold552.Enumerator.test_arithmetic) ... ok
+test_fold_and_selection (test_fold552.Enumerator.test_fold_and_selection) ... ok
+test_open_instructions (test_fold552.Enumerator.test_open_instructions) ... ok
+test_sizes (test_fold552.Enumerator.test_sizes) ... ok
+test_identity (test_wire551.Direct.test_identity) ... ok
+test_instructions (test_wire551.Direct.test_instructions) ... ok
+test_omega (test_wire551.Direct.test_omega) ... ok
+test_shapes (test_wire551.Direct.test_shapes) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 24.258s
+
+OK
