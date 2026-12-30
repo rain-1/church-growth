@@ -123,4 +123,20 @@ lake env leanexport Bridge -- \
   Bridge.Hydra61.calls \
   Bridge.Hydra61.counter \
   Bridge.Hydra61.hydra \
+  Bridge.Dynamic.fuel \
+  Bridge.Dynamic.successor \
+  Bridge.Dynamic.counter \
+  Bridge.Dynamic.paths \
+  Bridge.Dynamic.hydra \
+  Bridge.Dynamic.shift_four \
+  Church.Buchholz.nodes_step_tight \
+  Bridge.Dynamic.start_fuel \
+  Bridge.Reset.double \
+  Bridge.Reset.cap_above \
+  Bridge.Reset.grant_big \
+  Bridge.Reset.ceiling \
+  Bridge.Reset.one_short \
+  Bridge.Reset.threshold \
+  Bridge.AfterFirst.initial \
+  Bridge.AfterFirst.ceiling \
   | lake env nanoda_bin ../nanoda.json

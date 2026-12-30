@@ -1,5 +1,7 @@
 # Research notebook
 
+**[One fewer branch](537-gap.md)** · How far can the 61-bit hydra get by making more calls? [Bachmann–Howard at six](533-branch.md) · [Upper bound](538-first.md) · [Path obstruction](535-obstruction.md) · [Five moves](536-five.md) · [Lean transcript and checks](533-replay.txt)
+
 **[The 61-bit hydra](../output/pdf/hydra-61.pdf)** · Working paper 03. [A hierarchy at input two and the price of normalization](532-hydra.md) · [Lean proofs and reproducible checks](../paper/61/README.md)
 
 **[A 93-bit lambda enumerator](../output/pdf/enumerator-93.pdf)** · Working paper 02. [Every program returns in a sublinear interval](531-enumerator.md) · [Source and reproducible checks](../paper/93/README.md)
@@ -551,5 +553,11 @@
 530. [How much universality fits in 93 bits?](530-enumerators.md) compares prior work, gives an exact Jottary evaluator, separates enumeration from record growth and relates the records to closed BBλ. [Checks](../enumerators530.py)
 531. [Every program returns in a sublinear interval](531-enumerator.md) gives two explicit compilers and shows weak-head divergence and high numeral scores coexist in every sufficiently large window. [Paper](../output/pdf/enumerator-93.pdf) · [Code](../paper/93/README.md)
 532. [A hierarchy at input two and the price of normalization](532-hydra.md) gives three checked bounds for Patcail’s two-copy hydra, including a lower bound for every normalizing reduction. [Paper](../output/pdf/hydra-61.pdf) · [Proofs](../paper/61/README.md)
+533. [Let the operand choose the first branch](533-branch.md) proves $p(t+4)>E(t)$ in Lean from two, strengthens the length estimate for every normalizing reduction from input five and gives 32,768 iterations at $B_{12}$ for the 87-bit witness. [Code](../Church/Branch.lean) · [Check](../hydra_branch.py)
+534. [Use the top paint only once](534-caps.md) bounds positive prefix maxima by $E(4n+4)$. Earlier siblings pay for the exceptional increase. [Local Lean proof](../Church/OrderedRepair.lean) · [Finite checks](../hydra_caps.py)
+535. [Eight units in four edges](535-obstruction.md) proves a lower bound on the charges required by individual path comparisons, even with separate nonlinear tables for five phases. [Lean](../Church/FieldCost.lean)
+536. [Three strict drops in five moves](536-five.md) shows why the new local simulation pays four units per label under two explicit tests. [Lean](../Church/FiveMoves.lean)
+537. [How much is one more branch worth?](537-gap.md) gives a two-call comparison lemma and the exact threshold for bounded adaptive calls. The hydra itself remains open at equal input. [Lean](../OrdinalBridge/Bridge/Reset.lean) · [Replay of 533–538](533-replay.txt)
+538. [Start the ordinal comparison one move later](538-first.md) lowers the upper argument to $4n-2$ and shows that the quadratic clock beats both linear prefixes from five. [Conditional Lean theorem](../OrdinalBridge/Bridge/AfterFirst.lean)
 
 [Review the 61- and 82-bit witnesses](../REVIEW-61-82.md) · [Review both BBλ submissions](../SUBMISSIONS.md) · [83-bit note](../REVIEW-83.md) · [87-bit note](../REVIEW-87.md) · [Audit of the main results and proof transcripts](audit87/README.md)

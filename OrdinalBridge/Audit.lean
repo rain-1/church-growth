@@ -176,3 +176,36 @@ import Bridge
 #print axioms Bridge.Hydra61.counter
 #check Bridge.Hydra61.hydra
 #print axioms Bridge.Hydra61.hydra
+
+#check Bridge.Dynamic.fuel
+#print axioms Bridge.Dynamic.fuel
+#check Bridge.Dynamic.successor
+#print axioms Bridge.Dynamic.successor
+#check Bridge.Dynamic.counter
+#print axioms Bridge.Dynamic.counter
+#check Bridge.Dynamic.paths
+#print axioms Bridge.Dynamic.paths
+#check Bridge.Dynamic.hydra
+#print axioms Bridge.Dynamic.hydra
+#check Bridge.Dynamic.shift_four
+#print axioms Bridge.Dynamic.shift_four
+#check Church.Buchholz.nodes_step_tight
+#print axioms Church.Buchholz.nodes_step_tight
+#check Bridge.Dynamic.start_fuel
+#print axioms Bridge.Dynamic.start_fuel
+#check Bridge.Reset.double
+#print axioms Bridge.Reset.double
+#check Bridge.Reset.cap_above
+#print axioms Bridge.Reset.cap_above
+#check Bridge.Reset.grant_big
+#print axioms Bridge.Reset.grant_big
+#check Bridge.Reset.ceiling
+#print axioms Bridge.Reset.ceiling
+#check Bridge.Reset.one_short
+#print axioms Bridge.Reset.one_short
+#check Bridge.Reset.threshold
+#print axioms Bridge.Reset.threshold
+#check Bridge.AfterFirst.initial
+#print axioms Bridge.AfterFirst.initial
+#check Bridge.AfterFirst.ceiling
+#print axioms Bridge.AfterFirst.ceiling

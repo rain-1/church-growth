@@ -17,3 +17,6 @@ import Church.Shorter
 import Church.Cursor
 import Church.HydraFloor
 import Church.HydraIteration
+import Church.Branch
+import Church.FieldCost
+import Church.FiveMoves

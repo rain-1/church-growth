@@ -1,0 +1,230 @@
+leanprover/lean4:v4.37.1
+
+$ python3 -B hydra_branch.py
+n=5  launch {'raw': 4, 'trim': 4, 'fan': 2}
+  B_1[2]  k=4  {'fan': 18, 'raw': 4, 'trim': 22}
+  B_1[5]  k=7  {'fan': 33, 'raw': 7, 'trim': 40}
+  B_1[6]  k=8  {'fan': 38, 'raw': 8, 'trim': 46}
+n=6  launch {'raw': 4, 'trim': 4, 'fan': 2}
+  B_2[2]  k=5  {'fan': 23, 'raw': 5, 'trim': 28}
+  B_2[6]  k=9  {'fan': 43, 'raw': 9, 'trim': 52}
+  B_2[7]  k=10  {'fan': 48, 'raw': 10, 'trim': 58}
+n=7  launch {'raw': 4, 'trim': 4, 'fan': 2}
+  B_3[2]  k=6  {'fan': 28, 'raw': 6, 'trim': 34}
+  B_3[7]  k=11  {'fan': 53, 'raw': 11, 'trim': 64}
+  B_3[8]  k=12  {'fan': 58, 'raw': 12, 'trim': 70}
+n=8  launch {'raw': 4, 'trim': 4, 'fan': 2}
+  B_4[2]  k=7  {'fan': 33, 'raw': 7, 'trim': 40}
+  B_4[8]  k=13  {'fan': 63, 'raw': 13, 'trim': 76}
+  B_4[9]  k=14  {'fan': 68, 'raw': 14, 'trim': 82}
+n=12  launch {'raw': 4, 'trim': 4, 'fan': 2}
+  B_8[2]  k=11  {'fan': 53, 'raw': 11, 'trim': 64}
+  B_8[12]  k=21  {'fan': 103, 'raw': 21, 'trim': 124}
+  B_8[13]  k=22  {'fan': 108, 'raw': 22, 'trim': 130}
+87 bits, 2 zeros {'raw': 4, 'trim': 4, 'fan': 2}
+87 bits, 15 zeros {'raw': 4, 'trim': 4, 'fan': 2}
+B_12[3] {'fan': 78, 'raw': 16, 'trim': 94}
+base 2, seven waiting children {'fan': 53, 'raw': 11, 'trim': 64}
+15 first and second branches, 1 waiting-operand case, 4 rejections passed
+
+$ python3 -B hydra_caps.py
+261284 local repairs, 1539 use the earlier sibling bound, 9 raise the copied root
+Flat-copy obstruction at each scale from 1 to 7
+{'trees': 3941, 'prunings': 7796, 'lowerings': 5910, 'copies': 11820, 'repeats': 2512}
+
+$ python3 -B -m unittest test_buchholz test_hydra_family
+..............
+----------------------------------------------------------------------
+Ran 14 tests in 38.938s
+
+OK
+
+$ bash replay-lean.sh
+New theorem statements, axiom lists and final checker output (excerpt)
+Build completed successfully (133 jobs).
+Church.Dynamic.branch_code {i x : Nat} (hi : 1 ≤ i) (hx : 2 ≤ x) :
+  ∃ js,
+    js.length ≤ 5 * (i + x) + 2 ∧
+      js ≠ [] ∧
+        (∀ (j : Nat), j ∈ js → 1 ≤ j ∧ j ≤ i) ∧ ∃ a, Stairs.Code (i - 1) a (ready 1 js) ∧ a.F x = (Readout.tower i).F x
+'Church.Dynamic.branch_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.Dynamic.launch {n c i z : Nat} (hn : 2 ≤ n) (hz : z + 1 ≤ budget n) (hc : c = 2 ∨ c = 3) :
+  Steps n c (start (i + (6 - c))) (observe (rep (T.atom 0) z (Dynamic.generator i)))
+'Church.Dynamic.launch' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.Dynamic.path {n c i k : Nat} {js : List Nat} (hn : 2 ≤ n) (hi : 1 ≤ i) (hk : js.length + 2 ≤ 5 * k) (hc : 2 ≤ c)
+  (hjs : ∀ (j : Nat), j ∈ js → 1 ≤ j ∧ j ≤ i) (v : T) : Steps n c ((stack i k).app v) ((ready 1 js).app v)
+'Church.Dynamic.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.Dynamic.call {n c i x y k : Nat} {v : T} (hn : 2 ≤ n) (hc : c = 2 ∨ c = 3) (hi : 1 ≤ i) (hx : 2 ≤ x)
+  (pay : x ≤ y) (width : i + x + 1 ≤ n ^ y) (rv : Run n c (observe v) y)
+  (r : Run n c (observe ((Dynamic.generator i).app v)) k) : (Readout.tower i).F x ≤ k
+'Church.Dynamic.call' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.Dynamic.repeat_calls {n c i x k z : Nat} (hn : 2 ≤ n) (hc : c = 2 ∨ c = 3) (hi : 1 ≤ i) (hx : 2 ≤ x)
+  (pay : x ≤ n ^ n) (first : i + x + 1 ≤ budget n) (later : ∀ (t : Nat), 2 * x ≤ t → i + t + 1 ≤ n ^ t)
+  (r : Run n c (observe (rep (Dynamic.generator i) z (T.atom 0))) k) : Readout.iter (Readout.tower i).F z x ≤ k
+'Church.Dynamic.repeat_calls' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.Dynamic.linear {n c x s : Nat} (hn : 5 ≤ n) (hc : c = 2 ∨ c = 3) (r : Run n c (start n) s) (hx : 2 ≤ x)
+  (pay : x ≤ n ^ n) : Readout.iter (Readout.tower (n - (6 - c))).F (Dynamic.calls n) x ≤ n ^ s
+'Church.Dynamic.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.Dynamic.restart {n x s : Nat} (hn : 5 ≤ n) (r : Run n 2 (start n) s) (hx : 2 ≤ x)
+  (pay : x ≤ (Readout.tower (n - 4)).F (n ^ n)) : Readout.iter (Readout.tower (n - 4)).F (Dynamic.calls n - 1) x ≤ n ^ s
+'Church.Dynamic.restart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.Dynamic.hydra61 {n : Nat} (hn : 6 ≤ n) :
+  ∃ s,
+    Run n 2 (start n) s ∧
+      Results.FunctionBound (Beta.linear 2) 61 n (n ^ n ^ s) (n - 4) ∧
+        ∀ (x : Nat), 2 ≤ x → x ≤ n ^ n → Readout.iter (Readout.tower (n - 4)).F (Dynamic.calls n) x ≤ n ^ s
+'Church.Dynamic.hydra61' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.Dynamic.witness87 :
+  ∃ p,
+    Beta.HasAnswer (Beta.candidate 2) p ∧ 5 * 2 ^ Readout.iter (Readout.tower 12).F 32768 3 + 6 ≤ Beta.bits (Beta.C p)
+'Church.Dynamic.witness87' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.FieldCost.slope {C : Nat → Nat → Int} {m : Int} (h : FieldCost.Strict C) (protect : C 1 3 ≤ C 2 0 + m) : 8 ≤ m
+'Church.FieldCost.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.FieldCost.cycle {P : Type} {D : P → Nat → Nat → Int} {w : P → Nat → Int} {next : P → P}
+  (h : FieldCost.Field D w next) (p : P) (period : next (next (next (next (next p)))) = p) (b : Nat) :
+  w p b + 40 ≤ w p (b + 5)
+'Church.FieldCost.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.OrderedRepair.repair {H i iw ib ia : Nat} {w b a head : Reserve.F} (gw : OrderedRepair.Good H w iw)
+  (gb : OrderedRepair.Good H b ib) (ga : OrderedRepair.Good H a ia) (gh : OrderedRepair.Good H head (i + 1))
+  (wb : Reserve.Edge w b) (ba : Reserve.Edge b a) (ah : Reserve.Edge a head) (wa : OrderedRepair.Grand w iw a) :
+  have x := OrderedRepair.first a (OrderedRepair.eff w iw) (OrderedRepair.eff b ib);
+  have y := OrderedRepair.second a (OrderedRepair.eff w iw) (OrderedRepair.eff a ia) (OrderedRepair.floor i);
+  have z := OrderedRepair.copied w (OrderedRepair.eff w iw) (OrderedRepair.floor i);
+  OrderedRepair.Repaired H i iw ib ia w b a x y z (max x.a (OrderedRepair.eff w iw - 3))
+'Church.OrderedRepair.repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.OrderedRepair.waiting {H i iw : Nat} {w b a s : Reserve.F} {eb ea : Nat}
+  (d : OrderedRepair.Data H w b a (OrderedRepair.eff w iw) eb ea (OrderedRepair.floor i)) (bs : Reserve.Box s)
+  (ws : Reserve.Edge w s) (ord : OrderedRepair.Earlier w s b) :
+  have z := OrderedRepair.copied w (OrderedRepair.eff w iw) (OrderedRepair.floor i);
+  have y := OrderedRepair.second a (OrderedRepair.eff w iw) ea (OrderedRepair.floor i);
+  Reserve.Edge z s ∧
+    OrderedRepair.Grand y i s ∧
+      (∀ (u : Reserve.F), Reserve.Edge s u → OrderedRepair.Grand w iw u → OrderedRepair.Grand z iw u) ∧
+        (∀ (u : Reserve.F), OrderedRepair.Earlier w u s → OrderedRepair.Earlier z u s) ∧ z.a ≤ max w.a s.a
+'Church.OrderedRepair.waiting' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.OrderedRepair.rootPaid {H : Nat} {w a : Reserve.F} {eb : Nat} (hw : w.a = H - 1) (ha : a.b = H) :
+  max (OrderedRepair.first a (OrderedRepair.eff w 0) eb).a (OrderedRepair.eff w 0 - 3) =
+    (OrderedRepair.first a (OrderedRepair.eff w 0) eb).a
+'Church.OrderedRepair.rootPaid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.FiveMoves.witness (A : T) (n : Nat) :
+  have X := rep (T.atom 2) n (T.atom 2);
+  have Y := rep (T.atom 1) n (T.atom 1);
+  have t := (((T.atom 3).app A).app (T.atom 0)).app (T.atom 0);
+  have t₁ := (((((T.atom 0).app (T.atom 2)).app (T.atom 2)).app A).app (T.atom 0)).app (T.atom 0);
+  have t₂ := ((((T.atom 2).app X).app A).app (T.atom 0)).app (T.atom 0);
+  have t₃ := ((((((T.atom 0).app (T.atom 1)).app (T.atom 1)).app X).app A).app (T.atom 0)).app (T.atom 0);
+  have t₄ := (((((T.atom 1).app Y).app X).app A).app (T.atom 0)).app (T.atom 0);
+  have t₅ := ((((((A.app (T.atom 0)).app (T.atom 0)).app Y).app X).app A).app (T.atom 0)).app (T.atom 0);
+  Game.Next (n + 1) 2 t₁ t ∧
+    Game.Next (n + 1) 2 t₂ t₁ ∧ Game.Next (n + 1) 2 t₃ t₂ ∧ Game.Next (n + 1) 2 t₄ t₃ ∧ Game.Next (n + 1) 2 t₅ t₄
+'Church.FiveMoves.witness' depends on axioms: [propext, Classical.choice]
+Church.FiveMoves.four {d p q : Nat}
+  (long : ∃ b u v w y z, b + 2 * d ≤ q ∧ u < b ∧ v < u ∧ w < v ∧ y ≤ w + d ∧ z ≤ y + d ∧ q ≤ z + d)
+  (short : ∃ b j, b + 2 * d ≤ q ∧ j < b ∧ p ≤ j + d) : p + 4 ≤ q
+'Church.FiveMoves.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.FiveMoves.admissible (k : Nat) (hk : 2 ≤ k) :
+  have q := OrderedRepair.floor (k + 1);
+  have w := Reserve.flat (q - 6);
+  have b := Reserve.flat (q - 6);
+  have a := Reserve.flat (q - 3);
+  have s := Reserve.flat q;
+  OrderedRepair.Good q w 0 ∧
+    OrderedRepair.Good q b 0 ∧
+      OrderedRepair.Good q a 0 ∧
+        OrderedRepair.Good q s (k + 1) ∧
+          OrderedRepair.Good q s 3 ∧
+            Reserve.Edge w b ∧
+              Reserve.Edge b a ∧
+                Reserve.Edge a s ∧
+                  OrderedRepair.Grand w 0 a ∧
+                    OrderedRepair.Grand b 0 s ∧
+                      OrderedRepair.Earlier a s s ∧ b.a + 2 * 3 = q ∧ OrderedRepair.floor k + 4 = q
+'Church.FiveMoves.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 5531 declarations with no errors
+
+$ LEAN_NUM_THREADS=3 bash OrdinalBridge/replay.sh
+New theorem statements, axiom lists and final checker output (excerpt)
+Build completed successfully (2213 jobs).
+Bridge.Dynamic.fuel {n i : ℕ} (hn : 5 ≤ n) (hi : 1 ≤ i) : n ^ (Church.budget n - 1) < (Church.Readout.tower i).F (n ^ n)
+'Bridge.Dynamic.fuel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge.Dynamic.successor {n s : ℕ} (hn : 5 ≤ n) (r : Church.Run n 2 (Church.start n) s) :
+  (Bridge.Hydra61.nextRow (n - 4)).F (Church.Dynamic.calls n - 1) ≤ n ^ s
+'Bridge.Dynamic.successor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge.Dynamic.counter {n s : ℕ} (hn : 6 ≤ n) (r : Church.Run n 2 (Church.start n) s) :
+  (Bridge.Hydra61.nextRow (n - 4)).F (Church.Dynamic.calls n - 2) < s
+'Bridge.Dynamic.counter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge.Dynamic.paths {n s : ℕ} (hn : 5 ≤ n) (r : Church.Run n 2 (Church.start n) s) {u : Church.Beta.T} {l : ℕ}
+  (p : Church.Beta.Path ((Church.Beta.linear 2).app (Church.Beta.C n)) u l) (normal : Church.Beta.Normal u) : n ^ s < l
+'Bridge.Dynamic.paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge.Dynamic.hydra {n : ℕ} (hn : 5 ≤ n) :
+  ∃ s,
+    Church.Run n 2 (Church.start n) s ∧
+      Church.Beta.HasAnswer ((Church.Beta.linear 2).app (Church.Beta.C n)) (n ^ n ^ s) ∧
+        (∀ (x : ℕ),
+            2 ≤ x →
+              x ≤ n ^ n → Church.Readout.iter (Church.Readout.tower (n - 4)).F (Church.Dynamic.calls n) x ≤ n ^ s) ∧
+          (Bridge.Hydra61.nextRow (n - 4)).F (Church.Dynamic.calls n - 1) ≤ n ^ s ∧
+            (6 ≤ n → (Bridge.Hydra61.nextRow (n - 4)).F (Church.Dynamic.calls n - 2) < s) ∧
+              ∀ {u : Church.Beta.T} {l : ℕ},
+                Church.Beta.Path ((Church.Beta.linear 2).app (Church.Beta.C n)) u l → Church.Beta.Normal u → n ^ s < l
+'Bridge.Dynamic.hydra' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge.Dynamic.shift_four {t : ℕ} (ht : 2 ≤ t) : ∃ p, Church.Results.FunctionBound (Church.Beta.linear 2) 61 (t + 4) p t
+'Bridge.Dynamic.shift_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Church.Buchholz.nodes_step_tight {a : Church.Buchholz.Term} (oa : Church.Buchholz.OT a)
+  (ca : a < Church.Buchholz.D 1 Church.Buchholz.Term.nil) (nz : a ≠ Church.Buchholz.Term.nil)
+  (lim : ∀ (s : Church.Buchholz.Term), a ≠ Church.Buchholz.plusOne s) (t : ℕ) :
+  Church.Buchholz.nodes (Church.Buchholz.step a t) ≤ (t + 1) * Church.Buchholz.nodes a
+'Church.Buchholz.nodes_step_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge.Dynamic.start_fuel {n i : ℕ} (hn : 5 ≤ n) (hi : 1 ≤ i) :
+  max (n ^ n) (Church.Dynamic.calls n) ≤ (Church.Readout.tower i).F n
+'Bridge.Dynamic.start_fuel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge.Reset.double {x y : ℕ} (a : Church.Buchholz.CountableOT) (hx : 2 ≤ x) (hxy : x ≤ y) (hy : 6 ≤ y)
+  (costA : Church.Buchholz.nodes ↑a ≤ y) : a.F x ≤ a.F (a.F y)
+'Bridge.Reset.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge.Reset.cap_above {n : ℕ} (hn : 6 ≤ n) {i : ℕ} (hi : i < n) : ↑(Church.Readout.tower i) < ↑(Bridge.Reset.capRow n)
+'Bridge.Reset.cap_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge.Reset.grant_big {n : ℕ} (hn : 6 ≤ n) : max (n ^ n) (Church.Dynamic.calls n) ≤ Bridge.Reset.grant n
+'Bridge.Reset.grant_big' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge.Reset.ceiling {k n x : ℕ} (hn : 6 ≤ n) (p : Bridge.Reset.Calc n (Bridge.Reset.capRow n) k x)
+  (hk : k ≤ Bridge.Reset.grant n) : x < (Church.Readout.tower n).F n
+'Bridge.Reset.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge.Reset.one_short {n x : ℕ} (hn : 6 ≤ n) {i : ℕ} (hi : i < n) (hx : 2 ≤ x) (le : x ≤ n ^ n) :
+  n ^ n ^ Church.Readout.iter (Church.Readout.tower i).F (Church.Dynamic.calls n) x < (Church.Readout.tower n).F n
+'Bridge.Reset.one_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge.Reset.threshold {n : ℕ} (hn : 6 ≤ n) (r : ℕ) :
+  (∃ k x,
+      k ≤ Bridge.Reset.grant n ∧ Bridge.Reset.Calc n (Bridge.Reset.branch n r) k x ∧ (Church.Readout.tower n).F n < x) ↔
+    n ≤ r
+'Bridge.Reset.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge.AfterFirst.initial {n : ℕ} (hn : 2 ≤ n) :
+  have h := 4 * n - 4;
+  have r := Church.Reserve.flat (h - 1);
+  have w := Church.Reserve.flat h;
+  have s := Bridge.AfterFirst.high h;
+  Church.OrderedRepair.Good h r 0 ∧
+    Church.OrderedRepair.Good h w 0 ∧
+      Church.Reserve.Edge r w ∧
+        Church.Reserve.Edge w w ∧
+          Church.Reserve.Edge w s ∧
+            Church.Reserve.Edge s s ∧
+              Church.OrderedRepair.Grand r 0 w ∧
+                Church.OrderedRepair.Grand w 0 s ∧
+                  ∀ i < n, Church.OrderedRepair.Good h s i ∧ Church.OrderedRepair.Grand s i s
+'Bridge.AfterFirst.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge.AfterFirst.ceiling {n t k m : ℕ} {a : Church.Buchholz.CountableOT} (hn : 2 ≤ n) (tn : t ≤ n)
+  (chain : Bridge.Control.Chain (2 * n) a (6 * n + 1) k) (lt : ↑a < ↑(Church.Readout.tower (4 * n - 3))) (mk : m ≤ k) :
+  t ^ t ^ m < (Church.Readout.tower (4 * n - 2)).F (4 * n - 2)
+'Bridge.AfterFirst.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 12484 declarations with no errors

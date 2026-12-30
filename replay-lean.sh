@@ -49,4 +49,21 @@ lake env leanexport Church -- \
   Church.HydraIteration.hydra61 \
   Church.HydraIteration.diagonal \
   Church.HydraIteration.input_two_finite \
+  Church.Dynamic.branch_code \
+  Church.Dynamic.launch \
+  Church.Dynamic.path \
+  Church.Dynamic.call \
+  Church.Dynamic.repeat_calls \
+  Church.Dynamic.linear \
+  Church.Dynamic.restart \
+  Church.Dynamic.hydra61 \
+  Church.Dynamic.witness87 \
+  Church.FieldCost.slope \
+  Church.FieldCost.cycle \
+  Church.OrderedRepair.repair \
+  Church.OrderedRepair.waiting \
+  Church.OrderedRepair.rootPaid \
+  Church.FiveMoves.witness \
+  Church.FiveMoves.four \
+  Church.FiveMoves.admissible \
   | lake env nanoda_bin nanoda.json

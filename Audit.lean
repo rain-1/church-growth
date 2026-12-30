@@ -149,3 +149,38 @@ open Church
 #print axioms Church.HydraIteration.diagonal
 #check Church.HydraIteration.input_two_finite
 #print axioms Church.HydraIteration.input_two_finite
+
+#check Church.Dynamic.branch_code
+#print axioms Church.Dynamic.branch_code
+#check Church.Dynamic.launch
+#print axioms Church.Dynamic.launch
+#check Church.Dynamic.path
+#print axioms Church.Dynamic.path
+#check Church.Dynamic.call
+#print axioms Church.Dynamic.call
+#check Church.Dynamic.repeat_calls
+#print axioms Church.Dynamic.repeat_calls
+#check Church.Dynamic.linear
+#print axioms Church.Dynamic.linear
+#check Church.Dynamic.restart
+#print axioms Church.Dynamic.restart
+#check Church.Dynamic.hydra61
+#print axioms Church.Dynamic.hydra61
+#check Church.Dynamic.witness87
+#print axioms Church.Dynamic.witness87
+#check Church.FieldCost.slope
+#print axioms Church.FieldCost.slope
+#check Church.FieldCost.cycle
+#print axioms Church.FieldCost.cycle
+#check Church.OrderedRepair.repair
+#print axioms Church.OrderedRepair.repair
+#check Church.OrderedRepair.waiting
+#print axioms Church.OrderedRepair.waiting
+#check Church.OrderedRepair.rootPaid
+#print axioms Church.OrderedRepair.rootPaid
+#check Church.FiveMoves.witness
+#print axioms Church.FiveMoves.witness
+#check Church.FiveMoves.four
+#print axioms Church.FiveMoves.four
+#check Church.FiveMoves.admissible
+#print axioms Church.FiveMoves.admissible

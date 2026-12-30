@@ -13,6 +13,8 @@ This is a Lake project inside [Church Growth](../README.md). It imports the pare
 
 [455. One more round beats a third copy](../reports/455-leap.md) generalizes the tree ranking to arbitrary positive seeds and variable paint ceilings. [Leap](Bridge/Leap.lean) proves four shorter BBλ witnesses and an infinite family of three-bit improvements. [Replay](../reports/455-replay.txt#L266-L335)
 
+[533. Let the operand choose the first branch](../reports/533-branch.md) improves the lower bound to a shift of four. [Branch](Bridge/Branch.lean) proves the numerical and path bounds. [537. How much is one more branch worth?](../reports/537-gap.md) proves an exact threshold for bounded adaptive calculations. [BranchSize](Bridge/BranchSize.lean) controls changing requests and [Reset](Bridge/Reset.lean) proves the threshold without assuming row monotonicity. [AfterFirst](Bridge/AfterFirst.lean) checks the conditional arithmetic of [538](../reports/538-first.md). [Replay](../reports/533-replay.txt)
+
 ## Reproduce
 
 From the repository root with the pinned Lean toolchain available, run
