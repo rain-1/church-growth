@@ -1,5 +1,7 @@
 # 483. How many polynomials in ω do we see before ω^ω?
 
+> **Update.** [Note 488](488-jump.md) settles the strict column, proves the total winner through 35 and improves the bounds for linear targets. The [calculator](../omega_trace.py) now uses that table. The original estimates below are preserved.
+
 **Infinitely many rows. Very few changes in the number of bits needed to beat them.** In the unrestricted race, going from 32 to 33 bits crosses the whole interval from $\omega+1$ through $\omega^2+\omega$. In the strict race, a single 41-bit program visits every fixed polynomial on its way down, given a sufficiently large input. We can say exactly when each one first appears below the starting row.
 
 ## The rows and the records

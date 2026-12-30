@@ -1,4 +1,4 @@
-"""First descent of the 41-bit R and a compiler for exact F rows. Note 483.
+"""First descent of the 41-bit R and a compiler for exact F rows. Notes 483–488.
 
 Coefficients are constant first, as in landmarks.py. Steps start at zero.
 Neither counting nor seeking a row requires evaluating the growth function.
@@ -25,7 +25,7 @@ def coefficients(row):
 
 
 def budgets(row):
-    """Bounds on minimum source lengths beating F_row eventually. Note 483.
+    """Bounds on minimum source lengths beating F_row eventually. Note 488.
 
     Assumes the published census. Each column asks for a single program.
     """
@@ -40,15 +40,18 @@ def budgets(row):
         return dict(unrestricted=(33, 33), total=(33, 33), strict=(37, 37))
     if key <= (2, (2, 0)):
         total = (34, 34) if a == (0, 2) else (33, 34)
+    elif key <= (2, (4, 0)):
+        total = (36, 39)
     else:
-        total = (35, 41)
+        total = (36, 41)
     if key <= (3, (1, 1, 0)):
         unrestricted = (33, 33)
     elif a == (1, 1, 1):
         unrestricted = (35, 37)
     else:
         unrestricted = (35, 41)
-    return dict(unrestricted=unrestricted, total=total, strict=(39, 41))
+    strict = 39 if len(a) == 2 and a[1] == 1 else 41
+    return dict(unrestricted=unrestricted, total=total, strict=(strict, strict))
 
 
 def first_input(row):

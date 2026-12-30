@@ -1,5 +1,7 @@
 # Church Growth
 
+**[Do the champions pass through a cubic before ω^ω?](reports/488-jump.md)** · The [strict champion through 40](reports/484-strict.md) fits in 39 bits. Two bits later a single program beats every fixed polynomial row. [The total winner through 35](reports/488b-pack.md) · [A total 39-bit program above four copies of ω](reports/486-constructions.md) · [597 improved bounds](results/round488/changes.csv) · [699 open comparisons at 35–37](results/round488/open.csv)
+
 **[How many polynomials in ω do we see before ω^ω?](reports/483-polynomials.md)** · The 33-bit jump, the minimum costs under three scoring rules and [a way to skip a billion steps](omega_trace.py) inside the 41-bit program.
 
 **[What does the 32-bit champion actually compute?](reports/478-diagonal.md)** · A worked example at six, an exact arithmetic recurrence and [the last 80 digits](reversal32.py). [The same number of rounds on three different scales](reports/479-rounds.md) gives exact depths for the 32-, 33- and 34-bit programs. [Two 36-bit programs trade the lead forever](reports/480-probes.md).

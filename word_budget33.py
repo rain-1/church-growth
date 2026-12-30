@@ -33,16 +33,16 @@ def _feed(term):
         return "feed-orbit"
 
 
-def prove(term, budget=1800, *, maps=True):
+def prove(term, budget=1800, *, maps=True, pack=False):
     """Set maps=False to forbid all iteration with a map as the invariant."""
     if rule := _feed(term):
         return rule
     for family in ("marked", "right", "shell"):
-        if _attempt(term, family, budget, maps):
+        if _attempt(term, family, budget, maps, pack):
             return family
 
 
-def _attempt(term, family, budget, allow_maps=True):
+def _attempt(term, family, budget, allow_maps=True, pack=False):
     def tick():
         nonlocal budget
         budget -= 1
@@ -158,6 +158,11 @@ def _attempt(term, family, budget, allow_maps=True):
                 return AW
         if a[0] == "power":
             op = a[1]
+            # Note 488b. Pack all copies into one data word before acting
+            # on a map. The map is a fixed operand, never a loop state.
+            if (pack and family == "marked" and fits(a, W, maps)
+                    and fits(b, AW, maps) and not fits(b, W, maps)):
+                return AW
             for i in range(3):
                 for tag in ((N, W, AN, AW) if maps and allow_maps else (N, W)):
                     # A map may be an input or a temporary in the step for a
