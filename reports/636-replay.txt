@@ -1,0 +1,79 @@
+................................................
+----------------------------------------------------------------------
+Ran 48 tests in 3.612s
+
+OK
+18673733 0100011010000001011001011011010001110 below-L
+18672415 0100011010000001011100110110000110110 partial
+parity 0 forced level 4 orbit [3, 1, 0] route cycles [(0, 1), (1, 1), (1, 2), (3, 2)]
+parity 1 forced level 5 orbit [4, 2, 1, 0] route cycles [(0, 1), (1, 1), (1, 2), (2, 2), (3, 2)]
+Odd multiples of 3, nonerasing cycles of length 4
+13772261 even data: 6336 finite power checks. Full source open.
+18670511 0100011010000001011101001100001101110 below-L
+18673168 0100011010000001011000011011100111010 below-L
+Odd loop lengths: [2, 6, 6, 4, 3, 3]
+85 mod 420: 8515 products, A1..11 [2, 6, 4, 6, 4, 3, 7, 3, 2, 6, 4]
+Probe A1..12, count moduli [60, 60, 60, 60, 60, 60, 60, 420, 420, 420, 420, 420]
+88858 symbolic products over the 385 mod 420 scan
+13772261: height stride 5, count modulus 420, minimum 10
+Refinements (preperiod, period) [(0, 2), (0, 3), (0, 4), (0, 5), (3, 1), (4, 5), (6, 5), (0, 7), (8, 5), (9, 5), (10, 5)]
+8778 verified products, periods [1, 2, 3, 4, 5, 6, 7]
+First returns from N at A1..11 [2, 6, 4, 6, 4, 3, 7, 2, 2, 7, 2]
+A12 reaches K-1 in 3 steps, offsets (-3, -4, -5) until height 15
+A12 least shape period 3*w/5-6 on n = 385 mod 420
+37 17237920 last hit u multiple of 4 seed u eventual G-depth u/4
+41 185216912 last hit u multiple of 4 seed (u^u) eventual G-depth u/4
+41 205985477 last hit u multiple of 2 seed u eventual G-depth u*u/4
+41 207465901 last hit u multiple of 2 seed u eventual G-depth (u^u)/4
+Window endpoints and asymptotic comparisons by induction in 628b.
+17237920 0001011000011000000101100110110111010 above-Clock-partial
+Fourth-step reset, odd obstruction and lower-bound counts checked.
+18670511 0100011010000001011101001100001101110 below-L
+18673168 0100011010000001011000011011100111010 below-L
+Odd loop lengths: [2, 6, 6, 4, 3, 3]
+17785342 probe
+18677956 period
+required periods [((1, 4), 5), ((3, 4), 5), ((17, 20), 3)]
+leaf moduli Counter({20: 9, 60: 3, 4: 2})
+loop lengths Counter({2: 9, 3: 4, 5: 1})
+latest completed orbit 10
+17237758 0001011000011000000101101100110111010 below-L
+17238117 0001011000011000000101011011101101010 below-L
+37 bits Counter({'open': 23, 'below-L': 6, 'above-Clock-partial': 1})
+Leader among comparisons 17237920 0001011000011000000101100110110111010
+open37 14 -> 7 Counter({'?': 7})
+decisions Counter({'630-more': 2, '629-fixed': 2, '630b-aligned': 1, '628-updates': 1, '630c-degree': 1})
+total37 28 -> 22 Counter({'wide': 16, '?': 6})
+decisions Counter({'629-fixed': 2, '630b-aligned': 1, '628-updates': 1, '630c-degree': 1, '630-more': 1})
+38 Counter() Counter()
+39 Counter() Counter()
+40 Counter() Counter()
+41 Counter({'630-more': 5, '630b-aligned': 3, '628-updates': 3}) Counter({'below-L': 8, 'above-Clock-partial': 3})
+Transfer 11 new ceilings, 3586 remaining
+Tables match byte for byte
+17237989: 463 product bounds, 2278 memberships, 9 passes
+Every W2 iterate on M normalizes. Full source still open.
+18675853: 59 closed height-difference rules, gaps -5 to 4
+T_i T_(i+2), offsets by i mod 4: -3, +1, +1, numeral. Source open.
+13772261 even data: 6336 finite power checks. Full source open.
+18673733 0100011010000001011001011011010001110 below-L
+18672415 0100011010000001011100110110000110110 partial
+parity 0 forced level 4 orbit [3, 1, 0] route cycles [(0, 1), (1, 1), (1, 2), (3, 2)]
+parity 1 forced level 5 orbit [4, 2, 1, 0] route cycles [(0, 1), (1, 1), (1, 2), (2, 2), (3, 2)]
+Odd multiples of 3, nonerasing cycles of length 4
+18675781 six finite products checked for multiples of 60
+18890751 0100011001101000000101110100001101110 below-L
+Ordinary product equations 373118 orbit periods [1, 2, 3, 4, 5, 6]
+Right H copies to first numeral, odd [2, 1], even [2, 1, 2]
+Pure loop [(0, 0), (0, 1), (1, 1), (0, 2), (2, 1), (0, 3), (3, 1), (1, 4), (3, 2)] [(0, 4), (4, 1), (2, 5), (3, 3)]
+37 bits Counter({'open': 19, 'partial': 2, 'below-L': 2})
+open37 7 -> 5 Counter({'?': 5})
+decisions Counter({'633-fixed': 1, '634-more': 1})
+total37 22 -> 18 Counter({'wide': 16, '?': 2})
+decisions Counter({'633-fixed': 2, '634-more': 2})
+38 Counter() Counter()
+39 Counter({'634-more': 1}) Counter({'below-L': 1})
+40 Counter({'634-more': 1}) Counter({'below-L': 1})
+41 Counter({'634-more': 1}) Counter({'below-L': 1})
+Transfer 3 new ceilings, 3583 remaining
+Tables match byte for byte

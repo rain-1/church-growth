@@ -2,7 +2,11 @@
 
 **[Start here · The state of Church Growth](reports/529-state.md)** · [Interactive comparison (download HTML)](https://github.com/rain-1/church-growth/raw/refs/heads/main/growth-map.html) · [Growth tables](reports/529-state.md#a-map-of-fast-growth) · [Champions](reports/529-state.md#which-programs-win) · [What remains open](reports/529-state.md#research-priorities)
 
-**[Cascade beats Clock at 37 bits](reports/631-frontier.md)** · [The four-step return](reports/628-updates.md) · [Exact growth and a new 37-bit minimum](reports/628b-depth.md) · [Seven remaining challengers](results/round631/open37.csv) · [22 possible total rivals to P](results/round631/total37.csv) · [Proof ledger](results/round631/ledger.csv) · [Replay](reports/631-replay.txt)
+**[Five challengers to Cascade at 37 bits](reports/636-frontier.md)** · [The five](results/round636/open37.csv) · [18 possible total rivals to P](results/round636/total37.csv) · [Proof ledger](results/round636/ledger.csv) · [Three more ceilings at 39–41](results/round636/transfer.csv) · [Replay](reports/636-replay.txt)
+
+[Swapping Cascade's arguments](reports/632-mixed.md) · [Two levels per call](reports/632b-even.md) · [A numeral that forces divergence](reports/633-fixed.md) · [Two more copies of H](reports/634-more.md) · [A countdown that jumps at two](reports/635-square.md) · [When one tower is two levels taller](reports/635b-gap.md)
+
+**[Earlier round · Cascade beats Clock at 37 bits](reports/631-frontier.md)** · [The four-step return](reports/628-updates.md) · [Exact growth and a new 37-bit minimum](reports/628b-depth.md) · [Seven challengers then](results/round631/open37.csv) · [22 possible total rivals to P](results/round631/total37.csv) · [Proof ledger](results/round631/ledger.csv) · [Replay](reports/631-replay.txt)
 
 [A period that grows with the input](reports/627-periods.md) · [Exchanging two factors](reports/629-fixed.md) · [A surviving application and automatic period refinement](reports/630-more.md) · [Aligning two towers](reports/630b-aligned.md) · [A three-element algebra](reports/630c-degree.md)
 

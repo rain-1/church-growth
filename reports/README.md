@@ -1,6 +1,10 @@
 # Research notebook
 
-**[Cascade beats Clock at 37 bits](631-frontier.md)** · [The four-step return](628-updates.md) · [Exact growth and a new 37-bit minimum](628b-depth.md) · [Seven remaining challengers](../results/round631/open37.csv) · [22 possible total rivals to P](../results/round631/total37.csv) · [Proof ledger](../results/round631/ledger.csv) · [Replay](631-replay.txt)
+**[Five challengers to Cascade at 37 bits](636-frontier.md)** · [The five](../results/round636/open37.csv) · [18 possible total rivals to P](../results/round636/total37.csv) · [Proof ledger](../results/round636/ledger.csv) · [Three more ceilings at 39–41](../results/round636/transfer.csv) · [Replay](636-replay.txt)
+
+[Swapping Cascade's arguments](632-mixed.md) · [Two levels per call](632b-even.md) · [A numeral that forces divergence](633-fixed.md) · [Two more copies of H](634-more.md) · [A countdown that jumps at two](635-square.md) · [When one tower is two levels taller](635b-gap.md)
+
+**[Earlier round · Cascade beats Clock at 37 bits](631-frontier.md)** · [The four-step return](628-updates.md) · [Exact growth and a new 37-bit minimum](628b-depth.md) · [Seven challengers then](../results/round631/open37.csv) · [22 possible total rivals to P](../results/round631/total37.csv) · [Proof ledger](../results/round631/ledger.csv) · [Replay](631-replay.txt)
 
 [A period that grows with the input](627-periods.md) · [Exchanging two factors](629-fixed.md) · [A surviving application and automatic period refinement](630-more.md) · [Aligning two towers](630b-aligned.md) · [A three-element algebra](630c-degree.md)
 

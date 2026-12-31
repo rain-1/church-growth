@@ -1,5 +1,7 @@
 # 631. Clock loses at 37 bits
 
+> **Update.** [The next round](636-frontier.md) leaves five comparisons against Cascade and 18 possible total rivals to P.
+
 **One of the fourteen beat it.** At every sufficiently large cutoff the 37-bit program Cascade beats the 37-bit Clock. Six other programs eventually lose even to the total program P. Seven comparisons remain open.
 
 [The seven](../results/round631/open37.csv) · [Total race](../results/round631/total37.csv) · [Proof ledger](../results/round631/ledger.csv) · [Larger sizes](../results/round631/transfer.csv) · [Saved replay](631-replay.txt)
