@@ -1,0 +1,67 @@
+.................................................................
+----------------------------------------------------------------------
+Ran 65 tests in 4.243s
+
+OK
+18675853 2137 tower checks. Loop of length 9 at argument 4 for odd n >= 40.
+18673733 0100011010000001011001011011010001110 below-L
+18672415 0100011010000001011100110110000110110 partial
+parity 0 forced level 4 orbit [3, 1, 0] route cycles [(0, 1), (1, 1), (1, 2), (3, 2)]
+parity 1 forced level 5 orbit [4, 2, 1, 0] route cycles [(0, 1), (1, 1), (1, 2), (2, 2), (3, 2)]
+Odd multiples of 3, nonerasing cycles of length 4
+13772261 even data: 6336 finite power checks. Full source open.
+18670511 0100011010000001011101001100001101110 below-L
+18673168 0100011010000001011000011011100111010 below-L
+Odd loop lengths: [2, 6, 6, 4, 3, 3]
+17237989: 463 product bounds, 2278 memberships, 9 passes
+Every W2 iterate on M normalizes. Full source still open.
+18675853: 59 closed height-difference rules, gaps -5 to 4
+T_i T_(i+2), offsets by i mod 4: -3, +1, +1, numeral. Source open.
+13772261 even data: 6336 finite power checks. Full source open.
+18673733 0100011010000001011001011011010001110 below-L
+18672415 0100011010000001011100110110000110110 partial
+parity 0 forced level 4 orbit [3, 1, 0] route cycles [(0, 1), (1, 1), (1, 2), (3, 2)]
+parity 1 forced level 5 orbit [4, 2, 1, 0] route cycles [(0, 1), (1, 1), (1, 2), (2, 2), (3, 2)]
+Odd multiples of 3, nonerasing cycles of length 4
+18675781 six finite products checked for multiples of 60
+18890751 0100011001101000000101110100001101110 below-L
+Ordinary product equations 373118 orbit periods [1, 2, 3, 4, 5, 6]
+Right H copies to first numeral, odd [2, 1], even [2, 1, 2]
+Pure loop [(0, 0), (0, 1), (1, 1), (0, 2), (2, 1), (0, 3), (3, 1), (1, 4), (3, 2)] [(0, 4), (4, 1), (2, 5), (3, 3)]
+37 bits Counter({'open': 19, 'partial': 2, 'below-L': 2})
+open37 7 -> 5 Counter({'?': 5})
+decisions Counter({'633-fixed': 1, '634-more': 1})
+total37 22 -> 18 Counter({'wide': 16, '?': 2})
+decisions Counter({'633-fixed': 2, '634-more': 2})
+38 Counter() Counter()
+39 Counter({'634-more': 1}) Counter({'below-L': 1})
+40 Counter({'634-more': 1}) Counter({'below-L': 1})
+41 Counter({'634-more': 1}) Counter({'below-L': 1})
+Transfer 3 new ceilings, 3583 remaining
+Tables match byte for byte
+17237989: odd triangle products 697000 through n=101, guards stop at (n+3)/2.
+Finite iterates on M through that level normalize. Full source open.
+18675781 even 0 level 6 equations 6 descent []
+18675781 odd 1 barrier 10
+18675781 even 2 level 6 equations 35 descent []
+18675781 odd 3 barrier -9
+18675781 even 4 level 5 equations 61 descent []
+18675781 odd 5 barrier 5
+18675781 even 6 level 6 equations 8 descent []
+18675781 odd 7 barrier 10
+18675781 even 8 level 7 equations 92 descent [((4, 20, 0, 0), 4), ((4, 20, 0, 2), 4), ((4, 20, 0, 3), 4)]
+18675781 odd 9 barrier -9
+18675781 even 10 level 5 equations 27 descent []
+18675781 odd 11 barrier 5
+18675853 2137 tower checks. Loop of length 9 at argument 4 for odd n >= 40.
+37 bits Counter({'open': 19, 'below-L': 1, 'partial': 1})
+open37 5 -> 4 Counter({'?': 4})
+decisions Counter({'638-fixed': 1})
+total37 18 -> 17 Counter({'wide': 16, '?': 1})
+decisions Counter({'639-gap': 1})
+38 Counter() Counter()
+39 Counter() Counter()
+40 Counter() Counter()
+41 Counter() Counter()
+Transfer 0 new ceilings, 3583 remaining
+Tables match byte for byte

@@ -19,21 +19,21 @@ DEST = Path(__file__).parent / "results/round636"
 METHODS = (("633-fixed", fixed633), ("634-more", more634))
 
 
-def previous(name):
-    with (frontier631.DEST / (name+".csv")).open() as f:
+def previous(name, prior=frontier631.DEST):
+    with (prior / (name+".csv")).open() as f:
         return index(list(csv.DictReader(f)))
 
 
-def claims(t):
+def claims(t, methods=METHODS):
     for path, steps, v in variants(t):
-        for name, module in METHODS:
+        for name, module in methods:
             if grade := module.prove(v):
                 assert grade in ("partial", "below-L")
                 yield name, grade, path, steps, v
 
 
-def proof(row):
-    proofs = list(claims(source(row)))
+def proof(row, methods=METHODS):
+    proofs = list(claims(source(row), methods))
     if not proofs:
         return dict(note="", bound="open", path="", steps="", matched="", methods="")
     name, grade, path, steps, v = proofs[0]
@@ -42,14 +42,14 @@ def proof(row):
                 methods=" ".join(dict.fromkeys(p[0] for p in proofs)))
 
 
-def census():
-    cascade, total = previous("open37"), previous("total37")
+def census(*, prior=frontier631.DEST, methods=METHODS, sizes=(7, 22, 23, 3586)):
+    cascade, total = previous("open37", prior), previous("total37", prior)
     union = cascade | total
-    assert (len(cascade), len(total), len(union)) == (7, 22, 23)
+    assert (len(cascade), len(total), len(union)) == sizes[:3]
     assert all(cascade[b] == total[b] for b in cascade.keys() & total.keys())
     ledger, low, partial = [], set(), set()
     for b, row in sorted(union.items(), key=lambda pair: int(pair[1]["rank"])):
-        p = proof(row)
+        p = proof(row, methods)
         if p["bound"] == "below-L":
             low.add(b)
         if p["bound"] == "partial":
@@ -66,11 +66,11 @@ def census():
         yield name, rows
 
     # A partiality result by itself cannot establish a computable ceiling.
-    larger = previous("remaining")
-    assert len(larger) == 3586
+    larger = previous("remaining", prior)
+    assert len(larger) == sizes[3]
     hits, remaining = [], []
     for row in larger.values():
-        p = proof(row)
+        p = proof(row, methods)
         if p["bound"] != "below-L":
             remaining.append(row)
         if p["bound"] != "open":

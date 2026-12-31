@@ -1,5 +1,7 @@
 # 636. Five challengers to Cascade
 
+> **Update.** The [next round](640-frontier.md) leaves four open comparisons and 17 possible total rivals. This page preserves the five-program snapshot.
+
 **Two of the seven programs eventually stop scoring.** Another two fail on infinitely many inputs and could still win. The hardest comparison remains the tiny permutation of Cascade, rank 17237989. We can now prove termination of entire families of calculations inside its third update.
 
 [Five remaining](../results/round636/open37.csv) · [Total race](../results/round636/total37.csv) · [Proof ledger](../results/round636/ledger.csv) · [Three larger programs](../results/round636/transfer.csv) · [Saved replay](636-replay.txt)

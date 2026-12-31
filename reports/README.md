@@ -1,6 +1,10 @@
 # Research notebook
 
-**[Five challengers to Cascade at 37 bits](636-frontier.md)** · [The five](../results/round636/open37.csv) · [18 possible total rivals to P](../results/round636/total37.csv) · [Proof ledger](../results/round636/ledger.csv) · [Three more ceilings at 39–41](../results/round636/transfer.csv) · [Replay](636-replay.txt)
+**[Four challengers to Cascade at 37 bits](640-frontier.md)** · [The four](../results/round640/open37.csv) · [17 possible total rivals to P](../results/round640/total37.csv) · [Proof ledger](../results/round640/ledger.csv) · [Replay](640-replay.txt) · [103 closed-term decisions in Lambweh](https://github.com/rain-1/lambweh/blob/master/reports/280-guards.md)
+
+[Descent through a growing number of levels](637-descent.md) · [A moving boundary in a table of reversals](638-fixed.md) · [Two independently varying heights](639-gap.md) · [A third call turns the jump into a numeral](639b-return.md)
+
+**[Earlier round · Five challengers to Cascade at 37 bits](636-frontier.md)** · [The five](../results/round636/open37.csv) · [18 possible total rivals to P](../results/round636/total37.csv) · [Proof ledger](../results/round636/ledger.csv) · [Three more ceilings at 39–41](../results/round636/transfer.csv) · [Replay](636-replay.txt)
 
 [Swapping Cascade's arguments](632-mixed.md) · [Two levels per call](632b-even.md) · [A numeral that forces divergence](633-fixed.md) · [Two more copies of H](634-more.md) · [A countdown that jumps at two](635-square.md) · [When one tower is two levels taller](635b-gap.md)
 

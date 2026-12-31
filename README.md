@@ -2,7 +2,11 @@
 
 **[Start here · The state of Church Growth](reports/529-state.md)** · [Interactive comparison (download HTML)](https://github.com/rain-1/church-growth/raw/refs/heads/main/growth-map.html) · [Growth tables](reports/529-state.md#a-map-of-fast-growth) · [Champions](reports/529-state.md#which-programs-win) · [What remains open](reports/529-state.md#research-priorities)
 
-**[Five challengers to Cascade at 37 bits](reports/636-frontier.md)** · [The five](results/round636/open37.csv) · [18 possible total rivals to P](results/round636/total37.csv) · [Proof ledger](results/round636/ledger.csv) · [Three more ceilings at 39–41](results/round636/transfer.csv) · [Replay](reports/636-replay.txt)
+**[Four challengers to Cascade at 37 bits](reports/640-frontier.md)** · [The four](results/round640/open37.csv) · [17 possible total rivals to P](results/round640/total37.csv) · [Proof ledger](results/round640/ledger.csv) · [Replay](reports/640-replay.txt) · [103 closed-term decisions in Lambweh](https://github.com/rain-1/lambweh/blob/master/reports/280-guards.md)
+
+[Descent through a growing number of levels](reports/637-descent.md) · [A moving boundary in a table of reversals](reports/638-fixed.md) · [Two independently varying heights](reports/639-gap.md) · [A third call turns the jump into a numeral](reports/639b-return.md)
+
+**[Earlier round · Five challengers to Cascade at 37 bits](reports/636-frontier.md)** · [The five](results/round636/open37.csv) · [18 possible total rivals to P](results/round636/total37.csv) · [Proof ledger](results/round636/ledger.csv) · [Three more ceilings at 39–41](results/round636/transfer.csv) · [Replay](reports/636-replay.txt)
 
 [Swapping Cascade's arguments](reports/632-mixed.md) · [Two levels per call](reports/632b-even.md) · [A numeral that forces divergence](reports/633-fixed.md) · [Two more copies of H](reports/634-more.md) · [A countdown that jumps at two](reports/635-square.md) · [When one tower is two levels taller](reports/635b-gap.md)
 
