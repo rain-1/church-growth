@@ -18,6 +18,8 @@
 
 ## One experiment, three races
 
+For **eventually total programs scored by the unshared size of every full normal form**, see the [original size order](24-strata.md) and [the complexity of finite exceptions](651-holes.md). The three numerical races below use a different observable. Their championships do not establish the corresponding size championships.
+
 A program is a closed term P in binary lambda calculus (BLC). Give it the Church numeral $C_n=\lambda f x.f^{[n]}x$ for free. This numeral means “apply f to x, n times.” Begin at zero and fully normalize by normal-order β reduction, including under lambdas, without η. Only a literal $C_j$ up to renaming earns a score. Its index is $j$ and its unshared size is $5j+6$ bits. We keep
 
 $$

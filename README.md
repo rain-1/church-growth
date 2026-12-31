@@ -1,5 +1,7 @@
 # Church Growth
 
+**[Eventual totality and normal-form size](reports/651-holes.md)** · [The original size atlas](reports/24-strata.md) · [Pointwise comparisons and running records](reports/651-holes.md#what-changes-with-the-scoring-rule)
+
 **[Start here · The state of Church Growth](reports/529-state.md)** · [Interactive comparison (download HTML)](https://github.com/rain-1/church-growth/raw/refs/heads/main/growth-map.html) · [Growth tables](reports/529-state.md#a-map-of-fast-growth) · [Champions](reports/529-state.md#which-programs-win) · [What remains open](reports/529-state.md#research-priorities)
 
 **[The two 37-bit challengers · A growing row index and two exceptional diagonals](reports/650-frontier.md)** · [Input checker](frontier650.py) · [Replay](reports/650-replay.txt)

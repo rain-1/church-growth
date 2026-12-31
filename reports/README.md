@@ -1,5 +1,7 @@
 # Research notebook
 
+**[One missing input can make a record comparison harder](651-holes.md)** · [Original size order](24-strata.md) · [Finite replay](../holes651.py)
+
 **[The two 37-bit challengers · A growing row index and two exceptional diagonals](650-frontier.md)** · [Input checker](../frontier650.py) · [Replay](650-replay.txt)
 
 [Two alternating seeds](646-offsets.md) · [Two protected levels](646b-loss.md) · [Growth on the even tail](647-even.md) · [A partial evaluator for squaring](648-odd.md) · [Two countdowns in the argument swap](649-swap.md)
