@@ -109,15 +109,15 @@ def transfer():
     yield "remaining", remaining
 
 
-def save(name, rows, write):
-    path = DEST / (name+".csv")
+def save(name, rows, write, *, dest=DEST):
+    path = dest / (name+".csv")
     data = io.StringIO()
     out = csv.DictWriter(data, fieldnames=list(rows[0]), lineterminator="\n")
     out.writeheader()
     out.writerows(rows)
     content = data.getvalue().encode()
     if write:
-        DEST.mkdir(exist_ok=True, parents=True)
+        dest.mkdir(exist_ok=True, parents=True)
         path.write_bytes(content)
     elif path.read_bytes() != content:
         raise ValueError(path)

@@ -2,7 +2,11 @@
 
 **[Start here · The state of Church Growth](reports/529-state.md)** · [Interactive comparison (download HTML)](https://github.com/rain-1/church-growth/raw/refs/heads/main/growth-map.html) · [Growth tables](reports/529-state.md#a-map-of-fast-growth) · [Champions](reports/529-state.md#which-programs-win) · [What remains open](reports/529-state.md#research-priorities)
 
-**[44 challengers remain at 37 bits](reports/614-frontier.md)** · 59 new computable ceilings and 27 sharper bounds. [Clock's shortlist](results/round614/open37.csv) · [81 possible total rivals to P](results/round614/total37.csv) · [All proofs by source](results/round614/ledger.csv) · [129 more ceilings at 41](reports/614-frontier.md#which-arguments-transferred) · [Replay](reports/614-replay.txt)
+**[25 challengers remain at 37 bits](reports/620-frontier.md)** · Both regenerating towers lose to Clock. [The 25](results/round620/open37.csv) · [61 possible total rivals to P](results/round620/total37.csv) · [Proof ledger](results/round620/ledger.csv) · [79 more ceilings at 40–41 bits](results/round620/transfer.csv) · [Replay](reports/620-replay.txt)
+
+[Two towers that grow back at the bottom](reports/615-towers.md) · [The diagonal erased three times](reports/616-fixed.md) · [Three ways back to a numeral](reports/617-nested.md) · [What a second probe can see](reports/618-probes.md) · [A diagonal with a growing base](reports/619-diagonal.md)
+
+**[Earlier round with 44 challengers at 37 bits](reports/614-frontier.md)** · 59 new computable ceilings and 27 sharper bounds. [Clock's shortlist](results/round614/open37.csv) · [81 possible total rivals to P](results/round614/total37.csv) · [All proofs by source](results/round614/ledger.csv) · [129 more ceilings at 41](reports/614-frontier.md#which-arguments-transferred) · [Replay](reports/614-replay.txt)
 
 [One hit in six](reports/607-fixed.md) · [An Ackermann diagonal](reports/608-demand.md#a-hidden-ackermann-diagonal) · [The level of an argument](reports/609-arguments.md) · [Counting surviving copies](reports/610-copies.md) · [Two paths into a loop](reports/611-wrappers.md) · [A four-bit probe reveals a self-power](reports/612-guards.md)
 

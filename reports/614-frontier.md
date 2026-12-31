@@ -1,5 +1,7 @@
 # 614. Forty-four challengers remain at 37 bits
 
+> **Update.** [The next round](620-frontier.md) resolves both towers and leaves 25 challengers to Clock. The counts below describe the earlier frontier.
+
 **Clock still leads among the programs compared so far.** Of the 103 programs lacking even a computable ceiling we have bounded 59. We also resolved all 27 comparisons where a computable ceiling was known but its growth could have exceeded Clock. Every one of these 86 programs eventually loses even to the total program P.
 
 [44 Clock comparisons](../results/round614/open37.csv) · [81 possible total rivals to P](../results/round614/total37.csv) · [Full ledger](../results/round614/ledger.csv) · [Methods](../results/round614/summary.csv) · [Larger sizes](../results/round614/transfer.csv) · [Replay](614-replay.txt)

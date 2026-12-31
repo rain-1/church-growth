@@ -1,6 +1,10 @@
 # Research notebook
 
-**[44 challengers remain at 37 bits](614-frontier.md)** · 59 new computable ceilings and 27 sharper bounds. [Clock's shortlist](../results/round614/open37.csv) · [81 possible total rivals to P](../results/round614/total37.csv) · [All proofs by source](../results/round614/ledger.csv) · [129 more ceilings at 41](614-frontier.md#which-arguments-transferred) · [Replay](614-replay.txt)
+**[25 challengers remain at 37 bits](620-frontier.md)** · Both regenerating towers lose to Clock. [The 25](../results/round620/open37.csv) · [61 possible total rivals to P](../results/round620/total37.csv) · [Proof ledger](../results/round620/ledger.csv) · [79 more ceilings at 40–41 bits](../results/round620/transfer.csv) · [Replay](620-replay.txt)
+
+[Two towers that grow back at the bottom](615-towers.md) · [The diagonal erased three times](616-fixed.md) · [Three ways back to a numeral](617-nested.md) · [What a second probe can see](618-probes.md) · [A diagonal with a growing base](619-diagonal.md)
+
+**[Earlier round with 44 challengers at 37 bits](614-frontier.md)** · 59 new computable ceilings and 27 sharper bounds. [Clock's shortlist](../results/round614/open37.csv) · [81 possible total rivals to P](../results/round614/total37.csv) · [All proofs by source](../results/round614/ledger.csv) · [129 more ceilings at 41](614-frontier.md#which-arguments-transferred) · [Replay](614-replay.txt)
 
 [One hit in six](607-fixed.md) · [An Ackermann diagonal](608-demand.md#a-hidden-ackermann-diagonal) · [The level of an argument](609-arguments.md) · [Counting surviving copies](610-copies.md) · [Two paths into a loop](611-wrappers.md) · [A four-bit probe reveals a self-power](612-guards.md)
 
