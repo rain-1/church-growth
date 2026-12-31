@@ -1,0 +1,59 @@
+== updates622 ==
+17238224 0001011000011000011000010110111011010
+17240158 0001011000011001100000010110111011010
+17253330 0001011000010110100000010110111011010
+17253353 0001011000010110100001100001110111010
+Both gaps and both residue cycles checked.
+== fixed623 ==
+18678100 0100011010000001010111000110011011010 below-L
+18674257 0100011010000001011001110011011000110 below-L
+18674286 0100011010000001011100110011011000110 below-L
+18670552 0100011010000001011101001011011000110 below-L
+Wrapper and orbit checks through 150 passed.
+== more624 ==
+17784984 powers
+18890742 strict
+18891023 rings
+1 : 0 0 0 -1 -1 -2 -2 -3 .
+-1 : 0 0 0 0 0 0 0 0 .
+2 : -1 -1 -1 . . -1 . . .
+-2 : -1 -1 -1 . . -1 . . .
+3 : -2 0 0 -2 -2 -2 . . .
+-3 : -2 -2 -2 -2 -2 -2 . . .
+4 : -3 -3 0 -1 -1 . . . .
+-4 : . . . . . . . . .
+5 : -4 . -4 . . . . . .
+ring 0 [('H', ('K', ('K', ('K', ('K', 'H'))))), 'H', ('K', ('K', 'H')), 'H', ('K', ('K', 'H')), 'H']
+ring 1 [3, '.']
+ring 2 ['.']
+ring 3 [('K', ('K', 3)), 3, 5, ('K', ('K', 'H')), 'H', 'H']
+ring 4 [3, 'H', ('K', ('K', 'H')), 'H', ('K', ('K', 'H')), 'H']
+ring 5 [('K', 3), 'H', ('K', ('K', 'H')), 'H', ('K', ('K', 'H')), 'H']
+..............................................................
+----------------------------------------------------------------------
+Ran 62 tests in 3.037s
+
+OK
+37 bits Counter({'': 64, '618-probes': 6, '617-nested': 5, '616-fixed': 5, '600-lemma-9528331': 3, '615-towers': 2, '613-words': 1, '619-diagonal': 1}) Counter({'open': 64, 'below-L': 21, 'below-B': 2})
+open37 44 -> 25 Counter({'?': 25})
+total37 81 -> 61 Counter({'wide': 39, '?': 22})
+38 0 matches Counter()
+39 0 matches Counter()
+40 42 matches Counter({'602-clock-602': 5, '604-clock-604': 4, '601-update-9374771': 3, '601-update-9375366': 3, '601-update-9375368': 3, '601-update-9375565': 3, '601-update-9376101': 3, '601-update-9376977': 3, '601-update-9383518': 3, '601-update-9384096': 3, '601-update-9387137': 3, '605-clock-605': 3, '601-update-9374561': 1, '601-update-9374673': 1, '601-update-9374730': 1})
+41 37 matches Counter({'617-nested': 14, '618-probes': 10, '615-towers': 8, '619-diagonal': 2, '601-update-9376977': 1, '601-update-9384096': 1, '601-update-9387137': 1})
+Transfer 79 new ceilings, 3615 remaining
+Tables match byte for byte
+13772261 residue 3 mod 12, 18594 symbolic identities checked
+13772261 residue 9 mod 12, 18594 symbolic identities checked
+Y5^w M at inputs 5 and 17: different heights despite identical residues mod 12
+37 bits Counter({'below-L': 34, 'open': 29, 'partial': 1})
+open37 25 -> 14 Counter({'?': 14})
+removed Counter({'622-updates': 4, '623-fixed': 4, '624-more': 3})
+total37 61 -> 28 Counter({'wide': 16, '?': 12})
+removed Counter({'625-constructor': 9, '625-spine': 4, '622-updates': 4, '625-map-probe': 3, '625-start': 3, '625-numerical-map': 3, '623-fixed': 3, '624-more': 2, '621-strip': 1, '625-self': 1})
+38 Counter() Counter()
+39 Counter() Counter()
+40 Counter() Counter()
+41 Counter({'622-updates': 15, '621-strip': 3, '624-more': 2, '625-self': 1}) Counter({'below-L': 18, 'partial': 3})
+Transfer 18 new ceilings, 3597 remaining
+Tables match byte for byte

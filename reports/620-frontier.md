@@ -1,5 +1,7 @@
 # 620. Two regenerating towers and 25 challengers to Clock
 
+> **Update.** [The next round](626-frontier.md) leaves 14 unrestricted challengers and proves partiality for the first remaining square. The counts below describe the earlier frontier.
+
 **Both towers lose.** We excluded 19 of the [44 remaining 37-bit contenders](../results/round614/open37.csv). Clock still has the largest record among the programs compared so far. Its outright victory remains open.
 
 [The 25](../results/round620/open37.csv) · [The 61 possible total rivals to P](../results/round620/total37.csv) · [Every decision by source](../results/round620/ledger.csv) · [Larger sizes](../results/round620/transfer.csv) · [Replay](620-replay.txt)

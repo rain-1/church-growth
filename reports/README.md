@@ -1,6 +1,10 @@
 # Research notebook
 
-**[25 challengers remain at 37 bits](620-frontier.md)** · Both regenerating towers lose to Clock. [The 25](../results/round620/open37.csv) · [61 possible total rivals to P](../results/round620/total37.csv) · [Proof ledger](../results/round620/ledger.csv) · [79 more ceilings at 40–41 bits](../results/round620/transfer.csv) · [Replay](620-replay.txt)
+**[14 challengers remain at 37 bits](626-frontier.md)** · [Clock's shortlist](../results/round626/open37.csv) · [28 possible total rivals to P](../results/round626/total37.csv) · [Proof ledger](../results/round626/ledger.csv) · [18 more ceilings at 41](../results/round626/transfer.csv) · [Replay](626-replay.txt)
+
+[A square fails on odd multiples of three](621-strip.md) · [Four updates and a period that survives growing operators](622-updates.md) · [Two wrappers on the stack](623-fixed.md) · [A power-of-two domain](624-more.md) · [An operator acting on its own constructor](625-classes.md)
+
+**[Earlier round with 25 challengers at 37 bits](620-frontier.md)** · Both regenerating towers lose to Clock. [The 25](../results/round620/open37.csv) · [61 possible total rivals to P](../results/round620/total37.csv) · [Proof ledger](../results/round620/ledger.csv) · [79 more ceilings at 40–41 bits](../results/round620/transfer.csv) · [Replay](620-replay.txt)
 
 [Two towers that grow back at the bottom](615-towers.md) · [The diagonal erased three times](616-fixed.md) · [Three ways back to a numeral](617-nested.md) · [What a second probe can see](618-probes.md) · [A diagonal with a growing base](619-diagonal.md)
 

@@ -2,7 +2,11 @@
 
 **[Start here · The state of Church Growth](reports/529-state.md)** · [Interactive comparison (download HTML)](https://github.com/rain-1/church-growth/raw/refs/heads/main/growth-map.html) · [Growth tables](reports/529-state.md#a-map-of-fast-growth) · [Champions](reports/529-state.md#which-programs-win) · [What remains open](reports/529-state.md#research-priorities)
 
-**[25 challengers remain at 37 bits](reports/620-frontier.md)** · Both regenerating towers lose to Clock. [The 25](results/round620/open37.csv) · [61 possible total rivals to P](results/round620/total37.csv) · [Proof ledger](results/round620/ledger.csv) · [79 more ceilings at 40–41 bits](results/round620/transfer.csv) · [Replay](reports/620-replay.txt)
+**[14 challengers remain at 37 bits](reports/626-frontier.md)** · [Clock's shortlist](results/round626/open37.csv) · [28 possible total rivals to P](results/round626/total37.csv) · [Proof ledger](results/round626/ledger.csv) · [18 more ceilings at 41](results/round626/transfer.csv) · [Replay](reports/626-replay.txt)
+
+[A square fails on odd multiples of three](reports/621-strip.md) · [Four updates and a period that survives growing operators](reports/622-updates.md) · [Two wrappers on the stack](reports/623-fixed.md) · [A power-of-two domain](reports/624-more.md) · [An operator acting on its own constructor](reports/625-classes.md)
+
+**[Earlier round with 25 challengers at 37 bits](reports/620-frontier.md)** · Both regenerating towers lose to Clock. [The 25](results/round620/open37.csv) · [61 possible total rivals to P](results/round620/total37.csv) · [Proof ledger](results/round620/ledger.csv) · [79 more ceilings at 40–41 bits](results/round620/transfer.csv) · [Replay](reports/620-replay.txt)
 
 [Two towers that grow back at the bottom](reports/615-towers.md) · [The diagonal erased three times](reports/616-fixed.md) · [Three ways back to a numeral](reports/617-nested.md) · [What a second probe can see](reports/618-probes.md) · [A diagonal with a growing base](reports/619-diagonal.md)
 
