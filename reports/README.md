@@ -1,6 +1,10 @@
 # Research notebook
 
-**[Two challengers to Cascade at 37 bits](645-frontier.md)** · [The two](../results/round645/open37.csv) · [17 possible total rivals to P](../results/round645/total37.csv) · [Proof ledger](../results/round645/ledger.csv) · [Replay](645-replay.txt)
+**[The two 37-bit challengers · A growing row index and two exceptional diagonals](650-frontier.md)** · [Input checker](../frontier650.py) · [Replay](650-replay.txt)
+
+[Two alternating seeds](646-offsets.md) · [Two protected levels](646b-loss.md) · [Growth on the even tail](647-even.md) · [A partial evaluator for squaring](648-odd.md) · [Two countdowns in the argument swap](649-swap.md)
+
+**[Previous census · Two challengers to Cascade at 37 bits](645-frontier.md)** · [The two](../results/round645/open37.csv) · [17 possible total rivals to P](../results/round645/total37.csv) · [Proof ledger](../results/round645/ledger.csv) · [Replay](645-replay.txt)
 
 [The last copy in the permutation of Cascade](641-survivor.md) · [A square pays for every descent](642-even.md) · [Self-application at a moving index](643-gap.md) · [A gap between powers](644-square.md) · [The fourth call crosses the boundary](644b-boundary.md)
 

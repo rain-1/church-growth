@@ -2,7 +2,11 @@
 
 **[Start here · The state of Church Growth](reports/529-state.md)** · [Interactive comparison (download HTML)](https://github.com/rain-1/church-growth/raw/refs/heads/main/growth-map.html) · [Growth tables](reports/529-state.md#a-map-of-fast-growth) · [Champions](reports/529-state.md#which-programs-win) · [What remains open](reports/529-state.md#research-priorities)
 
-**[Two challengers to Cascade at 37 bits](reports/645-frontier.md)** · [The two](results/round645/open37.csv) · [17 possible total rivals to P](results/round645/total37.csv) · [Proof ledger](results/round645/ledger.csv) · [Replay](reports/645-replay.txt)
+**[The two 37-bit challengers · A growing row index and two exceptional diagonals](reports/650-frontier.md)** · [Input checker](frontier650.py) · [Replay](reports/650-replay.txt)
+
+[Two alternating seeds](reports/646-offsets.md) · [Two protected levels](reports/646b-loss.md) · [Growth on the even tail](reports/647-even.md) · [A partial evaluator for squaring](reports/648-odd.md) · [Two countdowns in the argument swap](reports/649-swap.md)
+
+**[Previous census · Two challengers to Cascade at 37 bits](reports/645-frontier.md)** · [The two](results/round645/open37.csv) · [17 possible total rivals to P](results/round645/total37.csv) · [Proof ledger](results/round645/ledger.csv) · [Replay](reports/645-replay.txt)
 
 [The last copy in the permutation of Cascade](reports/641-survivor.md) · [A square pays for every descent](reports/642-even.md) · [Self-application at a moving index](reports/643-gap.md) · [A gap between powers](reports/644-square.md) · [The fourth call crosses the boundary](reports/644b-boundary.md)
 
