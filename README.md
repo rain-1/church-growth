@@ -2,7 +2,11 @@
 
 **[Start here · The state of Church Growth](reports/529-state.md)** · [Interactive comparison (download HTML)](https://github.com/rain-1/church-growth/raw/refs/heads/main/growth-map.html) · [Growth tables](reports/529-state.md#a-map-of-fast-growth) · [Champions](reports/529-state.md#which-programs-win) · [What remains open](reports/529-state.md#research-priorities)
 
-**[14 challengers remain at 37 bits](reports/626-frontier.md)** · [Clock's shortlist](results/round626/open37.csv) · [28 possible total rivals to P](results/round626/total37.csv) · [Proof ledger](results/round626/ledger.csv) · [18 more ceilings at 41](results/round626/transfer.csv) · [Replay](reports/626-replay.txt)
+**[Cascade beats Clock at 37 bits](reports/631-frontier.md)** · [The four-step return](reports/628-updates.md) · [Exact growth and a new 37-bit minimum](reports/628b-depth.md) · [Seven remaining challengers](results/round631/open37.csv) · [22 possible total rivals to P](results/round631/total37.csv) · [Proof ledger](results/round631/ledger.csv) · [Replay](reports/631-replay.txt)
+
+[A period that grows with the input](reports/627-periods.md) · [Exchanging two factors](reports/629-fixed.md) · [A surviving application and automatic period refinement](reports/630-more.md) · [Aligning two towers](reports/630b-aligned.md) · [A three-element algebra](reports/630c-degree.md)
+
+**[Earlier round with 14 challengers at 37 bits](reports/626-frontier.md)** · [Clock's shortlist](results/round626/open37.csv) · [28 possible total rivals to P](results/round626/total37.csv) · [Proof ledger](results/round626/ledger.csv) · [18 more ceilings at 41](results/round626/transfer.csv) · [Replay](reports/626-replay.txt)
 
 [A square fails on odd multiples of three](reports/621-strip.md) · [Four updates and a period that survives growing operators](reports/622-updates.md) · [Two wrappers on the stack](reports/623-fixed.md) · [A power-of-two domain](reports/624-more.md) · [An operator acting on its own constructor](reports/625-classes.md)
 

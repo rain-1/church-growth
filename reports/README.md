@@ -1,6 +1,10 @@
 # Research notebook
 
-**[14 challengers remain at 37 bits](626-frontier.md)** · [Clock's shortlist](../results/round626/open37.csv) · [28 possible total rivals to P](../results/round626/total37.csv) · [Proof ledger](../results/round626/ledger.csv) · [18 more ceilings at 41](../results/round626/transfer.csv) · [Replay](626-replay.txt)
+**[Cascade beats Clock at 37 bits](631-frontier.md)** · [The four-step return](628-updates.md) · [Exact growth and a new 37-bit minimum](628b-depth.md) · [Seven remaining challengers](../results/round631/open37.csv) · [22 possible total rivals to P](../results/round631/total37.csv) · [Proof ledger](../results/round631/ledger.csv) · [Replay](631-replay.txt)
+
+[A period that grows with the input](627-periods.md) · [Exchanging two factors](629-fixed.md) · [A surviving application and automatic period refinement](630-more.md) · [Aligning two towers](630b-aligned.md) · [A three-element algebra](630c-degree.md)
+
+**[Earlier round with 14 challengers at 37 bits](626-frontier.md)** · [Clock's shortlist](../results/round626/open37.csv) · [28 possible total rivals to P](../results/round626/total37.csv) · [Proof ledger](../results/round626/ledger.csv) · [18 more ceilings at 41](../results/round626/transfer.csv) · [Replay](626-replay.txt)
 
 [A square fails on odd multiples of three](621-strip.md) · [Four updates and a period that survives growing operators](622-updates.md) · [Two wrappers on the stack](623-fixed.md) · [A power-of-two domain](624-more.md) · [An operator acting on its own constructor](625-classes.md)
 

@@ -1,5 +1,7 @@
 # 626. Fourteen challengers to Clock and a power-of-two domain
 
+> **Update.** [Cascade beats Clock](631-frontier.md). Seven unrestricted comparisons remain open. The counts below describe the previous round.
+
 **Clock still leads among the programs compared so far.** Eleven of the [last 25](620-frontier.md) unrestricted candidates at 37 bits now lose. The first open program also fails to normalize on an entire arithmetic progression. That discovery disqualifies it from the *total* race while leaving its unrestricted growth open.
 
 [14 comparisons with Clock](../results/round626/open37.csv) · [28 possible total rivals to P](../results/round626/total37.csv) · [Proof ledger](../results/round626/ledger.csv) · [Larger sizes](../results/round626/transfer.csv) · [Replay](626-replay.txt)
