@@ -42,7 +42,7 @@ def proof(row, methods=METHODS):
                 methods=" ".join(dict.fromkeys(p[0] for p in proofs)))
 
 
-def census(*, prior=frontier631.DEST, methods=METHODS, sizes=(7, 22, 23, 3586)):
+def census(*, prior=frontier631.DEST, pool=None, methods=METHODS, sizes=(7, 22, 23, 3586)):
     cascade, total = previous("open37", prior), previous("total37", prior)
     union = cascade | total
     assert (len(cascade), len(total), len(union)) == sizes[:3]
@@ -66,7 +66,7 @@ def census(*, prior=frontier631.DEST, methods=METHODS, sizes=(7, 22, 23, 3586)):
         yield name, rows
 
     # A partiality result by itself cannot establish a computable ceiling.
-    larger = previous("remaining", prior)
+    larger = previous("remaining", pool or prior)
     assert len(larger) == sizes[3]
     hits, remaining = [], []
     for row in larger.values():

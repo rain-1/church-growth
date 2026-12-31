@@ -2,7 +2,11 @@
 
 **[Start here · The state of Church Growth](reports/529-state.md)** · [Interactive comparison (download HTML)](https://github.com/rain-1/church-growth/raw/refs/heads/main/growth-map.html) · [Growth tables](reports/529-state.md#a-map-of-fast-growth) · [Champions](reports/529-state.md#which-programs-win) · [What remains open](reports/529-state.md#research-priorities)
 
-**[Four challengers to Cascade at 37 bits](reports/640-frontier.md)** · [The four](results/round640/open37.csv) · [17 possible total rivals to P](results/round640/total37.csv) · [Proof ledger](results/round640/ledger.csv) · [Replay](reports/640-replay.txt) · [103 closed-term decisions in Lambweh](https://github.com/rain-1/lambweh/blob/master/reports/280-guards.md)
+**[Two challengers to Cascade at 37 bits](reports/645-frontier.md)** · [The two](results/round645/open37.csv) · [17 possible total rivals to P](results/round645/total37.csv) · [Proof ledger](results/round645/ledger.csv) · [Replay](reports/645-replay.txt)
+
+[The last copy in the permutation of Cascade](reports/641-survivor.md) · [A square pays for every descent](reports/642-even.md) · [Self-application at a moving index](reports/643-gap.md) · [A gap between powers](reports/644-square.md) · [The fourth call crosses the boundary](reports/644b-boundary.md)
+
+**[Earlier round · Four challengers to Cascade at 37 bits](reports/640-frontier.md)** · [The four](results/round640/open37.csv) · [17 possible total rivals to P](results/round640/total37.csv) · [Proof ledger](results/round640/ledger.csv) · [Replay](reports/640-replay.txt) · [103 closed-term decisions in Lambweh](https://github.com/rain-1/lambweh/blob/master/reports/280-guards.md)
 
 [Descent through a growing number of levels](reports/637-descent.md) · [A moving boundary in a table of reversals](reports/638-fixed.md) · [Two independently varying heights](reports/639-gap.md) · [A third call turns the jump into a numeral](reports/639b-return.md)
 

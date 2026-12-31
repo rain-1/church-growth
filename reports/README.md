@@ -1,6 +1,10 @@
 # Research notebook
 
-**[Four challengers to Cascade at 37 bits](640-frontier.md)** · [The four](../results/round640/open37.csv) · [17 possible total rivals to P](../results/round640/total37.csv) · [Proof ledger](../results/round640/ledger.csv) · [Replay](640-replay.txt) · [103 closed-term decisions in Lambweh](https://github.com/rain-1/lambweh/blob/master/reports/280-guards.md)
+**[Two challengers to Cascade at 37 bits](645-frontier.md)** · [The two](../results/round645/open37.csv) · [17 possible total rivals to P](../results/round645/total37.csv) · [Proof ledger](../results/round645/ledger.csv) · [Replay](645-replay.txt)
+
+[The last copy in the permutation of Cascade](641-survivor.md) · [A square pays for every descent](642-even.md) · [Self-application at a moving index](643-gap.md) · [A gap between powers](644-square.md) · [The fourth call crosses the boundary](644b-boundary.md)
+
+**[Earlier round · Four challengers to Cascade at 37 bits](640-frontier.md)** · [The four](../results/round640/open37.csv) · [17 possible total rivals to P](../results/round640/total37.csv) · [Proof ledger](../results/round640/ledger.csv) · [Replay](640-replay.txt) · [103 closed-term decisions in Lambweh](https://github.com/rain-1/lambweh/blob/master/reports/280-guards.md)
 
 [Descent through a growing number of levels](637-descent.md) · [A moving boundary in a table of reversals](638-fixed.md) · [Two independently varying heights](639-gap.md) · [A third call turns the jump into a numeral](639b-return.md)
 

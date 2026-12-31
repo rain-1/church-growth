@@ -1,5 +1,7 @@
 # 640. Four challengers to Cascade
 
+> **Update.** The [next round](645-frontier.md) leaves two open comparisons. This page preserves the four-program snapshot.
+
 **One of the five can never catch Cascade.** Rank 18675781 fails to normalize on every input from 240 onward. Its record freezes by input 239, though we have not computed that record. Of the four remaining challengers only 17237989 could still be total.
 
 [Four remaining](../results/round640/open37.csv) · [Total race](../results/round640/total37.csv) · [Proof ledger](../results/round640/ledger.csv) · [Replay](640-replay.txt)
