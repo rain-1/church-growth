@@ -6,19 +6,20 @@
 
 | If you read only one result about… | Read this | What we learned |
 |---|---|---|
+| **The size of every answer** | [Champions through 29 bits](660-champions.md) | The first six to beat the Ackermann diagonal all cost 29 bits. A program with one leading binder on every positive answer wins. |
 | **The price of growth** | [The four thresholds](488-jump.md) | The minimum strict source lengths for beating the infinitely many fixed ordinal rows from $\omega$ up to but excluding $\omega^\omega$ take just four values, **33, 37, 39, 41**. |
 | **The price of requiring an answer** | [Divergence first pays at 33 bits](283-minimum.md) | A program can miss five inputs in every six and beat every competitor of the same or smaller size that normalizes everywhere. |
 | **A genuinely large computable function** | [The 61-bit hydra](533-branch.md) | At five the output and even the shortest normalization exceed [the Bachmann–Howard row evaluated at six](550-crossover.md). At six the length exceeds 46,656 iterations of that row from 46,656. The [same-input question](537-gap.md) is open. |
 | **The frontier of computability** | [Two 90-bit enumerators](587-extension.md) | Each can return any closed term. [One](586-shortfold.md) reproduces a whole program on an arithmetic progression. Both running maxima have the Turing degree of the halting problem. |
 | **The value of two projects** | [The fourth call](../paper/README.md) | The machine hidden in several Church functions also compares two closed Busy Beaver candidates. Lean verifies a separation between 87 and 90 bits. |
 
-**My recommendation is to spend the next research cycle on the gap between 37 and 90 bits.** The most informative experiment is to attack the two ends with different tools. Seek a short universal record from above. From below, prove that all successful scores have a computable ceiling, without paying for a full theory of every program. In parallel there is a concrete, much smaller goal of settling the eight live challenges to the strict champion at 42 bits.
+**The next size question is at 30 bits.** The [full-size audit](657-readout.md) leaves 49 sources at that length without a ceiling below the quadratic ordinal target, and seven more whose bounds still permit them to challenge J. The earlier numerical searches below remain useful when they give bounds on whole normal forms.
 
 [Winners](#which-programs-win) · [Growth landmarks](#a-map-of-fast-growth) · [Universal programs](#where-computability-ends) · [Coverage](#how-much-of-the-space-do-we-understand) · [Research priorities](#research-priorities)
 
 ## One experiment, three races
 
-For **eventually total programs scored by the unshared size of every full normal form**, see the [original size order](24-strata.md) and [the complexity of finite exceptions](651-holes.md). The three numerical races below use a different observable. Their championships do not establish the corresponding size championships.
+For **eventually total programs scored by the unshared size of every full normal form**, see the [current champions](660-champions.md), [original size order](24-strata.md) and [the complexity of finite exceptions](651-holes.md). The three numerical races below use a different observable. Their championships do not establish the corresponding size championships.
 
 A program is a closed term P in binary lambda calculus (BLC). Give it the Church numeral $C_n=\lambda f x.f^{[n]}x$ for free. This numeral means “apply f to x, n times.” Begin at zero and fully normalize by normal-order β reduction, including under lambdas, without η. Only a literal $C_j$ up to renaming earns a score. Its index is $j$ and its unshared size is $5j+6$ bits. We keep
 

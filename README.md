@@ -1,5 +1,9 @@
 # Church Growth
 
+**[Full normal-form size champions through 29 bits](reports/660-champions.md)** · [Every winning program](results/size652/champions.csv) · [The six above Ackermann](reports/652-size.md) · [Proof of the winning growth rate](reports/653-exchange.md) · [Next queue](reports/657-readout.md)
+
+With free Church inputs and finitely many failures allowed, we compare every output at the same input. The first six programs above the Ackermann diagonal all cost 29 bits. The largest of them never returns a numeral on positive inputs.
+
 **[Eventual totality and normal-form size](reports/651-holes.md)** · [The original size atlas](reports/24-strata.md) · [Pointwise comparisons and running records](reports/651-holes.md#what-changes-with-the-scoring-rule)
 
 **[Start here · The state of Church Growth](reports/529-state.md)** · [Interactive comparison (download HTML)](https://github.com/rain-1/church-growth/raw/refs/heads/main/growth-map.html) · [Growth tables](reports/529-state.md#a-map-of-fast-growth) · [Champions](reports/529-state.md#which-programs-win) · [What remains open](reports/529-state.md#research-priorities)

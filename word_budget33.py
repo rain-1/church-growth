@@ -1,6 +1,7 @@
 """Bounds on every numerical answer by F_(omega*k) for some fixed finite k.
 
-Note 285. All readouts are conditional. This is not a totality prover.
+The original prove() is conditional (note 285). full_size() instead
+requires the entire result to be a word (note 657).
 """
 from functools import cache
 
@@ -42,7 +43,19 @@ def prove(term, budget=1800, *, maps=True, pack=False):
             return family
 
 
-def _attempt(term, family, budget, allow_maps=True, pack=False):
+def full_size(term, budget=1800):
+    """Direct word readout. Full normalization on n >= 2, below F_(omega^2)
+    eventually. Requires a closed source, with no external eta contraction.
+    """
+    from positive import free as indices
+    if indices(term):
+        return None
+    for family in ("marked", "right", "shell"):
+        if _attempt(term, family, budget, direct=True):
+            return family
+
+
+def _attempt(term, family, budget, allow_maps=True, pack=False, *, direct=False):
     def tick():
         nonlocal budget
         budget -= 1
@@ -178,6 +191,8 @@ def _attempt(term, family, budget, allow_maps=True, pack=False):
 
     try:
         v = act(run(term, (), True), N, True)
+        if direct:
+            return fits(v, W, True)
         for probes in range(4):
             if fits(v, W, True):
                 return True

@@ -1,0 +1,92 @@
+Verified 2148823 closed programs through 32 bits
+bits,excluded,size-law,primitive,diagonal,omega-twice,open
+22 7 2729 0 0 0 0
+23 0 4353 52 0 0 0
+24 28 8476 70 0 0 0
+25 27 14187 120 0 0 0
+26 71 27180 214 0 0 0
+27 50 46530 566 0 0 0
+28 289 88070 911 0 0 0
+29 344 153555 2455 6 0 0
+30 1001 288089 4648 0 40 62
+31 1451 511865 9297 0 132 168
+32 3588 957434 16772 0 210 443
+Total through 29 [818, 348411, 4388, 6, 0, 0]
+base, P returns through 22, Q through 7, induction rows
+24 (3, 6, 9, 12, 15, 18, 21) (3, 6) 25
+25 (2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22) (2, 4, 6) 16
+26 (4, 8, 12, 16, 20) (5, 7) 76
+27 (2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22) (2, 4, 6) 16
+28 (2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22) (3, 6) 30
+29 (2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22) (2, 4, 6) 16
+30 (3, 6, 9, 12, 15, 18, 21) (3, 6) 35
+31 (2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22) (2, 4, 6) 16
+32 (4, 8, 12, 16, 20) (5, 7) 137
+33 (2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22) (2, 4, 6) 16
+34 (2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22) (3, 6) 46
+35 (2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22) (2, 4, 6) 16
+I, unshared size mod 2**16
+[65464, 193, 65050, 1151, 62884, 5973, 52270, 29131, 2104, 6081, 32834]
+positive654 checks passed
+{'closure / primitive': 111, 'families / primitive': 103, 'new core / primitive': 151, 'no recorded positive proof': 818, 'old core / primitive': 352255, 'orbits / primitive': 24, 'rank / omega-twice': 4, 'rank / primitive': 24, 'words / omega-twice': 55, 'words / primitive': 78}
+{'arrows': 128, 'numeric': 28, 'wide': 75}
+29 01000110100000010101101101010
+32 00010110000101100000011011011010
+34 0001011000011000000101101101111010
+37 0001011000010110100000010110110111010
+41 00010101011000000001010110111011010101010
+45 000101010110011000000001010110111011010101010
+61 0001010101011000000000010101010110111101111011101101010101010
+69 000101010101011001100000000001010101011011110111101110110101010101010
+17 Bound(row='omega', lower=(2, 17), upper=(2, 18), eventual_upper=None) Bound(row='omega*2', lower=(3, 17), upper=(4, 17), eventual_upper=None) Bound(row='omega*2', lower=(1, 17), upper=None, eventual_upper=(2, 17))
+18 Bound(row='omega', lower=(6, 18), upper=(6, 19), eventual_upper=None) Bound(row='omega*2', lower=(5, 18), upper=(6, 18), eventual_upper=None) Bound(row='omega*2', lower=(9, 18), upper=(10, 18), eventual_upper=None)
+19 Bound(row='omega', lower=(2, 19), upper=(2, 20), eventual_upper=None) Bound(row='omega*2', lower=(4, 19), upper=(5, 19), eventual_upper=None) Bound(row='omega*2', lower=(1, 19), upper=None, eventual_upper=(2, 19))
+20 Bound(row='omega', lower=(6, 20), upper=(6, 21), eventual_upper=None) Bound(row='omega*2', lower=(5, 20), upper=(6, 20), eventual_upper=None) Bound(row='omega*2', lower=(10, 20), upper=(11, 20), eventual_upper=None)
+21 Bound(row='omega', lower=(2, 21), upper=(2, 22), eventual_upper=None) Bound(row='omega*2', lower=(4, 21), upper=(5, 21), eventual_upper=None) Bound(row='omega*2', lower=(1, 21), upper=None, eventual_upper=(2, 21))
+22 Bound(row='omega', lower=(7, 22), upper=(7, 23), eventual_upper=None) Bound(row='omega*2', lower=(6, 22), upper=(7, 22), eventual_upper=None) Bound(row='omega*2', lower=(11, 22), upper=(12, 22), eventual_upper=None)
+23 Bound(row='omega', lower=(2, 23), upper=(2, 24), eventual_upper=None) Bound(row='omega*2', lower=(5, 23), upper=(6, 23), eventual_upper=None) Bound(row='omega*2', lower=(1, 23), upper=None, eventual_upper=(2, 23))
+24 Bound(row='omega', lower=(8, 24), upper=(8, 25), eventual_upper=None) Bound(row='omega*2', lower=(7, 24), upper=(8, 24), eventual_upper=None) Bound(row='omega*2', lower=(12, 24), upper=(13, 24), eventual_upper=None)
+25 Bound(row='omega', lower=(2, 25), upper=(2, 26), eventual_upper=None) Bound(row='omega*2', lower=(5, 25), upper=(6, 25), eventual_upper=None) Bound(row='omega*2', lower=(1, 25), upper=None, eventual_upper=(2, 25))
+26 Bound(row='omega', lower=(8, 26), upper=(8, 27), eventual_upper=None) Bound(row='omega*2', lower=(7, 26), upper=(8, 26), eventual_upper=None) Bound(row='omega*2', lower=(13, 26), upper=(14, 26), eventual_upper=None)
+27 Bound(row='omega', lower=(2, 27), upper=(2, 28), eventual_upper=None) Bound(row='omega*2', lower=(6, 27), upper=(7, 27), eventual_upper=None) Bound(row='omega*2', lower=(1, 27), upper=None, eventual_upper=(2, 27))
+28 Bound(row='omega', lower=(9, 28), upper=(9, 29), eventual_upper=None) Bound(row='omega*2', lower=(8, 28), upper=(9, 28), eventual_upper=None) Bound(row='omega*2', lower=(14, 28), upper=(15, 28), eventual_upper=None)
+(Counter({(24, 'passive'): 44, (23, 'passive'): 27, (23, 'arrow'): 10, (24, 'affine'): 10, (23, 'affine'): 7, (24, 'seed'): 7, (24, 'arrow'): 7, (23, 'power'): 5, (23, 'seed'): 3, (24, 'power'): 2}), ['0001010110100001101010'])
+bits excluded primitive below-square witness open
+30 6 0 7 0 49
+31 6 0 25 0 137
+32 30 1 53 1 358
+Methods {'J': 1, 'div-6': 26, 'early-passive': 1, 'flow-0-1': 4, 'flow-1-0': 7, 'flow-1-1': 5, 'marked': 54, 'right': 5, 'shell': 26, 'unknown': 544}
+bits fixed elementary towers
+23 38 9 5
+24 52 10 8
+25 74 22 20
+26 144 25 40
+27 354 118 59
+28 581 171 95
+4 0010 (λm.m) 322
+7 0000110 (λma.m) 367
+8 00011010 (λm.mm) 3374
+12 000101101010 (λm.mmm) 4979
+16 0001010110101010 (λm.mmmm) 5517
+18 000101100001101010 (λm.m(λa.aa)m) 5961
+22 0001010110100001101010 (λm.mm(λa.aa)m) 6338
+25 0001011000011000011011010 (λm.m(λa.a(λb.ba))m) 6418
+28 0001011000010110000110101010 (λm.m(λa.a(λb.bb)a)m) 6429
+29 00010110000110000101101101010 (λm.m(λa.a(λb.bab))m) I
+Nonfinite sources outside archived laws
+23 {'affine': 7, 'arrow': 10, 'passive': 27, 'power': 5, 'seed': 3}
+24 {'affine': 10, 'arrow': 7, 'passive': 44, 'power': 2, 'seed': 7}
+25 {'core': 116, 'families': 4}
+26 {'core': 209, 'orbits': 5}
+27 {'closure': 35, 'core': 531}
+28 {'closure': 22, 'core': 847, 'word': 42}
+29 {'D': 1, 'H': 1, 'I': 1, 'L': 1, 'P': 1, 'Q': 1, 'primitive': 2455}
+...........................................
+----------------------------------------------------------------------
+Ran 43 tests in 18.687s
+
+OK
+Verified 5 closed programs through 8 bits
+bits,excluded,size-law,primitive,diagonal,omega-twice,open
+Total through 29 [0, 5, 0, 0, 0, 0]
+All eight CSV files matched.

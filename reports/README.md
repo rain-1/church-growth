@@ -1,5 +1,11 @@
 # Research notebook
 
+**[What wins when every normal form counts?](660-champions.md)** · [Winners through 29 bits](../results/size652/champions.csv) · [Proof ledger](../results/size652/comparisons.csv) · [Replay](660-replay.txt)
+
+[652 · The first six above Ackermann](652-size.md) · [653 · Two ranks add](653-exchange.md) · [654 · Bounding the entire tree](654-positive.md) · [655 · Higher witnesses and a permanent crossing](655-witnesses.md)
+
+[656 · Champions through 24](656-early.md) · [657 · Direct word readout through 32](657-readout.md) · [658 · Which loops can set the clock?](658-short.md) · [659 · The list and the moving clock](659-lists.md)
+
 **[One missing input can make a record comparison harder](651-holes.md)** · [Original size order](24-strata.md) · [Finite replay](../holes651.py)
 
 **[The two 37-bit challengers · A growing row index and two exceptional diagonals](650-frontier.md)** · [Input checker](../frontier650.py) · [Replay](650-replay.txt)
