@@ -1,5 +1,9 @@
 # Church Growth
 
+**[Exactly 33 bits for a full round of Ackermann calls](reports/681-ladder.md)** · [33-bit census](reports/678-census.md) · [14 possible rivals](results/size678/rivals.csv)
+
+H₁ beats every shorter eventually total program on both parities. Its whole output fits strictly between $F_{\omega+1}(n)$ and $F_{\omega+1}(n+1)$ on a tail. The minimum for beating $F_{\omega\cdot2}$ remains 33 or 34 bits.
+
 **[Full normal-form size champions through 32 bits](reports/677-podium.md)** · [The 31-bit quadratic program](reports/672-short.md) · [The perpetual runner-up](reports/676-swap.md) · [All 79 challengers](results/size677/rivals.csv)
 
 P wins on large even inputs and J wins on large odd inputs. Swapping the two operands in J gives S, which takes second place on both parities despite returning a numeral only at zero. At a 31-bit budget the new program Q wins on odd inputs.

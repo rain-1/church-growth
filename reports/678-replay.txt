@@ -1,0 +1,18 @@
+kbld.uk, Python 3.15.3. See 678-census.md for commands.
+Initial tables regenerated with five workers, SHA-256 verified against the first run.
+77885787185c2c387d3c308ec8d0164361c868978cbe3bd1a30e2bc911889652  results/size678/methods.csv
+10183bb1b0a6b14aba83e35f43687f82604ce72c4b5a8c6495b070b58b266181  results/size678/frontier.csv
+a0c49024b7d90ed9459d69268b04e2d082a1422edc564b1932a9c8d2bb357cd9  results/size678/ledger.csv
+c79eba1cf3fefc4b97021ebeb33e7fcb0cb2dd9b630627e2276544381bd2aefe  results/size678/pending.csv
+
+Comparison and regression tests
+Counter({'open': 134, 'primitive': 106, 'excluded': 97, 'below-two': 26, 'progression': 4})
+Counter({'primitive': 180, 'excluded': 131, 'below-two': 41, 'open': 14, 'witness': 1})
+Rivals 139 141 225 232 237 240 339 344 345 346 347 356 359 360
+.....................................................
+----------------------------------------------------------------------
+Ran 53 tests in 13.809s
+
+OK
+31 transfer 23 {('open', 'primitive'): 22, ('open', 'excluded'): 1}
+32 transfer 45 {('open', 'primitive'): 41, ('open', 'excluded'): 4}

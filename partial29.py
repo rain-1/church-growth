@@ -58,7 +58,8 @@ def display(t, env=""):
     if len(t) == 1:
         names = ""
         while type(t) == tuple and len(t) == 1:
-            v = "mabcdefgijklopqrstuvwxyz"[len(env)]
+            alphabet = "mabcdefgijklopqrstuvwxyz"
+            v = alphabet[len(env)] if len(env) < len(alphabet) else chr(0x4E00 + len(env))
             env = v + env
             names += v
             t = t[0]

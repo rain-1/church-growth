@@ -1,5 +1,7 @@
 # 677. Three maximal programs, two winners, one perpetual runner-up
 
+**Update.** [681](681-ladder.md) closes two minimum-length questions below. The older H₁ witness together with this census gives exactly 33 bits for three Ackermann calls and for $F_{\omega+1}$.
+
 [The 79 challengers](../results/size677/rivals.csv) · [342 sharper bounds](../results/size677/earlier.csv) · [Driver](../race677.py) · [Replay](677-replay.txt)
 
 **None of the 79 challengers beats P on large even inputs or J on large odd inputs.** But one of them beats J on evens and P on odds. This third program S comes second on *both* parities. It returns a Church numeral only at zero.

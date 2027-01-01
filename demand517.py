@@ -8,7 +8,7 @@ class Limit(Exception):
     pass
 
 
-def search(t, parity=0, budget=900, d=0):
+def search(t, parity=0, budget=900, d=0, *, full=False):
     """Trial on n >= 10 with this parity, assuming d more arguments per goal."""
     fuel = budget
 
@@ -62,6 +62,8 @@ def search(t, parity=0, budget=900, d=0):
         k = v[0]
         if k == "bot":
             return ref("bot", max(0, v[1]-1))
+        if full and a == F:
+            return F
         if a == U:
             return U
         if a in (X, L, BAD) or k == "chain":
@@ -133,6 +135,12 @@ def search(t, parity=0, budget=900, d=0):
 
     def evaluate():
         v = act(ev(t, ()), N)
+        if full:
+            for _ in range(10):
+                if v == BOT:
+                    return "head"
+                v = act(v, F)
+            return None
         q = act(v, F)
         z = act(q, X)
         if z == BOT:

@@ -1,5 +1,9 @@
 # Research notebook
 
+**[681 · Exactly 33 bits for a round of Ackermann calls](681-ladder.md)** · [678 · Census](678-census.md) · [14 candidates](../results/size678/rivals.csv)
+
+[679 · Reading the entire tree](679-recipes.md) · [680 · Synthesizing simultaneous hypotheses](680-questions.md) · [682 · The remaining hand arguments](682-cases.md)
+
 **[677 · Full-size podium through 32 bits](677-podium.md)** · [79 comparisons](../results/size677/rivals.csv) · [342 sharper bounds](../results/size677/earlier.csv) · [Replay](677-replay.txt)
 
 [672 · A quadratic number of rows](672-short.md) · [673 · Fixed clocks](673-seeds.md) · [674 · Three states](674-words.md) · [675 · Path bounds](675-path.md) · [676 · The perpetual runner-up](676-swap.md)

@@ -71,7 +71,7 @@ def bounded_size(term, budget=1800):
 
 
 def _attempt(term, family, budget, allow_maps=True, pack=False, *, direct=False,
-             bounded=False):
+             bounded=False, fixed_maps=False):
     def tick():
         nonlocal budget
         budget -= 1
@@ -196,7 +196,9 @@ def _attempt(term, family, budget, allow_maps=True, pack=False, *, direct=False,
                 return AW
             for i in range(3):
                 tags = (N, W, AN, AW) if maps and allow_maps else (N, W)
-                for tag in ((W,) if bounded else tags):
+                if bounded:
+                    tags = (W, AW) if fixed_maps and maps and allow_maps else (W,)
+                for tag in tags:
                     # A map may be an input or a temporary in the step for a
                     # map loop. No further iteration updating a map is allowed.
                     inner = maps and tag not in (AN, AW)
@@ -224,3 +226,13 @@ def _attempt(term, family, budget, allow_maps=True, pack=False, *, direct=False,
         act.cache_clear()
         fits.cache_clear()
     return False
+
+
+def fixed_map_size(term, budget=2400):
+    """Report 679. Keep all clocks independent of word operations."""
+    from positive import free as indices
+    if indices(term):
+        return None
+    for family in ("marked", "right", "shell"):
+        if _attempt(term, family, budget, direct=True, bounded=True, fixed_maps=True):
+            return family
