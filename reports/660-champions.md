@@ -1,5 +1,7 @@
 # 660. What wins when every normal form counts?
 
+**Update.** [The completed 30-bit comparison](666-champions.md) finds a different winner on each parity and raises the lower endpoints in the higher growth table by one bit. This report preserves the original 29-bit census.
+
 [Every budget and BLC source](../results/size652/champions.csv) · [Proof ledger](../results/size652/comparisons.csv) · [Full census](652-size.md) · [Next comparisons](657-readout.md) · [Replay](660-replay.txt)
 
 **There is a unique eventual winner at every budget from 4 through 29 bits. The first six programs to beat the Ackermann diagonal all cost 29 bits. The winner never returns a Church numeral on a positive input.**

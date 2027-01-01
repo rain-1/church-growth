@@ -1,5 +1,9 @@
 # Research notebook
 
+**[At 30 bits the winner depends on parity](666-champions.md)** · [All 102 exceptional sources](../results/size666/ledger.csv) · [68 further proofs](../results/size666/transfer.csv) · [Remaining 31–32 bits](../results/size666/remaining.csv) · [Replay](666-replay.txt)
+
+[661 · Erased arguments](661-first.md) · [662 · Neutral arguments](662-second.md) · [663 · The last copy](663-seed.md) · [664 · A moving base](664-knots.md) · [665 · One extra row per level](665-words.md)
+
 **[What wins when every normal form counts?](660-champions.md)** · [Winners through 29 bits](../results/size652/champions.csv) · [Proof ledger](../results/size652/comparisons.csv) · [Replay](660-replay.txt)
 
 [652 · The first six above Ackermann](652-size.md) · [653 · Two ranks add](653-exchange.md) · [654 · Bounding the entire tree](654-positive.md) · [655 · Higher witnesses and a permanent crossing](655-witnesses.md)

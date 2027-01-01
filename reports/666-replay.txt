@@ -1,0 +1,29 @@
++ python3 -B knots664.py
+Both parities, recurrence and reset windows through level 96 passed
++ python3 -B race666.py
+Exact 30: 293840 {'law': 288089, 'finite': 1001, 'primitive': 4648, 'open': 62, 'omega-twice': 40}
+open {'primitive': 40, 'excluded': 8, 'crossing': 1}
+below-square {'primitive': 6, 'below-I': 1}
+omega-twice {'below-I': 29, 'primitive': 11}
+excluded {'excluded': 6}
+All 102: {'primitive': 57, 'below-I': 30, 'excluded': 14, 'crossing': 1}
+31 transfer 23 {('open', 'primitive'): 22, ('open', 'excluded'): 1}
+32 transfer 45 {('open', 'primitive'): 41, ('open', 'excluded'): 4}
+Remaining {(31, 'below-square'): 25, (31, 'open'): 114, (32, 'open'): 313, (32, 'below-square'): 53}
++ cmp old666/ledger.csv results/size666/ledger.csv
++ cmp old666/transfer.csv results/size666/transfer.csv
++ python3 -B -m unittest test_size652 test_exchange653 test_positive654 test_witnesses655 test_race657 test_first661 test_second662 test_seed663 test_knots664 test_words665 test_race666
+............................................
+----------------------------------------------------------------------
+Ran 44 tests in 7.593s
+
+OK
+Verified 5 closed programs through 8 bits
+bits,excluded,size-law,primitive,diagonal,omega-twice,open
+Total through 29 [0, 5, 0, 0, 0, 0]
+31 transfer 23 {('open', 'primitive'): 22, ('open', 'excluded'): 1}
+32 transfer 45 {('open', 'primitive'): 41, ('open', 'excluded'): 4}
++ sha256sum results/size666/ledger.csv results/size666/remaining.csv results/size666/transfer.csv
+6dc786698a065307b67a6d51e87032a1cd5c68a6a5615db397c2fb61164d4190  results/size666/ledger.csv
+48c29bf877788db7ab656fbb0e6e716c80f97c663900156f67778f9b42e182cc  results/size666/remaining.csv
+c190e314a08c1cb65a99ef92b1897a38d2d8827515581073fb7ea4b58b1f337e  results/size666/transfer.csv

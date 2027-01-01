@@ -1,6 +1,10 @@
 # Church Growth
 
-**[Full normal-form size champions through 29 bits](reports/660-champions.md)** · [Every winning program](results/size652/champions.csv) · [The six above Ackermann](reports/652-size.md) · [Proof of the winning growth rate](reports/653-exchange.md) · [Next queue](reports/657-readout.md)
+**[The 30-bit winner depends on parity](reports/666-champions.md)** · [The moving-base proof](reports/664-knots.md) · [All exceptional sources](results/size666/ledger.csv) · [Next queue](results/size666/remaining.csv)
+
+The 29-bit champion wins on large odd inputs. A 30-bit program wins on large even inputs by rebuilding its hierarchy every two calls. Its largest answers have just one leading binder.
+
+**[Full normal-form size champions through 29 bits](reports/660-champions.md)** · [Every winning program](results/size652/champions.csv) · [The six above Ackermann](reports/652-size.md) · [Proof of the winning growth rate](reports/653-exchange.md) · [Earlier queue](reports/657-readout.md)
 
 With free Church inputs and finitely many failures allowed, we compare every output at the same input. The first six programs above the Ackermann diagonal all cost 29 bits. The largest of them never returns a numeral on positive inputs.
 

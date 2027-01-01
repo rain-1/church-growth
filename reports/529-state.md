@@ -6,7 +6,7 @@
 
 | If you read only one result about… | Read this | What we learned |
 |---|---|---|
-| **The size of every answer** | [Champions through 29 bits](660-champions.md) | The first six to beat the Ackermann diagonal all cost 29 bits. A program with one leading binder on every positive answer wins. |
+| **The size of every answer** | [Champions through 29 bits](660-champions.md) and [the first crossing at 30](666-champions.md) | The first six above Ackermann cost 29 bits. At 30 the winner depends on parity. The even winner rebuilds its hierarchy every two calls. |
 | **The price of growth** | [The four thresholds](488-jump.md) | The minimum strict source lengths for beating the infinitely many fixed ordinal rows from $\omega$ up to but excluding $\omega^\omega$ take just four values, **33, 37, 39, 41**. |
 | **The price of requiring an answer** | [Divergence first pays at 33 bits](283-minimum.md) | A program can miss five inputs in every six and beat every competitor of the same or smaller size that normalizes everywhere. |
 | **A genuinely large computable function** | [The 61-bit hydra](533-branch.md) | At five the output and even the shortest normalization exceed [the Bachmann–Howard row evaluated at six](550-crossover.md). At six the length exceeds 46,656 iterations of that row from 46,656. The [same-input question](537-gap.md) is open. |
