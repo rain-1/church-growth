@@ -1,0 +1,15 @@
++ python3 -B square670.py
+31 {'primitive': 97, 'excluded': 16, 'below-square': 1} {'handwritten': 41, 'arrows-large': 6, 'arrows-small': 27, 'descending-pairs': 34, 'collision': 5, 'stack-reset': 1}
+32 {'primitive': 259, 'excluded': 50, 'below-square': 4} {'arrows-small': 126, 'handwritten': 144, 'arrows-large': 36, 'stack-reset': 1, 'collision': 6}
++ cmp before.csv results/size670/ledger.csv
++ python3 -B -m unittest test_square670 test_knots664 test_first661 test_second662 test_seed663 test_words665 test_race666 test_race657
+............................
+----------------------------------------------------------------------
+Ran 28 tests in 2.464s
+
+OK
+31 transfer 23 {('open', 'primitive'): 22, ('open', 'excluded'): 1}
+32 transfer 45 {('open', 'primitive'): 41, ('open', 'excluded'): 4}
++ sha256sum results/size670/ledger.csv results/size670/rivals.csv
+f04f9093ae362c6ecc8bd7ec23100eb66001ac0e086d7290def2f4015af37b64  results/size670/ledger.csv
+3b0e8970c0f7b20e6e4987f701099d6dcfeaee4b2db8faecc14cc8d26d3fd219  results/size670/rivals.csv

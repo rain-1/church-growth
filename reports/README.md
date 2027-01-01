@@ -1,6 +1,10 @@
 # Research notebook
 
-**[At 30 bits the winner depends on parity](666-champions.md)** · [All 102 exceptional sources](../results/size666/ledger.csv) · [68 further proofs](../results/size666/transfer.csv) · [Remaining 31–32 bits](../results/size666/remaining.csv) · [Replay](666-replay.txt)
+**[670 · The quadratic ordinal diagonal through 32 bits](670-square.md)** · [All 427 decisions](../results/size670/ledger.csv) · [79 possible rivals](../results/size670/rivals.csv) · [Replay](670-replay.txt)
+
+[667 · Finite arrow contracts](667-contracts.md) · [668 · The last 31-bit cases](668-thirty-one.md) · [669 · Probes at 32 bits](669-probes.md) · [669a · Sorting an entire stack](669a-stack.md) · [669b · Feeding and squaring](669b-seeds.md)
+
+**[At 30 bits the winner depends on parity](666-champions.md)** · [All 102 exceptional sources](../results/size666/ledger.csv) · [68 further proofs](../results/size666/transfer.csv) · [Earlier 31–32 bit queue](../results/size666/remaining.csv) · [Replay](666-replay.txt)
 
 [661 · Erased arguments](661-first.md) · [662 · Neutral arguments](662-second.md) · [663 · The last copy](663-seed.md) · [664 · A moving base](664-knots.md) · [665 · One extra row per level](665-words.md)
 

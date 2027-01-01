@@ -1,6 +1,10 @@
 # Church Growth
 
-**[The 30-bit winner depends on parity](reports/666-champions.md)** · [The moving-base proof](reports/664-knots.md) · [All exceptional sources](results/size666/ledger.csv) · [Next queue](results/size666/remaining.csv)
+**[Every program through 32 bits compared with $F_{\omega^2}$](reports/670-square.md)** · [All 427 decisions](results/size670/ledger.csv) · [The second copy sorts an entire stack](reports/669a-stack.md) · [79 possible rivals for the size championship](results/size670/rivals.csv)
+
+Of 2,148,823 closed programs through 32 bits, 2,141,844 normalize on all sufficiently large Church inputs. Every one of those has full normal-form size eventually below $F_{\omega^2}$. The shortest program beating that target now costs between 33 and 41 bits.
+
+**[The 30-bit winner depends on parity](reports/666-champions.md)** · [The moving-base proof](reports/664-knots.md) · [All exceptional sources](results/size666/ledger.csv) · [Earlier queue](results/size666/remaining.csv)
 
 The 29-bit champion wins on large odd inputs. A 30-bit program wins on large even inputs by rebuilding its hierarchy every two calls. Its largest answers have just one leading binder.
 
