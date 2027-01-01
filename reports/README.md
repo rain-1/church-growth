@@ -1,5 +1,7 @@
 # Research notebook
 
+**[671 · Tromp’s 29 bits versus our 30](671-tromp.md)** · [Check the paired recurrence](../odd671.py) · [The original machine](664-knots.md)
+
 **[670 · The quadratic ordinal diagonal through 32 bits](670-square.md)** · [All 427 decisions](../results/size670/ledger.csv) · [79 possible rivals](../results/size670/rivals.csv) · [Replay](670-replay.txt)
 
 [667 · Finite arrow contracts](667-contracts.md) · [668 · The last 31-bit cases](668-thirty-one.md) · [669 · Probes at 32 bits](669-probes.md) · [669a · Sorting an entire stack](669a-stack.md) · [669b · Feeding and squaring](669b-seeds.md)

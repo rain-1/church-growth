@@ -1,5 +1,7 @@
 # 664. A 30-bit program that changes its base on even inputs
 
+**Update.** [The comparison with Tromp’s Ackerlike](671-tromp.md) sharpens the odd-input bound to row n/2 up to an additive constant.
+
 [Transition checker](../knots664.py) · [Tests](../test_knots664.py) · [Whole census](666-champions.md) · [Word cost lemma](665-words.md)
 
 The last three entries in [the 30-bit queue](../results/size652/race32.csv) are applications, with no initial lambda. Two loop at the head. The third is the first source to disrupt the sequence of **unique** pointwise champions from [660](660-champions.md).
