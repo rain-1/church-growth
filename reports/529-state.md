@@ -13,13 +13,13 @@
 | **The frontier of computability** | [Two 90-bit enumerators](587-extension.md) | Each can return any closed term. [One](586-shortfold.md) reproduces a whole program on an arithmetic progression. Both running maxima have the Turing degree of the halting problem. |
 | **The value of two projects** | [The fourth call](../paper/README.md) | The machine hidden in several Church functions also compares two closed Busy Beaver candidates. Lean verifies a separation between 87 and 90 bits. |
 
-**The full-size census now reaches 32 bits.** [The comparison with the quadratic ordinal diagonal](670-square.md) leaves no undecided sources through that length. For the size championship [P](666-champions.md) leads [J](655-witnesses.md) on large even inputs and J leads P on large odd inputs. [79 other sources](../results/size670/rivals.csv) still need comparison with the larger of these two.
+**The [full-size championship](677-podium.md) is settled through 32 bits.** P wins on large even inputs and J wins on large odd inputs. [The swap S](676-swap.md) comes second on both. At a budget of 31 bits [Q](672-short.md) wins the odd progression by reaching a quadratic finite row. See [the 79 final comparisons](../results/size677/rivals.csv) and [the census](670-square.md).
 
 [Winners](#which-programs-win) · [Growth landmarks](#a-map-of-fast-growth) · [Universal programs](#where-computability-ends) · [Coverage](#how-much-of-the-space-do-we-understand) · [Research priorities](#research-priorities)
 
 ## One experiment, three races
 
-For **eventually total programs scored by the unshared size of every full normal form**, see the [current champions](660-champions.md), [original size order](24-strata.md) and [the complexity of finite exceptions](651-holes.md). The three numerical races below use a different observable. Their championships do not establish the corresponding size championships.
+For **eventually total programs scored by the unshared size of every full normal form**, see the [current champions](677-podium.md), [original size order](24-strata.md) and [the complexity of finite exceptions](651-holes.md). The three numerical races below use a different observable. Their championships do not establish the corresponding size championships.
 
 A program is a closed term P in binary lambda calculus (BLC). Give it the Church numeral $C_n=\lambda f x.f^{[n]}x$ for free. This numeral means “apply f to x, n times.” Begin at zero and fully normalize by normal-order β reduction, including under lambdas, without η. Only a literal $C_j$ up to renaming earns a score. Its index is $j$ and its unshared size is $5j+6$ bits. We keep
 

@@ -1,8 +1,12 @@
 # Church Growth
 
+**[Full normal-form size champions through 32 bits](reports/677-podium.md)** · [The 31-bit quadratic program](reports/672-short.md) · [The perpetual runner-up](reports/676-swap.md) · [All 79 challengers](results/size677/rivals.csv)
+
+P wins on large even inputs and J wins on large odd inputs. Swapping the two operands in J gives S, which takes second place on both parities despite returning a numeral only at zero. At a 31-bit budget the new program Q wins on odd inputs.
+
 **[Tromp’s 29 bits versus our 30](reports/671-tromp.md)** · Tromp wins on large odd inputs. The 30-bit program wins on large even inputs. Pairing levels gives the missing odd bound.
 
-**[Every program through 32 bits compared with $F_{\omega^2}$](reports/670-square.md)** · [All 427 decisions](results/size670/ledger.csv) · [The second copy sorts an entire stack](reports/669a-stack.md) · [79 possible rivals for the size championship](results/size670/rivals.csv)
+**[Every program through 32 bits compared with $F_{\omega^2}$](reports/670-square.md)** · [All 427 decisions](results/size670/ledger.csv) · [The second copy sorts an entire stack](reports/669a-stack.md) · [Original list of 79 rivals](results/size670/rivals.csv)
 
 Of 2,148,823 closed programs through 32 bits, 2,141,844 normalize on all sufficiently large Church inputs. Every one of those has full normal-form size eventually below $F_{\omega^2}$. The shortest program beating that target now costs between 33 and 41 bits.
 

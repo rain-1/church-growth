@@ -55,7 +55,23 @@ def full_size(term, budget=1800):
             return family
 
 
-def _attempt(term, family, budget, allow_maps=True, pack=False, *, direct=False):
+def bounded_size(term, budget=1800):
+    """Polynomial height, hence full size below A(poly(n)). See note 673.
+
+    In this mode N always denotes the external input. Every loop over
+    words uses a fixed power of n as count. No word becomes a clock.
+    Shell certificates additionally give a primitive recursive bound.
+    """
+    from positive import free as indices
+    if indices(term):
+        return None
+    for family in ("marked", "right", "shell"):
+        if _attempt(term, family, budget, False, direct=True, bounded=True):
+            return family
+
+
+def _attempt(term, family, budget, allow_maps=True, pack=False, *, direct=False,
+             bounded=False):
     def tick():
         nonlocal budget
         budget -= 1
@@ -157,17 +173,19 @@ def _attempt(term, family, budget, allow_maps=True, pack=False, *, direct=False)
         if a[0] == "abs":
             return run(a[1], (b,) + a[2], maps)
         if a == N:
+            if bounded and b == N:
+                return W  # n^n is data, never an iteration count
             if b in ("id", N, AN, AW) or b[0] in ("const", "power"):
                 return b
             return "power", b
         if a == AN and b == N:
             return N
         if a in (W, AW):
-            if a == W and family == "right" and b in (N, "id"):
+            if not bounded and a == W and family == "right" and b in (N, "id"):
                 return b
             if fits(b, W, maps):
                 return W
-            if a == W and family == "marked" and fits(b, AW, maps):
+            if not bounded and a == W and family == "marked" and fits(b, AW, maps):
                 return AW
         if a[0] == "power":
             op = a[1]
@@ -177,7 +195,8 @@ def _attempt(term, family, budget, allow_maps=True, pack=False, *, direct=False)
                     and fits(b, AW, maps) and not fits(b, W, maps)):
                 return AW
             for i in range(3):
-                for tag in ((N, W, AN, AW) if maps and allow_maps else (N, W)):
+                tags = (N, W, AN, AW) if maps and allow_maps else (N, W)
+                for tag in ((W,) if bounded else tags):
                     # A map may be an input or a temporary in the step for a
                     # map loop. No further iteration updating a map is allowed.
                     inner = maps and tag not in (AN, AW)

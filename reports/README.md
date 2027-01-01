@@ -1,5 +1,9 @@
 # Research notebook
 
+**[677 · Full-size podium through 32 bits](677-podium.md)** · [79 comparisons](../results/size677/rivals.csv) · [342 sharper bounds](../results/size677/earlier.csv) · [Replay](677-replay.txt)
+
+[672 · A quadratic number of rows](672-short.md) · [673 · Fixed clocks](673-seeds.md) · [674 · Three states](674-words.md) · [675 · Path bounds](675-path.md) · [676 · The perpetual runner-up](676-swap.md)
+
 **[671 · Tromp’s 29 bits versus our 30](671-tromp.md)** · [Check the paired recurrence](../odd671.py) · [The original machine](664-knots.md)
 
 **[670 · The quadratic ordinal diagonal through 32 bits](670-square.md)** · [All 427 decisions](../results/size670/ledger.csv) · [79 possible rivals](../results/size670/rivals.csv) · [Replay](670-replay.txt)

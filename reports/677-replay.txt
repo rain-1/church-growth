@@ -1,0 +1,30 @@
++ mkdir -p before
++ cp results/size677/earlier.csv results/size677/rivals.csv before/
++ python3 -B race677.py
+79 first rules {'bounded-shell': 22, 'bounded-marked': 43, 'bounded-right': 4, 'return-square': 1, 'peel': 1, 'fixed-I': 1, 'orbit-26': 1, 'orbit-31': 1, 'orbit-40': 1, 'orbit-47': 1, 'orbit-48': 1, 'orbit-49': 1, 'shifted-J': 1}
+79 sharper results {'primitive': 75, 'quadratic-row': 1, 'linear-row': 2, 'shifted-J': 1}
+342 earlier bounds {(31, 'path'): 125, (31, 'arrows-small'): 6, (31, 'slope'): 1, (32, 'path'): 188, (32, 'arrows-small'): 9, (32, 'two-wrappers'): 1, (32, 'arrows-large'): 3, (32, 'neutral-tower'): 1, (32, 'list'): 1, (32, 'peel'): 1, (32, 'orbit-32'): 1, (32, 'orbit-33'): 1, (32, 'orbit-34'): 1, (32, 'orbit-45'): 1, (32, 'orbit-51'): 1, (32, 'orbit-52'): 1}
+30 010001100110100000010111010110 (λm.m(mm))(λma.mam)
+31 0100011010000001011100111010110 (λm.mm)(λma.m(ma)m)
+32 00010110000101100000011011011010 (λm.m(λa.a(λbc.cb)m)m)
+32 00010110000101101100000011011010 (λm.m(λa.am(λbc.cb))m)
++ cmp before/rivals.csv results/size677/rivals.csv
++ cmp before/earlier.csv results/size677/earlier.csv
++ python3 -B odd671.py
+Both encodings and 664 tag tests passed.
+36 finite surrogate machines agreed through odd base 31.
++ python3 -B short672.py
+Both encodings and paired levels through 61 on three surrogate machines passed.
++ python3 -B words674.py
+674 passed 28 source checks, clock variants and finite orbit reductions
++ python3 -B -m unittest test_race677 test_seeds673 test_square670 test_knots664 test_first661 test_second662 test_seed663 test_words665 test_race666 test_race657 test_positive654
+.........................................
+----------------------------------------------------------------------
+Ran 41 tests in 3.378s
+
+OK
+31 transfer 23 {('open', 'primitive'): 22, ('open', 'excluded'): 1}
+32 transfer 45 {('open', 'primitive'): 41, ('open', 'excluded'): 4}
++ sha256sum results/size677/earlier.csv results/size677/rivals.csv
+a52379e6bcd2dac8b111bf7a5d93b8c35fc7934dbd7bc68056a5e645182f53fc  results/size677/earlier.csv
+d65e2784b60469beefb4c1adcbbf4d383a785f5131b263baaae652f308de0d45  results/size677/rivals.csv

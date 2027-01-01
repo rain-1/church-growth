@@ -1,5 +1,7 @@
 # 670. No program through 32 bits reaches the quadratic ordinal diagonal
 
+**Update.** [The completed comparison](677-podium.md) resolves all 79 rivals and sharpens the 342 earlier double-diagonal bounds.
+
 [All 427 decisions](../results/size670/ledger.csv) · [79 possible rivals for the size championship](../results/size670/rivals.csv) · [Prover](../contracts667.py) · [Replay](670-replay.txt)
 
 **Every eventually total program through 32 bits has output size strictly below $F_{\omega^2}(n)$ at every sufficiently large input n.** The shortest possible eventual winner against this target now lies between **33 and 41 bits**, inclusive. This is a computer-assisted result with handwritten mathematical proofs. The earlier censuses are inputs to this round.
