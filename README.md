@@ -1,5 +1,9 @@
 # Church Growth
 
+**[35–40 bits · 1,810,881 feedback programs](reports/683-search.md)** · [A total 40-bit program at the third diagonal](reports/684-mixed.md) · [Eight programs compared](reports/685-bands.md)
+
+Changing the last occurrence of the growing seed to the original input costs a bit and loses a diagonal. The full answer still beats every fixed iterate of $F_{\omega\cdot3}$ eventually, including when it returns a function.
+
 **[Exactly 33 bits for a full round of Ackermann calls](reports/681-ladder.md)** · [33-bit census](reports/678-census.md) · [14 possible rivals](results/size678/rivals.csv)
 
 H₁ beats every shorter eventually total program on both parities. Its whole output fits strictly between $F_{\omega+1}(n)$ and $F_{\omega+1}(n+1)$ on a tail. The minimum for beating $F_{\omega\cdot2}$ remains 33 or 34 bits.
