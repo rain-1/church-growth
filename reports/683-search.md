@@ -1,5 +1,7 @@
 # 683. A search for fast total programs from 35 through 40 bits
 
+> **Update.** [686](686-reverse.md) solves the reversed mixed program. [687](687-blocks.md) reduces these six queues to 16,140 sources including 171 at 35 bits. The tables below preserve the original pass.
+
 [New 40-bit return theorem](684-mixed.md) · [Eight-way comparison](685-bands.md) · [Summary CSV](../results/size683/summary.csv) · [Replay](683-replay.txt)
 
 **One old mystery has an answer.** The 40-bit program `λm.m (λx.x (λa b.b a x m)) m` normalizes on every Church input. Its answer eventually beats every fixed number of $F_{\omega\cdot3}$ calls. This holds even on the two progressions where it returns a function instead of a numeral. The [39-bit program](486-constructions.md) with `b a x x` at the core still wins, even if the mixed program is allowed arbitrary fixed trees of input numerals for its clock and starting seed.

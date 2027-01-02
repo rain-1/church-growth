@@ -1,5 +1,7 @@
 # 684. A 40-bit program between the second and fourth diagonals
 
+> **Update.** [The opposite ordering is now solved](686-reverse.md). It beats both programs studied here.
+
 [35–40 bit search](683-search.md) · [Symbolic replay](../mixed684.py) · [Tests](../test_size683.py) · [The 39-bit neighbour](486-constructions.md)
 
 The [old queue](../results/round636/remaining.csv) contains two programs just 342 ranks apart. This note solves the first, **40.110713569**. It reaches the third diagonal. The opposite ordering, 40.110713911, remains a separate question.

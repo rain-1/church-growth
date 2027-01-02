@@ -1,5 +1,7 @@
 # Research notebook
 
+**[686 · Reversing two operands crosses the quadratic ordinal boundary](686-reverse.md)** · [687 · Keeping the intermediate function](687-blocks.md) · [Updated ledgers](../results/size687) · [Replay](686-replay.txt)
+
 **[683 · Searching 35–40 bits](683-search.md)** · [684 · The third diagonal](684-mixed.md) · [685 · Eight programs, two orders](685-bands.md) · [Tables](../results/size683) · [Replay](683-replay.txt)
 
 **[681 · Exactly 33 bits for a round of Ackermann calls](681-ladder.md)** · [678 · Census](678-census.md) · [14 candidates](../results/size678/rivals.csv)

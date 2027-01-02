@@ -1,5 +1,7 @@
 # 606. Two races change leaders together at 36 bits
 
+> **Update.** The [40-bit reversed mixed program](686-reverse.md) lowers the total upper bound from 41 to 40 for the interval $\omega\cdot4<\alpha\le\omega^2+\omega$. The original table is preserved below.
+
 **We can name the first four programs at every sufficiently large cutoff among all 24,325,850 closed sources through 36 bits.** Neither the unrestricted race nor the race among programs that always normalize has one eventual winner. Both change leaders on the same step, forever.
 
 | Cutoff modulo six | First | Second | Third | Fourth | First among total programs |

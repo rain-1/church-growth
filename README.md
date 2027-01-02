@@ -1,5 +1,9 @@
 # Church Growth
 
+**[40 bits for a total program above $F_{\omega^2+\omega}$](reports/686-reverse.md)** · [228 more classifications](reports/687-blocks.md) · [Updated queues](results/size687)
+
+Reversing the last two operands of the 40-bit mixed program produces MX. It eventually beats every fixed number of calls to that row even on the two progressions where it returns a function.
+
 **[35–40 bits · 1,810,881 feedback programs](reports/683-search.md)** · [A total 40-bit program at the third diagonal](reports/684-mixed.md) · [Eight programs compared](reports/685-bands.md)
 
 Changing the last occurrence of the growing seed to the original input costs a bit and loses a diagonal. The full answer still beats every fixed iterate of $F_{\omega\cdot3}$ eventually, including when it returns a function.

@@ -51,7 +51,10 @@ def algebra(depth):
     return arrows, up, act
 
 
-def prove(t, depth=2, limit=11000, minimum=5):
+def prove(t, depth=2, limit=11000, minimum=5, *, block=1, warm=0):
+    """Retain closures for warm initial calls and between block boundaries (687)."""
+    if block < 1 or warm < 0 or warm > minimum:
+        raise ValueError((block, warm))
     if free(t) or not lam(t) or depth not in (2, 4) or minimum < 1:
         return False
     arrows, up, apply = algebra(depth)
@@ -83,20 +86,26 @@ def prove(t, depth=2, limit=11000, minimum=5):
             return 'loop', b
         if a[0] == 'abs':
             return run(a[1], (b,) + a[2])
-        return repeat(a[1], types(b))
+        for _ in range(warm):
+            b = act(a[1], b)
+        return repeat(a[1], types(b), minimum-warm)
 
     @cache
-    def repeat(a, v):
+    def repeat(a, v, start=minimum):
         seen = {}
+        phases = []
         for j in range(100):
             if v in seen:
                 k = seen[v]
                 out = rigid
-                for x in list(seen)[min(k, minimum):]:
+                for x in phases[min(k*block, start):]:
                     out &= x
                 return out
             seen[v] = j
-            v = types(act(a, v))
+            for _ in range(block):
+                phases.append(types(v))
+                v = act(a, v)
+            v = types(v)
         return 0
 
     @cache
